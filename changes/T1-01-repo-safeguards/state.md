@@ -3,18 +3,18 @@ id: T1-01
 title: "Repositorio, salvaguardas y documentación base"
 type: docs
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t1-01-repo-safeguards
 security_review: required
 current_task: ""
-request_spec_sha256: ""
-request_plan_sha256: ""
-request_docs_sha256: ""
-requested_at: ""
+request_spec_sha256: e5347f8d9bc145b93fdd749f0a0518c39f9f4357e11fda216d05802cbc9ab8d5
+request_plan_sha256: 03e47845f4e8887670f0704590a461f2048fa62d43c3aa29a55d3276105e3e1d
+request_docs_sha256: dee11652c76f4a6206d5325a262845ac281253d89e26ca328b2ae61a4ab31250
+requested_at: 2026-12-19T22:10:53Z
 created_at: 2026-12-19T22:01:47Z
-updated_at: 2026-12-19T22:07:20Z
+updated_at: 2026-12-19T22:10:53Z
 ---
 # Estado del cambio
 
@@ -24,6 +24,7 @@ updated_at: 2026-12-19T22:07:20Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Comprobación local de los criterios de T1-01 | pending | — |
 
 ## Historial
 
@@ -33,6 +34,7 @@ updated_at: 2026-12-19T22:07:20Z
 | 2026-12-19T22:02:39Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-19T22:03:14Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-19T22:04:04Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-19T22:10:53Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec e5347f8d, plan 03e47845, docs dee11652) |
 
 ## Bitácora
 
