@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.4, 19/12/2026 (T1-01 hecha: casillas, VER-09 y REV-04. v1.3: T1-02 hecha en la base inicial; T1-09 valida el kit del harness. v1.2: decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
+| Estado | Borrador v1.5, 19/12/2026 (CHG-001, alcance del MVP: ajustes de [MVP_SCOPE](MVP_SCOPE.md) §4 por DM-02 a DM-06, DM-08 y DM-10; T3-12 y T6-13 nuevas con lo recortado de T3-11 y T6-07; marca «Fuera del MVP»; oleadas recalculadas. v1.4: T1-01 hecha: casillas, VER-09 y REV-04. v1.3: T1-02 hecha en la base inicial; T1-09 valida el kit del harness. v1.2: decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
 | Fuentes | Las 8 especificaciones de `docs/`; decisiones D-01 a D-07 y riesgos R-01 a R-16 de `analisis/` |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [TEST_PLAN](TEST_PLAN.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
-83 tareas pequeñas: 80 del núcleo en ocho fases y 3 opcionales. Cada tarea dice qué hacer, a qué especificación remite por identificador, de qué depende, cómo se acepta y qué pruebas deja escritas. No repite el contenido de las especificaciones: cuando una tarea dice «DATA_MODEL §3.3», el detalle está allí.
+85 tareas pequeñas: 82 del núcleo en ocho fases y 3 opcionales. El MVP son 77 de ellas ([MVP_SCOPE](MVP_SCOPE.md) §2); las 8 restantes llevan la marca **Fuera del MVP** en su ficha y en el índice, y se hacen después de la entrega en el orden de MVP_SCOPE §3.1. Cada tarea dice qué hacer, a qué especificación remite por identificador, de qué depende, cómo se acepta y qué pruebas deja escritas. No repite el contenido de las especificaciones: cuando una tarea dice «DATA_MODEL §3.3», el detalle está allí.
 
 ## 1. Cómo leer una tarea
 
@@ -15,14 +15,19 @@
 | Id | `T<fase>-<nº>`. La fase coincide con el roadmap de [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §3; F9 son los opcionales. |
 | Tamaño | **S**: hasta media jornada. **M**: hasta una jornada. No hay tareas mayores: si una crece, se parte antes de empezarla. |
 | Responsable | **Agente**: la puede hacer un agente de código. **Dani**: decisión o acción con cuentas y credenciales de Dani. **Dani + agente**: el agente prepara y Dani ejecuta lo que requiere sus cuentas. |
-| Depende de | Tareas que deben estar fusionadas en `main` antes de empezar. Solo se listan las directas; las transitivas se omiten. |
+| Depende de | Tareas que deben estar fusionadas en `main` antes de empezar la implementación; las fases 1 a 4 del cambio se pueden preparar antes ([DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) §1, DM-08). Solo se listan las directas; las transitivas se omiten. |
 | Referencias | Identificadores y secciones de las especificaciones que la tarea debe leer antes de empezar. |
 | Criterios de aceptación | Condiciones verificables propias de la tarea. Se suman a la [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md), que aplica a todas. |
 | Pruebas | Pruebas que la tarea deja escritas y en verde. `AT-xx` son de [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md); `TP-xx`, `VER-xx` y `REV-xx` son las complementarias de [TEST_PLAN](TEST_PLAN.md) §3. Entre paréntesis, el nivel (U, DB, E2E) o la parte de la prueba que cubre cuando varias tareas comparten una. |
 | Cubre | Requisitos (`RF`, `RNF`) y controles de seguridad (`SEC`, índice en [TEST_PLAN](TEST_PLAN.md) §4) a los que contribuye. La matriz completa está en [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md). |
-| Oleada | Primer momento en que la tarea puede empezar si todas sus dependencias se completan en cuanto pueden. Las tareas de una misma oleada se pueden ejecutar en paralelo ([IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §6). |
+| Oleada | Primer momento en que la tarea puede empezar si todas sus dependencias se completan en cuanto pueden. Las tareas de una misma oleada se pueden ejecutar en paralelo ([IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §6). Las tareas fuera del MVP no tienen oleada (—). |
 
-Las marcas `DP-xx` remiten a las decisiones de planificación de [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §9, todas cerradas el 19/12/2026 salvo DP-11 (región), que se decide al desplegar.
+Las marcas `DP-xx` remiten a las decisiones de planificación de [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §9, todas cerradas el 19/12/2026 salvo DP-11 (región), que se decide al desplegar. Las marcas `DM-xx` remiten a las decisiones del MVP de [MVP_SCOPE](MVP_SCOPE.md) §8, aceptadas el 19/12/2026.
+
+Dos reglas de [MVP_SCOPE](MVP_SCOPE.md) cambian cómo se abren algunos cambios:
+
+- **Cambios de tipo `harness` (DM-06).** T1-06, T2-09, T2-14 y T6-03 escriben en `.github/workflows/`, que es zona harness (HARNESS_SPEC §11), así que se crean con `--type harness`, con un fichero de workflow por job.
+- **Cambios agrupados (DM-10).** T2-01, T2-02 y T2-03 se hacen en un solo cambio, `T2-01`; T2-04, T2-05 y T2-06, en otro, `T2-04`. El plan del cambio tiene una tarea P por cada tarea del backlog, con su TDD y su propia migración (DP-02). Los commits y el PR citan el id del cambio y nombran las demás en el cuerpo. Al cerrar, las fichas absorbidas quedan con «**Estado:** hecha en el cambio T2-01» (o T2-04).
 
 ## 2. Índice
 
@@ -37,7 +42,7 @@ Las marcas `DP-xx` remiten a las decisiones de planificación de [IMPLEMENTATION
 | T1-07 | Cabeceras de seguridad | F1 | S | Agente | T1-04 | 4 |
 | T1-08 | Proyecto Vercel y despliegue del esqueleto | F1 | S | Dani + agente | T1-02 | 3 |
 | T1-09 | Guía para agentes en el repositorio | F1 | S | Agente | T1-01 | 2 |
-| T1-10 | Fichero del pool y su esquema | F1 | S | Agente | T1-02 | 3 |
+| T1-10 | Fichero del pool y su esquema | F1 | S | Agente | T1-04 | 4 |
 | T1-11 | Especificaciones al día con las decisiones de planificación (hecha) | F1 | S | Agente | T1-01 | 2 |
 | T2-01 | Supabase local | F2 | S | Agente | T1-01 | 2 |
 | T2-02 | Migración: tipos enumerados | F2 | S | Agente | T2-01 | 3 |
@@ -53,30 +58,31 @@ Las marcas `DP-xx` remiten a las decisiones de planificación de [IMPLEMENTATION
 | T2-12 | `proxy.ts`: refresco de sesión y redirección a login | F2 | S | Agente | T2-11 | 10 |
 | T2-13 | Acciones de inicio y cierre de sesión | F2 | S | Agente | T2-11 | 10 |
 | T2-14 | Prueba de no filtración de secretos en el bundle | F2 | S | Agente | T1-06, T2-11 | 10 |
-| T3-01 | Tipos y reglas puras del dominio | F3 | S | Agente | T1-02 | 3 |
+| T3-01 | Tipos y reglas puras del dominio | F3 | S | Agente | T1-04 | 4 |
 | T3-02 | Funciones `move_ticket` y `mark_ticket_seen` | F3 | M | Agente | T2-10 | 10 |
 | T3-03 | Función `correct_ticket_category` | F3 | M | Agente | T2-10 | 10 |
-| T3-04 | Funciones `assign_ticket_category` y `confirm_ticket_classification` | F3 | S | Agente | T2-10 | 10 |
+| T3-04 | Funciones `assign_ticket_category` y `confirm_ticket_classification` (fuera del MVP) | F3 | S | Agente | T2-10 | — |
 | T3-05 | Función `create_manual_ticket` | F3 | S | Agente | T2-10 | 10 |
 | T3-06 | Función de sistema `import_email_tickets` | F3 | S | Agente | T2-10 | 10 |
 | T3-07 | Funciones de sistema `apply_ticket_classification` y `record_classification_failure` | F3 | M | Agente | T2-10 | 10 |
 | T3-08 | Vista `ticket_summary` | F3 | S | Agente | T2-10 | 10 |
 | T3-09 | Consultas de lectura | F3 | M | Agente | T2-11, T3-01, T3-08 | 11 |
 | T3-10 | Server Actions de mover y marcar como visto | F3 | S | Agente | T2-11, T3-01, T3-02 | 11 |
-| T3-11 | Server Actions de corregir, asignar y confirmar | F3 | S | Agente | T2-11, T3-01, T3-03, T3-04 | 11 |
-| T4-01 | Contrato del clasificador | F4 | S | Agente | T3-01 | 4 |
-| T4-02 | Esquema de salida y normalización | F4 | S | Agente | T4-01 | 5 |
-| T4-03 | Prompt `clasificador-v1` y construcción del mensaje | F4 | S | Agente | T1-10, T4-01 | 5 |
-| T4-04 | Clasificador falso | F4 | S | Agente | T4-02 | 6 |
-| T4-05 | Clasificador real sobre AI SDK y traducción de errores | F4 | M | Agente | T1-05, T4-02, T4-03 | 6 |
-| T4-06 | Política de reintentos | F4 | S | Agente | T4-01 | 5 |
-| T4-07 | Logs estructurados del clasificador | F4 | S | Agente | T4-05, T4-06 | 7 |
-| T4-08 | Factoría del clasificador | F4 | S | Agente | T4-04, T4-07 | 8 |
-| T4-09 | Conjunto sintético de 32 casos | F4 | M | Agente + revisión de Dani | T1-04 | 4 |
-| T4-10 | Script de evaluación `eval:classifier` | F4 | M | Agente | T4-08, T4-09 | 9 |
+| T3-11 | Server Action de corregir la categoría | F3 | S | Agente | T2-11, T3-01, T3-03 | 11 |
+| T3-12 | Server Actions de asignar y confirmar (fuera del MVP) | F3 | S | Agente | T2-11, T3-01, T3-04 | — |
+| T4-01 | Contrato del clasificador | F4 | S | Agente | T3-01 | 5 |
+| T4-02 | Esquema de salida y normalización | F4 | S | Agente | T4-01 | 6 |
+| T4-03 | Prompt `clasificador-v1` y construcción del mensaje | F4 | S | Agente | T1-10, T4-01 | 6 |
+| T4-04 | Clasificador falso | F4 | S | Agente | T4-02 | 7 |
+| T4-05 | Clasificador real sobre AI SDK y traducción de errores | F4 | M | Agente | T1-05, T4-02, T4-03 | 7 |
+| T4-06 | Política de reintentos | F4 | S | Agente | T4-01 | 6 |
+| T4-07 | Logs estructurados del clasificador | F4 | S | Agente | T4-05, T4-06 | 8 |
+| T4-08 | Factoría del clasificador | F4 | S | Agente | T4-04, T4-07 | 9 |
+| T4-09 | Conjunto sintético de 32 casos | F4 | M | Agente + revisión de Dani | T4-03 | 7 |
+| T4-10 | Script de evaluación `eval:classifier` | F4 | M | Agente | T4-08, T4-09 | 10 |
 | T4-11 | Prueba de correspondencia de categorías | F4 | S | Agente | T2-08, T4-02 | 9 |
 | T4-12 | Elección del modelo (D-07) | F4 | S | Dani | — | 1 |
-| T4-13 | Primera validación con el conjunto sintético | F4 | S | Agente con la clave de Dani | T4-10, T4-12 | 10 |
+| T4-13 | Primera validación con el conjunto sintético | F4 | S | Agente con la clave de Dani | T4-10, T4-12 | 11 |
 | T5-01 | Servicio de clasificación de tickets | F5 | M | Agente | T3-07, T4-04, T4-06 | 11 |
 | T5-02 | Servicio de importación | F5 | M | Agente | T1-10, T3-06, T5-01 | 12 |
 | T5-03 | CLI `import:emails` | F5 | S | Agente | T5-02 | 13 |
@@ -88,29 +94,30 @@ Las marcas `DP-xx` remiten a las decisiones de planificación de [IMPLEMENTATION
 | T6-04 | Tablero de solo lectura | F6 | M | Agente | T3-09, T6-01, T6-03 | 12 |
 | T6-05 | Mover tarjetas con arrastre, teclado y actualización optimista | F6 | M | Agente | T3-10, T6-04 | 13 |
 | T6-06 | Detalle del ticket | F6 | M | Agente | T3-09, T3-10, T6-01, T6-03 | 12 |
-| T6-07 | Acciones del detalle: estado, confirmar, asignar y reintentar | F6 | M | Agente | T3-11, T5-04, T6-06 | 14 |
+| T6-07 | Acciones del detalle: estado y reintentar | F6 | S | Agente | T5-04, T6-06 | 14 |
 | T6-08 | Corrección de categoría y modal de Resuelto | F6 | M | Agente | T3-11, T6-06 | 13 |
 | T6-09 | Lista de administración con filtros | F6 | M | Agente | T3-09, T6-01, T6-03 | 12 |
 | T6-10 | Resumen estado × responsable | F6 | S | Agente | T6-09 | 13 |
 | T6-11 | Importación desde administración | F6 | S | Agente | T5-04, T6-09 | 14 |
 | T6-12 | Formulario de alta manual | F6 | S | Agente | T5-05, T6-01, T6-03 | 13 |
+| T6-13 | Acciones de revisión del detalle: confirmar y asignar (fuera del MVP) | F6 | S | Agente | T3-12, T6-07 | — |
 | T7-01 | Cierre de la suite de aceptación automatizada | F7 | M | Agente | T1-07, T2-14, T4-11, T5-03, T6-05, T6-07, T6-08, T6-10, T6-11, T6-12 | 15 |
-| T7-02 | Auditoría de seguridad | F7 | S | Agente | T7-01 | 16 |
-| T7-03 | Accesibilidad y navegadores | F7 | S | Agente | T7-01 | 16 |
-| T7-04 | Validación con el pool (AT-39) | F7 | S | Agente con la clave de Dani | T4-13 | 11 |
-| T7-05 | Ensayo general local con el modelo real | F7 | S | Agente con la clave de Dani | T7-01, T7-04 | 16 |
-| T8-01 | Proyecto Supabase de producción | F8 | S | Dani | T7-01 | 16 |
-| T8-02 | Migraciones en producción | F8 | S | Dani + agente | T8-01 | 17 |
-| T8-03 | Seed de producción | F8 | S | Dani | T8-02 | 18 |
-| T8-04 | Configuración de Vercel para producción | F8 | S | Dani | T1-08, T4-12, T8-01 | 17 |
-| T8-05 | Despliegue de producción | F8 | S | Dani + agente | T7-02, T7-03, T7-05, T8-03, T8-04 | 19 |
-| T8-06 | Importación del pool en producción | F8 | S | Dani | T8-05 | 20 |
-| T8-07 | Pruebas de humo en producción (AT-40) | F8 | S | Dani + agente | T8-06 | 21 |
-| T8-08 | README final y entrega | F8 | S | Agente + revisión de Dani | T8-07 | 22 |
-| T8-09 | Comprobación del día de entrega | F8 | S | Dani | T8-08 | 23 |
-| T9-01 | Pantalla de aciertos del modelo (RF-41) | F9 | M | Agente | T7-01 | — |
-| T9-02 | Cambio de responsable de una categoría (RF-42) | F9 | M | Agente | T7-01 | — |
-| T9-03 | Resumen de una línea (RF-43) | F9 | M | Agente | T7-04 | — |
+| T7-02 | Auditoría de seguridad (fuera del MVP) | F7 | S | Agente | T7-01 | — |
+| T7-03 | Accesibilidad y navegadores (fuera del MVP) | F7 | S | Agente | T7-01 | — |
+| T7-04 | Validación con el pool (AT-39) | F7 | S | Agente con la clave de Dani | T4-13 | 12 |
+| T7-05 | Ensayo general local con el modelo real | F7 | S | Agente con la clave de Dani | T5-03, T7-04 | 14 |
+| T8-01 | Proyecto Supabase de producción | F8 | S | Dani | T1-07, T2-14, T4-11, T5-03, T6-05, T6-07, T6-08, T6-10, T6-11, T6-12 | 15 |
+| T8-02 | Migraciones en producción | F8 | S | Dani + agente | T8-01 | 16 |
+| T8-03 | Seed de producción | F8 | S | Dani | T8-02 | 17 |
+| T8-04 | Configuración de Vercel para producción | F8 | S | Dani | T1-08, T4-12, T8-01 | 16 |
+| T8-05 | Despliegue de producción | F8 | S | Dani + agente | T7-01, T7-05, T8-03, T8-04 | 18 |
+| T8-06 | Importación del pool en producción | F8 | S | Dani | T8-05 | 19 |
+| T8-07 | Pruebas de humo en producción (AT-40) | F8 | S | Dani + agente | T8-06 | 20 |
+| T8-08 | README final y entrega | F8 | S | Agente + revisión de Dani | T8-07 | 21 |
+| T8-09 | Comprobación del día de entrega | F8 | S | Dani | T8-08 | 22 |
+| T9-01 | Pantalla de aciertos del modelo (RF-41) (fuera del MVP) | F9 | M | Agente | T7-01 | — |
+| T9-02 | Cambio de responsable de una categoría (RF-42) (fuera del MVP) | F9 | M | Agente | T7-01 | — |
+| T9-03 | Resumen de una línea (RF-43) (fuera del MVP) | F9 | M | Agente | T7-04 | — |
 
 ## 3. Tareas
 
@@ -190,6 +197,7 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-02**
 - [ ] Scripts `test:unit`, `test:db`, `test:e2e`, `test:smoke`; una prueba trivial por nivel en verde.
 - [ ] Playwright lee `baseURL` de variable; el proyecto `smoke` usa `SMOKE_BASE_URL` y nunca corre en CI por defecto.
 - [ ] Convención documentada: el título de cada prueba empieza por su id (`AT-07 …`, `TP-04 …`).
+- [ ] Vitest no recoge pruebas de `.worktrees/`, donde viven los worktrees de las sesiones en paralelo ([MVP_SCOPE](MVP_SCOPE.md) §6.1).
 
 **Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
 
@@ -218,6 +226,8 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04, T1-11**
 #### T1-06 · Pipeline de CI
 
 Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-03, T1-04**
+
+**Cambio:** de tipo `harness`, con un fichero de workflow por job (DM-06).
 
 **Referencias:** ARCHITECTURE §8 · SECURITY_SPEC §7
 
@@ -292,7 +302,7 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
 
 #### T1-10 · Fichero del pool y su esquema
 
-Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-02**
+Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04** (TP-07 necesita Vitest, DM-05)
 
 **Referencias:** ARCHITECTURE §4 · RF-01 · RF-04
 
@@ -337,6 +347,8 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
 
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
 
+**Cambio:** agrupado `T2-01`, con T2-02 y T2-03 (DM-10).
+
 **Referencias:** ARCHITECTURE §8 · SECURITY_SPEC §2 · DATA_MODEL §8
 
 **Alcance:** Inicializar Supabase CLI con registro público desactivado y entorno local reproducible.
@@ -355,6 +367,8 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
 
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-01**
 
+**Cambio:** se hace dentro del cambio agrupado `T2-01` (DM-10).
+
 **Referencias:** DATA_MODEL §2 · DP-02
 
 **Alcance:** Crear los siete tipos enumerados con los valores exactos de DATA_MODEL §2.
@@ -371,6 +385,8 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-01**
 #### T2-03 · Migración: `profiles` y `categories`
 
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-02**
+
+**Cambio:** se hace dentro del cambio agrupado `T2-01` (DM-10).
 
 **Referencias:** DATA_MODEL §3.1, §3.2 · RN-02
 
@@ -389,6 +405,8 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-02**
 #### T2-04 · Migración: `tickets`
 
 Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-03**
+
+**Cambio:** agrupado `T2-04`, con T2-05 y T2-06 (DM-10).
 
 **Referencias:** DATA_MODEL §3.3 · INV-01 a INV-06 · INV-11
 
@@ -409,6 +427,8 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-03**
 
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-04**
 
+**Cambio:** se hace dentro del cambio agrupado `T2-04` (DM-10).
+
 **Referencias:** DATA_MODEL §3.4 · INV-08 · INV-09
 
 **Alcance:** Crear la tabla de eventos de solo inserción.
@@ -426,6 +446,8 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-04**
 #### T2-06 · Migración: esquema `private`, RLS y privilegios
 
 Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T1-11, T2-05**
+
+**Cambio:** se hace dentro del cambio agrupado `T2-04` (DM-10).
 
 **Referencias:** DATA_MODEL §5 (auxiliares), §6 · SECURITY_SPEC §3 · DP-03
 
@@ -484,6 +506,8 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-06, T2-07**
 #### T2-09 · Job de CI con base de datos
 
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-08**
+
+**Cambio:** de tipo `harness`, con un fichero de workflow por job (DM-06).
 
 **Referencias:** ARCHITECTURE §8 · AT-41
 
@@ -576,6 +600,8 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11**
 
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-11**
 
+**Cambio:** de tipo `harness`, con un fichero de workflow por job (DM-06).
+
 **Referencias:** SECURITY_SPEC §4 · RNF-05 · AT-36
 
 **Alcance:** Job de CI que construye con valores centinela y falla si un secreto llega al cliente.
@@ -595,7 +621,7 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-11**
 
 #### T3-01 · Tipos y reglas puras del dominio
 
-Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T1-02**
+Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04** (TP-11 necesita Vitest, DM-05)
 
 **Referencias:** DOMAIN_MODEL §1, §2, §6 · DATA_MODEL §2 · INV-10 · RF-17
 
@@ -654,6 +680,8 @@ Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
 #### T3-04 · Funciones `assign_ticket_category` y `confirm_ticket_classification`
 
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
+
+**Fuera del MVP** (DM-02): 3.ª en el orden de [MVP_SCOPE](MVP_SCOPE.md) §3.1, con T3-12 y T6-13. Trae una migración nueva, así que Dani aplica `supabase db push` en producción antes de fusionarla (MR-03).
 
 **Referencias:** DATA_MODEL §5.1 · D-02 · D-03 · RN-14 · INV-02
 
@@ -757,8 +785,9 @@ Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-11, T3-01, T
 - [ ] Tablero por columnas ordenado por `received_at` descendente; lista de administración con filtros combinables por estado, categoría, responsable, «Sin clasificar» y «Baja confianza» con el umbral de la configuración; detalle con eventos en orden cronológico; resumen.
 - [ ] Ninguna consulta autoriza filtrando en código: la autorización es RLS (AD-03).
 - [ ] Pruebas DB: combinaciones de filtros, orden y umbral configurable (`LOW_CONFIDENCE_THRESHOLD=0.8`).
+- [ ] Un ticket con confianza menor que el umbral que ya se corrigió no aparece como «Baja confianza» (AT-28, parte de corregir; hasta CHG-001 la escribía T3-04, ahora fuera del MVP).
 
-**Pruebas:** AT-24 (DB), AT-19 (DB), AT-28 (parte: umbral)
+**Pruebas:** AT-24 (DB), AT-19 (DB), AT-28 (DB, partes: umbral y corregir)
 
 **Cubre:** RF-16, RF-17, RF-20, RF-21, RF-31, RF-40
 
@@ -780,13 +809,13 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T
 
 **Cubre:** RF-18, RF-35, RF-36, SEC-06, SEC-14, SEC-15
 
-#### T3-11 · Server Actions de corregir, asignar y confirmar
+#### T3-11 · Server Action de corregir la categoría
 
-Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T3-03, T3-04**
+Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T3-03**
 
 **Referencias:** ARCHITECTURE §5.4 · SECURITY_SPEC §3.2, §3.3
 
-**Alcance:** Acciones del administrador sobre la clasificación de un ticket.
+**Alcance:** Acción del administrador para corregir la categoría de un ticket. Las de asignar y confirmar pasan a T3-12, fuera del MVP (DM-02).
 
 **Criterios de aceptación:**
 
@@ -796,7 +825,28 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T
 
 **Pruebas:** TP-10
 
-**Cubre:** RF-24, RF-31, RF-32, RF-33, RF-34, SEC-06, SEC-15
+**Cubre:** RF-24, RF-31, RF-33, RF-34, SEC-06, SEC-15
+
+#### T3-12 · Server Actions de asignar y confirmar
+
+Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T3-04**
+
+**Fuera del MVP** (DM-02): 3.ª en el orden de [MVP_SCOPE](MVP_SCOPE.md) §3.1, con T3-04 y T6-13. Recoge lo que CHG-001 recortó de T3-11.
+
+**Referencias:** ARCHITECTURE §1 · DATA_MODEL §5.1 · SECURITY_SPEC §3.2, §3.3 · D-02 · D-03
+
+**Alcance:** Acciones del administrador para asignar a mano la categoría de un ticket «Sin clasificar» y para confirmar una clasificación de baja confianza.
+
+**Criterios de aceptación:**
+
+- [ ] `requireAdmin` antes de nada; entrada validada con Zod.
+- [ ] RPC a `assign_ticket_category` y `confirm_ticket_classification` con el cliente de usuario, nunca con la clave secreta.
+- [ ] Fichero de acciones propio (IMPLEMENTATION_PLAN §6.4); sus firmas forman parte de C-09.
+- [ ] Pruebas: responsable → `forbidden` sin llamar a la base de datos; sin sesión → rechazo (TP-10).
+
+**Pruebas:** TP-10
+
+**Cubre:** RF-31, RF-32, SEC-06, SEC-15
 
 
 ### F4. AI classification
@@ -951,7 +1001,7 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-04, T4-07**
 
 #### T4-09 · Conjunto sintético de 32 casos
 
-Fase F4 · Tamaño **M** · Responsable: Agente + revisión de Dani · Depende de: **T1-04**
+Fase F4 · Tamaño **M** · Responsable: Agente + revisión de Dani · Depende de: **T4-03** (comparten la prueba TP-13, DM-05)
 
 **Referencias:** AI_SPECIFICATION §9 · R-06 · DP-14
 
@@ -1182,6 +1232,8 @@ Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T6-01, T6-03**
 
 Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T2-09, T2-13, T4-04**
 
+**Cambio:** de tipo `harness`, con un fichero de workflow por job (DM-06).
+
 **Referencias:** ACCEPTANCE_TESTS §1 · DP-04
 
 **Alcance:** Ejecutar Playwright contra la aplicación construida con Supabase local y el clasificador falso en CI.
@@ -1256,24 +1308,25 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T3-10, T
 
 **Cubre:** RF-09, RF-19, RF-36, RF-40, RNF-12, SEC-11
 
-#### T6-07 · Acciones del detalle: estado, confirmar, asignar y reintentar
+#### T6-07 · Acciones del detalle: estado y reintentar
 
-Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-11, T5-04, T6-06**
+Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T5-04, T6-06**
 
-**Referencias:** RF-25 · RF-31 · RF-32 · RF-35 · D-05
+**Referencias:** RF-25 · RF-35 · D-05
 
-**Alcance:** Controles de trabajo y de revisión en el detalle según el rol.
+**Alcance:** Controles de trabajo en el detalle según el rol. «Confirmar» y «Asignar categoría» pasan a T6-13, fuera del MVP (DM-02).
 
 **Criterios de aceptación:**
 
 - [ ] Selector de estado para el responsable (sus tickets) y el administrador (todos).
-- [ ] Solo administrador: «Confirmar» en tickets con baja confianza; «Asignar categoría» y «Reintentar» solo en «Sin clasificar».
+- [ ] Solo administrador: «Reintentar» solo en «Sin clasificar».
 - [ ] Los controles que el rol no puede usar no se muestran.
-- [ ] AT-10, AT-27 y AT-28 en E2E.
+- [ ] Deja un hueco de componente para las acciones de revisión de T6-13.
+- [ ] AT-10 en E2E.
 
-**Pruebas:** AT-10 (E2E), AT-27 (E2E), AT-28 (E2E)
+**Pruebas:** AT-10 (E2E)
 
-**Cubre:** RF-25, RF-31, RF-32, RF-35
+**Cubre:** RF-25, RF-35
 
 #### T6-08 · Corrección de categoría y modal de Resuelto
 
@@ -1308,9 +1361,9 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T6-01, T
 - [ ] Columnas de RF-20 y marcas «Sin clasificar» y «Baja confianza».
 - [ ] Filtros combinables en `searchParams`, incluidos «Sin clasificar» y «Baja confianza», y «Limpiar».
 - [ ] Deja huecos de componente para el resumen (T6-10) y la importación (T6-11).
-- [ ] AT-23 y AT-24 en E2E.
+- [ ] AT-23 y AT-24 en E2E, y la parte de umbral de AT-28: con el umbral 0,70, un ticket con confianza 0,69 lleva la marca «Baja confianza» y uno con 0,70 no (hasta CHG-001 la escribía T6-07).
 
-**Pruebas:** AT-23, AT-24 (E2E)
+**Pruebas:** AT-23, AT-24 (E2E), AT-28 (E2E, parte: umbral)
 
 **Cubre:** RF-20, RF-21, RF-31
 
@@ -1367,6 +1420,26 @@ Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T5-05, T6-01, T
 
 **Cubre:** RF-05, RF-12, RF-23
 
+#### T6-13 · Acciones de revisión del detalle: confirmar y asignar
+
+Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T3-12, T6-07**
+
+**Fuera del MVP** (DM-02): 3.ª en el orden de [MVP_SCOPE](MVP_SCOPE.md) §3.1, con T3-04 y T3-12. Recoge lo que CHG-001 recortó de T6-07.
+
+**Referencias:** RF-31 · RF-32 · D-02 · D-03
+
+**Alcance:** Botones del administrador en el detalle para confirmar una clasificación de baja confianza y para asignar a mano la categoría de un ticket «Sin clasificar».
+
+**Criterios de aceptación:**
+
+- [ ] Solo administrador: «Confirmar» en tickets con baja confianza; «Asignar categoría» solo en «Sin clasificar».
+- [ ] Rellena el hueco de componente que deja T6-07, sin editar sus ficheros.
+- [ ] AT-27 y la parte de confirmar de AT-28 en E2E.
+
+**Pruebas:** AT-27 (E2E), AT-28 (E2E, parte: confirmar)
+
+**Cubre:** RF-31, RF-32
+
 
 ### F7. Integration & quality
 
@@ -1376,21 +1449,23 @@ Fase F7 · Tamaño **M** · Responsable: Agente · Depende de: **T1-07, T2-14, T
 
 **Referencias:** ACCEPTANCE_TESTS §1 a §9 · TEST_PLAN §6
 
-**Alcance:** Comprobar que las 40 pruebas automáticas existen, se trazan por id y pasan de forma estable.
+**Alcance:** Comprobar que las pruebas automáticas del MVP existen, se trazan por id y pasan de forma estable.
 
 **Criterios de aceptación:**
 
-- [ ] Un script lista los `AT-xx` y `TP-xx` presentes en `tests/` y falla si falta alguno de los automatizables de TEST_PLAN §3.
-- [ ] Las 40 AT automáticas en verde en CI.
+- [ ] Un script lista los `AT-xx` y `TP-xx` presentes en `tests/` y falla si falta alguno de los automatizables del MVP de TEST_PLAN §3: todos salvo las partes que TEST_PLAN asigna solo a tareas fuera del MVP (AT-27, la parte de confirmar de AT-28, TP-08 y TP-09).
+- [ ] Las AT automáticas del MVP en verde en CI: las 40 salvo AT-27 y la parte de confirmar de AT-28 (DM-02).
 - [ ] Tres ejecuciones seguidas sin fallos intermitentes; los que aparezcan se corrigen, no se desactivan.
 
-**Pruebas:** AT-01 a AT-37 (todas las automáticas), AT-41 a AT-43
+**Pruebas:** AT-01 a AT-37 y AT-41 a AT-43, las automáticas del MVP (sin AT-27 ni la parte de confirmar de AT-28)
 
 **Cubre:** Habilitadora (sin requisito propio)
 
 #### T7-02 · Auditoría de seguridad
 
 Fase F7 · Tamaño **S** · Responsable: Agente · Depende de: **T7-01**
+
+**Fuera del MVP** (DM-03): 1.ª en el orden de [MVP_SCOPE](MVP_SCOPE.md) §3.1. Se hace después del despliegue de producción (T8-05) como orden, no como dependencia: una tarea no depende de otra de una fase posterior (TRACEABILITY_MATRIX §1.3).
 
 **Referencias:** SECURITY_SPEC §1 a §8 · TEST_PLAN §4
 
@@ -1410,6 +1485,8 @@ Fase F7 · Tamaño **S** · Responsable: Agente · Depende de: **T7-01**
 #### T7-03 · Accesibilidad y navegadores
 
 Fase F7 · Tamaño **S** · Responsable: Agente · Depende de: **T7-01**
+
+**Fuera del MVP** (DM-03): 4.ª en el orden de [MVP_SCOPE](MVP_SCOPE.md) §3.1. Mientras tanto, cada pantalla se revisa sin axe según DEFINITION_OF_DONE §3.4.
 
 **Referencias:** RNF-11 · RNF-14
 
@@ -1444,7 +1521,7 @@ Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende 
 
 #### T7-05 · Ensayo general local con el modelo real
 
-Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende de: **T7-01, T7-04**
+Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende de: **T5-03, T7-04** (no espera a T7-01, DM-04)
 
 **Referencias:** RNF-10 · RNF-13 · ARCHITECTURE §9
 
@@ -1465,11 +1542,11 @@ Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende 
 
 #### T8-01 · Proyecto Supabase de producción
 
-Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T7-01**
+Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T1-07, T2-14, T4-11, T5-03, T6-05, T6-07, T6-08, T6-10, T6-11, T6-12** (las mismas que T7-01, DM-04)
 
 **Referencias:** ARCHITECTURE §8 · SECURITY_SPEC §2 · DEPLOYMENT_PLAN §5 · DP-11 · R-01
 
-**Alcance:** Crear el proyecto Supabase Free lo más tarde posible para no consumir la ventana de pausa.
+**Alcance:** Crear el proyecto Supabase Free lo más tarde posible para no consumir la ventana de pausa: en paralelo al cierre de la suite (T7-01), no después (DM-04).
 
 **Criterios de aceptación:**
 
@@ -1539,7 +1616,7 @@ Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T1-08, T4-12, T8-
 
 #### T8-05 · Despliegue de producción
 
-Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T7-02, T7-03, T7-05, T8-03, T8-04**
+Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T7-01, T7-05, T8-03, T8-04** (sin T7-02 ni T7-03, DM-03)
 
 **Referencias:** DEPLOYMENT_PLAN §7 · RNF-04
 
@@ -1602,6 +1679,7 @@ Fase F8 · Tamaño **S** · Responsable: Agente + revisión de Dani · Depende d
 **Criterios de aceptación:**
 
 - [ ] Todas las secciones de PRODUCT_SPEC §10 (arranque, credenciales, modelo y motivo, prompt y esquema, baja confianza, decisiones D-01 a D-07, supuestos, uso de asistentes, fuera de alcance, con más tiempo).
+- [ ] «Qué he dejado fuera» lista las tareas de [MVP_SCOPE](MVP_SCOPE.md) §3 que no se hayan hecho al entregar, cada una con su motivo.
 - [ ] Resultados de AT-38 y AT-39, URL pública, regiones de Supabase y Vercel (DP-11) y lo que quedaría pendiente para un uso real según SECURITY_SPEC §5 (acuerdo de tratamiento, región, retención).
 - [ ] Nota sobre la pausa de Supabase Free tras 7 días de inactividad (R-01, DP-13) en el README y en el correo de entrega.
 - [ ] Lista de ACCEPTANCE_TESTS §10 marcada; historial de commits revisado (REV-01).
@@ -1633,6 +1711,8 @@ Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T8-08**
 
 Fase F9 · Tamaño **M** · Responsable: Agente · Depende de: **T7-01**
 
+**Fuera del MVP** (opcional, DM-01): 2.ª en el orden de [MVP_SCOPE](MVP_SCOPE.md) §3.1. Trae una migración nueva, así que Dani aplica `supabase db push` en producción antes de fusionarla (MR-03).
+
 **Referencias:** RF-41 · DATA_MODEL §4 (`model_accuracy`) · D-03
 
 **Alcance:** Vista `model_accuracy` y pantalla `/admin/accuracy`.
@@ -1651,6 +1731,8 @@ Fase F9 · Tamaño **M** · Responsable: Agente · Depende de: **T7-01**
 
 Fase F9 · Tamaño **M** · Responsable: Agente · Depende de: **T7-01**
 
+**Fuera del MVP** (opcional, DM-01): 5.ª en el orden de [MVP_SCOPE](MVP_SCOPE.md) §3.1. Trae una migración nueva, así que Dani aplica `supabase db push` en producción antes de fusionarla (MR-03).
+
 **Referencias:** RF-42 · DATA_MODEL §5.2 (`set_category_owner`) · A-16 · INV-07
 
 **Alcance:** Función `set_category_owner` y control en la vista de administración.
@@ -1667,6 +1749,8 @@ Fase F9 · Tamaño **M** · Responsable: Agente · Depende de: **T7-01**
 #### T9-03 · Resumen de una línea (RF-43)
 
 Fase F9 · Tamaño **M** · Responsable: Agente · Depende de: **T7-04**
+
+**Fuera del MVP** (opcional, DM-01): solo tiene sentido antes de la importación de producción (T8-06), porque los tickets importados no se reclasifican; si no cabe antes, se descarta ([MVP_SCOPE](MVP_SCOPE.md) §3.1).
 
 **Referencias:** RF-43 · AI_SPECIFICATION §11
 

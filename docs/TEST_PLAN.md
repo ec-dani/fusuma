@@ -2,9 +2,9 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.4, 19/12/2026 (T1-01: VER-09 para la protección de `main` y REV-04 para la plantilla de PR, `docs/` y el README. v1.3, T1-09: TP-19 para la suite del harness y REV-03 para su validación manual. v1.2: §4 cita el índice de SECURITY_SPEC §10, DP-09) |
+| Estado | Borrador v1.5, 19/12/2026 (CHG-001, alcance del MVP: AT-27 y la parte de confirmar de AT-28 pasan a T3-04 y T6-13, fuera del MVP; la parte de umbral de AT-28 en E2E pasa a T6-09; TP-08 y TP-09 fuera del MVP; T3-12 en TP-10, SEC-06 y SEC-15; excepción de DM-10 en REV-01; REV-05 y REV-06; §6 y §10 del MVP). v1.4, T1-01: VER-09 para la protección de `main` y REV-04 para la plantilla de PR, `docs/` y el README. v1.3, T1-09: TP-19 para la suite del harness y REV-03 para su validación manual. v1.2: §4 cita el índice de SECURITY_SPEC §10, DP-09) |
 | Fuentes | [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) · [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) §9 |
-| Documentos relacionados | [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
+| Documentos relacionados | [MVP_SCOPE](MVP_SCOPE.md) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
 [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) define **qué** se prueba: 43 escenarios AT-01 a AT-43. Este plan define **dónde, cuándo y quién**: en qué tarea se escribe cada prueba, en qué nivel corre, qué la bloquea y qué pruebas complementarias hacen falta para lo que las AT no cubren (reglas de arquitectura, auditoría de catálogo, accesibilidad, navegadores, verificaciones de despliegue). Los escenarios no se repiten aquí.
 
@@ -64,8 +64,8 @@ Cuando una AT tiene varios niveles, cada tarea escribe la parte de su nivel. Ent
 | AT-24 | T3-09 (DB), T6-09 (E2E) |
 | AT-25 | T3-08 (DB), T6-10 (E2E) |
 | AT-26 | T5-05 (U), T6-12 (E2E) |
-| AT-27 | T3-04 (DB), T6-07 (E2E) |
-| AT-28 | T3-04 (DB), T3-09 (umbral), T6-07 (E2E) |
+| AT-27 | T3-04 (DB), T6-13 (E2E); fuera del MVP (DM-02) |
+| AT-28 | T3-09 (DB: umbral y corregir), T6-09 (E2E: umbral), T3-04 (DB: confirmar), T6-13 (E2E: confirmar); la parte de confirmar, fuera del MVP (DM-02) |
 | AT-29 | T3-02 |
 | AT-30 | T2-07 (datos), T6-02 |
 | AT-31 | T2-10, T3-08 (resumen) |
@@ -82,7 +82,7 @@ Cuando una AT tiene varios niveles, cada tarea escribe la parte de su nivel. Ent
 | AT-42 | T4-11 |
 | AT-43 | T1-05 (config), T4-05 (modelo), T4-08 (modo) |
 
-40 de las 43 AT son automáticas y corren en CI. AT-38 y AT-39 son EVAL y AT-40 es SMOKE.
+40 de las 43 AT son automáticas y corren en CI. AT-38 y AT-39 son EVAL y AT-40 es SMOKE. En el MVP corren todas las automáticas salvo AT-27 y la parte de confirmar de AT-28, que llegan con T3-04 y T6-13 ([MVP_SCOPE](MVP_SCOPE.md) §3).
 
 ### 3.2 Pruebas complementarias
 
@@ -97,9 +97,9 @@ Cubren lo que las AT no cubren o lo cubren solo de forma indirecta. Los ids `TP`
 | TP-05 | U | Con asunto, cuerpo y respuesta inválida centinela, nada de eso aparece en los logs. | RNF-13 · SECURITY_SPEC §5 | T4-07 |
 | TP-06 | U | El servicio nunca supera `CLASSIFIER_CONCURRENCY` llamadas simultáneas. | AD-07 | T5-01 |
 | TP-07 | U | `data/emails.json` es idéntico al original y valida; un fichero malformado falla antes de tocar la base de datos. | RF-01 · RF-04 | T1-10 |
-| TP-08 | E2E | axe sin infracciones serias ni críticas en login, tablero, detalle, administración y alta. | RNF-11 | T7-03 |
-| TP-09 | E2E | Flujos de humo en Chromium, Firefox y WebKit. | RNF-14 | T7-03 |
-| TP-10 | U | Toda Server Action rechaza sin sesión, y las de administrador rechazan a un responsable, antes de tocar la base de datos o el modelo. | SECURITY_SPEC §3.3 | T2-11, T3-10, T3-11, T5-04, T5-05, T7-02 |
+| TP-08 | E2E | axe sin infracciones serias ni críticas en login, tablero, detalle, administración y alta. | RNF-11 | T7-03 (fuera del MVP, DM-03) |
+| TP-09 | E2E | Flujos de humo en Chromium, Firefox y WebKit. | RNF-14 | T7-03 (fuera del MVP, DM-03) |
+| TP-10 | U | Toda Server Action rechaza sin sesión, y las de administrador rechazan a un responsable, antes de tocar la base de datos o el modelo. | SECURITY_SPEC §3.3 | T2-11, T3-10, T3-11, T3-12, T5-04, T5-05, T7-02 |
 | TP-11 | U | Reglas puras: baja confianza en los límites, orden de columnas, etiquetas y fechas en Europe/Madrid con cambio de hora. | INV-10 · RF-17 · RNF-12 | T3-01, T6-01 |
 | TP-12 | DB | Un usuario con `user_metadata.role = 'admin'` sigue sin permisos de administrador. | SECURITY_SPEC §3.1 | T2-11 |
 | TP-13 | U | Ningún asunto ni fragmento de cuerpo del pool aparece en el prompt ni en los casos sintéticos. | AI_SPECIFICATION §5.3 · R-06 | T4-03, T4-09 |
@@ -118,10 +118,12 @@ Cubren lo que las AT no cubren o lo cubren solo de forma indirecta. Los ids `TP`
 | VER-07 | Despliegue | El proyecto Supabase está activo y la URL responde el día de la entrega. | D-06 · R-01 | T8-09 |
 | VER-08 | Despliegue | `signUp` con la clave publicable se rechaza en producción. | SECURITY_SPEC §2 | T8-02 |
 | VER-09 | Despliegue | La rama `main` de GitHub tiene un ruleset activo que exige PR para fusionar y prohíbe el borrado y el force-push. | RNF-07 | T1-01 |
-| REV-01 | Revisión | El historial de commits es legible: un commit por tarea con su id. | RNF-07 | T8-08 |
+| REV-01 | Revisión | El historial de commits es legible: un commit por tarea con su id, salvo los dos cambios agrupados de DM-10 (`T2-01` y `T2-04`), con un commit cada uno que cita sus tareas en el cuerpo. | RNF-07 | T8-08 |
 | REV-02 | Revisión | Los logs del ensayo general y de producción no contienen asuntos, cuerpos ni respuestas. | RNF-13 | T7-05, T8-06 |
 | REV-03 | Revisión | Validación manual del harness y de la guía para agentes (HV-01, HV-02 y HV-03 de HARNESS_SPEC §12), con evidencia en el PR. | HARNESS_SPEC §12 · RNF-07 | T1-09 |
 | REV-04 | Revisión | La plantilla de PR tiene «Tarea: T?-??» y una casilla por apartado de DEFINITION_OF_DONE §2; `docs/` contiene las 8 especificaciones y los 6 documentos de planificación, y el README una sección por cada punto del entregable 3 de PRODUCT_SPEC §10. | RNF-07 · PRODUCT_SPEC §10 | T1-01 |
+| REV-05 | Revisión | Los ajustes de [MVP_SCOPE](MVP_SCOPE.md) §4 están aplicados en TASK_BREAKDOWN, IMPLEMENTATION_PLAN, DEFINITION_OF_DONE, TEST_PLAN, DEPLOYMENT_PLAN y TRACEABILITY_MATRIX sin contradicciones entre ellos, y las cifras (tareas, dependencias, oleadas y ruta crítica) coinciden con las que un script calcula desde el índice de TASK_BREAKDOWN §2. | MVP_SCOPE §4, §5 · RNF-07 | CHG-001 |
+| REV-06 | Revisión | Un worktree en `.worktrees/` no ensucia el repositorio principal: `git status` no lo lista, y `npm run typecheck` y `npm run lint` no recorren sus ficheros. | MVP_SCOPE §6.1 | CHG-001 |
 
 ### 3.3 Pruebas propuestas para los opcionales
 
@@ -144,7 +146,7 @@ El índice de controles, con su origen en la especificación y el criterio de cr
 | SEC-03 | Funciones endurecidas: `SECURITY DEFINER`, `search_path` vacío, actor `auth.uid()`, error uniforme, `EXECUTE` mínimo, esquema `private` | **Crítico** | TP-04, AT-32 | T2-06, T2-10, T3-02, T3-06, T3-07, T7-02, T8-02 |
 | SEC-04 | Historial de auditoría inmutable | **Crítico** | AT-35 | T2-05, T2-10 |
 | SEC-05 | Registro público desactivado | **Crítico** | AT-34, VER-08 | T2-01, T2-10, T8-01, T8-02 |
-| SEC-06 | Identidad verificada en servidor con `getClaims` y rol leído de `profiles` | **Crítico** | AT-33, TP-01, TP-10, TP-12 | T1-03, T2-11, T2-12, T3-10, T3-11, T7-02 |
+| SEC-06 | Identidad verificada en servidor con `getClaims` y rol leído de `profiles` | **Crítico** | AT-33, TP-01, TP-10, TP-12 | T1-03, T2-11, T2-12, T3-10, T3-11, T3-12, T7-02 |
 | SEC-07 | Operaciones con la clave secreta o el modelo solo después de comprobar que es administrador | **Crítico** | AT-04, TP-10 | T2-11, T5-04, T5-05, T6-11, T7-02 |
 | SEC-08 | Secretos fuera del bundle del cliente y del repositorio | **Crítico** | AT-36, TP-15 | T1-01, T1-05, T2-14 |
 | SEC-09 | Secretos solo en el entorno Production; escaneo de secretos y push protection | **Crítico** | VER-01, VER-02 | T1-01, T8-04 |
@@ -153,7 +155,7 @@ El índice de controles, con su origen en la especificación y el criterio de cr
 | SEC-12 | Cabeceras de seguridad | Alto | TP-03, AT-40 | T1-07, T8-05, T8-07 |
 | SEC-13 | Logs sin contenido de correos ni respuestas del modelo | Alto | AT-08, TP-05 | T4-07 |
 | SEC-14 | Errores genéricos; el login no revela si el usuario existe | Alto | AT-30, TP-18 | T2-13, T3-10, T6-02 |
-| SEC-15 | Validación de entrada en la acción y en la base de datos | Alto | AT-26, AT-13 | T3-05, T3-10, T3-11, T5-05 |
+| SEC-15 | Validación de entrada en la acción y en la base de datos | Alto | AT-26, AT-13 | T3-05, T3-10, T3-11, T3-12, T5-05 |
 | SEC-16 | Dependencias vigiladas: lockfile, `npm audit`, Dependabot | Medio | TP-14 | T1-01, T1-06, T7-02 |
 | SEC-17 | Control del gasto en el modelo | Medio | AT-04, VER-03 | T4-12, T5-04, T8-04 |
 | SEC-18 | El clasificador falso no puede arrancar en producción | Alto | AT-43 | T1-05 |
@@ -181,7 +183,7 @@ SEC-09 es el único control crítico que se comprueba solo de forma manual (VER-
 | Cada push | Typecheck, lint, U, build, audit, AT-36, DB y E2E | Nada; informa |
 | PR hacia `main` | Lo mismo, como checks obligatorios | La fusión |
 | PR que cambia prompt, esquema del LLM, modelo u opciones | AT-38 en local con el modelo real; desde T7-04, también AT-39 | La fusión de ese PR |
-| Fin de F7 (H7) | T7-01 tres veces seguidas, TP-08, TP-09, auditoría T7-02 y ensayo general T7-05 | T8-01 |
+| Fin de F7 (H7) | T7-01 tres veces seguidas y ensayo general T7-05. TP-08, TP-09 y la auditoría T7-02 van después del MVP (DM-03) | El despliegue de producción, T8-05 (DM-04) |
 | Tras cada despliegue a producción | TP-03 y TP-04 contra producción, VER-01 a VER-06 y VER-08, AT-40 | La entrega |
 | Día de entrega | VER-07 | La entrega |
 
@@ -223,10 +225,10 @@ El método y los criterios están en [AI_SPECIFICATION](AI_SPECIFICATION.md) §9
 
 ## 10. Criterios de salida
 
-La aplicación está lista para entregar cuando:
+La aplicación, es decir, el MVP de [MVP_SCOPE](MVP_SCOPE.md), está lista para entregar cuando:
 
-- [ ] Las 40 AT automáticas pasan en CI en tres ejecuciones seguidas (T7-01).
-- [ ] TP-01 a TP-18 en verde; VER-01 a VER-09 con evidencia; REV-01 a REV-04 hechas.
+- [ ] Las AT automáticas del MVP, las 40 salvo AT-27 y la parte de confirmar de AT-28, pasan en CI en tres ejecuciones seguidas (T7-01).
+- [ ] TP-01 a TP-18 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-06 hechas.
 - [ ] AT-38 ≥ 90 % con 3 de 3 inyecciones, y AT-39 ≥ 45 de 50 con `MAIL-017` en `acceso`.
 - [ ] AT-40 en verde sobre la URL pública.
 - [ ] Los controles críticos SEC-01 a SEC-11 tienen su prueba en verde o su verificación con evidencia.

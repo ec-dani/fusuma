@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.1, 19/12/2026 (ramas, push y PR con puerta; trabajo en paralelo; instalación del kit) |
+| Estado | Borrador v1.2, 19/12/2026 (CHG-001: worktrees dentro del repositorio en `.worktrees/<id>`; los carriles están en MVP_SCOPE §6). v1.1: ramas, push y PR con puerta; trabajo en paralelo; instalación del kit |
 | Fuentes | [HARNESS_SPEC](../HARNESS_SPEC.md) · [DEFINITION_OF_DONE](../DEFINITION_OF_DONE.md) · [TASK_BREAKDOWN](../TASK_BREAKDOWN.md) · [IMPLEMENTATION_PLAN](../IMPLEMENTATION_PLAN.md) |
 | Documentos relacionados | `CLAUDE.md` · `.claude/skills/dev-flow/SKILL.md` · `changes/README.md` |
 
@@ -124,9 +124,11 @@ node scripts/harness/cli.ts new T3-05 change-state --type feature --worktree ../
 cd ../fusuma-t3-05 && claude
 ```
 
+Si la sesión solo puede trabajar dentro de la carpeta del repositorio, como las de los hilos del proyecto, el worktree va en `.worktrees/<id>`: `--worktree .worktrees/t3-05`. `.worktrees/` está ignorada en git, TypeScript y ESLint, y Vitest no recoge sus pruebas (T1-04), así que el checkout principal no ve lo que hay dentro.
+
 - Cada sesión solo ve y escribe su cambio: los hooks calculan el cambio desde la rama del worktree, deniegan la carpeta de otros cambios y aplican la fase de su propio cambio.
 - `APRUEBO <id>` se escribe en la sesión del worktree de ese cambio.
-- Los cambios paralelos no deben tocar los mismos ficheros (IMPLEMENTATION_PLAN §6.3, carriles). Si chocan al integrar `main`, se resuelve en la rama; `changes/INDEX.md` se regenera con `index`.
+- Los cambios paralelos no deben tocar los mismos ficheros ([MVP_SCOPE](../MVP_SCOPE.md) §6, carriles y puntos de choque). Si chocan al integrar `main`, se resuelve en la rama; `changes/INDEX.md` se regenera con `index`.
 - Dentro de un mismo cambio hay una sola tarea en curso. Los subagentes revisan e investigan; no implementan tareas en paralelo. Para paralelizar implementación, el trabajo se parte en varios cambios.
 
 ## 9. Instalación (Dani, una vez)

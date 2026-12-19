@@ -2,15 +2,15 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.3, 19/12/2026 (T1-01: VER-09 y REV-04 en RNF-07. v1.2, T1-09: TP-19 y REV-03 en RNF-07; T1-09 deja de estar entre las tareas sin prueba propia. v1.1: inconsistencias resueltas). Generada a partir de [TASK_BREAKDOWN](TASK_BREAKDOWN.md); si cambia una tarea, se regenera. |
+| Estado | Borrador v1.4, 19/12/2026 (CHG-001, alcance del MVP: regenerada con TASK_BREAKDOWN v1.5, 85 tareas y 156 dependencias; oleadas y ruta crítica del MVP; nueva §1.8; T3-12 y T6-13 en RF-31, RF-32, SEC-06 y SEC-15). v1.3, T1-01: VER-09 y REV-04 en RNF-07. v1.2, T1-09: TP-19 y REV-03 en RNF-07; T1-09 deja de estar entre las tareas sin prueba propia. v1.1: inconsistencias resueltas). Generada a partir de [TASK_BREAKDOWN](TASK_BREAKDOWN.md); si cambia una tarea, se regenera. |
 | Fuentes | [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) §9 · [SECURITY_SPEC](SECURITY_SPEC.md) §10 · [TEST_PLAN](TEST_PLAN.md) §3, §4 · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) |
-| Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) |
+| Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [MVP_SCOPE](MVP_SCOPE.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) |
 
-El plan pasa las siete comprobaciones pedidas: todos los requisitos tienen tarea y prueba, todas las tareas tienen criterios de aceptación, las 145 dependencias son válidas, no hay ciclos, y los 11 controles de seguridad críticos tienen tarea y prueba. La sección 1 da el detalle; las secciones 2 a 4 son la matriz.
+El plan pasa las siete comprobaciones pedidas: todos los requisitos tienen tarea y prueba, todas las tareas tienen criterios de aceptación, las 156 dependencias son válidas, no hay ciclos, y los 11 controles de seguridad críticos tienen tarea y prueba. Desde CHG-001 se comprueba también qué cubre el MVP ([MVP_SCOPE](MVP_SCOPE.md)): todo lo obligatorio salvo RF-32 entero y la parte de «Confirmar» de RF-31, que DM-02 deja fuera (§1.8). La sección 1 da el detalle; las secciones 2 a 4 son la matriz.
 
 ## 1. Verificaciones del plan
 
-Las comprobaciones se hicieron sobre los datos de las 83 tareas (dependencias, pruebas y requisitos de cada una), no a ojo.
+Las comprobaciones se hicieron sobre los datos de las 85 tareas (dependencias, pruebas y requisitos de cada una), no a ojo: con un script que lee el índice de [TASK_BREAKDOWN](TASK_BREAKDOWN.md) §2 y el «Cubre» de cada ficha.
 
 ### 1.1 Cobertura de los requisitos funcionales
 
@@ -22,17 +22,21 @@ Las comprobaciones se hicieron sobre los datos de las 83 tareas (dependencias, p
 | RF-41 a RF-43 (opcionales) | Con tarea en F9 (T9-01 a T9-03) y prueba propuesta (AT-44 a AT-46) |
 | RF-44 (W) | Sin tarea, como corresponde |
 | RNF-01 a RNF-14 con tarea y prueba o revisión | **14 de 14** |
+| RF-01 a RF-40 con al menos una tarea del MVP | **39 de 40**: RF-32 sin tarea en el MVP; RF-31 solo en parte (§1.8) |
+| AT automáticas con todos sus niveles en tareas del MVP | **38 de 40**: AT-27 entera y la parte de confirmar de AT-28 fuera (DM-02) |
 
 ### 1.2 Criterios de aceptación
 
-Las 83 tareas tienen criterios de aceptación (282 en total, al menos uno por tarea), además de la [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md), que aplica a todas.
+Las 85 tareas tienen criterios de aceptación (299 casillas en total, al menos una por tarea; 276 en las 77 del MVP), además de la [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md), que aplica a todas.
 
-12 tareas no escriben una prueba con id propio. Es intencionado y cada caso tiene otra forma de verificarse:
+La v1.3 decía 282, pero el mismo recuento sobre sus fichas daba 288; la diferencia con 299 son las fichas nuevas T3-12 y T6-13 y los criterios que CHG-001 añade o reescribe.
+
+12 tareas no escriben una prueba con id propio, todas del MVP. Es intencionado y cada caso tiene otra forma de verificarse:
 
 | Tareas | Por qué no tienen prueba propia | Cómo se verifican |
 | --- | --- | --- |
 | T1-04, T2-08, T4-04 | Son la infraestructura de pruebas y el clasificador falso. | Las usan todas las pruebas posteriores; un fallo suyo rompe la suite. |
-| T2-04, T2-05, T2-06 | Excepción de [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) §4.1: el arnés DB aún no existe. | `db reset` en CI; sus pruebas llegan en T2-10, que bloquea F3. |
+| T2-04, T2-05, T2-06 | Excepción de [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) §4.1: el arnés DB aún no existe. Van juntas en el cambio agrupado `T2-04` (DM-10). | `db reset` en CI; sus pruebas llegan en T2-10, que bloquea F3. |
 | T2-01 | Solo configura Supabase local. | AT-34 en T2-10. |
 | T4-01 | Solo define tipos. | Typecheck y las pruebas de T4-02 a T4-08. |
 | T1-11 | Documentación. | Revisión en el PR. |
@@ -42,33 +46,33 @@ Las 83 tareas tienen criterios de aceptación (282 en total, al menos uno por ta
 
 | Comprobación | Resultado |
 | --- | --- |
-| Toda dependencia apunta a una tarea que existe | **145 de 145** |
-| Ninguna tarea depende de otra de una fase posterior | **Cumple** (2 casos detectados en la primera versión, T4-03 y T4-10 → fichero del pool; se resolvió moviendo esa tarea a F1 como T1-10) |
+| Toda dependencia apunta a una tarea que existe | **156 de 156** |
+| Ninguna tarea depende de otra de una fase posterior | **Cumple** (2 casos detectados en la primera versión, T4-03 y T4-10 → fichero del pool; se resolvió moviendo esa tarea a F1 como T1-10). Por esta regla, T7-02 sigue dependiendo solo de T7-01, aunque se haga después de T8-05: es un orden de [MVP_SCOPE](MVP_SCOPE.md) §3.1, no una dependencia |
 | Sin dependencias redundantes (implícitas por transitividad) | **Cumple** (las que aparecieron se eliminaron al depurar) |
 | Toda tarea que usa un contrato depende, directa o transitivamente, de la tarea que lo crea ([IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §5) | **Cumple** |
 | Toda tarea con una prueba E2E que necesita datos o sesión depende del arnés E2E (T6-03) | **Cumple** (corregido en T6-02, T6-04, T6-06, T6-09 y T6-12) |
 
 ### 1.4 Dependencias circulares
 
-**No hay ninguna.** El orden topológico incluye las 83 tareas. Detalle relevante: el arnés E2E (T6-03) dependía inicialmente de la pantalla de login (T6-02), cuya prueba E2E necesita el arnés. Se rompió el ciclo haciendo que el arnés cree las sesiones por API.
+**No hay ninguna.** El orden topológico incluye las 85 tareas. Detalle relevante: el arnés E2E (T6-03) dependía inicialmente de la pantalla de login (T6-02), cuya prueba E2E necesita el arnés. Se rompió el ciclo haciendo que el arnés cree las sesiones por API.
 
 ### 1.5 Paralelismo
 
-- **23 oleadas** para las 80 tareas del núcleo; la más ancha (oleada 10) tiene 11 tareas que pueden ejecutarse a la vez.
-- **Ruta crítica de 23 tareas** (16 unidades frente a 51 de esfuerzo total): el paralelismo útil ronda 3 agentes simultáneos.
-- **Oportunidades seguras:** el clasificador (carril B) avanza en paralelo a la base de datos desde la oleada 3; las 7 funciones de Postgres (T3-02 a T3-08) se reparten en la oleada 10; las pantallas T6-04, T6-06 y T6-09 en la oleada 12; T4-09 (casos sintéticos) y T4-12 (elección del modelo) en cualquier momento.
-- **Paralelismo no seguro**, resuelto en el plan: lockfile (DP-15), migraciones (DP-02), páginas compartidas (huecos de componente en T6-06 y T6-09). Detalle en [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §6.
+- **22 oleadas** para las 77 tareas del MVP; la más ancha (oleada 10) tiene 10 tareas que pueden ejecutarse a la vez. Las 8 de fuera del MVP no tienen oleada ([IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §6.1).
+- **Ruta crítica del MVP de 22 tareas** (14,5 unidades frente a 49 de esfuerzo total del MVP; 14 y 47 sin contar las tareas ya hechas): el paralelismo útil ronda 3 agentes simultáneos. Comparación de escenarios en [MVP_SCOPE](MVP_SCOPE.md) §5.
+- **Oportunidades seguras:** el clasificador (carril L2) avanza en paralelo a la base de datos desde T3-01, en la oleada 4; las 6 funciones de Postgres del MVP (T3-02, T3-03 y T3-05 a T3-08) se reparten en la oleada 10; las pantallas T6-02, T6-04, T6-06 y T6-09 en la oleada 12; T4-12 (elección del modelo) en cualquier momento. Los carriles y las etapas están en [MVP_SCOPE](MVP_SCOPE.md) §6.
+- **Paralelismo no seguro**, resuelto en el plan: lockfile (DP-15), migraciones (DP-02), `scripts` de `package.json` (una línea por tarea), la prueba TP-13 (T4-09 depende de T4-03, DM-05), páginas compartidas (huecos de componente en T6-06, T6-07 y T6-09). Detalle en [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §6.4 y [MVP_SCOPE](MVP_SCOPE.md) §6.5.
 
 ### 1.6 Seguridad
 
-- 19 controles (SEC-01 a SEC-19, [TEST_PLAN](TEST_PLAN.md) §4); **11 críticos**, todos con tarea y prueba.
+- 19 controles (SEC-01 a SEC-19, [TEST_PLAN](TEST_PLAN.md) §4); **11 críticos**, todos con tarea y prueba, también dentro del MVP: ningún control depende solo de una tarea de fuera del MVP (§1.8).
 - 10 de los 11 críticos tienen prueba automática en CI. SEC-09 (secretos solo en Production, escaneo de secretos) se verifica con evidencia manual (VER-01, VER-02) porque es configuración de Vercel y GitHub.
 - Los requisitos con carga de seguridad están cubiertos en profundidad: RF-28 y RNF-08 (aislamiento) con AT-31, AT-32, AT-33, TP-04, TP-10 y TP-12; RF-11 (inyección) con AT-06, AT-11, AT-38, AT-39 y TP-13; RNF-05 (secretos) con AT-36 y TP-15.
 - Cada control se prueba en la fase en que aparece su riesgo: TP-04 antes de la primera función (T2-10), AT-36 cuando entra la clave secreta (T2-14).
 
 ### 1.7 Tareas que faltaban y riesgos
 
-Al cruzar el roadmap con las especificaciones aparecieron nueve tareas que el roadmap no nombraba: T1-09, T1-11, T2-08, T4-04, T4-09, T4-12, T6-03, T7-05 y T8-09, además de la copia de los datos dentro de T8-06. Están todas en el backlog.
+Al cruzar el roadmap con las especificaciones aparecieron nueve tareas que el roadmap no nombraba: T1-09, T1-11, T2-08, T4-04, T4-09, T4-12, T6-03, T7-05 y T8-09, además de la copia de los datos dentro de T8-06. Están todas en el backlog. CHG-001 añade T3-12 y T6-13, que recogen lo recortado de T3-11 y T6-07 (DM-02).
 
 También aparecieron seis inconsistencias entre especificaciones (IC-01 a IC-06) que habrían bloqueado o confundido la implementación; la más grave, IC-01, haría fallar `supabase db reset` en la primera migración de RLS. Las seis están resueltas: Dani aceptó las decisiones de [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §9 y las especificaciones afectadas ya están corregidas (T1-11).
 
@@ -80,9 +84,22 @@ Los riesgos de implementación están en [IMPLEMENTATION_PLAN](IMPLEMENTATION_PL
 4. **IR-10:** pausa de Supabase durante la evaluación (R-01).
 5. **IR-04:** conflictos de lockfile y migraciones con varias ramas abiertas.
 
+### 1.8 Alcance del MVP
+
+El MVP son 77 de las 85 tareas ([MVP_SCOPE](MVP_SCOPE.md) §2). Quedan fuera T3-04, T3-12, T6-13, T7-02, T7-03 y T9-01 a T9-03 (§3). Esto es lo que dejan sin cubrir dentro del MVP, comprobado con el «Cubre» de cada ficha:
+
+| Requisito o control | Tareas del MVP | Tareas fuera del MVP | Qué queda fuera del MVP |
+| --- | --- | --- | --- |
+| RF-31 | T3-01, T3-03, T3-09, T3-11, T6-09 | T3-04, T3-12, T6-13 | «Confirmar» un ticket de baja confianza. La señal y su desaparición al corregir se quedan (AT-28 sin la parte de confirmar). |
+| RF-32 | Ninguna | T3-04, T3-12, T6-13 | La asignación manual de un «Sin clasificar» entera (AT-27). «Reintentar» (RF-25) sigue siendo la salida de un «Sin clasificar». |
+| RF-41 a RF-43 | Ninguna | T9-01 a T9-03 | Los opcionales (C), como ya estaba previsto. |
+| RNF-11 | T6-05 | T7-03 | axe (TP-08). Se queda el teclado del kanban (AT-21) y la revisión de DEFINITION_OF_DONE §3.4. |
+| RNF-14 | T8-07 | T7-03 | Las pruebas en tres navegadores (TP-09). Se queda AT-40 en un navegador. |
+| RF-29, SEC-01, SEC-02, SEC-03, SEC-06, SEC-07, SEC-15, SEC-16 | Las demás de su fila en §2 y §4 | T3-04, T3-12 o T7-02 | Nada: cada uno conserva en el MVP al menos una tarea y sus pruebas. Lo que se pierde de T7-02 es la tabla de evidencias (DM-03). |
+
 ## 2. Requisitos funcionales
 
-Cada fila se lee requisito → tareas que lo implementan → pruebas que lo verifican. Las pruebas `AT` salen de [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) §9; las `TP`, `VER` y `REV`, de [TEST_PLAN](TEST_PLAN.md) §3. Qué tarea escribe cada prueba está en [TEST_PLAN](TEST_PLAN.md) §3.1 y §3.2.
+Cada fila se lee requisito → tareas que lo implementan → pruebas que lo verifican. Las tareas fuera del MVP también aparecen; §1.8 dice qué cubre el MVP. Las pruebas `AT` salen de [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) §9; las `TP`, `VER` y `REV`, de [TEST_PLAN](TEST_PLAN.md) §3. Qué tarea escribe cada prueba está en [TEST_PLAN](TEST_PLAN.md) §3.1 y §3.2.
 
 | Requisito | Qué es | Tareas | Pruebas |
 | --- | --- | --- | --- |
@@ -116,8 +133,8 @@ Cada fila se lee requisito → tareas que lo implementan → pruebas que lo veri
 | RF-28 | Aislamiento entre responsables | T2-06, T2-10, T2-11, T3-02, T6-03 | AT-31, AT-32, AT-33, TP-10, TP-12 |
 | RF-29 | Historial de solo inserción | T2-05, T2-10, T3-02, T3-03, T3-04, T3-07 | AT-20, AT-35 |
 | RF-30 | Confianza en [0, 1] | T2-04, T2-10, T3-07, T4-02 | AT-07, AT-13 |
-| RF-31 | Señal de baja confianza | T3-01, T3-03, T3-04, T3-09, T3-11, T6-07, T6-09 | AT-28, TP-11 |
-| RF-32 | Asignación manual de sin clasificar | T3-04, T3-11, T6-07 | AT-27 |
+| RF-31 | Señal de baja confianza | T3-01, T3-03, T3-04, T3-09, T3-11, T3-12, T6-09, T6-13 | AT-28, TP-11 |
+| RF-32 | Asignación manual de sin clasificar | T3-04, T3-12, T6-13 | AT-27 |
 | RF-33 | Corrección conserva estado y se audita | T3-03, T3-11, T6-08 | AT-15, AT-17 |
 | RF-34 | Modal al corregir un Resuelto | T3-03, T3-11, T6-08 | AT-16 |
 | RF-35 | Admin mueve estados | T3-02, T3-10, T6-07 | AT-29 |
@@ -160,7 +177,7 @@ La descripción, el origen y la criticidad de cada control están en [SECURITY_S
 | SEC-03 | Crítico | T2-06, T2-10, T3-02, T3-06, T3-07, T7-02, T8-02 | TP-04, AT-32 |
 | SEC-04 | Crítico | T2-05, T2-10 | AT-35 |
 | SEC-05 | Crítico | T2-01, T2-10, T8-01, T8-02 | AT-34, VER-08 |
-| SEC-06 | Crítico | T1-03, T2-11, T2-12, T3-10, T3-11, T7-02 | AT-33, TP-01, TP-10, TP-12 |
+| SEC-06 | Crítico | T1-03, T2-11, T2-12, T3-10, T3-11, T3-12, T7-02 | AT-33, TP-01, TP-10, TP-12 |
 | SEC-07 | Crítico | T2-11, T5-04, T5-05, T6-11, T7-02 | AT-04, TP-10 |
 | SEC-08 | Crítico | T1-01, T1-05, T2-14 | AT-36, TP-15 |
 | SEC-09 | Crítico | T1-01, T8-04 | VER-01, VER-02 |
@@ -169,7 +186,7 @@ La descripción, el origen y la criticidad de cada control están en [SECURITY_S
 | SEC-12 | Alto o medio | T1-07, T8-05, T8-07 | TP-03, AT-40 |
 | SEC-13 | Alto o medio | T4-07 | AT-08, TP-05 |
 | SEC-14 | Alto o medio | T2-13, T3-10, T6-02 | AT-30, TP-18 |
-| SEC-15 | Alto o medio | T3-05, T3-10, T3-11, T5-05 | AT-26, AT-13 |
+| SEC-15 | Alto o medio | T3-05, T3-10, T3-11, T3-12, T5-05 | AT-26, AT-13 |
 | SEC-16 | Alto o medio | T1-01, T1-06, T7-02 | TP-14 |
 | SEC-17 | Alto o medio | T4-12, T5-04, T8-04 | AT-04, VER-03 |
 | SEC-18 | Alto o medio | T1-05 | AT-43 |

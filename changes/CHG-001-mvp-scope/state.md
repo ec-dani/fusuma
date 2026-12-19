@@ -3,18 +3,18 @@ id: CHG-001
 title: "Alcance del MVP y ajustes del backlog"
 type: docs
 source: ad-hoc
-phase: impact
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: chg-001-mvp-scope
-security_review: not-required
+security_review: required
 current_task: ""
 request_spec_sha256: ""
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-19T22:31:23Z
-updated_at: 2026-12-19T22:37:57Z
+updated_at: 2026-12-19T22:39:30Z
 ---
 # Estado del cambio
 
@@ -31,6 +31,7 @@ updated_at: 2026-12-19T22:37:57Z
 | --- | --- | --- | --- | --- |
 | 2026-12-19T22:31:23Z | — | discovery | Claude | Cambio creado |
 | 2026-12-19T22:37:57Z | discovery | impact | Claude | Criterios de salida comprobados |
+| 2026-12-19T22:39:30Z | impact | specification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
