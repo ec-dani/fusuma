@@ -49,13 +49,14 @@ Lo de [01-discovery.md](01-discovery.md) § «Fuera de alcance». En particular:
 
 - Modificar `.gitignore`, la plantilla de PR, el README o los `docs/` normativos distintos de TEST_PLAN.
 - El check de CI obligatorio en `main` (T1-06) y la prueba automática completa de AT-36 (T2-14).
+- Las otras listas desfasadas de TEST_PLAN (DA-4).
 - Restringir el método de fusión del ruleset a squash (DP-08), que hoy admite merge, squash y rebase: queda como recomendación para Dani en `08-completion.md` §6.
 
 ## 7. Documentos de especificación afectados
 
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
-| `docs/TEST_PLAN.md` | Borrador v1.3 | Borrador v1.4 | §3.2: VER-09 (`main` protegida por ruleset; RNF-07, DP-08) y REV-04 (plantilla de PR, `docs/` y README; RNF-07, PRODUCT_SPEC §10), las dos de T1-01. La lista de la entrega dice «VER-01 a VER-09» y «REV-01 a REV-04», y así recoge también REV-03, que T1-09 añadió sin incluirla en esa lista. |
+| `docs/TEST_PLAN.md` | Borrador v1.3 | Borrador v1.4 | §3.2: VER-09 (`main` protegida por ruleset; RNF-07) y REV-04 (plantilla de PR, `docs/` y README; RNF-07, PRODUCT_SPEC §10), las dos de T1-01. La lista de la entrega dice «VER-01 a VER-09» y «REV-01 a REV-04», y así recoge también REV-03, que T1-09 añadió sin incluirla en esa lista. |
 
 En completion cambian además estos documentos de registro, que no entran en el hash:
 
@@ -69,3 +70,5 @@ En completion cambian además estos documentos de registro, que no entran en el 
 > **DA-2.** ¿Dónde queda la evidencia manual de VER-02, VER-09 y REV-04? **Propuesta:** la salida literal de cada comando en `07-verification.md` §2, con fecha UTC y commit (TEST_PLAN §4 sitúa la de SEC-09 «en T1-01»), y una referencia desde el PR. Alternativa: capturas de pantalla de GitHub adjuntas al PR.
 
 > **DA-3.** ¿La parte gitignore de AT-36 necesita una prueba automática en T1-01? **Propuesta:** no. El criterio de la ficha dice «`git check-ignore .env.local` lo confirma», y la prueba U completa de AT-36 la escribe T2-14. Alternativa: una prueba Vitest `AT-36 …` ya en T1-01.
+
+> **DA-4.** TEST_PLAN arrastra listas desfasadas de antes de este cambio: la fila «Plataforma y no funcionales» de la tabla de §5 (pruebas por funcionalidad) dice «VER-01 a VER-07, REV-01, REV-02», y la lista de la entrega dice «TP-01 a TP-18» aunque TP-19 existe desde T1-09. ¿Se corrigen aquí? **Propuesta:** no. Se anotan como trabajo nuevo en `08-completion.md` §6, para no ampliar el alcance de T1-01. Solo se corrige la parte de la lista de entrega que nombra VER y REV, porque VER-09 y REV-04 las tocan. Alternativa: corregirlas todas en este cambio.

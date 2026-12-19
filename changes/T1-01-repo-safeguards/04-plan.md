@@ -18,11 +18,11 @@ No hay pruebas U, DB ni E2E: es un cambio `docs` sin código (DA-1 y DA-3).
 
 - **Depende de:** —
 - **Ficheros:** `changes/T1-01-repo-safeguards/04-plan.md`
-- **Pruebas:** AT-36, REV-04
+- **Pruebas:** AT-36, VER-02, VER-09, REV-04
 - **Comando:** `node -e "const fs=require('fs'),cp=require('child_process');cp.execSync('git check-ignore -q .env.local');let ign=true;try{cp.execSync('git check-ignore -q .env.example')}catch(e){ign=false}const tpl=fs.readFileSync('.github/pull_request_template.md','utf8');const docs=['PRODUCT_SPEC','FUNCTIONAL_REQUIREMENTS','DOMAIN_MODEL','ARCHITECTURE','DATA_MODEL','AI_SPECIFICATION','SECURITY_SPEC','ACCEPTANCE_TESTS','IMPLEMENTATION_PLAN','TASK_BREAKDOWN','DEFINITION_OF_DONE','TEST_PLAN','DEPLOYMENT_PLAN','TRACEABILITY_MATRIX'].filter(d=>fs.existsSync('docs/'+d+'.md')===false);const rd=fs.readFileSync('README.md','utf8');const secs=['## Arranque local','## Credenciales demo','## Modelo elegido y motivo','## Dise\u00f1o del prompt y del esquema','## Tratamiento de la baja confianza','## Decisiones ante ambig\u00fcedades','## Uso de asistentes de IA','## Qu\u00e9 se dej\u00f3 fuera','## Qu\u00e9 har\u00eda con m\u00e1s tiempo'].filter(s=>rd.indexOf(s)<0);const dod=['(\u00a72.1)','(\u00a72.2)','(\u00a72.3)','(\u00a72.4)','(\u00a72.5)'].filter(s=>tpl.indexOf(s)<0);if(ign||tpl.indexOf('Tarea: T?-??')<0||docs.length||secs.length||dod.length){console.error('T1-01 incumplida',{ign,docs,secs,dod});process.exit(1)}console.log('T1-01: gitignore, plantilla, docs y README OK')"`
 - **TDD:** no aplica: no añade comportamiento ni modifica ficheros (el único fichero listado es este plan, que no se edita tras la aprobación); comprueba con un comando lo que ya está en el repositorio
 - **DoD:** §2, §3.7
-- **Hecho cuando:** el comando sale con 0 e imprime «T1-01: gitignore, plantilla, docs y README OK» (`.env.local` ignorado y `.env.example` no; plantilla con `Tarea: T?-??` y §2.1 a §2.5; los 14 documentos en `docs/`; las 9 secciones del README), y `git status` no muestra ningún fichero modificado por la tarea.
+- **Hecho cuando:** el comando sale con 0 e imprime «T1-01: gitignore, plantilla, docs y README OK» (`.env.local` ignorado y `.env.example` no; plantilla con `Tarea: T?-??` y §2.1 a §2.5; los 14 documentos en `docs/`; las 9 secciones del README), y `git status` no muestra ningún fichero modificado por la tarea. VER-02 y VER-09 (CA-2 y CA-3) no los comprueba este comando: se demuestran en verification con los `gh api` de la especificación.
 
 ## 3. Orden y paralelismo
 
@@ -60,10 +60,16 @@ Una sola tarea. Después vienen la verificación (evidencia de CA-1 a CA-5 y las
 - **O1.** CA-2 usa `gh api -i` para que la salida muestre el 204.
 - **O2.** CA-3 tiene comandos concretos y nombra `main`.
 - **O3.** CA-1 explica por qué su nivel es REV.
-- **O4.** El comando de P1 no usa `!` y se ha probado en cmd.exe y Git Bash. P1 deja de editar TASK_BREAKDOWN, porque HARNESS_SPEC §11 no lo permite en implementation, y comprueba que no se modifica ningún fichero.
+- **O4.** El comando de P1 no usa `!` y se ha probado en cmd.exe y Git Bash. P1 deja de editar TASK_BREAKDOWN, porque HARNESS_SPEC §11 no lo permite en implementation; que no modifica ficheros lo exige su «Hecho cuando».
 - **O4b.** Riesgo de versión añadido en §4.
 - **O5.** La §5 detalla qué casillas de §3.7 aplican.
 - **O6.** Las casillas se marcan en completion, después de la evidencia.
 - **O7** y **O8.** Sin acción: `security_review: required` ya era correcto, y la §7 ya lista TEST_PLAN.
 
-Segunda pasada: pendiente.
+Segunda pasada: **cambios necesarios**.
+
+- **R1 bis (bloqueante).** VER-02 y VER-09 no estaban en las `Pruebas` de ninguna tarea, así que no pasarían HC-04. P1 lista ahora AT-36, VER-02, VER-09 y REV-04, y su «Hecho cuando» aclara que VER-02 y VER-09 se demuestran en verification.
+- **O9.** VER-09 cita solo RNF-07: no comprueba el método de fusión de DP-08.
+- **O10.** Las listas desfasadas de TEST_PLAN (matriz de cobertura y TP-19 en la lista de entrega) quedan fuera de alcance (DA-4).
+- **O11.** Sin cambios: `Ficheros` es la zona de escritura, y P1 no escribe nada; listar los ficheros leídos daría a entender lo contrario.
+- **O12.** Corregida la frase de O4.

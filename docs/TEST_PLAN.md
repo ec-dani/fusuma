@@ -117,7 +117,7 @@ Cubren lo que las AT no cubren o lo cubren solo de forma indirecta. Los ids `TP`
 | VER-06 | Despliegue | Volcado de datos tras importar, guardado fuera del repositorio. | DP-12 | T8-06 |
 | VER-07 | Despliegue | El proyecto Supabase está activo y la URL responde el día de la entrega. | D-06 · R-01 | T8-09 |
 | VER-08 | Despliegue | `signUp` con la clave publicable se rechaza en producción. | SECURITY_SPEC §2 | T8-02 |
-| VER-09 | Despliegue | La rama `main` de GitHub tiene un ruleset activo que exige PR para fusionar y prohíbe el borrado y el force-push. | RNF-07 · DP-08 | T1-01 |
+| VER-09 | Despliegue | La rama `main` de GitHub tiene un ruleset activo que exige PR para fusionar y prohíbe el borrado y el force-push. | RNF-07 | T1-01 |
 | REV-01 | Revisión | El historial de commits es legible: un commit por tarea con su id. | RNF-07 | T8-08 |
 | REV-02 | Revisión | Los logs del ensayo general y de producción no contienen asuntos, cuerpos ni respuestas. | RNF-13 | T7-05, T8-06 |
 | REV-03 | Revisión | Validación manual del harness y de la guía para agentes (HV-01, HV-02 y HV-03 de HARNESS_SPEC §12), con evidencia en el PR. | HARNESS_SPEC §12 · RNF-07 | T1-09 |
