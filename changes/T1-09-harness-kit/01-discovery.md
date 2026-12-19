@@ -9,7 +9,7 @@ Que el harness que ya está en `main` quede validado y alineado con la documenta
 ## Por qué
 
 - **Ficha T1-09** (TASK_BREAKDOWN): guía para agentes con cómo localizar una tarea y leer sus referencias por id, los contratos congelados de IMPLEMENTATION_PLAN §5 y los enlaces a DEFINITION_OF_DONE y a la convención de commits (DP-08). Cubre RNF-07.
-- **HARNESS_SPEC §4.4 y HD-01**: T1-09 instala y valida el kit del harness pasando por el flujo; HV-01 y HV-02 (§12) son su evidencia manual en la máquina de Dani.
+- **HARNESS_SPEC §4.4 y §14 (primera decisión, resuelta)**: T1-09 instala y valida el kit del harness pasando por el flujo; HV-01 y HV-02 (§12) son su evidencia manual en la máquina de Dani.
 - **REVISION_ARRANQUE.md, BI-01 a BI-09**, aceptadas por Dani el 19/12/2026: la base (kit + esqueleto) se confirmó en `main` como commit cero, fuera de §4.4 (BI-01). T1-09 pasa a **validar** en lugar de instalar y recoge los ajustes pendientes: BI-02 (T1-02 hecha en TASK_BREAKDOWN), BI-04 (guarda MCP de Vercel), BI-05 (pruebas del harness en Windows), BI-06 (`.gitattributes` en la lista de ficheros del harness) y BI-07 (`CLAUDE.md` apunta a la documentación de Next instalada).
 - **DP-16**: las operaciones remotas de Supabase y Vercel las hace Dani. Hoy la guarda MCP de Vercel es una lista negra y deja pasar herramientas que escriben en remoto.
 
