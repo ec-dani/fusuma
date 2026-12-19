@@ -39,7 +39,7 @@ No aplica: no toca AI_SPECIFICATION, el prompt, el esquema ni el modelo. Las her
   - Herramientas MCP de Vercel que hoy pasan y dejarán de pasar: todas las que no sean de lectura (por ejemplo `put_page_integrity_config`, `modify_team_firewall_config_draft`, `upload_file`, `sandbox_desktop_run`, `generate_ai_gateway_image`). Las de lectura (`list_*`, `get_*`, `search_*`, `search_vercel_documentation`…) siguen permitidas.
   - `CLAUDE.md` gana el enlace a DEFINITION_OF_DONE, la lista de contratos C-01 a C-10 por nombre y la línea de la documentación de Next.
   - El backlog muestra T1-02 «hecha» y la ficha de T1-09 con su alcance real.
-- **Pruebas del harness que deben seguir en verde:** HT-01 a HT-19 (HARNESS_SPEC §12). Hoy fallan HT-09 (2), HT-17 y HT-19 en Windows; el cambio debe dejarlas en verde sin relajar ninguna aserción. Se añade una prueba nueva para la lista blanca de Vercel (id propuesto en la especificación, dentro de HT-19 o HT-20).
+- **Pruebas del harness que deben seguir en verde:** HT-01 a HT-19 (HARNESS_SPEC §12). Hoy fallan HT-09 (2), HT-17 y HT-19 en Windows; el cambio debe dejarlas en verde sin relajar ninguna aserción. Se añade una prueba nueva para la lista blanca de Vercel (dentro de HT-19 o con un id nuevo de HARNESS_SPEC §12, a decidir en la especificación).
 - **HV-01 y HV-02:** manuales, las ejecuta Dani y adjunta la evidencia en el PR.
 
 ## Dependencias y contratos
