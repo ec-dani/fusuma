@@ -118,7 +118,7 @@ Las marcas `DP-xx` remiten a las decisiones de planificación de [IMPLEMENTATION
 
 #### T1-01 · Repositorio, salvaguardas y documentación base
 
-**Estado:** hecha el 19/12/2026 (cambio `changes/T1-01-repo-safeguards/`; PR #<n>).
+**Estado:** hecha el 19/12/2026 (cambio `changes/T1-01-repo-safeguards/`; PR #2).
 
 Fase F1 · Tamaño **S** · Responsable: Dani + agente · Depende de: **—**
 

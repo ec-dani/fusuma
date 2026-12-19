@@ -49,4 +49,4 @@ Ninguna respecto a lo aprobado. Hay una nota de proceso: el camino de error del 
 
 ## 7. Pull request
 
-Pendiente.
+[#2](https://github.com/ec-dani/fusuma/pull/2): `docs(repo): cierre de T1-01 con evidencia de salvaguardas [T1-01]`. Fusión squash; la hace Dani.
