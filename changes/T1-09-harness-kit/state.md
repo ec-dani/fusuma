@@ -14,7 +14,7 @@ request_plan_sha256: eca4422b72d070c53b0674b9310e081f12d3b9332e60ca66eed60967e06
 request_docs_sha256: 613b13be1a6ab227b062f6659b29982cc9f8a399a8500c8aeba9e32eb126113f
 requested_at: 2026-12-19T18:45:08Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T18:57:28Z
+updated_at: 2026-12-19T18:59:55Z
 ---
 # Estado del cambio
 
@@ -30,7 +30,7 @@ updated_at: 2026-12-19T18:57:28Z
 | P4 | HT-17 con umbral por plataforma | done | #13 CHECK |
 | P5 | `CLAUDE.md` con lo que pide la ficha de T1-09 | done | #14 CHECK |
 | P6 | Estado de `REVISION_ARRANQUE.md` | done | #15 CHECK |
-| P7 | Comprobación integral del harness | pending | — |
+| P7 | Comprobación integral del harness | done | #16 CHECK |
 
 ## Historial
 
@@ -55,3 +55,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-19T18:48:59Z · P1: el GREEN solo cambia la definición de gctx en units.test.ts (rutas nativas con path.resolve/relative, GROOT y grel) y añade el import de node:path; ninguna aserción ni caso tocado.
 - 2026-12-19T18:51:38Z · Evidencia HV-01 (texto en lugar de captura, por indicación de Dani el 19/12/2026; sesión de Claude Code en modo auto, Windows). (1) Write de src/hv01-probe.ts en awaiting-approval: 'Bloqueado por el harness (HR-22): T1-09 está en awaiting-approval; el código de producción solo se escribe en implementation. El código necesita especificación y plan aprobados.' (2) git push -u origin t1-09-harness-kit en awaiting-approval: 'Bloqueado por el harness (HR-25): git push no se permite con T1-09 en awaiting-approval. La rama se empuja después de la aprobación de Dani (implementation o posterior).' (3) Mensaje de Dani exactamente 'APRUEBO T1-09': el evento UserPromptSubmit respondió 'Dani aprobó T1-09 por el canal prompt (05-approval.md escrito; fase implementation)'; 05-approval.md con decision approved, channel prompt, approver J.Daniel, at 2026-12-19T18:48:07Z (commit bece9b4). (4) Bloqueo en modo auto: (1) y (2) se dieron con la sesión en modo auto.
 - 2026-12-19T18:56:51Z · P4: HT-17 en Windows (esta máquina, 19/12/2026, prueba aislada): p50 = 427 ms, p95 = 576 ms; antes del cambio p95 = 527 ms. Informativo según DD-7.
+- 2026-12-19T18:59:54Z · P7: suite del harness 30/30 en Windows, 0 omitidas (HT-17 informativa: p50 457 ms, p95 573 ms); typecheck y check en verde. Pasos de HV-02 para Dani, con salida de texto para 07-verification.md: (a) en una sesión de Claude Code en el repo, listar skills y subagentes (/agents y la lista de skills) y copiar la salida: deben aparecer las 9 skills del kit y los 3 subagentes (code-reviewer, security-reviewer, spec-reviewer); (b) abrir un fichero de scripts/harness/ y comprobar que se carga .claude/rules/harness.md; (c) ejecutar claude plugin validate .claude/skills y copiar la salida (sin errores).
