@@ -1,0 +1,6 @@
+{
+  "name": "fusuma-harness",
+  "private": true,
+  "type": "module",
+  "description": "CLI del harness de desarrollo de Fusuma (docs/HARNESS_SPEC.md). Sin dependencias: Node 24 ejecuta el TypeScript directamente."
+}

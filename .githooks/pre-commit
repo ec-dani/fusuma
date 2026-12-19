@@ -1,0 +1,3 @@
+#!/bin/sh
+# Harness (docs/HARNESS_SPEC.md §9): HC-01, HC-06 (aprobación confirmada en HEAD), HC-13, HC-14, HC-15, HC-18 y HC-19 sobre el índice.
+exec node scripts/harness/cli.ts check --staged

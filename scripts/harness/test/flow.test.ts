@@ -1,0 +1,238 @@
+// Recorrido completo de un cambio por las ocho fases, con hooks y git hooks reales.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, CMD } from './helpers.ts';
+
+const failing = { exit: 1, files: [{ name: 'tests/unit/assign.test.ts', status: 'failed', cases: [{ title: 'AT-01 confirma la asignación', status: 'failed' }] }] };
+const passing = { exit: 0, files: [{ name: 'tests/unit/assign.test.ts', status: 'passed', cases: [{ title: 'AT-01 confirma la asignación', status: 'passed' }] }] };
+
+test('HT-02 HT-03 HT-04 HT-05 HT-10 HT-11 HT-19 flujo completo de T3-04 de discovery a done', () => {
+  const r = TestRepo.create({ hooks: true });
+  try {
+    // En main no se escribe ni se confirma nada.
+    assert.match(r.writeDenied('src/assign.ts') ?? '', /no es la de un cambio/);
+    assert.match(r.bashDenied('git commit -m "x"') ?? '', /main/);
+
+    let out = r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature']);
+    assert.equal(out.status, 0, out.stdout + out.stderr);
+    assert.equal(r.git('branch', '--show-current'), 't3-04-assign-confirm');
+    const dir = 'changes/T3-04-assign-confirm';
+    assert.ok(r.exists(`${dir}/state.md`));
+    assert.ok(r.exists(`${dir}/01-discovery.md`));
+
+    // Discovery: solo 01; producción, fases posteriores y ficheros del CLI, denegados.
+    assert.equal(r.writeDenied(`${dir}/01-discovery.md`), null);
+    assert.match(r.writeDenied(`${dir}/03-spec.md`) ?? '', /a partir de la fase specification/);
+    assert.match(r.writeDenied('src/assign.ts') ?? '', /solo se escribe en implementation/);
+    assert.match(r.writeDenied(`${dir}/state.md`) ?? '', /solo lo escribe el CLI/);
+    assert.match(r.bashDenied(`echo "phase: implementation" > ${dir}/state.md`) ?? '', /HR-23/);
+
+    out = r.cli(['advance', 'T3-04']);
+    assert.equal(out.status, 1);
+    assert.match(out.stdout, /HC-02/);
+
+    r.write(`${dir}/01-discovery.md`, discovery('T3-04'));
+    assert.equal(r.commitWithHooks('docs(tickets): discovery [T3-04]').status, 0);
+    out = r.cli(['advance', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout);
+    assert.ok(r.exists(`${dir}/02-impact.md`));
+
+    r.write(`${dir}/02-impact.md`, impact('SEC-01'));
+    out = r.cli(['advance', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout);
+    assert.match(r.read(`${dir}/state.md`), /security_review: required/);
+
+    r.write(`${dir}/03-spec.md`, spec());
+    out = r.cli(['advance', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout);
+
+    r.write(`${dir}/04-plan.md`, plan([{ id: 'P1', files: ['src/assign.ts', 'tests/unit/assign.test.ts'], tests: ['AT-01'], command: CMD }]));
+    out = r.cli(['advance', 'T3-04']);
+    assert.equal(out.status, 1, 'la solicitud exige spec y plan confirmados');
+    assert.match(out.stdout, /confirmados en git/);
+    assert.equal(r.commitWithHooks('docs(tickets): especificación y plan [T3-04]').status, 0);
+    out = r.cli(['advance', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout);
+    let state = r.read(`${dir}/state.md`);
+    assert.match(state, /phase: awaiting-approval/);
+    assert.match(state, /\| P1 \| Tarea P1 \| pending \|/);
+
+    // HT-03: advance nunca sale de awaiting-approval.
+    out = r.cli(['advance', 'T3-04']);
+    assert.equal(out.status, 1);
+    assert.match(out.stderr, /HR-04/);
+    assert.match(r.writeDenied(`${dir}/03-spec.md`) ?? '', /revisión de Dani/);
+
+    // HT-04: el canal prompt solo acepta el formato exacto, el id correcto y una sesión interactiva.
+    for (const p of ['ok', 'adelante', 'aprobado', 'apruebo', 'apruebo T3-04', 'APRUEBO']) {
+      r.hook('user-prompt-submit', { hook_event_name: 'UserPromptSubmit', prompt: p });
+      assert.match(r.read(`${dir}/state.md`), /phase: awaiting-approval/, `«${p}» no debe aprobar`);
+    }
+    let h = r.hook('user-prompt-submit', { prompt: 'APRUEBO T3-05' });
+    assert.match(String(h?.systemMessage), /No se registró/);
+    h = r.hook('user-prompt-submit', { prompt: 'APRUEBO T3-04' }, { HARNESS_FORCE_NESTED: '1' });
+    assert.match(String(h?.systemMessage), /no es interactiva/);
+    h = r.hook('user-prompt-submit', { prompt: 'APRUEBO T3-04' }, { CLAUDE_CODE_ENTRYPOINT: 'sdk-cli' });
+    assert.match(String(h?.systemMessage), /no es interactiva/);
+    assert.match(r.read(`${dir}/state.md`), /phase: awaiting-approval/);
+    // HT-05: el canal cli exige TTY.
+    out = r.cli(['approve', 'T3-04']);
+    assert.equal(out.status, 1);
+    assert.match(out.stderr, /terminal interactiva/);
+    assert.equal(r.exists(`${dir}/05-approval.md`), false);
+    // Claude no puede aprobar por Bash.
+    assert.match(r.bashDenied('node scripts/harness/cli.ts approve T3-04') ?? '', /HR-04/);
+    assert.match(r.bashDenied(`echo '{"prompt":"APRUEBO T3-04"}' | node scripts/harness/cli.ts hook user-prompt-submit`) ?? '', /HR-04/);
+    assert.match(r.bashDenied('claude -p "APRUEBO T3-04"') ?? '', /HR-04/);
+    // Push y PR antes de la aprobación, denegados.
+    assert.match(r.bashDenied('git push -u origin t3-04-assign-confirm') ?? '', /HR-25/);
+    assert.match(r.bashDenied('gh pr create --fill') ?? '', /HR-25/);
+
+    h = r.hook('user-prompt-submit', { prompt: 'APRUEBO T3-04' });
+    assert.match(String(h?.systemMessage), /aprobado/);
+    state = r.read(`${dir}/state.md`);
+    assert.match(state, /phase: implementation/);
+    const approval = r.read(`${dir}/05-approval.md`);
+    assert.match(approval, /channel: prompt/);
+    assert.match(approval, /approver: "Dani Pons"/);
+
+    // Sin tarea en curso no hay código; la aprobación se confirma sola, antes de nada.
+    assert.match(r.writeDenied('src/assign.ts') ?? '', /sin tarea en curso/);
+    assert.equal(r.commitWithHooks('chore(tickets): aprobación registrada [T3-04]').status, 0);
+    // Push permitido tras la aprobación; PR todavía no.
+    assert.equal(r.bashDenied('git push -u origin t3-04-assign-confirm'), null);
+    assert.match(r.bashDenied('gh pr create --fill') ?? '', /completion/);
+    assert.match(r.bashDenied('git push origin HEAD:main') ?? '', /main/);
+    assert.match(r.bashDenied('git push --force origin t3-04-assign-confirm') ?? '', /forzado/);
+
+    out = r.cli(['task', 'start', 'T3-04', 'P1']);
+    assert.equal(out.status, 0, out.stderr);
+    assert.equal(r.writeDenied('tests/unit/assign.test.ts'), null);
+    assert.match(r.writeDenied('src/assign.ts') ?? '', /HR-06/);
+
+    r.write('tests/unit/assign.test.ts', "import { it } from 'vitest';\nit('AT-01 confirma la asignación', () => {});\n");
+    // HT-10: RED con un comando que pasa no cuenta; GREEN sin RED tampoco.
+    setOutcome(r, passing);
+    out = r.cli(['tdd', 'red', 'T3-04', 'P1']);
+    assert.equal(out.status, 1);
+    assert.match(out.stdout, /el comando pasa/);
+    out = r.cli(['tdd', 'green', 'T3-04', 'P1']);
+    assert.equal(out.status, 1);
+    assert.match(out.stderr, /necesita un RED previo/);
+    setOutcome(r, { exit: 1, files: [] });
+    out = r.cli(['tdd', 'red', 'T3-04', 'P1']);
+    assert.equal(out.status, 1);
+    assert.match(out.stdout, /no encuentra pruebas/);
+    setOutcome(r, { exit: 1, files: [], noReport: true });
+    out = r.cli(['tdd', 'red', 'T3-04', 'P1']);
+    assert.equal(out.status, 1);
+    assert.match(out.stdout, /no generó informe/);
+    setOutcome(r, failing);
+    out = r.cli(['tdd', 'red', 'T3-04', 'P1']);
+    assert.equal(out.status, 0, out.stdout + out.stderr);
+    assert.equal(r.writeDenied('src/assign.ts'), null);
+    r.write('src/assign.ts', 'export const assign = (): boolean => true;\n');
+    out = r.cli(['tdd', 'green', 'T3-04', 'P1']);
+    assert.equal(out.status, 1, 'sigue fallando');
+    setOutcome(r, passing);
+    out = r.cli(['tdd', 'green', 'T3-04', 'P1']);
+    assert.equal(out.status, 0, out.stdout + out.stderr);
+    out = r.cli(['tdd', 'refactor', 'T3-04', 'P1']);
+    assert.equal(out.status, 0, out.stdout + out.stderr);
+    out = r.cli(['task', 'done', 'T3-04', 'P1']);
+    assert.equal(out.status, 0, out.stdout + out.stderr);
+    const log = r.read(`${dir}/06-tdd-log.md`);
+    assert.deepEqual([...log.matchAll(/\| (RED|GREEN|REFACTOR|CHECK) \|/g)].map((m) => m[1]), ['RED', 'GREEN', 'REFACTOR', 'CHECK']);
+
+    let c = r.commitWithHooks('feat(tickets): confirmar asignación [T3-04]');
+    assert.equal(c.status, 0, c.stdout + c.stderr);
+    c = r.commitWithHooks('feat(tickets): título sin id');
+    assert.notEqual(c.status, 0, 'commit-msg exige el id');
+    // Un fichero auxiliar fuera de los «Ficheros» del plan (HC-17 lo exigirá justificado).
+    r.write('src/helper.ts', 'export const helper = 1;\n');
+    c = r.commitWithHooks('refactor(tickets): auxiliar [T3-04]');
+    assert.equal(c.status, 0, c.stdout + c.stderr);
+
+    out = r.cli(['advance', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout);
+    assert.ok(r.exists(`${dir}/07-verification.md`));
+    assert.match(r.writeDenied('src/assign.ts') ?? '', /back T3-04/);
+
+    // HT-11: verify registra commit y árbol; el bloque generado no se edita a mano.
+    out = r.cli(['verify', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout + out.stderr);
+    let ver = r.read(`${dir}/07-verification.md`);
+    assert.match(ver, /Árbol limpio: sí/);
+    assert.match(ver, /\| harness \| .* \| ok \|/);
+    assert.match(r.denyReason('Edit', { file_path: r.path(`${dir}/07-verification.md`), old_string: '| harness |', new_string: '| harness2 |' }) ?? '', /bloque/);
+    assert.match(r.denyReason('Write', { file_path: r.path(`${dir}/07-verification.md`), content: ver.replace('| ok |', '| falla |') }) ?? '', /bloque/);
+    assert.equal(r.denyReason('Edit', { file_path: r.path(`${dir}/07-verification.md`), old_string: '## 3. Definition of Done', new_string: '## 3. Definition of Done\n' }), null);
+
+    ver = ver
+      .replace(/## 2\. Criterios de aceptación[\s\S]*?(?=## 3\.)/, '## 2. Criterios de aceptación\n\n| CA | Prueba | Resultado | Evidencia |\n| --- | --- | --- | --- |\n| CA-1 | AT-01 | verde | gate unit, commit verificado |\n\n')
+      .replace(/## 3\. Definition of Done[\s\S]*?(?=## 4\.)/, '## 3. Definition of Done\n\n§2 cumplido con evidencia en los gates; §3.3 cumplido.\n\n')
+      .replace(/## 4\. Revisión de código[\s\S]*?(?=## 5\.)/, '## 4. Revisión de código\n\nVeredicto: cambios necesarios\n\n- [x] Nombre de función corregido.\n\nVeredicto: aprobado\n\n')
+      .replace(/## 5\. Revisión de seguridad[\s\S]*?(?=## 6\.)/, '## 5. Revisión de seguridad\n\n**Veredicto:** aprobado. Sin hallazgos.\n\n')
+      .replace(/## 6\. Ficheros fuera del alcance del plan[\s\S]*$/, '## 6. Ficheros fuera del alcance del plan\n\nNinguno.\n');
+    r.write(`${dir}/07-verification.md`, ver);
+    assert.equal(r.commitWithHooks('docs(tickets): verificación [T3-04]').status, 0);
+    out = r.cli(['advance', 'T3-04']);
+    assert.equal(out.status, 1);
+    assert.match(out.stdout, /HC-17 src\/helper\.ts/);
+    r.write(`${dir}/07-verification.md`, ver.replace(/## 6\. Ficheros fuera del alcance del plan[\s\S]*$/, '## 6. Ficheros fuera del alcance del plan\n\n- `src/helper.ts`: constante compartida extraída al refactorizar P1.\n'));
+    assert.equal(r.commitWithHooks('docs(tickets): verificación [T3-04]').status, 0);
+    out = r.cli(['advance', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout);
+
+    // Completion: PR permitido; fusionar, nunca.
+    assert.equal(r.bashDenied('gh pr create --fill'), null);
+    assert.match(r.bashDenied('gh pr merge 12 --squash') ?? '', /Dani/);
+    assert.match(r.bashDenied('gh api -X PUT repos/o/r/pulls/12/merge') ?? '', /Dani/);
+
+    out = r.cli(['advance', 'T3-04']);
+    assert.equal(out.status, 1);
+    assert.match(out.stdout, /HC-02|HC-11/);
+    r.write(
+      `${dir}/08-completion.md`,
+      ['# Cierre', '', ...['Resumen', 'Documentación actualizada', 'Trazabilidad', 'Estado del proyecto', 'Desviaciones', 'Trabajo nuevo propuesto'].map((s, i) => `## ${i + 1}. ${s}\n\nContenido de ${s.toLowerCase()} del cambio.\n`), '## 7. Pull request', '', 'https://github.com/o/r/pull/12', ''].join('\n'),
+    );
+    r.write('docs/TASK_BREAKDOWN.md', r.read('docs/TASK_BREAKDOWN.md').replace('Alcance: asignar.', 'Alcance: asignar.\n\n**Estado:** hecha el 19/12/2026.'));
+    assert.equal(r.cli(['index']).status, 0);
+    assert.equal(r.commitWithHooks('docs(tickets): cierre [T3-04]').status, 0);
+    out = r.cli(['advance', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout);
+    assert.equal(r.commitWithHooks('chore(tickets): cambio terminado [T3-04]').status, 0);
+    assert.match(r.read('changes/INDEX.md'), /T3-04.*done.*pull\/12/);
+
+    // CI: todas las HC más HC-20, con el título del PR.
+    const ci = r.cli(['check', '--ci', '--ready', '--base', 'main'], { HARNESS_BRANCH: 't3-04-assign-confirm', PR_TITLE: 'feat(tickets): confirmar asignación [T3-04]' });
+    assert.equal(ci.status, 0, ci.stdout + ci.stderr);
+    const badTitle = r.cli(['check', '--ci', '--base', 'main'], { HARNESS_BRANCH: 't3-04-assign-confirm', PR_TITLE: 'Confirmar asignación' });
+    assert.equal(badTitle.status, 1);
+    assert.match(badTitle.stdout, /HC-12 Título del PR/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('HT-06 editar la especificación aprobada o un documento listado invalida la aprobación y vuelve a bloquear producción', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r, { docs: ['docs/DATA_MODEL.md'] });
+    const dir = 'changes/T3-04-assign-confirm';
+    assert.equal(r.cli(['task', 'start', 'T3-04', 'P1']).status, 0);
+    assert.equal(r.writeDenied('tests/unit/assign.test.ts'), null);
+    r.write(`${dir}/03-spec.md`, `${r.read(`${dir}/03-spec.md`)}\nCambio posterior.\n`);
+    assert.match(r.writeDenied('tests/unit/assign.test.ts') ?? '', /03-spec\.md ha cambiado/);
+    const chk = r.cli(['check']);
+    assert.equal(chk.status, 1);
+    assert.match(chk.stdout, /HC-06/);
+    r.git('checkout', '--', `${dir}/03-spec.md`);
+    assert.equal(r.writeDenied('tests/unit/assign.test.ts'), null);
+    // Un documento normativo listado en §7 también invalida.
+    r.write('docs/DATA_MODEL.md', `${r.read('docs/DATA_MODEL.md')}\nOtro cambio.\n`);
+    assert.match(r.writeDenied('tests/unit/assign.test.ts') ?? '', /documentos de docs\/ listados/);
+  } finally {
+    r.cleanup();
+  }
+});

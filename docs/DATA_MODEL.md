@@ -1,0 +1,271 @@
+# DATA_MODEL: tablas, relaciones, restricciones y RLS
+
+| | |
+| --- | --- |
+| Estado | Borrador v1.2, 19/12/2026 (migraciones: un fichero por tarea y auxiliares antes de RLS, DP-02 y DP-03; `mark_ticket_seen` llamada por el administrador, DP-17) |
+| Fuentes | Modelo orientativo del enunciado (§7); [DOMAIN_MODEL](DOMAIN_MODEL.md); `analisis/04-decisiones.md` |
+| Documentos relacionados | [ARCHITECTURE](ARCHITECTURE.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) |
+
+Cuatro tablas en el esquema `public` (`profiles`, `categories`, `tickets`, `ticket_events`), como en el modelo orientativo del enunciado. Los usuarios solo pueden **leer**, filtrados por RLS; toda escritura pasa por funciones de Postgres que comprueban el rol, aplican el cambio e insertan el evento en la misma transacción.
+
+**Cambios respecto al modelo orientativo (§7)**, que se justificarán en el README:
+
+- `tickets` separa el estado de clasificación (pendiente, clasificado, fallido) del estado de trabajo, para representar «Sin clasificar» sin inventar una quinta columna del kanban.
+- `tickets` guarda el origen de la clasificación (LLM o asignación manual), la revisión del administrador y la marca de reasignación, que salen de las decisiones D-02 a D-04.
+- `ticket_events` registra también clasificaciones y confirmaciones, no solo cambios de estado y de categoría, y guarda valores anterior y nuevo.
+
+## 1. Diagrama
+
+```mermaid
+erDiagram
+    profiles ||--o{ categories : "es responsable de"
+    profiles ||--o{ tickets : "tiene asignados"
+    categories ||--o{ tickets : "categoría vigente"
+    categories ||--o{ tickets : "categoría del modelo"
+    tickets ||--|{ ticket_events : "historial"
+    profiles ||--o{ ticket_events : "actor"
+
+    profiles {
+        uuid id PK
+        text full_name
+        user_role role
+    }
+    categories {
+        text code PK
+        text name
+        uuid owner_id FK
+        smallint sort_order
+    }
+    tickets {
+        uuid id PK
+        ticket_source source
+        text external_id
+        text from_name
+        text from_email
+        text subject
+        text body
+        timestamptz received_at
+        classification_status classification_status
+        classification_source classification_source
+        text category_code FK
+        uuid assignee_id FK
+        ticket_status status
+        text model_category_code FK
+        numeric model_confidence
+        text model_reason
+        timestamptz reviewed_at
+        boolean reassigned_unseen
+    }
+    ticket_events {
+        bigint id PK
+        uuid ticket_id FK
+        ticket_event_type type
+        uuid actor_id FK
+        jsonb details
+        timestamptz created_at
+    }
+```
+
+El diagrama omite columnas secundarias; la definición completa está en la sección 3.
+
+## 2. Tipos enumerados
+
+| Tipo | Valores | Etiqueta en la interfaz |
+| --- | --- | --- |
+| `user_role` | `admin`, `owner` | Administrador, Responsable |
+| `ticket_source` | `email`, `manual_entry` | Correo importado, Alta manual |
+| `classification_status` | `pending`, `classified`, `failed` | Sin clasificar, (ninguna), Sin clasificar |
+| `classification_source` | `llm`, `manual_assignment` | Modelo, Asignación manual |
+| `ticket_status` | `new`, `in_progress`, `waiting_customer`, `resolved` | Nuevo, En curso, Esperando al cliente, Resuelto |
+| `ticket_event_type` | `created`, `classified`, `classification_failed`, `category_assigned`, `category_corrected`, `classification_confirmed`, `status_changed` | Ver [DOMAIN_MODEL](DOMAIN_MODEL.md) §7 |
+| `resolved_correction_action` | `keep_resolved`, `reopen_in_progress`, `reopen_new` | Mantener en Resuelto, Reabrir en En curso, Reabrir en Nuevo |
+
+Los identificadores de base de datos van en inglés; las etiquetas, en español.
+
+## 3. Tablas
+
+### 3.1 `profiles`
+
+Un perfil por usuario de Supabase Auth. Lo crea el seed.
+
+| Columna | Tipo | Restricciones |
+| --- | --- | --- |
+| `id` | `uuid` | PK; FK a `auth.users(id)` `ON DELETE CASCADE` |
+| `full_name` | `text` | `NOT NULL`; 1 a 120 caracteres |
+| `role` | `user_role` | `NOT NULL` |
+| `created_at` | `timestamptz` | `NOT NULL DEFAULT now()` |
+
+El rol vive aquí y no en los metadatos de Auth: el usuario puede editar sus `user_metadata`, pero no esta tabla.
+
+### 3.2 `categories`
+
+| Columna | Tipo | Restricciones |
+| --- | --- | --- |
+| `code` | `text` | PK; solo `[a-z_]` |
+| `name` | `text` | `NOT NULL UNIQUE` |
+| `owner_id` | `uuid` | `NOT NULL`; FK a `profiles(id)` `ON DELETE RESTRICT` |
+| `sort_order` | `smallint` | `NOT NULL UNIQUE` |
+
+Que `owner_id` apunte a un perfil con rol `owner` lo garantizan el seed y la función opcional `set_category_owner`; un `CHECK` no puede consultar otra tabla.
+
+### 3.3 `tickets`
+
+| Columna | Tipo | Restricciones | Notas |
+| --- | --- | --- | --- |
+| `id` | `uuid` | PK `DEFAULT gen_random_uuid()` | |
+| `source` | `ticket_source` | `NOT NULL` | Inmutable |
+| `external_id` | `text` | `UNIQUE (source, external_id)` | `MAIL-001`…; obligatorio si `source = 'email'` |
+| `from_name` | `text` | `NOT NULL`; 1 a 120 caracteres | Inmutable |
+| `from_email` | `text` | `NOT NULL`; ≤ 254 caracteres; formato `x@y.z` | Inmutable |
+| `subject` | `text` | `NOT NULL`; 1 a 200 caracteres | Inmutable |
+| `body` | `text` | `NOT NULL`; 1 a 10.000 caracteres | Inmutable |
+| `received_at` | `timestamptz` | `NOT NULL` | Del correo; en altas manuales, la hora del alta |
+| `created_by` | `uuid` | FK a `profiles(id)` | Obligatorio si `source = 'manual_entry'` |
+| `classification_status` | `classification_status` | `NOT NULL DEFAULT 'pending'` | |
+| `classification_source` | `classification_source` | | `NULL` mientras no esté clasificado |
+| `category_code` | `text` | FK a `categories(code)` | Categoría vigente |
+| `assignee_id` | `uuid` | FK a `profiles(id)` | Responsable |
+| `status` | `ticket_status` | | Estado de trabajo |
+| `model_category_code` | `text` | FK a `categories(code)` | Propuesta del LLM; inmutable una vez fijada |
+| `model_confidence` | `numeric(4,3)` | Entre 0 y 1 | |
+| `model_reason` | `text` | 1 a 500 caracteres | |
+| `model_id` | `text` | | Proveedor y modelo que respondieron realmente, según la respuesta |
+| `prompt_version` | `text` | | Versión del prompt usada |
+| `classified_at` | `timestamptz` | | |
+| `classification_attempts` | `smallint` | `NOT NULL DEFAULT 0`; ≥ 0 | Llamadas al modelo acumuladas |
+| `last_classification_error` | `text` | ≤ 500 caracteres | Código y mensaje breve; nunca la respuesta del modelo |
+| `reviewed_by` | `uuid` | FK a `profiles(id)` | Quién confirmó o corrigió |
+| `reviewed_at` | `timestamptz` | | |
+| `reassigned_unseen` | `boolean` | `NOT NULL DEFAULT false` | Marca «Reasignado» |
+| `created_at` | `timestamptz` | `NOT NULL DEFAULT now()` | |
+| `updated_at` | `timestamptz` | `NOT NULL DEFAULT now()` | Mantenido por trigger |
+
+**Restricciones de fila (`CHECK`)**, que traducen las invariantes del dominio:
+
+| Restricción | Regla | Invariante |
+| --- | --- | --- |
+| `tickets_email_external_id` | `source <> 'email' OR external_id IS NOT NULL` | INV-06 |
+| `tickets_manual_entry_created_by` | `source <> 'manual_entry' OR created_by IS NOT NULL` | |
+| `tickets_classified_complete` | Si `classification_status = 'classified'`: `category_code`, `assignee_id`, `status` y `classification_source` no nulos | INV-01 |
+| `tickets_unclassified_empty` | Si no está clasificado: `category_code`, `assignee_id`, `status`, `classification_source`, `model_category_code`, `model_confidence`, `model_reason`, `reviewed_at` y `reassigned_unseen = false` | INV-01, INV-11 |
+| `tickets_llm_complete` | Si `classification_source = 'llm'`: `model_category_code`, `model_confidence`, `model_reason`, `model_id`, `prompt_version` y `classified_at` no nulos | INV-02 |
+| `tickets_manual_assignment_no_model` | Si `classification_source = 'manual_assignment'`: `model_category_code`, `model_confidence` y `model_reason` nulos | INV-02 |
+| `tickets_confidence_range` | `model_confidence BETWEEN 0 AND 1` | INV-04 |
+| `tickets_review_pair` | `reviewed_by` y `reviewed_at` son ambos nulos o ambos no nulos | |
+
+**Trigger `tickets_guard_immutable`** (`BEFORE UPDATE`): rechaza cualquier cambio en `source`, `external_id`, `from_name`, `from_email`, `subject`, `body`, `received_at` y `created_by`, y en `model_category_code` una vez que tiene valor (INV-03, INV-05). Es una defensa adicional: los usuarios ya no pueden hacer `UPDATE` directo.
+
+**Índices:**
+
+| Índice | Columnas | Para qué |
+| --- | --- | --- |
+| Único | `(source, external_id)` | Idempotencia de la importación |
+| `tickets_board_idx` | `(assignee_id, status)` | Kanban del responsable |
+| `tickets_received_idx` | `(received_at DESC)` | Orden de la lista y del kanban |
+
+Con 50 tickets los índices no son críticos; se crean los que corresponden a las consultas reales y ninguno más.
+
+### 3.4 `ticket_events`
+
+| Columna | Tipo | Restricciones |
+| --- | --- | --- |
+| `id` | `bigint` | PK `GENERATED ALWAYS AS IDENTITY` |
+| `ticket_id` | `uuid` | `NOT NULL`; FK a `tickets(id)` `ON DELETE RESTRICT` |
+| `type` | `ticket_event_type` | `NOT NULL` |
+| `actor_id` | `uuid` | FK a `profiles(id)`; `NULL` = sistema |
+| `from_status`, `to_status` | `ticket_status` | |
+| `from_category_code`, `to_category_code` | `text` | FK a `categories(code)` |
+| `from_assignee_id`, `to_assignee_id` | `uuid` | FK a `profiles(id)` |
+| `details` | `jsonb` | Datos propios del tipo: confianza, modelo, versión del prompt, código de error, intentos, opción del modal |
+| `created_at` | `timestamptz` | `NOT NULL DEFAULT now()` |
+
+Índice `(ticket_id, created_at)`. **Trigger `ticket_events_append_only`**: rechaza `UPDATE` y `DELETE` (INV-09), también para la clave secreta.
+
+## 4. Vistas
+
+Ambas con `security_invoker = true`, de modo que aplican el RLS de quien consulta.
+
+| Vista | Contenido | Uso |
+| --- | --- | --- |
+| `ticket_summary` | Recuento de tickets por `status` (o «sin clasificar») y `assignee_id` | Resumen de la vista de administración (RF-22) |
+| `model_accuracy` | Por categoría del modelo: clasificados por el LLM, corregidos (`category_code <> model_category_code`) y porcentaje | Pantalla opcional de aciertos (RF-41) |
+
+La señal de baja confianza no se materializa: se calcula en la consulta como `classification_source = 'llm' AND model_confidence < umbral AND reviewed_at IS NULL`, con el umbral de la configuración del servidor.
+
+## 5. Funciones
+
+Todas son `SECURITY DEFINER` con `SET search_path = ''` y nombres totalmente cualificados. Bloquean la fila con `SELECT … FOR UPDATE` antes de comprobar precondiciones, así que dos llamadas simultáneas sobre el mismo ticket se serializan. Si el ticket no existe o el usuario no puede verlo, devuelven el mismo error (`ticket_not_found`) para no revelar su existencia.
+
+Las funciones auxiliares (`is_admin()`, `current_actor()`) viven en un esquema `private` que la API de datos no expone.
+
+### 5.1 Comandos de usuario
+
+Ejecutables solo por el rol `authenticated`. El actor es siempre `auth.uid()`; nunca un parámetro.
+
+| Función | Quién | Precondiciones | Efectos | Evento | Errores |
+| --- | --- | --- | --- | --- | --- |
+| `move_ticket(p_ticket_id, p_status)` | Responsable del ticket o administrador | Clasificado | Cambia `status`. Si actúa el responsable, `reassigned_unseen = false`. Mismo estado: no hace nada. | `status_changed` | `ticket_not_found`, `ticket_not_classified` |
+| `correct_ticket_category(p_ticket_id, p_category, p_resolved_action)` | Administrador | Clasificado; categoría existente | Categoría vigente nueva; responsable = `owner_id` de la nueva categoría; estado según `p_resolved_action` si estaba Resuelto; `reviewed_by/at`; `reassigned_unseen = true` si cambia el responsable. Misma categoría: no hace nada. | `category_corrected` | `forbidden`, `ticket_not_found`, `ticket_not_classified`, `resolved_action_required`, `resolved_action_not_allowed` |
+| `assign_ticket_category(p_ticket_id, p_category)` | Administrador | Sin clasificar | Clasificado con origen de la clasificación `manual_assignment`, categoría, responsable y estado `new` | `category_assigned` | `forbidden`, `ticket_not_found`, `ticket_already_classified` |
+| `confirm_ticket_classification(p_ticket_id)` | Administrador | Clasificado por el LLM | `reviewed_by/at`. Ya revisado: no hace nada. | `classification_confirmed` | `forbidden`, `ticket_not_found`, `not_llm_classified` |
+| `mark_ticket_seen(p_ticket_id)` | Responsable del ticket | Ninguna | `reassigned_unseen = false`. Si la llama el administrador, no hace nada y no da error: la marca es un aviso para el responsable (DP-17). | Ninguno | `ticket_not_found` |
+| `create_manual_ticket(p_from_name, p_from_email, p_subject, p_body)` | Administrador | Campos válidos | Ticket `pending` con origen `manual_entry`, `created_by` y `received_at = now()`. Devuelve el id. | `created` | `forbidden`, `invalid_input` |
+
+`p_resolved_action` debe venir si y solo si el ticket está Resuelto.
+
+### 5.2 Operaciones de sistema
+
+Ejecutables solo por `service_role`, es decir, con la clave secreta desde el servidor o los scripts.
+
+| Función | Efectos | Evento |
+| --- | --- | --- |
+| `import_email_tickets(p_emails jsonb)` | Inserta los correos con `ON CONFLICT (source, external_id) DO NOTHING`. Devuelve por correo si se creó o ya existía. | `created` por cada ticket nuevo |
+| `apply_ticket_classification(p_ticket_id, p_category, p_confidence, p_reason, p_model_id, p_prompt_version, p_attempts)` | **Solo si sigue sin clasificar**: guarda la propuesta del LLM, categoría vigente = propuesta, responsable vigente de la categoría, estado `new`, suma intentos y limpia el último error. Devuelve `false` si ya estaba clasificado. | `classified` |
+| `record_classification_failure(p_ticket_id, p_error_code, p_attempts)` | Solo si sigue sin clasificar: `failed`, suma intentos, guarda el error. | `classification_failed` |
+| `set_category_owner(p_category, p_owner_id)` | Opcional (RF-42); la ejecuta el administrador. Exige que el perfil tenga rol `owner`. No mueve tickets existentes. | Ninguno |
+
+## 6. Row Level Security
+
+RLS activado en las cuatro tablas. Sin políticas de `INSERT`, `UPDATE` ni `DELETE`: esas operaciones están denegadas para `anon` y `authenticated`, y además se revocan sus privilegios.
+
+| Tabla | Operación | Rol | Condición |
+| --- | --- | --- | --- |
+| `profiles` | `SELECT` | `authenticated` | Todas las filas (nombre y rol no son sensibles y se muestran en historiales) |
+| `categories` | `SELECT` | `authenticated` | Todas las filas |
+| `tickets` | `SELECT` | `authenticated` | `private.is_admin()` o `assignee_id = (select auth.uid())` |
+| `ticket_events` | `SELECT` | `authenticated` | Existe el ticket en `tickets` para quien consulta (hereda la política anterior) |
+| Todas | Cualquiera | `anon` | Ninguna: sin acceso |
+
+Consecuencias que comprueban las pruebas: un responsable no ve tickets sin clasificar (no tienen responsable); tras una corrección, el responsable anterior deja de ver el ticket y su historial, y el nuevo los ve completos.
+
+**Privilegios:**
+
+- Tablas: `SELECT` para `authenticated`; nada para `anon`; `INSERT`, `UPDATE` y `DELETE` revocados de ambos.
+- Funciones de usuario: `EXECUTE` solo para `authenticated`.
+- Funciones de sistema: `EXECUTE` solo para `service_role`; revocado de `public`, `anon` y `authenticated`.
+
+## 7. Datos iniciales
+
+El script `npm run seed` es idempotente y usa la API de administración de Auth con la clave secreta.
+
+| Email | Nombre | Rol | Categoría |
+| --- | --- | --- | --- |
+| `admin@nomadia.example` | Administración Soporte | `admin` | |
+| `lucia.ferrer@nomadia.example` | Lucía Ferrer | `owner` | `reservas` (Reservas y modificaciones) |
+| `marc.oliver@nomadia.example` | Marc Oliver | `owner` | `facturacion` (Facturación y pagos) |
+| `irene.salas@nomadia.example` | Irene Salas | `owner` | `incidencias` (Incidencias en destino) |
+| `dani.pons@nomadia.example` | Dani Pons | `owner` | `acceso` (Acceso y soporte técnico) |
+
+Pasos: crear o actualizar los cinco usuarios con el email confirmado y la contraseña de `DEMO_PASSWORD`; insertar o actualizar sus perfiles; insertar o actualizar las cuatro categorías con su responsable. Las credenciales se documentan en el README.
+
+## 8. Migraciones
+
+Ficheros en `supabase/migrations/`, con el prefijo de fecha que genera `supabase migration new`. Cada tarea de implementación crea su propio fichero y ningún fichero ya fusionado se edita: un error se corrige con una migración nueva (DP-02). El orden lógico es:
+
+1. Tipos enumerados.
+2. Tablas, restricciones, índices y triggers.
+3. Esquema `private` con sus funciones auxiliares (`is_admin()`, `current_actor()`), y después activación de RLS, políticas y privilegios de tablas. Las auxiliares van aquí y no con las demás funciones porque las políticas las llaman, y Postgres no acepta una política que llame a una función que aún no existe (DP-03).
+4. Comandos y operaciones de sistema, con sus privilegios.
+5. Vistas: `ticket_summary`; `model_accuracy` solo si se implementa el opcional RF-41.
+
+`supabase db reset` debe recrear todo desde cero en local (AT-41). Ninguna tabla, política o función se crea a mano en el panel de Supabase.

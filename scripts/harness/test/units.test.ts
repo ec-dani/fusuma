@@ -1,0 +1,343 @@
+// Pruebas unitarias de parsers, zonas y guardas (sin repositorio).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { parseState, serializeState, type State } from '../lib/state.ts';
+import { parseSpec, parsePlan, checkSections } from '../lib/artifacts.ts';
+import { parseFrontmatter, serializeFrontmatter, splitSections, parseTables } from '../lib/md.ts';
+import { classify, decideWrite, type WriteContext } from '../lib/zones.ts';
+import { guardBash, guardMcp, parseShell, type GuardContext } from '../lib/bashguard.ts';
+import { checkCommitTitle } from '../lib/checks.ts';
+import { matchesGlob, normalizeText } from '../lib/util.ts';
+import { branchToId } from '../lib/model.ts';
+import { parseVitest, parsePlaywright, evaluate, type Outcome } from '../lib/tdd.ts';
+import { spec, plan } from './helpers.ts';
+
+const baseState = (): State => ({
+  fm: {
+    id: 'T3-04',
+    title: 'Asignar y confirmar',
+    type: 'feature',
+    source: 'backlog',
+    phase: 'discovery',
+    blocked: 'false',
+    blocked_reason: '',
+    branch: 't3-04-assign-confirm',
+    security_review: 'not-required',
+    current_task: '',
+    request_spec_sha256: '',
+    request_plan_sha256: '',
+    request_docs_sha256: '',
+    requested_at: '',
+    created_at: '2026-12-19T10:00:00Z',
+    updated_at: '2026-12-19T10:00:00Z',
+  },
+  tasks: [{ id: 'P1', title: 'Tarea | con barra', status: 'pending', last: '' }],
+  history: [{ at: '2026-12-19T10:00:00Z', from: '—', to: 'discovery', actor: 'Claude', note: 'Cambio creado' }],
+  log: ['2026-12-19T10:00:00Z · Nota: con dos puntos'],
+});
+
+test('HT-01 state.md: ida y vuelta y rechazo de formas inválidas con su HC', () => {
+  const text = serializeState(baseState());
+  const back = parseState(text);
+  assert.deepEqual(back, baseState());
+  assert.equal(serializeState(back), text);
+  assert.throws(() => parseState(text.replace('phase: discovery', 'phase: coding')), /HC-01|phase/);
+  assert.throws(() => parseState(text.replace('type: feature', 'type: hotfix')), /type/);
+  assert.throws(() => parseState(text.replace(/^id: .*$/m, '')), /falta el campo «id»/);
+  assert.throws(() => parseState(text.replace('| pending |', '| doing |')), /estado/);
+  assert.throws(() => parseState(text.replace('---\n# Estado', '# Estado')), /frontmatter/);
+  assert.throws(() => parseState(text.replace('blocked: false', 'blocked:\n  - x')), /clave: valor|plano/);
+});
+
+test('HT-01 frontmatter plano con comillas y caracteres especiales', () => {
+  const fm = serializeFrontmatter({ a: 'x: y # z', b: '', c: 'simple', d: '2026-12-19T10:00:00Z' }, ['a', 'b', 'c', 'd']);
+  const parsed = parseFrontmatter(`${fm}\nbody`, 't');
+  assert.deepEqual(parsed.data, { a: 'x: y # z', b: '', c: 'simple', d: '2026-12-19T10:00:00Z' });
+});
+
+test('HT-01 especificación: criterios, §7 y decisiones abiertas', () => {
+  const s = parseSpec(spec({ docs: ['docs/DATA_MODEL.md'], tests: ['AT-01', 'TP-01'] }));
+  assert.equal(s.errors.length, 0, JSON.stringify(s.errors));
+  assert.deepEqual(s.criteria.map((c) => c.tests), [['AT-01'], ['TP-01']]);
+  assert.deepEqual(s.docs, ['docs/DATA_MODEL.md']);
+  assert.deepEqual(s.openDecisions, ['DA-1']);
+  const none = parseSpec(spec());
+  assert.equal(none.docsNone, true);
+  const bad = parseSpec(spec().replace('| CA-1 |', '| C1 |').replace('| AT-01 | U |', '| AT-xx | Z |'));
+  const msgs = bad.errors.map((e) => `${e.hc} ${e.message}`).join('\n');
+  assert.match(msgs, /HC-04.*no es CA-<n>/);
+  assert.match(msgs, /HC-04.*no cita una prueba/);
+  assert.match(msgs, /HC-04.*nivel/);
+  const noPath = parseSpec(spec({ docs: ['docs/DATA_MODEL.md'] }).replace('`docs/DATA_MODEL.md`', 'docs/DATA_MODEL.md'));
+  assert.match(noPath.errors.map((e) => e.message).join(), /comillas invertidas/);
+});
+
+test('HT-01 plan: gramática, dependencias, ciclos y TDD', () => {
+  const ok = parsePlan(plan([{ id: 'P1', files: ['src/a.ts'], tests: ['AT-01'], command: 'npm test' }, { id: 'P2', files: ['src/b.ts'], tests: [], command: 'npm run build', tdd: false, deps: ['P1'] }]));
+  assert.equal(ok.errors.length, 0, JSON.stringify(ok.errors));
+  assert.equal(ok.tasks[1]?.tdd, false);
+  assert.deepEqual(ok.tasks[1]?.dependsOn, ['P1']);
+  const cyc = parsePlan(plan([{ id: 'P1', files: ['a'], tests: [], command: 'x', deps: ['P2'] }, { id: 'P2', files: ['b'], tests: [], command: 'y', deps: ['P1'] }]));
+  assert.match(cyc.errors.map((e) => e.message).join(), /ciclo/);
+  const missingDep = parsePlan(plan([{ id: 'P1', files: ['a'], tests: [], command: 'x', deps: ['P9'] }]));
+  assert.match(missingDep.errors.map((e) => e.message).join(), /P9, que no existe/);
+  const noCmd = parsePlan(plan([{ id: 'P1', files: ['a'], tests: [], command: 'x' }]).replace('- **Comando:** `x`', '- **Comando:** pendiente'));
+  assert.match(noCmd.errors.map((e) => e.message).join(), /Comando/);
+  const badTdd = parsePlan(plan([{ id: 'P1', files: ['a'], tests: [], command: 'x' }]).replace('obligatorio', 'no aplica: corto'));
+  assert.match(badTdd.errors.map((e) => e.message).join(), /TDD/);
+  const missing = parsePlan(plan([{ id: 'P1', files: ['a'], tests: [], command: 'x' }]).replace(/- \*\*DoD:\*\*.*\n/, ''));
+  assert.match(missing.errors.map((e) => e.message).join(), /falta «- \*\*DoD:\*\*»/);
+  const onlyComment = parsePlan('## 2. Tareas\n\n<!-- ### P1 · Ejemplo -->\n');
+  assert.match(onlyComment.errors.map((e) => e.message).join(), /no hay ninguna tarea/);
+});
+
+test('HT-01 secciones obligatorias: RELLENAR, vacías, iguales a la plantilla y «No aplica» corto', () => {
+  const tpl = '## Qué se quiere cambiar\n\n<!-- RELLENAR: x -->\n\n## Por qué\n\n<!-- RELLENAR -->\n';
+  const text = '## Qué se quiere cambiar\n\n<!-- RELLENAR: x -->\n\n## Por qué\n\nNo aplica: corto\n';
+  const f = checkSections('01-discovery.md', text, tpl);
+  const msgs = f.map((x) => x.message).join('\n');
+  assert.match(msgs, /Qué se quiere cambiar: contiene el marcador RELLENAR/);
+  assert.match(msgs, /Por qué: «No aplica» necesita un motivo/);
+  assert.match(msgs, /falta la sección «Problema que resuelve»/);
+  assert.ok(f.every((x) => x.hc === 'HC-02'));
+});
+
+test('HT-01 utilidades: normalización, globs, ramas, tablas y secciones con código', () => {
+  assert.equal(normalizeText('\uFEFFa\r\nb\r\n\r\n'), 'a\nb\n');
+  assert.ok(matchesGlob('src/server/actions/x.ts', 'src/server/**'));
+  assert.ok(matchesGlob('src/proxy.ts', 'src/proxy.ts'));
+  assert.ok(matchesGlob('vitest.config.ts', '**/*.config.*'));
+  assert.ok(matchesGlob('tests/unit/a.test.ts', 'tests/{unit,db}/*.test.ts'));
+  assert.ok(!matchesGlob('src/a/b.ts', 'src/*.ts'));
+  assert.equal(branchToId('t3-04-assign-confirm'), 'T3-04');
+  assert.equal(branchToId('fix/chg-007-login-loop'), 'CHG-007');
+  assert.equal(branchToId('feature-x'), null);
+  assert.equal(branchToId('main'), null);
+  const t = parseTables('| a | b |\n| --- | --- |\n| `x\\|y` | z |\n');
+  assert.deepEqual(t[0]?.rows[0], ['`x|y`', 'z']);
+  const secs = splitSections('## A\n\n```md\n## No es sección\n```\n\n## B\n');
+  assert.deepEqual(secs.map((s) => s.title), ['A', 'B']);
+});
+
+test('HT-12 HC-12 títulos de commit y PR (DP-08)', () => {
+  assert.equal(checkCommitTitle('feat(tickets): confirmar asignación [T3-04]', 'T3-04'), null);
+  assert.equal(checkCommitTitle('fix(auth): bucle de login [CHG-007]', 'CHG-007'), null);
+  assert.match(checkCommitTitle('feat: sin ámbito [T3-04]', 'T3-04') ?? '', /DP-08/);
+  assert.match(checkCommitTitle('feat(tickets): otro id [T3-05]', 'T3-04') ?? '', /T3-05/);
+  assert.match(checkCommitTitle('Arreglos varios', 'T3-04') ?? '', /DP-08/);
+  assert.equal(checkCommitTitle('fixup! feat(tickets): x [T3-04]', 'T3-04'), null);
+});
+
+// ---------------------------------------------------------------- zonas (HT-07)
+
+const ctx = (over: Partial<WriteContext> = {}): WriteContext => ({
+  branch: 't3-04-assign-confirm',
+  activeId: 'T3-04',
+  phase: 'implementation',
+  type: 'feature',
+  approvalValid: true,
+  approvalReasons: [],
+  taskId: 'P1',
+  taskStatus: 'red',
+  taskTdd: true,
+  error: null,
+  ...over,
+});
+
+const D = 'changes/T3-04-assign-confirm';
+
+test('HT-07 matriz zona × fase × tarea de §11', () => {
+  const allowed = (path: string, over: Partial<WriteContext> = {}): boolean => decideWrite(classify(path, over.activeId === undefined ? 'T3-04' : over.activeId), ctx(over)).allow;
+  // Solo CLI: nunca.
+  for (const p of [`${D}/state.md`, `${D}/05-approval.md`, `${D}/06-tdd-log.md`, 'changes/INDEX.md']) assert.equal(allowed(p), false, p);
+  // Definición del cambio: desde la fase que lo crea hasta planning.
+  assert.equal(allowed(`${D}/01-discovery.md`, { phase: 'discovery' }), true);
+  assert.equal(allowed(`${D}/02-impact.md`, { phase: 'discovery' }), false);
+  assert.equal(allowed(`${D}/01-discovery.md`, { phase: 'planning' }), true);
+  assert.equal(allowed(`${D}/04-plan.md`, { phase: 'planning' }), true);
+  assert.equal(allowed(`${D}/03-spec.md`, { phase: 'awaiting-approval' }), false);
+  assert.equal(allowed(`${D}/04-plan.md`, { phase: 'implementation' }), false);
+  // Cierre del cambio.
+  assert.equal(allowed(`${D}/07-verification.md`, { phase: 'implementation' }), false);
+  assert.equal(allowed(`${D}/07-verification.md`, { phase: 'verification' }), true);
+  assert.equal(allowed(`${D}/08-completion.md`, { phase: 'completion' }), true);
+  // Otros cambios.
+  assert.equal(allowed('changes/T3-05-change-state/01-discovery.md'), false);
+  // Normativos y registro.
+  assert.equal(allowed('docs/DATA_MODEL.md', { phase: 'specification' }), true);
+  assert.equal(allowed('docs/DATA_MODEL.md', { phase: 'implementation' }), false);
+  assert.equal(allowed('docs/TASK_BREAKDOWN.md', { phase: 'completion' }), true);
+  assert.equal(allowed('docs/TASK_BREAKDOWN.md', { phase: 'verification' }), false);
+  // Harness: solo cambios harness en implementation con tarea.
+  assert.equal(allowed('.claude/skills/x/SKILL.md'), false);
+  assert.equal(allowed('scripts/harness/cli.ts', { type: 'harness' }), true);
+  assert.equal(allowed('CLAUDE.md', { type: 'harness', phase: 'planning' }), false);
+  assert.equal(allowed('.claude/settings.local.json', { type: 'harness' }), false);
+  // Producción: implementation, aprobación válida y RED (o tarea sin TDD).
+  assert.equal(allowed('src/a.ts'), true);
+  assert.equal(allowed('src/a.ts', { taskStatus: 'in-progress' }), false);
+  assert.equal(allowed('src/a.ts', { taskStatus: 'in-progress', taskTdd: false }), true);
+  assert.equal(allowed('src/a.ts', { approvalValid: false, approvalReasons: ['x'] }), false);
+  assert.equal(allowed('src/a.ts', { taskId: null, taskStatus: null }), false);
+  assert.equal(allowed('supabase/migrations/1.sql', { phase: 'verification' }), false);
+  assert.equal(allowed('scripts/import.ts'), true);
+  // Pruebas y configuración: tarea en curso.
+  assert.equal(allowed('tests/unit/a.test.ts', { taskStatus: 'in-progress' }), true);
+  assert.equal(allowed('package.json', { taskStatus: 'in-progress' }), true);
+  assert.equal(allowed('vitest.config.ts', { phase: 'planning' }), false);
+  // Resto: con cambio activo; en main, no.
+  assert.equal(allowed('notes/idea.txt', { phase: 'discovery' }), true);
+  assert.equal(allowed('notes/idea.txt', { activeId: null, phase: null }), false);
+  // Secretos y fuera del repositorio.
+  assert.equal(allowed('.env.local'), false);
+  assert.equal(allowed('.env.example', { taskStatus: 'in-progress' }), true);
+  assert.equal(decideWrite(classify(null, 'T3-04'), ctx()).allow, true);
+});
+
+test('HT-08 fallo en cerrado: con error de estado se deniegan las zonas controladas', () => {
+  const c = ctx({ error: 'state.md corrupto' });
+  for (const p of ['src/a.ts', 'tests/a.test.ts', `${D}/01-discovery.md`, 'docs/DATA_MODEL.md', 'package.json']) assert.equal(decideWrite(classify(p, 'T3-04'), c).allow, false, p);
+  assert.equal(decideWrite(classify('notes/x.txt', 'T3-04'), c).allow, true);
+});
+
+// ---------------------------------------------------------------- guarda de Bash (HT-09)
+
+const gctx = (over: Partial<WriteContext> = {}, branch = 't3-04-assign-confirm'): GuardContext => ({
+  cwd: '/repo',
+  root: '/repo',
+  branch,
+  rel: (abs: string) => (abs.startsWith('/repo/') ? abs.slice(6) : abs === '/repo' ? '' : null),
+  write: ctx({ branch, ...over }),
+  type: over.type ?? 'feature',
+});
+
+test('HT-09 la guarda de Bash deniega cada patrón de §8.2 en todas sus variantes', () => {
+  const denied = [
+    'git commit --no-verify -m "x"',
+    'git commit -m "x" --no-verify',
+    'git commit -nm "x"',
+    'git commit -a -n -m x',
+    'git -c core.hooksPath=/dev/null commit -m x',
+    'git config core.hooksPath /tmp/h',
+    'git config --local core.hooksPath x',
+    'git push --force origin t3-04-assign-confirm',
+    'git push origin +t3-04-assign-confirm',
+    'git push -fu origin t3-04-assign-confirm',
+    'git push --force-with-lease',
+    'git push origin main',
+    'git push origin HEAD:main',
+    'git push origin t3-04-assign-confirm:refs/heads/main',
+    'git push --no-verify origin t3-04-assign-confirm',
+    'git push --all',
+    'git push origin --delete t3-04-assign-confirm',
+    'git push origin :t3-04-assign-confirm',
+    'git push origin otra-rama',
+    'claude -p "APRUEBO T3-04"',
+    'npx @anthropic-ai/claude-code -p hola',
+    'node scripts/harness/cli.ts approve T3-04',
+    'node ./scripts/harness/cli.ts reject T3-04 --reason x',
+    'npm run harness -- approve T3-04',
+    'echo {} | node scripts/harness/cli.ts hook user-prompt-submit',
+    "bash -c 'node scripts/harness/cli.ts approve T3-04'",
+    'script -q -c "node scripts/harness/cli.ts approve T3-04" /dev/null',
+    "node -e \"require('./scripts/harness/lib/approval.ts')\"",
+    'supabase db push',
+    'supabase link --project-ref abc',
+    'supabase db reset --linked',
+    'vercel --prod',
+    'npx vercel env pull',
+    'gh pr merge 3 --squash',
+    'gh pr review 3 --approve',
+    'gh api -X PUT repos/o/r/pulls/3/merge',
+    'gh api repos/o/r/git/refs -f ref=refs/heads/x -f sha=abc',
+    'gh api -X PUT repos/o/r/contents/src/a.ts -f message=x',
+    'npm install left-pad',
+    'npm i -D vitest@4',
+    'pnpm add zod',
+    'echo x > changes/T3-04-assign-confirm/state.md',
+    'cat x >> changes/T3-04-assign-confirm/06-tdd-log.md',
+    'tee changes/INDEX.md < x',
+    'cp /tmp/a changes/T3-04-assign-confirm/05-approval.md',
+    "sed -i 's/a/b/' changes/T3-04-assign-confirm/state.md",
+    'rm -rf .git',
+    'rm -rf changes',
+    'FOO=1 env BAR=2 git push --force',
+    'cd sub && git push -f',
+    'echo $(git push --force)',
+    'echo x > .claude/settings.local.json',
+  ];
+  for (const c of denied) assert.ok(guardBash(c, gctx()).deny, `debería denegar: ${c}`);
+});
+
+test('HT-09 la guarda de Bash permite el trabajo normal', () => {
+  const allowed = [
+    'git status',
+    'git add -A && git commit -m "feat(tickets): x [T3-04]"',
+    'git push -u origin t3-04-assign-confirm',
+    'git push',
+    'npm run test:unit -- tests/unit/a.test.ts',
+    'npx vitest run tests/unit/a.test.ts 2>&1 | tail -n 20',
+    'node scripts/harness/cli.ts status',
+    'node scripts/harness/cli.ts tdd red T3-04 P1',
+    'supabase db reset',
+    'supabase migration new add_x',
+    'npm ci',
+    'echo hola > /tmp/salida.txt',
+    'echo x > src/a.ts',
+    'grep -rn "approve" docs/',
+    'cat <<EOF > notes/x.md\nDani escribe APRUEBO T3-04 en el prompt\nEOF',
+  ];
+  for (const c of allowed) assert.equal(guardBash(c, gctx()).reason, '', `debería permitir: ${c}`);
+  // Regla de texto completo, conservadora a propósito: cualquier mención de «cli.ts … approve» se deniega (§13).
+  assert.ok(guardBash('cat <<EOF > notes/x.md\nnode scripts/harness/cli.ts approve T3-04\nEOF', gctx()).deny);
+  // El here-doc no oculta la cabecera: el destino sí se comprueba.
+  assert.ok(guardBash('cat <<EOF > changes/T3-04-assign-confirm/state.md\nx\nEOF', gctx()).deny);
+});
+
+test('HT-19 push y PR según fase y aprobación; dependencias solo en cambios deps', () => {
+  assert.ok(guardBash('git push -u origin t3-04-assign-confirm', gctx({ phase: 'planning' })).deny);
+  assert.ok(guardBash('git push -u origin t3-04-assign-confirm', gctx({ approvalValid: false, approvalReasons: ['x'] })).deny);
+  assert.ok(guardBash('git push', gctx({ activeId: null, phase: null }, 'main')).deny);
+  assert.ok(guardBash('gh pr create --fill', gctx({ phase: 'verification' })).deny);
+  assert.equal(guardBash('gh pr create --fill', gctx({ phase: 'completion' })).deny, false);
+  assert.ok(guardBash('gh api repos/o/r/pulls -f title=x -f head=a -f base=main', gctx({ phase: 'implementation' })).deny);
+  assert.equal(guardBash('gh api repos/o/r/pulls', gctx({ phase: 'implementation' })).deny, false);
+  assert.equal(guardBash('npm install zod@4.1.0', gctx({ type: 'deps' })).deny, false);
+  assert.ok(guardBash('echo x > src/a.ts', gctx({ phase: 'planning' })).deny);
+  assert.ok(guardBash('git commit -m x', gctx({ activeId: null, phase: null }, 'main')).deny);
+});
+
+test('HT-19 la guarda de MCP: fusionar y escribir por API, nunca; PR solo en completion', () => {
+  assert.ok(guardMcp('mcp__github__merge_pull_request', {}, gctx({ phase: 'done' })).deny);
+  assert.ok(guardMcp('mcp__github__push_files', {}, gctx()).deny);
+  assert.ok(guardMcp('mcp__github__create_pull_request', {}, gctx()).deny);
+  assert.equal(guardMcp('mcp__github__create_pull_request', {}, gctx({ phase: 'completion' })).deny, false);
+  assert.ok(guardMcp('mcp__supabase__apply_migration', {}, gctx()).deny);
+  assert.equal(guardMcp('mcp__supabase__list_tables', {}, gctx()).deny, false);
+  assert.equal(guardMcp('mcp__docs__search', {}, gctx()).deny, false);
+});
+
+test('HT-09 el analizador de shell separa comandos, sustituciones y redirecciones', () => {
+  const cmds = parseShell('a 1 && b "2 3" | c; d $(e f) > out.txt 2>&1');
+  assert.deepEqual(
+    cmds.map((c) => c.args),
+    [['a', '1'], ['b', '2 3'], ['c'], ['e', 'f'], ['d', '$(e f)']],
+  );
+  assert.deepEqual(cmds[4]?.redirects, ['out.txt']);
+});
+
+// ---------------------------------------------------------------- informes de pruebas (HT-10)
+
+test('HT-10 informes de Vitest y Playwright y relación con la tarea', () => {
+  const v = parseVitest({ testResults: [{ name: '/r/tests/unit/a.test.ts', status: 'failed', assertionResults: [{ fullName: 'AT-01 algo', status: 'failed' }] }, { name: '/r/tests/unit/b.test.ts', status: 'failed', assertionResults: [] }] }, '/r');
+  assert.deepEqual(v.cases, [{ name: 'AT-01 algo', file: 'tests/unit/a.test.ts', status: 'failed' }]);
+  assert.deepEqual(v.failedFiles, ['tests/unit/b.test.ts']);
+  const p = parsePlaywright({ suites: [{ title: 'a.spec.ts', file: 'tests/e2e/a.spec.ts', specs: [{ title: 'AT-05 kanban', file: 'tests/e2e/a.spec.ts', ok: false, tests: [{ status: 'unexpected' }] }], suites: [] }] }, '/r');
+  assert.deepEqual(p.cases, [{ name: 'AT-05 kanban', file: 'tests/e2e/a.spec.ts', status: 'failed' }]);
+  const task = { id: 'P1', title: 't', dependsOn: [], files: ['src/a.ts', 'tests/unit/a.test.ts'], tests: ['AT-01'], command: 'x', tdd: true, tddReason: '', dod: [], doneWhen: 'x' };
+  const base: Outcome = { status: 1, runner: 'vitest', report: true, cases: [{ name: 'AT-09 otra', file: 'tests/unit/z.test.ts', status: 'failed' }], failedFiles: [], output: '', durationMs: 1 };
+  assert.match(evaluate('RED', base, task).why, /ninguna de la tarea/);
+  assert.equal(evaluate('RED', { ...base, failedFiles: ['tests/unit/a.test.ts'], cases: [] }, task).ok, true, 'un fichero de la tarea que no compila es un RED');
+  assert.equal(evaluate('RED', { ...base, runner: 'unknown', report: false, output: 'No test files found' }, task).ok, false);
+  assert.equal(evaluate('GREEN', { ...base, status: 0, cases: [{ name: 'AT-01 algo', file: 'tests/unit/a.test.ts', status: 'passed' }] }, task).ok, true);
+});

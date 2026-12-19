@@ -1,0 +1,8 @@
+# Fines de línea LF en el repositorio y en la copia de trabajo, también en Windows (core.autocrlf).
+# Imprescindible para .githooks/: el sh de Git for Windows no ejecuta bien scripts con CRLF.
+* text=auto eol=lf
+
+*.ico binary
+*.png binary
+*.jpg binary
+*.pdf binary

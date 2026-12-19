@@ -1,0 +1,3 @@
+#!/bin/sh
+# Harness (docs/HARNESS_SPEC.md §9): HC-12, título «tipo(ámbito): descripción [<id>]» (DP-08).
+exec node scripts/harness/cli.ts check-commit-msg "$1"

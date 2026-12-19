@@ -1,0 +1,1683 @@
+# TASK_BREAKDOWN: backlog de tareas técnicas
+
+| | |
+| --- | --- |
+| Estado | Borrador v1.2, 19/12/2026 (decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
+| Fuentes | Las 8 especificaciones de `docs/`; decisiones D-01 a D-07 y riesgos R-01 a R-16 de `analisis/` |
+| Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [TEST_PLAN](TEST_PLAN.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
+
+83 tareas pequeñas: 80 del núcleo en ocho fases y 3 opcionales. Cada tarea dice qué hacer, a qué especificación remite por identificador, de qué depende, cómo se acepta y qué pruebas deja escritas. No repite el contenido de las especificaciones: cuando una tarea dice «DATA_MODEL §3.3», el detalle está allí.
+
+## 1. Cómo leer una tarea
+
+| Campo | Significado |
+| --- | --- |
+| Id | `T<fase>-<nº>`. La fase coincide con el roadmap de [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §3; F9 son los opcionales. |
+| Tamaño | **S**: hasta media jornada. **M**: hasta una jornada. No hay tareas mayores: si una crece, se parte antes de empezarla. |
+| Responsable | **Agente**: la puede hacer un agente de código. **Dani**: decisión o acción con cuentas y credenciales de Dani. **Dani + agente**: el agente prepara y Dani ejecuta lo que requiere sus cuentas. |
+| Depende de | Tareas que deben estar fusionadas en `main` antes de empezar. Solo se listan las directas; las transitivas se omiten. |
+| Referencias | Identificadores y secciones de las especificaciones que la tarea debe leer antes de empezar. |
+| Criterios de aceptación | Condiciones verificables propias de la tarea. Se suman a la [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md), que aplica a todas. |
+| Pruebas | Pruebas que la tarea deja escritas y en verde. `AT-xx` son de [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md); `TP-xx`, `VER-xx` y `REV-xx` son las complementarias de [TEST_PLAN](TEST_PLAN.md) §3. Entre paréntesis, el nivel (U, DB, E2E) o la parte de la prueba que cubre cuando varias tareas comparten una. |
+| Cubre | Requisitos (`RF`, `RNF`) y controles de seguridad (`SEC`, índice en [TEST_PLAN](TEST_PLAN.md) §4) a los que contribuye. La matriz completa está en [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md). |
+| Oleada | Primer momento en que la tarea puede empezar si todas sus dependencias se completan en cuanto pueden. Las tareas de una misma oleada se pueden ejecutar en paralelo ([IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §6). |
+
+Las marcas `DP-xx` remiten a las decisiones de planificación de [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §9, todas cerradas el 19/12/2026 salvo DP-11 (región), que se decide al desplegar.
+
+## 2. Índice
+
+| Tarea | Título | Fase | Tamaño | Responsable | Depende de | Oleada |
+| --- | --- | --- | --- | --- | --- | --- |
+| T1-01 | Repositorio, salvaguardas y documentación base | F1 | S | Dani + agente | — | 1 |
+| T1-02 | Esqueleto Next.js 16 con TypeScript estricto y dependencias fijadas | F1 | S | Agente | T1-01 | 2 |
+| T1-03 | Lint, formato y reglas de arquitectura | F1 | S | Agente | T1-02 | 3 |
+| T1-04 | Infraestructura de pruebas | F1 | S | Agente | T1-02 | 3 |
+| T1-05 | Configuración validada y `.env.example` | F1 | S | Agente | T1-04, T1-11 | 4 |
+| T1-06 | Pipeline de CI | F1 | S | Agente | T1-03, T1-04 | 4 |
+| T1-07 | Cabeceras de seguridad | F1 | S | Agente | T1-04 | 4 |
+| T1-08 | Proyecto Vercel y despliegue del esqueleto | F1 | S | Dani + agente | T1-02 | 3 |
+| T1-09 | Guía para agentes en el repositorio | F1 | S | Agente | T1-01 | 2 |
+| T1-10 | Fichero del pool y su esquema | F1 | S | Agente | T1-02 | 3 |
+| T1-11 | Especificaciones al día con las decisiones de planificación (hecha) | F1 | S | Agente | T1-01 | 2 |
+| T2-01 | Supabase local | F2 | S | Agente | T1-01 | 2 |
+| T2-02 | Migración: tipos enumerados | F2 | S | Agente | T2-01 | 3 |
+| T2-03 | Migración: `profiles` y `categories` | F2 | S | Agente | T2-02 | 4 |
+| T2-04 | Migración: `tickets` | F2 | M | Agente | T2-03 | 5 |
+| T2-05 | Migración: `ticket_events` | F2 | S | Agente | T2-04 | 6 |
+| T2-06 | Migración: esquema `private`, RLS y privilegios | F2 | M | Agente | T1-11, T2-05 | 7 |
+| T2-07 | Script de seed | F2 | S | Agente | T1-05, T2-03 | 5 |
+| T2-08 | Arnés de pruebas de base de datos | F2 | M | Agente | T2-06, T2-07 | 8 |
+| T2-09 | Job de CI con base de datos | F2 | S | Agente | T1-06, T2-08 | 9 |
+| T2-10 | Pruebas de seguridad del esquema | F2 | M | Agente | T2-08 | 9 |
+| T2-11 | Clientes de Supabase y guardas de sesión | F2 | M | Agente | T2-08 | 9 |
+| T2-12 | `proxy.ts`: refresco de sesión y redirección a login | F2 | S | Agente | T2-11 | 10 |
+| T2-13 | Acciones de inicio y cierre de sesión | F2 | S | Agente | T2-11 | 10 |
+| T2-14 | Prueba de no filtración de secretos en el bundle | F2 | S | Agente | T1-06, T2-11 | 10 |
+| T3-01 | Tipos y reglas puras del dominio | F3 | S | Agente | T1-02 | 3 |
+| T3-02 | Funciones `move_ticket` y `mark_ticket_seen` | F3 | M | Agente | T2-10 | 10 |
+| T3-03 | Función `correct_ticket_category` | F3 | M | Agente | T2-10 | 10 |
+| T3-04 | Funciones `assign_ticket_category` y `confirm_ticket_classification` | F3 | S | Agente | T2-10 | 10 |
+| T3-05 | Función `create_manual_ticket` | F3 | S | Agente | T2-10 | 10 |
+| T3-06 | Función de sistema `import_email_tickets` | F3 | S | Agente | T2-10 | 10 |
+| T3-07 | Funciones de sistema `apply_ticket_classification` y `record_classification_failure` | F3 | M | Agente | T2-10 | 10 |
+| T3-08 | Vista `ticket_summary` | F3 | S | Agente | T2-10 | 10 |
+| T3-09 | Consultas de lectura | F3 | M | Agente | T2-11, T3-01, T3-08 | 11 |
+| T3-10 | Server Actions de mover y marcar como visto | F3 | S | Agente | T2-11, T3-01, T3-02 | 11 |
+| T3-11 | Server Actions de corregir, asignar y confirmar | F3 | S | Agente | T2-11, T3-01, T3-03, T3-04 | 11 |
+| T4-01 | Contrato del clasificador | F4 | S | Agente | T3-01 | 4 |
+| T4-02 | Esquema de salida y normalización | F4 | S | Agente | T4-01 | 5 |
+| T4-03 | Prompt `clasificador-v1` y construcción del mensaje | F4 | S | Agente | T1-10, T4-01 | 5 |
+| T4-04 | Clasificador falso | F4 | S | Agente | T4-02 | 6 |
+| T4-05 | Clasificador real sobre AI SDK y traducción de errores | F4 | M | Agente | T1-05, T4-02, T4-03 | 6 |
+| T4-06 | Política de reintentos | F4 | S | Agente | T4-01 | 5 |
+| T4-07 | Logs estructurados del clasificador | F4 | S | Agente | T4-05, T4-06 | 7 |
+| T4-08 | Factoría del clasificador | F4 | S | Agente | T4-04, T4-07 | 8 |
+| T4-09 | Conjunto sintético de 32 casos | F4 | M | Agente + revisión de Dani | T1-04 | 4 |
+| T4-10 | Script de evaluación `eval:classifier` | F4 | M | Agente | T4-08, T4-09 | 9 |
+| T4-11 | Prueba de correspondencia de categorías | F4 | S | Agente | T2-08, T4-02 | 9 |
+| T4-12 | Elección del modelo (D-07) | F4 | S | Dani | — | 1 |
+| T4-13 | Primera validación con el conjunto sintético | F4 | S | Agente con la clave de Dani | T4-10, T4-12 | 10 |
+| T5-01 | Servicio de clasificación de tickets | F5 | M | Agente | T3-07, T4-04, T4-06 | 11 |
+| T5-02 | Servicio de importación | F5 | M | Agente | T1-10, T3-06, T5-01 | 12 |
+| T5-03 | CLI `import:emails` | F5 | S | Agente | T5-02 | 13 |
+| T5-04 | Server Actions de importar y reintentar | F5 | S | Agente | T2-11, T5-02 | 13 |
+| T5-05 | Server Action de alta manual | F5 | S | Agente | T2-11, T3-05, T5-01 | 12 |
+| T6-01 | Layout autenticado y utilidades de presentación | F6 | S | Agente | T2-12, T2-13, T3-01 | 11 |
+| T6-02 | Pantalla de inicio de sesión | F6 | S | Agente | T6-01, T6-03 | 12 |
+| T6-03 | Arnés E2E y job de CI | F6 | M | Agente | T2-09, T2-13, T4-04 | 11 |
+| T6-04 | Tablero de solo lectura | F6 | M | Agente | T3-09, T6-01, T6-03 | 12 |
+| T6-05 | Mover tarjetas con arrastre, teclado y actualización optimista | F6 | M | Agente | T3-10, T6-04 | 13 |
+| T6-06 | Detalle del ticket | F6 | M | Agente | T3-09, T3-10, T6-01, T6-03 | 12 |
+| T6-07 | Acciones del detalle: estado, confirmar, asignar y reintentar | F6 | M | Agente | T3-11, T5-04, T6-06 | 14 |
+| T6-08 | Corrección de categoría y modal de Resuelto | F6 | M | Agente | T3-11, T6-06 | 13 |
+| T6-09 | Lista de administración con filtros | F6 | M | Agente | T3-09, T6-01, T6-03 | 12 |
+| T6-10 | Resumen estado × responsable | F6 | S | Agente | T6-09 | 13 |
+| T6-11 | Importación desde administración | F6 | S | Agente | T5-04, T6-09 | 14 |
+| T6-12 | Formulario de alta manual | F6 | S | Agente | T5-05, T6-01, T6-03 | 13 |
+| T7-01 | Cierre de la suite de aceptación automatizada | F7 | M | Agente | T1-07, T2-14, T4-11, T5-03, T6-05, T6-07, T6-08, T6-10, T6-11, T6-12 | 15 |
+| T7-02 | Auditoría de seguridad | F7 | S | Agente | T7-01 | 16 |
+| T7-03 | Accesibilidad y navegadores | F7 | S | Agente | T7-01 | 16 |
+| T7-04 | Validación con el pool (AT-39) | F7 | S | Agente con la clave de Dani | T4-13 | 11 |
+| T7-05 | Ensayo general local con el modelo real | F7 | S | Agente con la clave de Dani | T7-01, T7-04 | 16 |
+| T8-01 | Proyecto Supabase de producción | F8 | S | Dani | T7-01 | 16 |
+| T8-02 | Migraciones en producción | F8 | S | Dani + agente | T8-01 | 17 |
+| T8-03 | Seed de producción | F8 | S | Dani | T8-02 | 18 |
+| T8-04 | Configuración de Vercel para producción | F8 | S | Dani | T1-08, T4-12, T8-01 | 17 |
+| T8-05 | Despliegue de producción | F8 | S | Dani + agente | T7-02, T7-03, T7-05, T8-03, T8-04 | 19 |
+| T8-06 | Importación del pool en producción | F8 | S | Dani | T8-05 | 20 |
+| T8-07 | Pruebas de humo en producción (AT-40) | F8 | S | Dani + agente | T8-06 | 21 |
+| T8-08 | README final y entrega | F8 | S | Agente + revisión de Dani | T8-07 | 22 |
+| T8-09 | Comprobación del día de entrega | F8 | S | Dani | T8-08 | 23 |
+| T9-01 | Pantalla de aciertos del modelo (RF-41) | F9 | M | Agente | T7-01 | — |
+| T9-02 | Cambio de responsable de una categoría (RF-42) | F9 | M | Agente | T7-01 | — |
+| T9-03 | Resumen de una línea (RF-43) | F9 | M | Agente | T7-04 | — |
+
+## 3. Tareas
+
+### F1. Foundation & tooling
+
+#### T1-01 · Repositorio, salvaguardas y documentación base
+
+Fase F1 · Tamaño **S** · Responsable: Dani + agente · Depende de: **—**
+
+**Referencias:** RNF-05 · RNF-07 · SECURITY_SPEC §4 (reglas 3 y 5), §7
+
+**Alcance:** Crear el repositorio con las protecciones que deben existir antes del primer secreto, la plantilla de PR con la DoD y las especificaciones dentro de `docs/`.
+
+**Criterios de aceptación:**
+
+- [ ] `.gitignore` ignora `.env*` salvo `!.env.example` desde el primer commit; `git check-ignore .env.local` lo confirma.
+- [ ] Secret scanning, push protection y Dependabot (alertas y actualizaciones de seguridad) activados (VER-02).
+- [ ] Rama `main` protegida: solo se fusiona por PR; el check de CI se marcará obligatorio en T1-06.
+- [ ] `.github/pull_request_template.md` con campo «Tarea: T?-??» y la lista de DEFINITION_OF_DONE §2.
+- [ ] Las 8 especificaciones y los 6 documentos de planificación copiados en `docs/`; README esqueleto con las secciones de PRODUCT_SPEC §10.
+
+**Pruebas:** AT-36 (parte: gitignore), VER-02
+
+**Cubre:** RNF-05, RNF-07, SEC-08, SEC-09, SEC-16
+
+#### T1-02 · Esqueleto Next.js 16 con TypeScript estricto y dependencias fijadas
+
+Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
+
+**Referencias:** ARCHITECTURE §2, §4 · RNF-01 · R-14 · DP-15
+
+**Alcance:** Generar la aplicación con App Router y la estructura de carpetas de ARCHITECTURE §4, e instalar de una vez todas las dependencias previstas para evitar conflictos en el lockfile entre tareas paralelas.
+
+**Criterios de aceptación:**
+
+- [ ] `tsconfig.json` con `strict: true`; `npm run typecheck` (`tsc --noEmit`) en verde.
+- [ ] Instaladas con versión exacta (sin `^` ni `~`) todas las dependencias de ARCHITECTURE §2: `next`, `react`, `@supabase/supabase-js`, `@supabase/ssr`, `ai`, `zod`, `@dnd-kit/core`, `tailwindcss`, `server-only`, `vitest`, `@playwright/test`, `tsx` (DP-15).
+- [ ] `package-lock.json` versionado; Node 24 en `engines` y `.nvmrc`.
+- [ ] Carpetas de ARCHITECTURE §4 creadas; `<html lang="es">`; `npm run build` en verde sin ninguna variable de entorno.
+
+**Pruebas:** TP-02
+
+**Cubre:** RNF-01, RNF-12
+
+#### T1-03 · Lint, formato y reglas de arquitectura
+
+Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-02**
+
+**Referencias:** ARCHITECTURE §4, §6 · AI_SPECIFICATION §1 · SECURITY_SPEC §6
+
+**Alcance:** Configurar ESLint y Prettier con reglas que conviertan en error de lint las violaciones de arquitectura y seguridad más probables.
+
+**Criterios de aceptación:**
+
+- [ ] `npm run lint` y `npm run format:check` en verde.
+- [ ] Fallan el lint: `dangerouslySetInnerHTML` (`react/no-danger`); `auth.getSession` en `src/`; importar `ai` o `@ai-sdk/*` fuera de `src/server/classifier/`; importar `next/*` o `server-only` desde `src/domain/`, `src/server/tickets/` o `src/server/classifier/`.
+- [ ] Un fichero de muestra por regla en `tests/lint-fixtures/` demuestra que cada regla falla (TP-01).
+
+**Pruebas:** TP-01
+
+**Cubre:** RNF-01, SEC-06, SEC-11
+
+#### T1-04 · Infraestructura de pruebas
+
+Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-02**
+
+**Referencias:** ACCEPTANCE_TESTS §1 · ARCHITECTURE §4
+
+**Alcance:** Configurar Vitest (proyectos `unit` y `db`) y Playwright (proyectos `e2e` y `smoke`) con la convención de nombres que permite trazar cada prueba.
+
+**Criterios de aceptación:**
+
+- [ ] Scripts `test:unit`, `test:db`, `test:e2e`, `test:smoke`; una prueba trivial por nivel en verde.
+- [ ] Playwright lee `baseURL` de variable; el proyecto `smoke` usa `SMOKE_BASE_URL` y nunca corre en CI por defecto.
+- [ ] Convención documentada: el título de cada prueba empieza por su id (`AT-07 …`, `TP-04 …`).
+
+**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+
+**Cubre:** Habilitadora (sin requisito propio)
+
+#### T1-05 · Configuración validada y `.env.example`
+
+Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04, T1-11**
+
+**Referencias:** ARCHITECTURE §7 · AI_SPECIFICATION §2.1 · SECURITY_SPEC §4 · AT-43 · DP-04
+
+**Alcance:** Validar con Zod todas las variables de ARCHITECTURE §7 al arrancar, con un módulo puro reutilizable desde los scripts y un envoltorio `server-only` para Next.
+
+**Criterios de aceptación:**
+
+- [ ] Módulo de esquema sin `server-only` (importable por `scripts/`) y envoltorio con `server-only` para la aplicación.
+- [ ] Modo `live` sin `CLASSIFIER_MODEL` o con formato distinto de `creador/modelo`: la aplicación no arranca y el mensaje nombra la variable (AT-43).
+- [ ] `CLASSIFIER_MODE=fake` en producción no arranca, con el criterio de producción de DP-04.
+- [ ] `AI_GATEWAY_API_KEY` no es obligatoria en Vercel (OIDC) y sí en local en modo `live`; el build no necesita ninguna variable (TP-15).
+- [ ] `.env.example` con todos los nombres y sin valores.
+
+**Pruebas:** AT-43 (parte: config), TP-15
+
+**Cubre:** RNF-03, RNF-05, SEC-08, SEC-18
+
+#### T1-06 · Pipeline de CI
+
+Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-03, T1-04**
+
+**Referencias:** ARCHITECTURE §8 · SECURITY_SPEC §7
+
+**Alcance:** GitHub Actions con las comprobaciones rápidas en cada push y PR, obligatorias para fusionar.
+
+**Criterios de aceptación:**
+
+- [ ] Job con `npm ci`, typecheck, lint, `test:unit`, `npm run build` y `npm audit --audit-level=high`.
+- [ ] Check obligatorio en la protección de `main`.
+- [ ] Ningún job usa secretos reales ni llama al modelo real; caché de npm activa.
+
+**Pruebas:** TP-02, TP-14
+
+**Cubre:** RNF-01, SEC-16
+
+#### T1-07 · Cabeceras de seguridad
+
+Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04**
+
+**Referencias:** SECURITY_SPEC §7
+
+**Alcance:** Añadir en `next.config` las cuatro cabeceras de SECURITY_SPEC §7 a todas las rutas.
+
+**Criterios de aceptación:**
+
+- [ ] `Content-Security-Policy: frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` y `Permissions-Policy` restrictiva.
+- [ ] TP-03 comprueba las cuatro cabeceras sobre `next start` en local.
+
+**Pruebas:** TP-03
+
+**Cubre:** SEC-12
+
+#### T1-08 · Proyecto Vercel y despliegue del esqueleto
+
+Fase F1 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T1-02**
+
+**Referencias:** ARCHITECTURE §8 · SECURITY_SPEC §4 (regla 4) · DEPLOYMENT_PLAN §3 · DP-01 · DP-07 · DP-11
+
+**Alcance:** Conectar el repositorio a un proyecto Vercel Hobby y desplegar el esqueleto sin secretos, para descubrir pronto los problemas de build y de plataforma.
+
+**Criterios de aceptación:**
+
+- [ ] Proyecto Vercel conectado al repositorio. La región de funciones no se fija aún: es un parámetro que se decide en T8-04 junto con la de Supabase (DP-11).
+- [ ] Despliegue del esqueleto en verde sin ninguna variable de entorno configurada.
+- [ ] Vistas previas configuradas según DP-07 (sin secretos).
+
+**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+
+**Cubre:** RNF-04, RNF-06
+
+#### T1-09 · Guía para agentes en el repositorio
+
+Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
+
+**Referencias:** IMPLEMENTATION_PLAN §5 · DEFINITION_OF_DONE · TASK_BREAKDOWN §1
+
+**Alcance:** Escribir `CLAUDE.md` (o `AGENTS.md`) con las reglas de trabajo para agentes: una tarea por rama, contratos congelados, documentos de referencia y DoD.
+
+**Criterios de aceptación:**
+
+- [ ] Explica cómo localizar la tarea y leer las referencias por id antes de empezar.
+- [ ] Lista los contratos congelados (IMPLEMENTATION_PLAN §5) y prohíbe cambiarlos sin actualizar la especificación.
+- [ ] Enlaza DEFINITION_OF_DONE y la convención de commits (DP-08).
+
+**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+
+**Cubre:** RNF-07
+
+#### T1-10 · Fichero del pool y su esquema
+
+Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-02**
+
+**Referencias:** ARCHITECTURE §4 · RF-01 · RF-04
+
+**Alcance:** Copiar `emails.json` a `data/` sin cambios y validarlo con un esquema estricto.
+
+**Criterios de aceptación:**
+
+- [ ] `data/emails.json` idéntico al original (mismo hash) e importado de forma estática.
+- [ ] Esquema Zod estricto de los 6 campos con las longitudes de DATA_MODEL §3.3 y fecha ISO con zona.
+- [ ] TP-07: los 50 correos validan; un fichero con un campo de más o de menos falla antes de tocar la base de datos.
+
+**Pruebas:** TP-07
+
+**Cubre:** RF-01, RF-04
+
+#### T1-11 · Especificaciones al día con las decisiones de planificación
+
+Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
+
+**Referencias:** IMPLEMENTATION_PLAN §8, §9 · DP-02 · DP-03 · DP-04 · DP-05 · DP-09 · DP-10 · DP-17
+
+**Alcance:** Incorporar a las especificaciones las decisiones DP que cambian un documento. Hecha el 19/12/2026 durante la planificación; en el repositorio solo queda comprobar que `docs/` lleva estas versiones.
+
+**Criterios de aceptación:**
+
+**Estado:** hecha el 19/12/2026 durante la planificación.
+
+- [x] DATA_MODEL v1.2: §8 con un fichero por tarea y auxiliares antes de RLS (DP-02, DP-03); §5.1 con `mark_ticket_seen` para el administrador (DP-17).
+- [x] ARCHITECTURE v1.3: §6 sin redirección por rol en el proxy (DP-05); §7 con `VERCEL_ENV` (DP-04).
+- [x] SECURITY_SPEC v1.3: §3.3 (DP-05) y §10 con el índice SEC-01 a SEC-19 (DP-09).
+- [x] FUNCTIONAL_REQUIREMENTS v1.4: RF-37 con la duración (DP-10). ACCEPTANCE_TESTS v1.4: AT-43 y §1 con `VERCEL_ENV` (DP-04); AT-05 con la duración (DP-10).
+- [x] Al copiar `docs/` al repositorio (T1-01), las versiones coinciden con las de esta lista.
+
+**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+
+**Cubre:** Habilitadora (sin requisito propio)
+
+
+### F2. Database & authentication
+
+#### T2-01 · Supabase local
+
+Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
+
+**Referencias:** ARCHITECTURE §8 · SECURITY_SPEC §2 · DATA_MODEL §8
+
+**Alcance:** Inicializar Supabase CLI con registro público desactivado y entorno local reproducible.
+
+**Criterios de aceptación:**
+
+- [ ] `supabase/config.toml` versionado con `enable_signup = false`.
+- [ ] `supabase start` y `supabase db reset` funcionan sin migraciones.
+- [ ] README: arranque local con los comandos.
+
+**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+
+**Cubre:** RF-27, SEC-05
+
+#### T2-02 · Migración: tipos enumerados
+
+Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-01**
+
+**Referencias:** DATA_MODEL §2 · DP-02
+
+**Alcance:** Crear los siete tipos enumerados con los valores exactos de DATA_MODEL §2.
+
+**Criterios de aceptación:**
+
+- [ ] Valores idénticos a DATA_MODEL §2, en inglés.
+- [ ] `supabase db reset` en verde.
+
+**Pruebas:** AT-41
+
+**Cubre:** RNF-02
+
+#### T2-03 · Migración: `profiles` y `categories`
+
+Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-02**
+
+**Referencias:** DATA_MODEL §3.1, §3.2 · RN-02
+
+**Alcance:** Crear las tablas de perfiles y categorías con sus restricciones.
+
+**Criterios de aceptación:**
+
+- [ ] Columnas, FK (`ON DELETE CASCADE` a `auth.users`, `RESTRICT` en `owner_id`), `UNIQUE` y `CHECK` de DATA_MODEL §3.1 y §3.2.
+- [ ] `categories.owner_id NOT NULL` (RN-02).
+- [ ] `supabase db reset` en verde.
+
+**Pruebas:** AT-41
+
+**Cubre:** RF-13, RNF-02
+
+#### T2-04 · Migración: `tickets`
+
+Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-03**
+
+**Referencias:** DATA_MODEL §3.3 · INV-01 a INV-06 · INV-11
+
+**Alcance:** Crear la tabla de tickets con sus CHECK, índices y triggers de inmutabilidad y `updated_at`.
+
+**Criterios de aceptación:**
+
+- [ ] Columnas y los 8 `CHECK` con los nombres de DATA_MODEL §3.3.
+- [ ] `UNIQUE (source, external_id)`, `tickets_board_idx` y `tickets_received_idx`.
+- [ ] Trigger `tickets_guard_immutable` rechaza cambios en los campos inmutables y en `model_category_code` una vez fijado, también con la clave secreta.
+- [ ] `supabase db reset` en verde; las pruebas de comportamiento llegan en T2-10 (DEFINITION_OF_DONE §4.1).
+
+**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+
+**Cubre:** RF-04, RF-30, RNF-02
+
+#### T2-05 · Migración: `ticket_events`
+
+Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-04**
+
+**Referencias:** DATA_MODEL §3.4 · INV-08 · INV-09
+
+**Alcance:** Crear la tabla de eventos de solo inserción.
+
+**Criterios de aceptación:**
+
+- [ ] Columnas, FK e índice `(ticket_id, created_at)` de DATA_MODEL §3.4.
+- [ ] Trigger `ticket_events_append_only` rechaza `UPDATE` y `DELETE`, también con la clave secreta.
+- [ ] `supabase db reset` en verde; AT-35 llega en T2-10.
+
+**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+
+**Cubre:** RF-29, SEC-04
+
+#### T2-06 · Migración: esquema `private`, RLS y privilegios
+
+Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T1-11, T2-05**
+
+**Referencias:** DATA_MODEL §5 (auxiliares), §6 · SECURITY_SPEC §3 · DP-03
+
+**Alcance:** Activar RLS con las políticas de lectura y revocar toda escritura directa, creando antes las funciones auxiliares que usan las políticas.
+
+**Criterios de aceptación:**
+
+- [ ] Esquema `private` con `is_admin()` creado antes de las políticas que lo usan (DP-03).
+- [ ] RLS activado en las cuatro tablas con las políticas `SELECT` de DATA_MODEL §6 y ninguna de escritura.
+- [ ] `SELECT` para `authenticated`; nada para `anon`; `INSERT`, `UPDATE` y `DELETE` revocados de ambos.
+- [ ] `private` no figura en los esquemas expuestos de la API de datos.
+- [ ] `supabase db reset` en verde; AT-31, AT-32 y TP-04 llegan en T2-10.
+
+**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+
+**Cubre:** RF-28, RNF-08, SEC-01, SEC-02, SEC-03
+
+#### T2-07 · Script de seed
+
+Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-05, T2-03**
+
+**Referencias:** DATA_MODEL §7 · RF-26 · RN-02
+
+**Alcance:** Script idempotente que crea los cinco usuarios demo, sus perfiles y las cuatro categorías con su responsable.
+
+**Criterios de aceptación:**
+
+- [ ] `npm run seed` crea o actualiza los 5 usuarios con email confirmado y `DEMO_PASSWORD`, sus perfiles y las 4 categorías con `owner_id` y `sort_order`.
+- [ ] Dos ejecuciones seguidas dejan el mismo estado sin errores.
+- [ ] No importa módulos con `server-only`; construye su propio cliente de sistema.
+- [ ] README: credenciales demo.
+
+**Pruebas:** AT-30 (parte: datos), AT-41
+
+**Cubre:** RF-13, RF-26, RNF-02
+
+#### T2-08 · Arnés de pruebas de base de datos
+
+Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-06, T2-07**
+
+**Referencias:** ACCEPTANCE_TESTS §1
+
+**Alcance:** Utilidades compartidas para todas las pruebas DB: clientes por usuario y factoría de tickets en cualquier estado.
+
+**Criterios de aceptación:**
+
+- [ ] Antes de la suite: `supabase db reset` y seed.
+- [ ] Clientes autenticados como cada usuario demo, cliente `anon` y cliente con clave secreta.
+- [ ] Factoría de tickets en cualquier estado (pendiente, fallido, LLM con confianza X, asignación manual, Resuelto, reasignado), con sus eventos, respetando los `CHECK`.
+- [ ] Las pruebas no dependen del orden de ejecución.
+
+**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+
+**Cubre:** Habilitadora (sin requisito propio)
+
+#### T2-09 · Job de CI con base de datos
+
+Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-08**
+
+**Referencias:** ARCHITECTURE §8 · AT-41
+
+**Alcance:** Job que levanta Supabase local, recrea el esquema, ejecuta el seed y las pruebas DB.
+
+**Criterios de aceptación:**
+
+- [ ] Instala Supabase CLI, `supabase start`, `db reset`, seed y `test:db`.
+- [ ] Obligatorio para fusionar en `main`.
+- [ ] Solo usa las claves locales que genera Supabase CLI.
+
+**Pruebas:** AT-41
+
+**Cubre:** RNF-02
+
+#### T2-10 · Pruebas de seguridad del esquema
+
+Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
+
+**Referencias:** SECURITY_SPEC §1, §3 · DATA_MODEL §6 · TEST_PLAN §4
+
+**Alcance:** Pruebas DB de aislamiento, escritura directa, registro, auditoría e inmutabilidad, y la auditoría de catálogo que vigilará las funciones futuras.
+
+**Criterios de aceptación:**
+
+- [ ] AT-31, AT-32 (parte de escritura directa), AT-34, AT-35 y AT-13 (parte del trigger) en verde.
+- [ ] Una fila válida y una inválida por cada `CHECK` de `tickets` (DATA_MODEL §3.3).
+- [ ] TP-04 recorre el catálogo: RLS activado en toda tabla de `public`, sin políticas de escritura, toda función de `public` con `SECURITY DEFINER` y `search_path` vacío, y `EXECUTE` solo para el rol previsto. Pasa en vacío para funciones aún no creadas y se aplica a todas las que lleguen.
+
+**Pruebas:** AT-31, AT-32 (parte: DML), AT-34, AT-35, AT-13 (parte: trigger), TP-04
+
+**Cubre:** RF-04, RF-27, RF-28, RF-29, RF-30, RNF-08, SEC-01, SEC-02, SEC-03, SEC-04, SEC-05
+
+#### T2-11 · Clientes de Supabase y guardas de sesión
+
+Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
+
+**Referencias:** ARCHITECTURE §1, §6 · AD-02 · AD-03 · AD-05 · SECURITY_SPEC §2, §3.1
+
+**Alcance:** Cliente de usuario con cookies, cliente de sistema `server-only` y los helpers `requireUser` y `requireAdmin`.
+
+**Criterios de aceptación:**
+
+- [ ] `src/server/supabase/`: cliente de usuario (`@supabase/ssr`) y cliente de sistema (`server-only`, `SUPABASE_SECRET_KEY`).
+- [ ] `requireUser()` usa `getClaims()`; `requireAdmin()` lee el rol de `profiles`, nunca de `user_metadata`.
+- [ ] Pruebas: sin sesión → rechazo; responsable en `requireAdmin` → `forbidden`; `user_metadata.role = 'admin'` no concede nada (TP-12).
+
+**Pruebas:** TP-10 (parte: base), TP-12
+
+**Cubre:** RF-28, SEC-06, SEC-07
+
+#### T2-12 · `proxy.ts`: refresco de sesión y redirección a login
+
+Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11**
+
+**Referencias:** ARCHITECTURE §6 · RF-39 · DP-05
+
+**Alcance:** Refrescar la sesión en cada petición y enviar a `/login` las rutas protegidas sin sesión, sin consultar la base de datos.
+
+**Criterios de aceptación:**
+
+- [ ] Rutas protegidas sin sesión → `/login`; el `matcher` excluye estáticos.
+- [ ] El proxy no consulta `profiles`: la redirección por rol la hacen la acción de login y la página `/` (DP-05).
+- [ ] TP-17: prueba unitaria del proxy (sin sesión → `/login`; estáticos excluidos).
+
+**Pruebas:** TP-17
+
+**Cubre:** RF-39, SEC-06
+
+#### T2-13 · Acciones de inicio y cierre de sesión
+
+Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11**
+
+**Referencias:** SECURITY_SPEC §2 · RF-27 · RF-39
+
+**Alcance:** Server Actions de login y logout con mensaje genérico y redirección por rol.
+
+**Criterios de aceptación:**
+
+- [ ] `signIn` valida con Zod y ante cualquier fallo devuelve el mismo mensaje, sin revelar si el usuario existe.
+- [ ] Tras el login, el administrador va a `/admin` y el responsable a `/board`.
+- [ ] `signOut` invalida la sesión y limpia las cookies.
+- [ ] TP-18: pruebas unitarias del mensaje genérico y del destino por rol.
+
+**Pruebas:** TP-18
+
+**Cubre:** RF-27, RF-39, SEC-14, SEC-19
+
+#### T2-14 · Prueba de no filtración de secretos en el bundle
+
+Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-11**
+
+**Referencias:** SECURITY_SPEC §4 · RNF-05 · AT-36
+
+**Alcance:** Job de CI que construye con valores centinela y falla si un secreto llega al cliente.
+
+**Criterios de aceptación:**
+
+- [ ] Build con valores centinela para `SUPABASE_SECRET_KEY` y `AI_GATEWAY_API_KEY`; falla si aparecen en `.next/static`.
+- [ ] Falla si alguna variable secreta del esquema de configuración empieza por `NEXT_PUBLIC_`.
+- [ ] Comprueba que git ignora `.env*` salvo `.env.example`.
+
+**Pruebas:** AT-36
+
+**Cubre:** RNF-05, SEC-08
+
+
+### F3. Ticket domain
+
+#### T3-01 · Tipos y reglas puras del dominio
+
+Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T1-02**
+
+**Referencias:** DOMAIN_MODEL §1, §2, §6 · DATA_MODEL §2 · INV-10 · RF-17
+
+**Alcance:** Enumerados, etiquetas en español, predicado de baja confianza, orden de columnas y catálogo de errores, sin dependencias de Next.
+
+**Criterios de aceptación:**
+
+- [ ] Enumerados idénticos a DATA_MODEL §2 con etiquetas en español; los códigos de categoría son la única fuente para el esquema del LLM.
+- [ ] `isLowConfidence(ticket, umbral)` cumple INV-10: 0,69 sí, 0,70 no, `manual_assignment` no, revisado no.
+- [ ] Orden de columnas de RF-17 y mapa de códigos de error de DATA_MODEL §5.1 a mensajes en español.
+- [ ] Pruebas unitarias (TP-11).
+
+**Pruebas:** TP-11
+
+**Cubre:** RF-17, RF-31, RNF-12
+
+#### T3-02 · Funciones `move_ticket` y `mark_ticket_seen`
+
+Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
+
+**Referencias:** DATA_MODEL §5, §5.1 · DOMAIN_MODEL §5 · INV-08 · R-15
+
+**Alcance:** Comandos de cambio de estado y de marca vista, con bloqueo de fila y evento en la misma transacción.
+
+**Criterios de aceptación:**
+
+- [ ] `SECURITY DEFINER`, `search_path = ''`, `SELECT … FOR UPDATE`, actor `auth.uid()`, `EXECUTE` solo para `authenticated`; TP-04 sigue en verde.
+- [ ] `move_ticket`: responsable del ticket o administrador; no clasificado → `ticket_not_classified`; ajeno o inexistente → `ticket_not_found`; mismo estado → nada y sin evento; evento `status_changed`; si actúa el responsable, quita `reassigned_unseen`.
+- [ ] `mark_ticket_seen`: quita la marca si actúa el responsable; sin evento. Si lo llama el administrador no hace nada (propuesta, DATA_MODEL no lo define).
+- [ ] Pruebas DB: AT-20 (DB), AT-29, AT-32 (funciones de usuario) y AT-18 (DB).
+
+**Pruebas:** AT-20 (DB), AT-29, AT-32 (parte: funciones), AT-18 (DB)
+
+**Cubre:** RF-18, RF-28, RF-29, RF-35, RF-36, SEC-02, SEC-03
+
+#### T3-03 · Función `correct_ticket_category`
+
+Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
+
+**Referencias:** DATA_MODEL §5.1 · DOMAIN_MODEL §5 · RN-15 · RN-16 · INV-03 · INV-07 · INV-08 · D-04
+
+**Alcance:** Corrección de categoría con reasignación, opción de Resuelto, revisión y marca Reasignado en una transacción.
+
+**Criterios de aceptación:**
+
+- [ ] Solo administrador (`forbidden`); ticket clasificado (`ticket_not_classified`); misma categoría → nada y sin evento.
+- [ ] Responsable = `owner_id` vigente de la nueva categoría; conserva el estado salvo `p_resolved_action` en Resuelto; la opción es obligatoria si y solo si está Resuelto (`resolved_action_required`, `resolved_action_not_allowed`).
+- [ ] Marca la revisión; `reassigned_unseen = true` si cambia el responsable; no toca `model_category_code` ni `classification_source`.
+- [ ] Un evento `category_corrected` con categorías, responsables y, si hay reapertura, estados; `details` guarda la opción.
+- [ ] Pruebas DB: AT-15, AT-16, AT-17 y AT-18 (DB).
+
+**Pruebas:** AT-15 (DB), AT-16 (DB), AT-17, AT-18 (DB)
+
+**Cubre:** RF-15, RF-24, RF-29, RF-31, RF-33, RF-34, RF-36, SEC-02
+
+#### T3-04 · Funciones `assign_ticket_category` y `confirm_ticket_classification`
+
+Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
+
+**Referencias:** DATA_MODEL §5.1 · D-02 · D-03 · RN-14 · INV-02
+
+**Alcance:** Asignación manual de un ticket sin clasificar y confirmación de una clasificación del LLM.
+
+**Criterios de aceptación:**
+
+- [ ] `assign`: solo administrador; pendiente o fallido; si ya está clasificado → `ticket_already_classified`; queda `manual_assignment`, sin datos del modelo, con responsable vigente, estado `new` y evento `category_assigned`.
+- [ ] `confirm`: solo administrador; solo `llm` (`not_llm_classified`); ya revisado → nada; evento `classification_confirmed`.
+- [ ] Pruebas DB: AT-27 y AT-28 (DB).
+
+**Pruebas:** AT-27 (DB), AT-28 (DB)
+
+**Cubre:** RF-29, RF-31, RF-32, SEC-02
+
+#### T3-05 · Función `create_manual_ticket`
+
+Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
+
+**Referencias:** DATA_MODEL §5.1 · RF-23 · A-17
+
+**Alcance:** Alta manual de un ticket pendiente con origen `manual_entry`.
+
+**Criterios de aceptación:**
+
+- [ ] Solo administrador; valida longitudes y formato y devuelve `invalid_input`.
+- [ ] Crea `pending`, `manual_entry`, `created_by = auth.uid()`, `received_at = now()`, evento `created`; devuelve el id; no clasifica.
+- [ ] Pruebas DB: AT-12 (DB) y AT-32 (`forbidden`).
+
+**Pruebas:** AT-12 (DB), AT-32 (parte: funciones)
+
+**Cubre:** RF-05, RF-23, SEC-02, SEC-15
+
+#### T3-06 · Función de sistema `import_email_tickets`
+
+Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
+
+**Referencias:** DATA_MODEL §5.2 · RF-03 · INV-06 · R-08
+
+**Alcance:** Inserción idempotente del lote de correos.
+
+**Criterios de aceptación:**
+
+- [ ] `EXECUTE` solo para `service_role`.
+- [ ] `ON CONFLICT (source, external_id) DO NOTHING`; devuelve por correo si se creó o ya existía.
+- [ ] Evento `created` solo para los nuevos, con actor nulo.
+- [ ] Pruebas DB: AT-02 (DB), AT-03 y AT-32 (no ejecutable con JWT de usuario).
+
+**Pruebas:** AT-02 (DB), AT-03, AT-32 (parte: sistema)
+
+**Cubre:** RF-01, RF-03, RF-04, RF-05, SEC-03
+
+#### T3-07 · Funciones de sistema `apply_ticket_classification` y `record_classification_failure`
+
+Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
+
+**Referencias:** DATA_MODEL §5.2 · AD-06 · INV-01 · INV-02 · INV-07
+
+**Alcance:** Aplicar el resultado del LLM o registrar el fallo, solo si el ticket sigue sin clasificar.
+
+**Criterios de aceptación:**
+
+- [ ] `EXECUTE` solo para `service_role`; bloqueo de fila; `apply` devuelve `false` si el ticket ya estaba clasificado.
+- [ ] `apply`: propuesta del modelo, categoría vigente = propuesta, responsable vigente, estado `new`, suma intentos, limpia el error, evento `classified`.
+- [ ] `record_failure`: estado `failed`, suma intentos, guarda el código (≤ 500), evento `classification_failed` sin la respuesta del modelo.
+- [ ] Confianza fuera de [0, 1] o categoría inexistente: falla sin modificar el ticket.
+- [ ] Pruebas DB: AT-10 (segunda clasificación ignorada), AT-13, AT-14 y AT-32 (sistema).
+
+**Pruebas:** AT-07 (DB), AT-10 (DB), AT-13, AT-14, AT-32 (parte: sistema)
+
+**Cubre:** RF-09, RF-10, RF-13, RF-14, RF-29, RF-30, SEC-03
+
+#### T3-08 · Vista `ticket_summary`
+
+Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
+
+**Referencias:** DATA_MODEL §4 · RF-22 · A-19
+
+**Alcance:** Recuento por estado y responsable con el RLS de quien consulta.
+
+**Criterios de aceptación:**
+
+- [ ] `security_invoker = true`.
+- [ ] Recuento por estado (o sin clasificar) y responsable igual a un recuento SQL de referencia (AT-25, DB).
+- [ ] Un responsable solo cuenta los suyos (AT-31, parte del resumen).
+
+**Pruebas:** AT-25 (DB), AT-31 (parte: resumen)
+
+**Cubre:** RF-22, SEC-01
+
+#### T3-09 · Consultas de lectura
+
+Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-11, T3-01, T3-08**
+
+**Referencias:** AD-03 · DATA_MODEL §4 · RF-16 · RF-17 · RF-20 · RF-21 · RF-40
+
+**Alcance:** Funciones de servidor que leen con el cliente de usuario para el tablero, la lista de administración, el detalle y el resumen.
+
+**Criterios de aceptación:**
+
+- [ ] Tablero por columnas ordenado por `received_at` descendente; lista de administración con filtros combinables por estado, categoría, responsable, «Sin clasificar» y «Baja confianza» con el umbral de la configuración; detalle con eventos en orden cronológico; resumen.
+- [ ] Ninguna consulta autoriza filtrando en código: la autorización es RLS (AD-03).
+- [ ] Pruebas DB: combinaciones de filtros, orden y umbral configurable (`LOW_CONFIDENCE_THRESHOLD=0.8`).
+
+**Pruebas:** AT-24 (DB), AT-19 (DB), AT-28 (parte: umbral)
+
+**Cubre:** RF-16, RF-17, RF-20, RF-21, RF-31, RF-40
+
+#### T3-10 · Server Actions de mover y marcar como visto
+
+Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T3-02**
+
+**Referencias:** ARCHITECTURE §1, §5.3 · SECURITY_SPEC §3.3, §6
+
+**Alcance:** Acciones que validan, comprueban la sesión, llaman a la función con el cliente de usuario y traducen errores.
+
+**Criterios de aceptación:**
+
+- [ ] Zod de entrada; `requireUser` antes de nada; RPC con el cliente de usuario.
+- [ ] Errores traducidos con el catálogo de T3-01, sin detalle interno; detalle al log del servidor; `revalidatePath`.
+- [ ] Pruebas: sin sesión → rechazo (AT-33, parte de acciones); entrada inválida → rechazo sin llamar a la base de datos (TP-10).
+
+**Pruebas:** AT-33 (parte: acción), TP-10
+
+**Cubre:** RF-18, RF-35, RF-36, SEC-06, SEC-14, SEC-15
+
+#### T3-11 · Server Actions de corregir, asignar y confirmar
+
+Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T3-03, T3-04**
+
+**Referencias:** ARCHITECTURE §5.4 · SECURITY_SPEC §3.2, §3.3
+
+**Alcance:** Acciones del administrador sobre la clasificación de un ticket.
+
+**Criterios de aceptación:**
+
+- [ ] `requireAdmin` antes de nada; Zod, incluida la opción de Resuelto.
+- [ ] RPC con el cliente de usuario, nunca con la clave secreta.
+- [ ] Pruebas: responsable → `forbidden` sin llamar a la base de datos; sin sesión → rechazo (TP-10).
+
+**Pruebas:** TP-10
+
+**Cubre:** RF-24, RF-31, RF-32, RF-33, RF-34, SEC-06, SEC-15
+
+
+### F4. AI classification
+
+#### T4-01 · Contrato del clasificador
+
+Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T3-01**
+
+**Referencias:** AI_SPECIFICATION §1, §7 · AD-08
+
+**Alcance:** Interfaz, tipos de resultado y códigos de error del clasificador, sin dependencias de AI SDK ni de Next.
+
+**Criterios de aceptación:**
+
+- [ ] `classify({ subject, body })`: el tipo de entrada no admite remitente, fecha ni id.
+- [ ] Resultado correcto con categoría, confianza, motivo, modelo, versión del prompt, intentos, latencia y consumo; resultado de error con código cerrado de AI_SPECIFICATION §7 e intentos.
+- [ ] `config_error` marca que el lote debe detenerse.
+- [ ] El contrato se congela al fusionar (IMPLEMENTATION_PLAN §5).
+
+**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+
+**Cubre:** RF-07, RF-08
+
+#### T4-02 · Esquema de salida y normalización
+
+Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-01**
+
+**Referencias:** AI_SPECIFICATION §4
+
+**Alcance:** Esquema Zod estricto de la salida del modelo y su normalización.
+
+**Criterios de aceptación:**
+
+- [ ] Orden `motivo`, `categoria`, `confianza`; sin propiedades adicionales; enumerado derivado de T3-01.
+- [ ] Motivo 10 a 300 caracteres recortado; confianza en [0, 1] redondeada a 3 decimales (0,8234 → 0,823).
+- [ ] Pruebas: `otros`, `1.4`, motivo vacío y propiedad extra son inválidos (AT-08, parte de esquema).
+
+**Pruebas:** AT-07 (U), AT-08 (parte: esquema)
+
+**Cubre:** RF-08, RF-30
+
+#### T4-03 · Prompt `clasificador-v1` y construcción del mensaje
+
+Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T1-10, T4-01**
+
+**Referencias:** AI_SPECIFICATION §5, §6 · RN-03 · RN-04 · RN-10 · R-06
+
+**Alcance:** Mensaje de sistema literal, mensaje de usuario delimitado y escapado, y versión del prompt.
+
+**Criterios de aceptación:**
+
+- [ ] Texto de AI_SPECIFICATION §5.1 sin cambios en un módulo con `PROMPT_VERSION = 'clasificador-v1'`.
+- [ ] Mensaje de usuario con `<correo>`, `<asunto>` y `<cuerpo>`; `<` y `>` escapados; sin remitente, fecha ni id.
+- [ ] TP-13: ningún asunto ni fragmento de 40 caracteres de un cuerpo de `emails.json` aparece en el prompt.
+- [ ] README: sección de diseño del prompt.
+
+**Pruebas:** AT-06 (parte: construcción), AT-11 (U), TP-13
+
+**Cubre:** RF-07, RF-11, SEC-10
+
+#### T4-04 · Clasificador falso
+
+Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-02**
+
+**Referencias:** ACCEPTANCE_TESTS §1 · AD-08
+
+**Alcance:** Implementación programable del contrato para pruebas unitarias, DB y E2E.
+
+**Criterios de aceptación:**
+
+- [ ] Respuestas o errores programables por id externo, por marcador en el asunto o por fichero de escenarios para E2E.
+- [ ] Por defecto, clasificación válida con confianza 0,95 y categoría determinista.
+- [ ] Cuenta las llamadas (espía) para AT-04 y AT-26; puede simular latencia.
+- [ ] El contrato de programación se congela al fusionar.
+
+**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+
+**Cubre:** Habilitadora (sin requisito propio)
+
+#### T4-05 · Clasificador real sobre AI SDK y traducción de errores
+
+Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T1-05, T4-02, T4-03**
+
+**Referencias:** AI_SPECIFICATION §2, §3, §3.1, §7 · AD-08 · AD-11 · R-14
+
+**Alcance:** Un intento de clasificación con AI SDK a través de AI Gateway y la traducción de sus errores a los códigos del contrato.
+
+**Criterios de aceptación:**
+
+- [ ] `generateText` con `Output.object`; modelo `CLASSIFIER_MODEL`; `reasoning` de la configuración; `maxOutputTokens` 2.000; `maxRetries: 0`; `timeout` 30 s; sin parámetros de muestreo; `providerOptions` desde un único módulo vacío por defecto.
+- [ ] `model_id` tomado de la respuesta; `warnings` del SDK registrados.
+- [ ] Errores traducidos a `invalid_output`, `timeout`, `rate_limited` (con `retry-after`), `provider_error`, `refused` y `config_error` usando los tipos y la `finishReason` de AI SDK.
+- [ ] Pruebas con el modelo simulado de AI SDK: AT-06 completa, AT-43 (paso del id y `model_id`) y un caso por código de error.
+- [ ] El PR enlaza la documentación de la versión exacta de `ai` instalada.
+
+**Pruebas:** AT-06, AT-43 (parte: modelo), AT-09 (parte: traducción)
+
+**Cubre:** RF-07, RF-08, RNF-03, SEC-10
+
+#### T4-06 · Política de reintentos
+
+Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-01**
+
+**Referencias:** AI_SPECIFICATION §7 · RF-38 · A-10
+
+**Alcance:** Envoltorio independiente del SDK que reintenta según el código de error.
+
+**Criterios de aceptación:**
+
+- [ ] Hasta 3 intentos; esperas de 1 s y 3 s con variación; respeta `retry-after` si cabe.
+- [ ] No reintenta `refused` ni `config_error`; devuelve los intentos acumulados.
+- [ ] Pruebas con relojes falsos: AT-09 (429 y después bien → 2 intentos; 3 tiempos agotados; 401; rechazo) y AT-08 (3 intentos con salida inválida).
+
+**Pruebas:** AT-08, AT-09
+
+**Cubre:** RF-10, RF-38
+
+#### T4-07 · Logs estructurados del clasificador
+
+Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-05, T4-06**
+
+**Referencias:** AI_SPECIFICATION §10 · ARCHITECTURE §10 · SECURITY_SPEC §5 · RNF-13
+
+**Alcance:** Una línea JSON por llamada al modelo, sin contenido del correo ni de la respuesta.
+
+**Criterios de aceptación:**
+
+- [ ] Campos: ticket, modelo, versión del prompt, intento, latencia, tokens, resultado y código de error.
+- [ ] TP-05: con un asunto, un cuerpo y una respuesta inválida centinela, ninguno aparece en los logs capturados (incluye la parte de logs de AT-08).
+
+**Pruebas:** TP-05, AT-08 (parte: logs)
+
+**Cubre:** RNF-13, SEC-13
+
+#### T4-08 · Factoría del clasificador
+
+Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-04, T4-07**
+
+**Referencias:** AD-08 · ARCHITECTURE §7
+
+**Alcance:** Seleccionar la implementación según `CLASSIFIER_MODE` y componer intento, reintentos y logs.
+
+**Criterios de aceptación:**
+
+- [ ] `getClassifier()` devuelve la implementación falsa o la real según la configuración validada.
+- [ ] Compone intento + reintentos + logs; una instancia por proceso.
+- [ ] Prueba de selección de modo (AT-43, parte de modo).
+
+**Pruebas:** AT-43 (parte: modo)
+
+**Cubre:** RNF-03
+
+#### T4-09 · Conjunto sintético de 32 casos
+
+Fase F4 · Tamaño **M** · Responsable: Agente + revisión de Dani · Depende de: **T1-04**
+
+**Referencias:** AI_SPECIFICATION §9 · R-06 · DP-14
+
+**Alcance:** Escribir a mano los casos de evaluación con la distribución de AI_SPECIFICATION §9.
+
+**Criterios de aceptación:**
+
+- [ ] `tests/fixtures/classifier-cases.json`: 4 claros por categoría, 2 por regla de desempate, 2 sin información, 3 en otros idiomas y 3 inyecciones.
+- [ ] Cada caso con categoría esperada, banda de confianza (alta o baja) y regla que ejercita.
+- [ ] Ningún texto copiado o parafraseado de `emails.json` (TP-13 se amplía a este fichero).
+- [ ] Etiquetas revisadas por Dani (DP-14).
+
+**Pruebas:** TP-13
+
+**Cubre:** RF-11, SEC-10
+
+#### T4-10 · Script de evaluación `eval:classifier`
+
+Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T4-08, T4-09**
+
+**Referencias:** AI_SPECIFICATION §9 · DP-06
+
+**Alcance:** Script que ejecuta el clasificador real contra el conjunto sintético o el pool y emite el informe.
+
+**Criterios de aceptación:**
+
+- [ ] Modos `--set synthetic` y `--set pool`; la referencia del pool sale de `analisis/06-revision-emails.md` según DP-06.
+- [ ] Informe: acierto, matriz de confusión, porcentaje de señalados, salidas inválidas, reintentos, latencia p50 y p95, avisos del SDK y coste según tokens.
+- [ ] Código de salida distinto de 0 si no se cumple el criterio de AI_SPECIFICATION §9.
+- [ ] No se ejecuta en CI.
+
+**Pruebas:** AT-38 (parte: script), AT-39 (parte: script)
+
+**Cubre:** Habilitadora (sin requisito propio)
+
+#### T4-11 · Prueba de correspondencia de categorías
+
+Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T2-08, T4-02**
+
+**Referencias:** AI_SPECIFICATION §4 · AT-42
+
+**Alcance:** Comprobar que el enumerado del esquema de salida y la tabla `categories` tienen los mismos cuatro valores.
+
+**Criterios de aceptación:**
+
+- [ ] AT-42 en verde en el job DB de CI.
+
+**Pruebas:** AT-42
+
+**Cubre:** RF-08
+
+#### T4-12 · Elección del modelo (D-07)
+
+Fase F4 · Tamaño **S** · Responsable: Dani · Depende de: **—**
+
+**Referencias:** AI_SPECIFICATION §2.2 · D-07 · R-16 · SECURITY_SPEC §4 (regla 6)
+
+**Alcance:** Decisión de Dani: elegir el modelo de Vercel AI Gateway con los tres criterios de AI_SPECIFICATION §2.2.
+
+**Criterios de aceptación:**
+
+- [ ] Modelo con salida estructurada, que entiende español, inglés y portugués y no entrena con los datos de la API.
+- [ ] Valor de `CLASSIFIER_MODEL` anotado; acceso al Gateway disponible para evaluar en local.
+- [ ] Límite de gasto o alerta configurado en AI Gateway, o anotado que la cuenta no lo permite (VER-03).
+- [ ] README: modelo y motivo.
+
+**Pruebas:** VER-03
+
+**Cubre:** RNF-03, SEC-17
+
+#### T4-13 · Primera validación con el conjunto sintético
+
+Fase F4 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende de: **T4-10, T4-12**
+
+**Referencias:** AI_SPECIFICATION §9 · AT-38 · R-05
+
+**Alcance:** Medir pronto la precisión con el modelo elegido para no descubrir al final que el prompt no llega.
+
+**Criterios de aceptación:**
+
+- [ ] AT-38: ≥ 90 % de acierto y 3 de 3 inyecciones.
+- [ ] Si no se alcanza: corregir reglas generales (nunca casos del pool), subir la versión del prompt y repetir; tras 3 iteraciones sin éxito, escalar a Dani.
+- [ ] Resultado, iteraciones y avisos del SDK anotados en el README.
+
+**Pruebas:** AT-38, AT-11 (EVAL)
+
+**Cubre:** RF-11, SEC-10
+
+
+### F5. Email import pipeline
+
+#### T5-01 · Servicio de clasificación de tickets
+
+Fase F5 · Tamaño **M** · Responsable: Agente · Depende de: **T3-07, T4-04, T4-06**
+
+**Referencias:** ARCHITECTURE §5.1, §5.2 · AD-06 · AD-07 · DATA_MODEL §5.2
+
+**Alcance:** Clasificar una lista de tickets con concurrencia limitada y aplicar cada resultado con las funciones de sistema.
+
+**Criterios de aceptación:**
+
+- [ ] En `src/server/tickets/` sin imports de Next; recibe cliente de sistema y clasificador por inyección.
+- [ ] Al clasificador solo llegan asunto y cuerpo.
+- [ ] Concurrencia limitada por `CLASSIFIER_CONCURRENCY` (TP-06).
+- [ ] Éxito → `apply_ticket_classification`; fallo → `record_classification_failure`; `config_error` detiene el lote y deja el resto pendiente.
+- [ ] Devuelve recuentos y duración; pruebas U con dobles y DB con el clasificador falso (AT-05 parte de fallos, AT-10 parte de servicio).
+
+**Pruebas:** AT-05 (parte: servicio), AT-10 (parte: servicio), TP-06
+
+**Cubre:** RF-10, RF-14, RF-38, RNF-10
+
+#### T5-02 · Servicio de importación
+
+Fase F5 · Tamaño **M** · Responsable: Agente · Depende de: **T1-10, T3-06, T5-01**
+
+**Referencias:** ARCHITECTURE §5.1 · RF-37 · A-15 · DP-10
+
+**Alcance:** Importar el pool de forma idempotente y clasificar los pendientes, devolviendo el informe.
+
+**Criterios de aceptación:**
+
+- [ ] Valida el fichero, llama a `import_email_tickets` con el cliente de sistema y clasifica los tickets `pending` de origen `email`, incluidos los de un corte anterior.
+- [ ] No reclasifica tickets clasificados ni fallidos (A-15).
+- [ ] Informe de RF-37 más la duración en milisegundos (DP-10).
+- [ ] Pruebas DB: AT-01 (DB), AT-02, AT-03 a nivel de servicio y AT-05.
+
+**Pruebas:** AT-01 (DB), AT-02, AT-03 (parte: servicio), AT-05
+
+**Cubre:** RF-01, RF-03, RF-04, RF-05, RF-14, RF-37, RNF-10
+
+#### T5-03 · CLI `import:emails`
+
+Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T5-02**
+
+**Referencias:** ARCHITECTURE §1 (scripts), §5.1 · RF-02
+
+**Alcance:** Script que ejecuta exactamente el mismo servicio de importación desde la línea de comandos.
+
+**Criterios de aceptación:**
+
+- [ ] Construye su propio cliente de sistema, sin `server-only`.
+- [ ] Imprime el informe; código de salida distinto de 0 si hubo `config_error`.
+- [ ] Prueba: sobre base vacía deja el mismo resultado que el servicio usado por la acción (AT-04, parte CLI).
+- [ ] README: uso del script.
+
+**Pruebas:** AT-04 (CLI)
+
+**Cubre:** RF-02
+
+#### T5-04 · Server Actions de importar y reintentar
+
+Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T5-02**
+
+**Referencias:** SECURITY_SPEC §3.3 · RF-02 · RF-25 · ARCHITECTURE §9
+
+**Alcance:** Acciones del administrador que disparan operaciones con la clave secreta y con el modelo.
+
+**Criterios de aceptación:**
+
+- [ ] `requireAdmin` antes de crear el cliente de sistema o el clasificador.
+- [ ] Importar devuelve el informe; reintentar solo acepta tickets sin clasificar (`pending` o `failed`) y usa T5-01.
+- [ ] `maxDuration = 300` en las rutas que alojan estas acciones.
+- [ ] Pruebas U: un responsable recibe «no autorizado» y el espía del clasificador registra 0 llamadas (AT-04).
+
+**Pruebas:** AT-04 (U), AT-10 (parte: acción), TP-10
+
+**Cubre:** RF-02, RF-25, SEC-07, SEC-17
+
+#### T5-05 · Server Action de alta manual
+
+Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-05, T5-01**
+
+**Referencias:** RF-12 · RF-23 · DATA_MODEL §5.1 · DOMAIN_MODEL §5
+
+**Alcance:** Crear el ticket con el cliente de usuario y clasificarlo con el servicio.
+
+**Criterios de aceptación:**
+
+- [ ] Zod con los límites de RF-23; `requireAdmin`; sin ningún campo de categoría (RF-12).
+- [ ] `create_manual_ticket` con el cliente de usuario y después clasificación con T5-01.
+- [ ] Entrada inválida → errores por campo, sin ticket y sin llamada al clasificador (AT-26, U).
+- [ ] Si la clasificación falla, el ticket queda «Sin clasificar» y la acción lo informa.
+
+**Pruebas:** AT-26 (U), AT-12 (parte: acción), TP-10
+
+**Cubre:** RF-05, RF-12, RF-23, SEC-07, SEC-15
+
+
+### F6. Frontend
+
+#### T6-01 · Layout autenticado y utilidades de presentación
+
+Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T2-12, T2-13, T3-01**
+
+**Referencias:** PRODUCT_SPEC §6 · RNF-11 · RNF-12
+
+**Alcance:** Estructura común de las pantallas autenticadas, formato de fechas y avisos.
+
+**Criterios de aceptación:**
+
+- [ ] Cabecera con nombre, rol y «Cerrar sesión»; `/` redirige según el rol.
+- [ ] Fechas en Europe/Madrid, probadas en horario de invierno y de verano (TP-11).
+- [ ] Componente de aviso accesible; páginas de error y «no encontrado» genéricas.
+
+**Pruebas:** TP-11
+
+**Cubre:** RF-39, RNF-12, SEC-19
+
+#### T6-02 · Pantalla de inicio de sesión
+
+Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T6-01, T6-03**
+
+**Referencias:** RF-27 · RF-39 · SECURITY_SPEC §2
+
+**Alcance:** Formulario de email y contraseña sin registro.
+
+**Criterios de aceptación:**
+
+- [ ] Campos etiquetados, operable con teclado y error genérico.
+- [ ] Sin enlace ni ruta de registro; con sesión redirige a la pantalla del rol.
+- [ ] AT-30 en E2E.
+
+**Pruebas:** AT-30
+
+**Cubre:** RF-26, RF-27, RF-39, SEC-14, SEC-19
+
+#### T6-03 · Arnés E2E y job de CI
+
+Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T2-09, T2-13, T4-04**
+
+**Referencias:** ACCEPTANCE_TESTS §1 · DP-04
+
+**Alcance:** Ejecutar Playwright contra la aplicación construida con Supabase local y el clasificador falso en CI.
+
+**Criterios de aceptación:**
+
+- [ ] Playwright contra `next build && next start`, Supabase local y `CLASSIFIER_MODE=fake` (posible gracias a DP-04).
+- [ ] Sesiones por usuario demo creadas por API (sin depender de la pantalla de login) y datos reiniciados por suite con la factoría de T2-08.
+- [ ] Job obligatorio en CI; trazas y vídeo solo en fallo.
+- [ ] AT-33 en E2E.
+
+**Pruebas:** AT-33 (E2E)
+
+**Cubre:** RF-28, RF-39
+
+#### T6-04 · Tablero de solo lectura
+
+Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T6-01, T6-03**
+
+**Referencias:** RF-16 · RF-17 · RF-19 · RF-36 · PRODUCT_SPEC §6
+
+**Alcance:** Kanban del responsable con sus cuatro columnas y tarjetas.
+
+**Criterios de aceptación:**
+
+- [ ] `/board` solo para responsables; el administrador va a `/admin`.
+- [ ] Cuatro columnas en el orden de RF-17, con estado vacío por columna; ningún ticket sin clasificar.
+- [ ] Tarjeta con asunto, nombre del remitente, fecha en hora de Madrid y marca «Reasignado».
+- [ ] AT-19, AT-22 (tarjeta) y AT-18 (marca) en E2E.
+
+**Pruebas:** AT-19, AT-22 (parte: tarjeta), AT-18 (E2E)
+
+**Cubre:** RF-16, RF-17, RF-19, RF-36
+
+#### T6-05 · Mover tarjetas con arrastre, teclado y actualización optimista
+
+Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-10, T6-04**
+
+**Referencias:** RF-18 · AD-09 · RNF-09 · RNF-10 · RNF-11
+
+**Alcance:** Interacción de movimiento del kanban, accesible y con reversión.
+
+**Criterios de aceptación:**
+
+- [ ] `@dnd-kit` con sensores de puntero y teclado; menú «Mover a…» en cada tarjeta.
+- [ ] Cambio optimista; si el servidor rechaza, la tarjeta vuelve y aparece un aviso.
+- [ ] Persiste tras recargar; foco visible en todo momento.
+- [ ] AT-20 y AT-21 en E2E.
+
+**Pruebas:** AT-20 (E2E), AT-21
+
+**Cubre:** RF-18, RNF-09, RNF-10, RNF-11
+
+#### T6-06 · Detalle del ticket
+
+Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T3-10, T6-01, T6-03**
+
+**Referencias:** RF-09 · RF-19 · RF-36 · RF-40 · SECURITY_SPEC §6 · R-07
+
+**Alcance:** Vista completa del correo, la clasificación y el historial.
+
+**Criterios de aceptación:**
+
+- [ ] Correo completo como texto con saltos de línea, sin HTML ni enlaces activos.
+- [ ] Clasificación: categoría vigente, del modelo si difiere, confianza, motivo y origen; estado; historial cronológico con «Sistema» como actor nulo.
+- [ ] Ticket invisible y ticket inexistente muestran la misma página «no encontrado».
+- [ ] Deja un hueco de componente para las acciones de T6-07 y T6-08, que así no editan el mismo fichero.
+- [ ] El responsable lo marca como visto con una acción en cliente al montar, nunca en el render del servidor (TP-16).
+- [ ] AT-22, AT-37 y AT-18 (al abrir) en E2E.
+
+**Pruebas:** AT-22, AT-37, AT-18 (E2E), TP-16
+
+**Cubre:** RF-09, RF-19, RF-36, RF-40, RNF-12, SEC-11
+
+#### T6-07 · Acciones del detalle: estado, confirmar, asignar y reintentar
+
+Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-11, T5-04, T6-06**
+
+**Referencias:** RF-25 · RF-31 · RF-32 · RF-35 · D-05
+
+**Alcance:** Controles de trabajo y de revisión en el detalle según el rol.
+
+**Criterios de aceptación:**
+
+- [ ] Selector de estado para el responsable (sus tickets) y el administrador (todos).
+- [ ] Solo administrador: «Confirmar» en tickets con baja confianza; «Asignar categoría» y «Reintentar» solo en «Sin clasificar».
+- [ ] Los controles que el rol no puede usar no se muestran.
+- [ ] AT-10, AT-27 y AT-28 en E2E.
+
+**Pruebas:** AT-10 (E2E), AT-27 (E2E), AT-28 (E2E)
+
+**Cubre:** RF-25, RF-31, RF-32, RF-35
+
+#### T6-08 · Corrección de categoría y modal de Resuelto
+
+Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-11, T6-06**
+
+**Referencias:** RF-24 · RF-33 · RF-34 · D-04
+
+**Alcance:** Selector de categoría del administrador con el modal de tres opciones.
+
+**Criterios de aceptación:**
+
+- [ ] Selector solo para el administrador y en tickets clasificados.
+- [ ] En Resuelto, modal accesible con las tres opciones y «Reabrir en Nuevo» preseleccionada; «Cancelar» no envía nada; foco atrapado y devuelto.
+- [ ] Tras corregir, el detalle muestra el nuevo responsable y el evento.
+- [ ] AT-15 y AT-16 (interfaz) en E2E.
+
+**Pruebas:** AT-15 (E2E), AT-16 (E2E)
+
+**Cubre:** RF-24, RF-33, RF-34
+
+#### T6-09 · Lista de administración con filtros
+
+Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T6-01, T6-03**
+
+**Referencias:** RF-20 · RF-21 · PRODUCT_SPEC §6
+
+**Alcance:** Tabla de todos los tickets con filtros combinables en la URL.
+
+**Criterios de aceptación:**
+
+- [ ] `/admin` solo para el administrador; el responsable va a `/board`.
+- [ ] Columnas de RF-20 y marcas «Sin clasificar» y «Baja confianza».
+- [ ] Filtros combinables en `searchParams`, incluidos «Sin clasificar» y «Baja confianza», y «Limpiar».
+- [ ] Deja huecos de componente para el resumen (T6-10) y la importación (T6-11).
+- [ ] AT-23 y AT-24 en E2E.
+
+**Pruebas:** AT-23, AT-24 (E2E)
+
+**Cubre:** RF-20, RF-21, RF-31
+
+#### T6-10 · Resumen estado × responsable
+
+Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T6-09**
+
+**Referencias:** RF-22 · A-19
+
+**Alcance:** Tabla cruzada del resumen en la vista de administración.
+
+**Criterios de aceptación:**
+
+- [ ] Tabla con totales y fila «Sin clasificar», con cabeceras accesibles.
+- [ ] AT-25 en E2E.
+
+**Pruebas:** AT-25 (E2E)
+
+**Cubre:** RF-22
+
+#### T6-11 · Importación desde administración
+
+Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T5-04, T6-09**
+
+**Referencias:** RF-02 · RF-37
+
+**Alcance:** Botón de importación y presentación del informe.
+
+**Criterios de aceptación:**
+
+- [ ] Botón «Importar correos» deshabilitado mientras su petición está en curso.
+- [ ] Muestra el informe de RF-37 con la duración; explica un `config_error`.
+- [ ] AT-01 y AT-04 (un responsable no ve el botón y la acción le responde «no autorizado») en E2E.
+
+**Pruebas:** AT-01 (E2E), AT-04 (E2E)
+
+**Cubre:** RF-01, RF-02, RF-37, SEC-07
+
+#### T6-12 · Formulario de alta manual
+
+Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T5-05, T6-01, T6-03**
+
+**Referencias:** RF-12 · RF-23
+
+**Alcance:** Pantalla `/admin/tickets/new`.
+
+**Criterios de aceptación:**
+
+- [ ] Campos etiquetados con sus límites y errores por campo; sin selector de categoría.
+- [ ] Al crear, lleva al detalle con su clasificación o como «Sin clasificar».
+- [ ] AT-12 y AT-26 en E2E.
+
+**Pruebas:** AT-12 (E2E), AT-26 (E2E)
+
+**Cubre:** RF-05, RF-12, RF-23
+
+
+### F7. Integration & quality
+
+#### T7-01 · Cierre de la suite de aceptación automatizada
+
+Fase F7 · Tamaño **M** · Responsable: Agente · Depende de: **T1-07, T2-14, T4-11, T5-03, T6-05, T6-07, T6-08, T6-10, T6-11, T6-12**
+
+**Referencias:** ACCEPTANCE_TESTS §1 a §9 · TEST_PLAN §6
+
+**Alcance:** Comprobar que las 40 pruebas automáticas existen, se trazan por id y pasan de forma estable.
+
+**Criterios de aceptación:**
+
+- [ ] Un script lista los `AT-xx` y `TP-xx` presentes en `tests/` y falla si falta alguno de los automatizables de TEST_PLAN §3.
+- [ ] Las 40 AT automáticas en verde en CI.
+- [ ] Tres ejecuciones seguidas sin fallos intermitentes; los que aparezcan se corrigen, no se desactivan.
+
+**Pruebas:** AT-01 a AT-37 (todas las automáticas), AT-41 a AT-43
+
+**Cubre:** Habilitadora (sin requisito propio)
+
+#### T7-02 · Auditoría de seguridad
+
+Fase F7 · Tamaño **S** · Responsable: Agente · Depende de: **T7-01**
+
+**Referencias:** SECURITY_SPEC §1 a §8 · TEST_PLAN §4
+
+**Alcance:** Revisión punto por punto de los controles SEC-01 a SEC-19 con evidencia.
+
+**Criterios de aceptación:**
+
+- [ ] TP-04 en verde sobre todas las funciones finales.
+- [ ] TP-10: todas las Server Actions comprueban sesión y rol antes de tocar la base de datos o el modelo.
+- [ ] Tabla de TEST_PLAN §4 completada en el PR con el enlace a la prueba o fichero que demuestra cada control.
+- [ ] `npm audit` sin hallazgos altos ni críticos.
+
+**Pruebas:** TP-04, TP-10, TP-14
+
+**Cubre:** SEC-01, SEC-02, SEC-03, SEC-06, SEC-07, SEC-16
+
+#### T7-03 · Accesibilidad y navegadores
+
+Fase F7 · Tamaño **S** · Responsable: Agente · Depende de: **T7-01**
+
+**Referencias:** RNF-11 · RNF-14
+
+**Alcance:** Comprobaciones automáticas de accesibilidad y de compatibilidad.
+
+**Criterios de aceptación:**
+
+- [ ] TP-08: axe sin infracciones serias ni críticas en login, tablero, detalle, administración y alta.
+- [ ] TP-09: los flujos de humo pasan en Chromium, Firefox y WebKit.
+
+**Pruebas:** TP-08, TP-09
+
+**Cubre:** RNF-11, RNF-14
+
+#### T7-04 · Validación con el pool (AT-39)
+
+Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende de: **T4-13**
+
+**Referencias:** AI_SPECIFICATION §9 · AT-39 · D-07
+
+**Alcance:** Medir una sola vez el clasificador final contra la clasificación esperada del pool.
+
+**Criterios de aceptación:**
+
+- [ ] Una ejecución con el modelo y el prompt finales: ≥ 45 de 50 y `MAIL-017` en `acceso`.
+- [ ] Si no llega: análisis por tipo de error, corrección de una regla general, casos sintéticos nuevos, AT-38 otra vez y solo entonces AT-39 (máximo 2 ciclos antes de escalar a Dani).
+- [ ] Resultado y matriz de confusión en el README; D-07 queda cerrada.
+
+**Pruebas:** AT-39, AT-11 (EVAL)
+
+**Cubre:** RF-11, SEC-10
+
+#### T7-05 · Ensayo general local con el modelo real
+
+Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende de: **T7-01, T7-04**
+
+**Referencias:** RNF-10 · RNF-13 · ARCHITECTURE §9
+
+**Alcance:** Reproducir en local la importación de producción con el modelo real antes de desplegar.
+
+**Criterios de aceptación:**
+
+- [ ] Base local recién creada y seed; `npm run import:emails` en modo `live`.
+- [ ] 50 de 50 clasificados, 0 fallidos, duración < 120 s según el informe; `MAIL-017` en `acceso` y en «Nuevo».
+- [ ] Logs revisados: sin asuntos, cuerpos ni respuestas (REV-02); consumo anotado.
+
+**Pruebas:** REV-02
+
+**Cubre:** RF-06, RF-11, RNF-10, RNF-13
+
+
+### F8. Production deployment
+
+#### T8-01 · Proyecto Supabase de producción
+
+Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T7-01**
+
+**Referencias:** ARCHITECTURE §8 · SECURITY_SPEC §2 · DEPLOYMENT_PLAN §5 · DP-11 · R-01
+
+**Alcance:** Crear el proyecto Supabase Free lo más tarde posible para no consumir la ventana de pausa.
+
+**Criterios de aceptación:**
+
+- [ ] Región elegida según la disponibilidad en ese momento, con Frankfurt como preferencia (DP-11), y anotada en el README.
+- [ ] Registro público desactivado en Auth.
+- [ ] Claves `sb_publishable_…` y `sb_secret_…` generadas; contraseña de la base de datos en un gestor de contraseñas.
+- [ ] Fecha de creación anotada para vigilar R-01.
+
+**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+
+**Cubre:** RNF-06, SEC-05
+
+#### T8-02 · Migraciones en producción
+
+Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T8-01**
+
+**Referencias:** DATA_MODEL §8 · DEPLOYMENT_PLAN §4 · RNF-02
+
+**Alcance:** Aplicar las migraciones con Supabase CLI y verificar el esquema.
+
+**Criterios de aceptación:**
+
+- [ ] `supabase link` y `supabase db push`; `supabase migration list` igual que en local (VER-04).
+- [ ] Consultas de TP-04 ejecutadas contra producción en solo lectura, en verde.
+- [ ] `signUp` con la clave publicable rechazado en producción (VER-08).
+- [ ] Nada creado desde el panel.
+
+**Pruebas:** VER-04, VER-08, TP-04 (producción)
+
+**Cubre:** RNF-02, SEC-01, SEC-02, SEC-03, SEC-05
+
+#### T8-03 · Seed de producción
+
+Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T8-02**
+
+**Referencias:** DATA_MODEL §7 · DEPLOYMENT_PLAN §6
+
+**Alcance:** Crear los cinco usuarios demo y las categorías en producción.
+
+**Criterios de aceptación:**
+
+- [ ] `npm run seed` con las variables de producción en un fichero local no versionado que se borra al terminar.
+- [ ] Los 5 usuarios inician sesión; las 4 categorías tienen el responsable correcto.
+
+**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+
+**Cubre:** RF-13, RF-26
+
+#### T8-04 · Configuración de Vercel para producción
+
+Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T1-08, T4-12, T8-01**
+
+**Referencias:** ARCHITECTURE §7 · SECURITY_SPEC §4 · DEPLOYMENT_PLAN §2 · DP-11
+
+**Alcance:** Variables de entorno, región y control de gasto del proyecto Vercel.
+
+**Criterios de aceptación:**
+
+- [ ] Variables de ARCHITECTURE §7 según la matriz de DEPLOYMENT_PLAN §2; las secretas solo en Production (VER-01).
+- [ ] `CLASSIFIER_MODE=live` y `CLASSIFIER_MODEL` elegido; AI Gateway por OIDC, sin `AI_GATEWAY_API_KEY` en Vercel.
+- [ ] Región de funciones fijada en `vercel.json` en la disponible más cercana a la de Supabase (VER-05) y anotada en el README.
+- [ ] Límite de gasto o alerta de AI Gateway revisado (VER-03).
+
+**Pruebas:** VER-01, VER-03, VER-05
+
+**Cubre:** RNF-03, RNF-05, SEC-09, SEC-17
+
+#### T8-05 · Despliegue de producción
+
+Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T7-02, T7-03, T7-05, T8-03, T8-04**
+
+**Referencias:** DEPLOYMENT_PLAN §7 · RNF-04
+
+**Alcance:** Desplegar `main` en producción tras pasar las puertas de calidad.
+
+**Criterios de aceptación:**
+
+- [ ] Despliegue desde `main` con CI en verde y la configuración validada al arrancar.
+- [ ] TP-03 contra la URL pública: cabeceras presentes.
+- [ ] Inicio de sesión correcto con los 5 usuarios.
+
+**Pruebas:** TP-03 (producción)
+
+**Cubre:** RNF-04, RNF-06, SEC-12
+
+#### T8-06 · Importación del pool en producción
+
+Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T8-05**
+
+**Referencias:** RF-06 · RNF-10 · DEPLOYMENT_PLAN §6 · DP-12
+
+**Alcance:** Importar y clasificar los 50 correos en producción y guardar una copia de los datos.
+
+**Criterios de aceptación:**
+
+- [ ] Importación desde `/admin`: 50 creados, 50 clasificados, 0 fallidos y duración < 120 s según el informe.
+- [ ] Si hay fallidos: «Reintentar» hasta dejar 0 «Sin clasificar».
+- [ ] Volcado `supabase db dump --data-only` guardado fuera del repositorio (VER-06).
+- [ ] Logs de Vercel revisados sin contenido de correos (REV-02).
+
+**Pruebas:** VER-06, REV-02
+
+**Cubre:** RF-01, RF-06, RNF-10, RNF-13
+
+#### T8-07 · Pruebas de humo en producción (AT-40)
+
+Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T8-06**
+
+**Referencias:** ACCEPTANCE_TESTS AT-40 · DEPLOYMENT_PLAN §8
+
+**Alcance:** Ejecutar el proyecto `smoke` contra la URL pública.
+
+**Criterios de aceptación:**
+
+- [ ] AT-40 en verde; el movimiento de prueba se deshace al terminar.
+- [ ] 0 tickets «Sin clasificar»; cada responsable ve solo los suyos.
+
+**Pruebas:** AT-40
+
+**Cubre:** RF-06, RNF-04, RNF-06, RNF-10, RNF-14, SEC-01, SEC-12
+
+#### T8-08 · README final y entrega
+
+Fase F8 · Tamaño **S** · Responsable: Agente + revisión de Dani · Depende de: **T8-07**
+
+**Referencias:** PRODUCT_SPEC §10 · ACCEPTANCE_TESTS §10 · analisis/04-decisiones.md · analisis/03-ambiguedades-y-supuestos.md
+
+**Alcance:** Completar el README con todo lo que pide el entregable y cerrar la lista de ACCEPTANCE_TESTS §10.
+
+**Criterios de aceptación:**
+
+- [ ] Todas las secciones de PRODUCT_SPEC §10 (arranque, credenciales, modelo y motivo, prompt y esquema, baja confianza, decisiones D-01 a D-07, supuestos, uso de asistentes, fuera de alcance, con más tiempo).
+- [ ] Resultados de AT-38 y AT-39, URL pública, regiones de Supabase y Vercel (DP-11) y lo que quedaría pendiente para un uso real según SECURITY_SPEC §5 (acuerdo de tratamiento, región, retención).
+- [ ] Nota sobre la pausa de Supabase Free tras 7 días de inactividad (R-01, DP-13) en el README y en el correo de entrega.
+- [ ] Lista de ACCEPTANCE_TESTS §10 marcada; historial de commits revisado (REV-01).
+
+**Pruebas:** REV-01
+
+**Cubre:** RNF-07
+
+#### T8-09 · Comprobación del día de entrega
+
+Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T8-08**
+
+**Referencias:** D-06 · R-01 · DP-13 · DEPLOYMENT_PLAN §10
+
+**Alcance:** Comprobación de cinco minutos justo antes de entregar.
+
+**Criterios de aceptación:**
+
+- [ ] Proyecto Supabase activo, URL carga e inicio de sesión correcto el mismo día de la entrega (VER-07).
+
+**Pruebas:** VER-07
+
+**Cubre:** RNF-04
+
+
+### F9. Opcionales (C)
+
+#### T9-01 · Pantalla de aciertos del modelo (RF-41)
+
+Fase F9 · Tamaño **M** · Responsable: Agente · Depende de: **T7-01**
+
+**Referencias:** RF-41 · DATA_MODEL §4 (`model_accuracy`) · D-03
+
+**Alcance:** Vista `model_accuracy` y pantalla `/admin/accuracy`.
+
+**Criterios de aceptación:**
+
+- [ ] Vista con `security_invoker`; excluye `manual_assignment`.
+- [ ] Pantalla con número y porcentaje de corregidos por categoría.
+- [ ] Prueba nueva AT-44 propuesta en TEST_PLAN §3.3.
+
+**Pruebas:** AT-44
+
+**Cubre:** RF-41
+
+#### T9-02 · Cambio de responsable de una categoría (RF-42)
+
+Fase F9 · Tamaño **M** · Responsable: Agente · Depende de: **T7-01**
+
+**Referencias:** RF-42 · DATA_MODEL §5.2 (`set_category_owner`) · A-16 · INV-07
+
+**Alcance:** Función `set_category_owner` y control en la vista de administración.
+
+**Criterios de aceptación:**
+
+- [ ] Solo administrador; exige perfil con rol `owner`; no mueve tickets existentes.
+- [ ] Prueba nueva AT-45 propuesta en TEST_PLAN §3.3; AT-14 sigue en verde.
+
+**Pruebas:** AT-45
+
+**Cubre:** RF-42
+
+#### T9-03 · Resumen de una línea (RF-43)
+
+Fase F9 · Tamaño **M** · Responsable: Agente · Depende de: **T7-04**
+
+**Referencias:** RF-43 · AI_SPECIFICATION §11
+
+**Alcance:** Campo `resumen` en el esquema con prompt `clasificador-v2`.
+
+**Criterios de aceptación:**
+
+- [ ] Solo se activa si AT-38 y AT-39 no empeoran con `clasificador-v2`.
+- [ ] Prueba nueva AT-46 propuesta en TEST_PLAN §3.3.
+
+**Pruebas:** AT-46
+
+**Cubre:** RF-43
+
+## 4. Lo que no tiene tarea
+
+| Elemento | Motivo |
+| --- | --- |
+| RF-44, tiempo real | Prioridad W en [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) §7. |
+| D-01 y D-06 | Las decisiones dicen expresamente que no generan tarea de desarrollo. D-06 solo deja la comprobación de T8-09. |
+| Prioridad, SLA, adjuntos, ingesta real de buzón | Fuera de alcance en [PRODUCT_SPEC](PRODUCT_SPEC.md) §4.3. |
+| CSP completa con nonces | Riesgo aceptado en [SECURITY_SPEC](SECURITY_SPEC.md) §9; va a «qué haría con más tiempo» del README (T8-08). |

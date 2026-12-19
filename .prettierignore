@@ -1,0 +1,18 @@
+# DA-1 (propuesta aplicada en la base inicial): el formato del proyecto no se aplica al harness
+# ni al registro de cambios, que solo se tocan en un cambio de tipo harness o desde el CLI.
+scripts/harness/
+changes/
+
+# Documentación y datos de entrada: se versionan tal cual.
+docs/
+analisis/
+data/
+
+# Generados
+.next/
+out/
+build/
+coverage/
+node_modules/
+package-lock.json
+next-env.d.ts

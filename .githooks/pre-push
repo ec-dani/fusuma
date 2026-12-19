@@ -1,0 +1,4 @@
+#!/bin/sh
+# Harness (docs/HARNESS_SPEC.md §9, HR-25): nunca a main; la rama de un cambio solo se empuja con aprobación válida
+# (implementation o posterior) y con las comprobaciones del cambio en verde. Git pasa las referencias por stdin.
+exec node scripts/harness/cli.ts pre-push "$@"

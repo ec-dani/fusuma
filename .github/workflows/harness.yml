@@ -1,0 +1,54 @@
+# Harness de desarrollo (docs/HARNESS_SPEC.md §10). Comprueba el proceso, no el código: los gates de calidad
+# (typecheck, lint, pruebas, build, audit) son del workflow de T1-06. Sin secretos.
+name: harness
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: harness-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  harness-consistency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Pruebas del propio harness
+        run: node --test "scripts/harness/test/*.test.ts"
+      - name: Comprobaciones HC del cambio
+        env:
+          HARNESS_BRANCH: ${{ github.head_ref || github.ref_name }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: node scripts/harness/cli.ts check --ci --base origin/main
+
+  harness-ready:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Cambio terminado (HC-20)
+        env:
+          HARNESS_BRANCH: ${{ github.head_ref }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: node scripts/harness/cli.ts check --ci --ready --base origin/main
