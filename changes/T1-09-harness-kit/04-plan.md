@@ -102,9 +102,29 @@ CA-13 ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPEC durant
 - **DoD:** §2, §3.5
 - **Hecho cuando:** `npm run typecheck` en verde, HT-21 y TP-19 en verde y `verify T1-09` sin fallos en typecheck.
 
+### P10 · Lista blanca de Vercel sin secretos y regla de PR solo para GitHub
+
+- **Depende de:** P9
+- **Ficheros:** `scripts/harness/lib/bashguard.ts`, `scripts/harness/test/units.test.ts`
+- **Pruebas:** TP-19, HT-20, HT-19
+- **Comando:** `node --test --test-name-pattern="HT-20|HT-19" scripts/harness/test/units.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.5
+- **Hecho cuando:** RED: HT-20 pasa `filter_project_envs` de permitidas a denegadas y añade como denegadas `get_project_env`, `get_shared_env_var`, `get_global_config_token`, `list_global_config_tokens`, `list_feature_flag_sdk_keys`, `get_project_deletion_link` y `mcp__plugin_vercel_vercel__mark_x_ready` en `completion`, y falla. GREEN: `VERCEL_NOT_READ` excluye `env|secret|token|key|credential|oidc|bypass|link` además de `create|access_to`, y la regla de crear o editar PR de `guardMcp` solo se aplica a servidores de GitHub (CA-8, CA-20, DD-1); HT-19 y HT-20 en verde.
+
+### P11 · HC-08 sin búsqueda duplicada, detector de TP-19 y comentarios
+
+- **Depende de:** P10
+- **Ficheros:** `scripts/harness/lib/checks.ts`, `scripts/harness/lib/bashguard.ts`, `scripts/harness/test/suite.test.ts`, `scripts/harness/test/repo.test.ts`
+- **Pruebas:** TP-19, HT-21
+- **Comando:** `node --test --test-name-pattern="TP-19|HT-21" "scripts/harness/test/*.test.ts"`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.5
+- **Hecho cuando:** RED: la prueba «TP-19 …» comprueba que el detector reconoce `t.skip(`, `t.todo(` y una opción `skip` repartida en varias líneas, y falla. GREEN: el detector acepta cualquier receptor y analiza cada fichero entero (CA-19). Después, con todo en verde: `hc08` usa `hasTestTitle` para cada id, sin repetir la combinación de corpus y título (CA-18, hallazgo I1); y los comentarios JSDoc de constantes y funciones internas en `checks.ts` y `bashguard.ts` pasan a comentarios de línea (M4). `npm run typecheck` en verde (P9).
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9, una tarea en curso cada vez (CLAUDE.md). P2 y P3 tocan el mismo fichero de pruebas, así que no irían en paralelo aunque se permitiera. P5 y P6 no dependen de las demás y podrían ir antes, pero se dejan al final para que `CLAUDE.md` describa el harness ya validado.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9 → P10 → P11, una tarea en curso cada vez (CLAUDE.md). P2 y P3 tocan el mismo fichero de pruebas, así que no irían en paralelo aunque se permitiera. P5 y P6 no dependen de las demás y podrían ir antes, pero se dejan al final para que `CLAUDE.md` describa el harness ya validado.
 
 ## 4. Riesgos del plan
 
@@ -161,3 +181,22 @@ Sin segunda pasada de `spec-reviewer`: los cambios reducen el alcance (se quita 
 **Tercera ronda, reapertura durante la implementación (19/12/2026):** con P1 a P7 hechas, el `advance` a verificación falló con HC-08: «No hay en tests/ ninguna prueba cuyo título empiece por TP-19». HC-08 solo mira `tests/`, y las pruebas del harness están en `scripts/harness/test/`. Dani eligió la opción mínima: P8 (DD-8, CA-18, CA-19, HT-21). P1 a P7 no cambian y siguen hechas.
 
 **Cuarta ronda (19/12/2026):** `verify` falló en typecheck por P8 (`checks.ts`, `ctx.state.fm.type` es `string | undefined`). Tras `back`, el harness no deja reabrir una tarea `done`, así que Dani eligió añadir P9 con la corrección. P1 a P8 siguen hechas.
+
+**Quinta ronda, revisiones de la fase 7 (19/12/2026):** `code-reviewer` aprobó sin bloqueantes; `security-reviewer` pidió cambios. Se reabre a especificación una sola vez para todo:
+
+| Hallazgo | Resolución |
+| --- | --- |
+| S1 (bloqueante) · la lista blanca de Vercel deja pasar variables de entorno, tokens, claves y enlaces | P10; DD-1, CA-8 y HR-25 ampliados; impacto corregido (SEC-08, SEC-09) |
+| S2 · la regla de PR permite y sale antes de las listas blancas | P10; CA-20 |
+| S3 · catálogo del plugin sin revisar | En verificación: lista de las herramientas del catálogo actual que pasan el filtro, revisadas una a una, en `07-verification.md` |
+| S4 · un servidor de Vercel sin `vercel` en el nombre se salta la regla | Ya existía; trabajo nuevo en `08-completion.md` §6 |
+| I1 · HT-21 no prueba `hc08` | P11: `hc08` usa `hasTestTitle` |
+| I2 · evidencias de HV-01, HV-02 y CI | En verificación: texto de HV-01 y HV-02 en `07-verification.md`; CI en el PR |
+| M1 · TP-19 no ve `t.skip` ni opciones en varias líneas | P11 |
+| M2 · TP-19 sin RED propio | P11 le da un RED propio (detector ampliado) |
+| M3 · `filter_project_envs` permitida | Igual que S1 |
+| M4 · JSDoc en código interno | P11 |
+| M5 · prueba y código en el mismo commit | P10 y P11 confirman el RED aparte (`test(harness): …`) |
+| Menores de seguridad (corpus de HC-08 en cambios harness; `.gitattributes` solo en la raíz) | Trabajo nuevo en `08-completion.md` §6 |
+
+Además se corrigió una línea en blanco que partía la tabla de criterios de la especificación (CA-18 y CA-19 quedaban fuera).

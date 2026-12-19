@@ -3,7 +3,7 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:22:43Z
+updated_at: 2026-12-19T19:23:36Z
 ---
 # Estado del cambio
 
@@ -58,6 +58,7 @@ updated_at: 2026-12-19T19:22:43Z
 | 2026-12-19T19:15:27Z | awaiting-approval | implementation | J.Daniel (prompt) | Especificación y plan aprobados |
 | 2026-12-19T19:19:07Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-19T19:22:43Z | verification | specification | Claude | Reapertura: Revisiones de fase 7: security-reviewer S1 (la lista blanca de Vercel deja pasar herramientas de variables de entorno, tokens y enlaces), S2 (la regla de PR de HR-25 va antes de las listas blancas), S3 (catálogo del plugin); code-reviewer I1 (HT-21 no prueba hc08), M1 (TP-19 no ve t.skip ni opciones multilínea), M4 (JSDoc interno) |
+| 2026-12-19T19:23:36Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
