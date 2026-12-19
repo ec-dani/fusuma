@@ -6,7 +6,7 @@
 
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
-| [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | harness | verification | — | — | `t1-09-harness-kit` |
+| [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | harness | implementation | — | — | `t1-09-harness-kit` |
 
 ## Cambios cerrados
 
