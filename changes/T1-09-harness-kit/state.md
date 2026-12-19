@@ -8,13 +8,13 @@ blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
 security_review: not-required
-current_task: P10
+current_task: ""
 request_spec_sha256: 4bdcb54abb9218227ac7391523eaa975bc3f7c0a1aa3d9c44dc45465a56da4ce
 request_plan_sha256: 6acddb61448bef7856837e962de317765c85b960c7e219773598d2c5768f436b
 request_docs_sha256: 1c3ef1bef879469373c27dede9ddeba1e2417b3cc1f2628fbf71a3aadac054f9
 requested_at: 2026-12-19T19:34:57Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:37:39Z
+updated_at: 2026-12-19T19:38:17Z
 ---
 # Estado del cambio
 
@@ -33,7 +33,7 @@ updated_at: 2026-12-19T19:37:39Z
 | P7 | Comprobación integral del harness | done | #16 CHECK |
 | P8 | HC-08 cuenta las pruebas del harness en cambios harness | done | #19 CHECK |
 | P9 | Tipos de HC-08 | done | #20 CHECK |
-| P10 | Lista blanca de Vercel con nombres exactos y regla de PR solo para GitHub | red | #21 RED |
+| P10 | Lista blanca de Vercel con nombres exactos y regla de PR solo para GitHub | done | #24 CHECK |
 | P11 | HC-08 sin búsqueda duplicada, detector de TP-19 y comentarios | pending | — |
 
 ## Historial

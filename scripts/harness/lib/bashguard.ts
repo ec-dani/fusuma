@@ -555,13 +555,25 @@ function guardPackages(p: string, args: string[], ctx: GuardContext): GuardDecis
 
 // ---------------------------------------------------------------- MCP
 
-const VERCEL_READ_PREFIX = /^(list_|get_|search_|count_|aggregate_|filter_|find_|read_)/;
-/** Nombres que empiezan como lectura pero crean algo o conceden acceso (`get_or_create_drive`, `get_access_to_vercel_url`). */
-const VERCEL_NOT_READ = /create|access_to/;
-
-function isVercelRead(action: string): boolean {
-  return VERCEL_READ_PREFIX.test(action) && !VERCEL_NOT_READ.test(action);
-}
+// Lista blanca de Vercel por nombre exacto (HR-25, DD-1 de T1-09). Añadir uno exige un cambio `harness`.
+const VERCEL_ALLOWED: ReadonlySet<string> = new Set([
+  'search_vercel_documentation',
+  'list_teams',
+  'get_team',
+  'list_projects',
+  'get_project',
+  'list_project_domains',
+  'list_deployments',
+  'get_deployment',
+  'list_deployment_events',
+  'get_git_deployment_context',
+  'get_runtime_errors',
+  'get_runtime_logs',
+  'list_ai_gateway_models',
+  'get_ai_gateway_model',
+  'list_security_vulnerabilities',
+  'get_security_vulnerability',
+]);
 
 export function guardMcp(tool: string, input: unknown, ctx: GuardContext): GuardDecision {
   const name = tool.toLowerCase();
@@ -571,12 +583,12 @@ export function guardMcp(tool: string, input: unknown, ctx: GuardContext): Guard
   if (/push_files|create_or_update_file|delete_file|create_branch|create_commit|update_ref|create_repository|fork_repository|create_tree/.test(action)) {
     return no('HR-25', 'no se escribe en el repositorio remoto por MCP: los cambios van por git, con sus hooks, y después de la aprobación.');
   }
-  if (/create_pull_request|update_pull_request|mark_.*ready|ready_for_review/.test(action)) return pushAllowed(ctx, 'crear o editar un PR', PR_PHASES);
+  // Solo GitHub: en completion permite y sale, así que no debe adelantarse a las listas blancas de Supabase y Vercel.
+  if (server.includes('github') && /create_pull_request|update_pull_request|mark_.*ready|ready_for_review/.test(action)) return pushAllowed(ctx, 'crear o editar un PR', PR_PHASES);
   if (server.includes('supabase') && !/^(list_|get_|search_|generate_typescript_types|fetch)/.test(action)) {
     return no('DP-16', `la herramienta ${tool} actúa sobre un proyecto remoto de Supabase; las operaciones remotas las hace Dani.`);
   }
-  // Lista blanca de lectura (HR-25): cualquier otra herramienta, incluidas las que el plugin añada, se deniega.
-  if (server.includes('vercel') && !isVercelRead(action)) return no('DP-16', `la herramienta ${tool} no es de lectura; las operaciones de Vercel las hace Dani.`);
+  if (server.includes('vercel') && !VERCEL_ALLOWED.has(action)) return no('DP-16', `la herramienta ${tool} no está en la lista blanca de HR-25; las operaciones de Vercel las hace Dani.`);
   void input;
   return OK;
 }
