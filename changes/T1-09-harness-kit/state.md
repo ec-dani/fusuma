@@ -3,18 +3,18 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
-request_plan_sha256: ""
-request_docs_sha256: ""
-requested_at: ""
+request_spec_sha256: e18b4150f6f6f20e0fb131ea9cb0c3900d77581baaac84538e02801013e69550
+request_plan_sha256: 4354459bc10ec0c0fa31cfa713511e5043d7c9a9090ab8c66c6a399fdd429629
+request_docs_sha256: 85664bb00aca9a84cb9fa3118333c5300ce47778a2ba43c1f19db8f5047cd935
+requested_at: 2026-12-19T19:06:53Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:06:14Z
+updated_at: 2026-12-19T19:06:53Z
 ---
 # Estado del cambio
 
@@ -31,6 +31,7 @@ updated_at: 2026-12-19T19:06:14Z
 | P5 | `CLAUDE.md` con lo que pide la ficha de T1-09 | done | #14 CHECK |
 | P6 | Estado de `REVISION_ARRANQUE.md` | done | #15 CHECK |
 | P7 | Comprobación integral del harness | done | #16 CHECK |
+| P8 | HC-08 cuenta las pruebas del harness en cambios harness | pending | — |
 
 ## Historial
 
@@ -47,6 +48,7 @@ updated_at: 2026-12-19T19:06:14Z
 | 2026-12-19T18:48:07Z | awaiting-approval | implementation | J.Daniel (prompt) | Especificación y plan aprobados |
 | 2026-12-19T19:05:21Z | implementation | specification | Claude | Reapertura: HC-08 solo busca títulos de prueba en tests/; TP-19 (suite del harness) vive en scripts/harness/test/. Dani elige P8 mínima: HC-08 busca también en scripts/harness/test/ en cambios harness, con prueba TP-19 real |
 | 2026-12-19T19:06:14Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-19T19:06:53Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec e18b4150, plan 4354459b, docs 85664bb0) |
 
 ## Bitácora
 
