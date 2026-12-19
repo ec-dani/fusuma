@@ -326,6 +326,24 @@ test('HT-19 la guarda de MCP: fusionar y escribir por API, nunca; PR solo en com
   assert.equal(guardMcp('mcp__docs__search', {}, gctx()).deny, false);
 });
 
+test('HT-20 la guarda MCP de Vercel solo deja pasar herramientas de lectura', () => {
+  const v = (action: string): string => `mcp__plugin_vercel_vercel__${action}`;
+  const reads = ['list_projects', 'get_deployment', 'get_runtime_logs', 'search_vercel_documentation', 'list_access_groups', 'count_events', 'aggregate_pageviews', 'filter_project_envs', 'find_board_thread_by_link', 'read_session_file'];
+  for (const a of reads) assert.equal(guardMcp(v(a), {}, gctx()).deny, false, `debería permitir: ${a}`);
+  const writes = ['put_page_integrity_config', 'modify_team_firewall_config_draft', 'upload_file', 'sandbox_desktop_run', 'generate_ai_gateway_image', 'get_or_create_drive', 'get_access_to_vercel_url', 'kill_session_command', 'stop_session', 'invented_tool_xyz', 'deploy_to_vercel', 'create_project_env'];
+  for (const a of writes) {
+    const d = guardMcp(v(a), {}, gctx());
+    assert.ok(d.deny, `debería denegar: ${a}`);
+    assert.match(d.reason, /DP-16/);
+    assert.match(d.reason, /Vercel las hace Dani/);
+  }
+  // Supabase y GitHub no cambian.
+  assert.ok(guardMcp('mcp__plugin_supabase_supabase__execute_sql', {}, gctx()).deny);
+  assert.ok(guardMcp('mcp__plugin_supabase_supabase__apply_migration', {}, gctx()).deny);
+  assert.equal(guardMcp('mcp__plugin_supabase_supabase__list_tables', {}, gctx()).deny, false);
+  assert.ok(guardMcp('mcp__github__merge_pull_request', {}, gctx({ phase: 'done' })).deny);
+});
+
 test('HT-09 el analizador de shell separa comandos, sustituciones y redirecciones', () => {
   const cmds = parseShell('a 1 && b "2 3" | c; d $(e f) > out.txt 2>&1');
   assert.deepEqual(

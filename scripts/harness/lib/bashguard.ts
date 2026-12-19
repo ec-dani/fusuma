@@ -555,6 +555,14 @@ function guardPackages(p: string, args: string[], ctx: GuardContext): GuardDecis
 
 // ---------------------------------------------------------------- MCP
 
+const VERCEL_READ_PREFIX = /^(list_|get_|search_|count_|aggregate_|filter_|find_|read_)/;
+/** Nombres que empiezan como lectura pero crean algo o conceden acceso (`get_or_create_drive`, `get_access_to_vercel_url`). */
+const VERCEL_NOT_READ = /create|access_to/;
+
+function isVercelRead(action: string): boolean {
+  return VERCEL_READ_PREFIX.test(action) && !VERCEL_NOT_READ.test(action);
+}
+
 export function guardMcp(tool: string, input: unknown, ctx: GuardContext): GuardDecision {
   const name = tool.toLowerCase();
   const server = name.split('__')[1] ?? '';
@@ -567,7 +575,8 @@ export function guardMcp(tool: string, input: unknown, ctx: GuardContext): Guard
   if (server.includes('supabase') && !/^(list_|get_|search_|generate_typescript_types|fetch)/.test(action)) {
     return no('DP-16', `la herramienta ${tool} actúa sobre un proyecto remoto de Supabase; las operaciones remotas las hace Dani.`);
   }
-  if (server.includes('vercel') && /deploy|env|domain|promote|rollback|delete|create|update/.test(action)) return no('DP-16', 'las operaciones de Vercel las hace Dani.');
+  // Lista blanca de lectura (HR-25): cualquier otra herramienta, incluidas las que el plugin añada, se deniega.
+  if (server.includes('vercel') && !isVercelRead(action)) return no('DP-16', `la herramienta ${tool} no es de lectura; las operaciones de Vercel las hace Dani.`);
   void input;
   return OK;
 }
