@@ -42,7 +42,7 @@ La suite del harness no es un gate de `verify` (no hay `test:unit` hasta T1-04).
 | CA-12 | REV-03 (HV-03) | Cumple | Cabecera de `REVISION_ARRANQUE.md`; CHECK de P6 (#15) |
 | CA-13 | REV-03 (HV-03) | Cumple | Gate `harness` en verde sobre `2e79f8f1638a` con HD-01 citada en `01-discovery.md` del cambio |
 | CA-14 | REV-03 (HV-01) | Cumple | Evidencia en texto, abajo (§2.1) |
-| CA-15 | REV-03 (HV-02) | Pendiente de Dani | Salida de texto de los pasos de HV-02 (§2.2) |
+| CA-15 | REV-03 (HV-02) | Cumple | Evidencia en texto, abajo (§2.2): 9 skills, 3 subagentes, regla `harness.md` cargada, `plugin validate` sin errores |
 | CA-17 | TP-19 (HT-17) | Verde; informativa en Windows | Suite en `2e79f8f1638a`: «HT-17 (informativa en Windows): p50 = 551 ms · p95 = 654 ms» (otras ejecuciones: 427/576, 457/573, 729/859, 512/624; antes del cambio p95 = 527 ms). Información, no criterio (DD-7). En Linux la aserción p95 < 500 ms la ejecuta CI |
 | CA-18 | TP-19 (HT-21) | Verde | RED (#17) por `hasTestTitle` inexistente, GREEN (#18); P9 (#20) corrige el tipo; P11 hace que `hc08` use `hasTestTitle`, así que HT-21 prueba el camino real |
 | CA-19 | TP-19 | Verde | `suite.test.ts` «TP-19 …»: el detector reconoce método de cualquier receptor (`t.skip(` incluido) y opción en varias líneas, para `only`, `skip` y `todo`; la suite real no tiene marcadores. RED propio en P11 (#25), GREEN (#26) |
@@ -63,7 +63,40 @@ Además, durante el cambio la guarda de Bash denegó tres comandos legítimos qu
 
 ### 2.2 Evidencia de HV-02
 
-Pendiente: salida de texto de los pasos que Dani ejecuta en su sesión (lista de skills y subagentes; regla de `.claude/rules/` cargada al abrir un fichero de `scripts/harness/`; `claude plugin validate .claude/skills`).
+Sesión nueva de Claude Code 2.1.353 en una terminal de Dani, Windows 11, 19/12/2026, en `D:\Code\FUSUMA`, rama `t1-09-harness-kit`:
+
+1. `claude plugin validate .claude/skills`:
+
+   ```text
+   Validating components in: D:\Code\FUSUMA\.claude\skills
+
+   ✔ Validation passed
+   ```
+
+2. Regla cargada al leer `scripts/harness/lib/zones.ts` (respuesta de la sesión): «Al leer scripts/harness/lib/zones.ts se me cargó solo una regla, .claude/rules/harness.md», seguida del texto literal de la regla, que empieza por «# Harness · Estos ficheros solo se modifican en un cambio de tipo `harness` aprobado, en fase de implementación (HR-09)». La sesión confirmó que no se cargó ninguna otra regla de `.claude/rules/`, como corresponde a la ruta.
+
+3. Skills y subagentes. En esta versión ya no existe el asistente `/agents` («The /agents wizard has been removed»), así que la lista se pidió a la propia sesión (herramientas Skill y Agent):
+
+   ```text
+   Del proyecto (.claude/skills/):
+   - dev-flow
+   - sdd-workflow
+   - tdd-workflow
+   - implementation
+   - coding-standards
+   - verification
+   - code-review
+   - supabase-security
+   - ai-classification
+
+   Tipos de subagente (herramienta Agent)
+   Del proyecto (.claude/agents/):
+   - code-reviewer
+   - security-reviewer
+   - spec-reviewer
+   ```
+
+   Las 9 skills y los 3 subagentes del kit aparecen.
 
 ## 3. Definition of Done
 
