@@ -332,17 +332,34 @@ test('HT-19 la guarda de MCP: fusionar y escribir por API, nunca; PR solo en com
   assert.equal(guardMcp('mcp__docs__search', {}, gctx()).deny, false);
 });
 
-test('HT-20 la guarda MCP de Vercel solo deja pasar herramientas de lectura', () => {
+test('HT-20 la guarda MCP de Vercel solo deja pasar los nombres exactos de HR-25', () => {
   const v = (action: string): string => `mcp__plugin_vercel_vercel__${action}`;
-  const reads = ['list_projects', 'get_deployment', 'get_runtime_logs', 'search_vercel_documentation', 'list_access_groups', 'count_events', 'aggregate_pageviews', 'filter_project_envs', 'find_board_thread_by_link', 'read_session_file'];
-  for (const a of reads) assert.equal(guardMcp(v(a), {}, gctx()).deny, false, `debería permitir: ${a}`);
-  const writes = ['put_page_integrity_config', 'modify_team_firewall_config_draft', 'upload_file', 'sandbox_desktop_run', 'generate_ai_gateway_image', 'get_or_create_drive', 'get_access_to_vercel_url', 'kill_session_command', 'stop_session', 'invented_tool_xyz', 'deploy_to_vercel', 'create_project_env'];
-  for (const a of writes) {
+  // Los 16 nombres de HR-25 (HARNESS_SPEC §7).
+  const allowed = [
+    'search_vercel_documentation', 'list_teams', 'get_team', 'list_projects', 'get_project', 'list_project_domains',
+    'list_deployments', 'get_deployment', 'list_deployment_events', 'get_git_deployment_context',
+    'get_runtime_errors', 'get_runtime_logs', 'list_ai_gateway_models', 'get_ai_gateway_model',
+    'list_security_vulnerabilities', 'get_security_vulnerability',
+  ];
+  for (const a of allowed) assert.equal(guardMcp(v(a), {}, gctx()).deny, false, `debería permitir: ${a}`);
+  const denied = [
+    // Lecturas fuera de la lista y un nombre inventado con prefijo de lectura.
+    'list_access_groups', 'get_bypass_ip', 'get_project_vars', 'count_events', 'read_session_file',
+    // Variables de entorno, tokens, claves y enlaces (S1).
+    'get_project_env', 'filter_project_envs', 'get_shared_env_var', 'get_global_config_token', 'list_global_config_tokens', 'list_feature_flag_sdk_keys', 'get_project_deletion_link',
+    // Escrituras.
+    'put_page_integrity_config', 'modify_team_firewall_config_draft', 'upload_file', 'sandbox_desktop_run', 'generate_ai_gateway_image', 'get_or_create_drive', 'get_access_to_vercel_url', 'kill_session_command', 'stop_session', 'invented_tool_xyz', 'deploy_to_vercel', 'create_project_env',
+  ];
+  for (const a of denied) {
     const d = guardMcp(v(a), {}, gctx());
     assert.ok(d.deny, `debería denegar: ${a}`);
     assert.match(d.reason, /DP-16/);
     assert.match(d.reason, /Vercel las hace Dani/);
   }
+  // La regla de PR solo vale para GitHub: en completion, Vercel y Supabase siguen su lista blanca (S2).
+  assert.ok(guardMcp(v('mark_x_ready'), {}, gctx({ phase: 'completion' })).deny);
+  assert.ok(guardMcp('mcp__plugin_supabase_supabase__update_pull_request_x', {}, gctx({ phase: 'completion' })).deny);
+  assert.equal(guardMcp('mcp__github__create_pull_request', {}, gctx({ phase: 'completion' })).deny, false);
   // Supabase y GitHub no cambian.
   assert.ok(guardMcp('mcp__plugin_supabase_supabase__execute_sql', {}, gctx()).deny);
   assert.ok(guardMcp('mcp__plugin_supabase_supabase__apply_migration', {}, gctx()).deny);
