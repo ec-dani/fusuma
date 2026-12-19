@@ -14,7 +14,7 @@ request_plan_sha256: 4354459bc10ec0c0fa31cfa713511e5043d7c9a9090ab8c66c6a399fdd4
 request_docs_sha256: 85664bb00aca9a84cb9fa3118333c5300ce47778a2ba43c1f19db8f5047cd935
 requested_at: 2026-12-19T19:06:53Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:10:34Z
+updated_at: 2026-12-19T19:10:55Z
 ---
 # Estado del cambio
 
@@ -64,3 +64,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-19T18:56:51Z · P4: HT-17 en Windows (esta máquina, 19/12/2026, prueba aislada): p50 = 427 ms, p95 = 576 ms; antes del cambio p95 = 527 ms. Informativo según DD-7.
 - 2026-12-19T18:59:54Z · P7: suite del harness 30/30 en Windows, 0 omitidas (HT-17 informativa: p50 457 ms, p95 573 ms); typecheck y check en verde. Pasos de HV-02 para Dani, con salida de texto para 07-verification.md: (a) en una sesión de Claude Code en el repo, listar skills y subagentes (/agents y la lista de skills) y copiar la salida: deben aparecer las 9 skills del kit y los 3 subagentes (code-reviewer, security-reviewer, spec-reviewer); (b) abrir un fichero de scripts/harness/ y comprobar que se carga .claude/rules/harness.md; (c) ejecutar claude plugin validate .claude/skills y copiar la salida (sin errores).
 - 2026-12-19T19:09:44Z · P8: el RED legítimo es HT-21 (falta hasTestTitle). La prueba TP-19 pasó desde el principio, tras quitar de sus comentarios dos ejemplos que la hacían detectarse a sí misma: es una prueba de guarda, porque la suite ya no tiene marcadores de omisión.
+- 2026-12-19T19:10:55Z · Verify falló en typecheck: checks.ts:311, ctx.state.fm.type es string | undefined (arreglo: ?? ''). El REFACTOR de P8 falló por esto y no se miró antes de task done. Hallazgo del harness: tras back con todas las tareas en done no hay forma de volver a poner una tarea en curso (task start exige pending), así que corregir exige reopen a planning con una tarea nueva y nueva aprobación. Trabajo nuevo propuesto: que back o task permitan reabrir una tarea done con motivo (cambio harness aparte).
