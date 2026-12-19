@@ -103,11 +103,33 @@ Pendiente: salida de texto de los pasos que Dani ejecuta en su sesión (lista de
 
 ## 4. Revisión de código
 
-<!-- RELLENAR: veredicto del subagente code-reviewer (aprobado / cambios necesarios), hallazgos por severidad y cómo se resolvió cada bloqueante. Formato del veredicto: «Veredicto: aprobado». -->
+Veredicto: aprobado
+
+Subagente `code-reviewer`, dos pasadas (19/12/2026).
+
+**Primera pasada** (sobre `eecb9059a41d`): aprobado sin bloqueantes. Hallazgos importantes I1 (HT-21 no probaba `hc08`) e I2 (evidencias pendientes); menores M1 (TP-19 no veía `t.skip` ni opciones en varias líneas), M2 (TP-19 sin RED propio), M3 (`filter_project_envs` permitida), M4 (JSDoc en código interno) y M5 (prueba y código en el mismo commit). I1, M1, M2, M4 y M5 se resolvieron en P11 y P10 tras la quinta reapertura; M3 con la lista de nombres exactos (P10); I2 en §2.1, §2.2 y el PR.
+
+**Segunda pasada** (sobre P10 y P11, `040d3f7..HEAD`): aprobado, sin bloqueantes ni importantes. Menores, que pasan a trabajo nuevo en `08-completion.md` §6:
+- `hc08` lee el corpus de pruebas una vez por id; si crece, `hasTestTitle` puede aceptar un corpus ya leído.
+- El detector de opciones de TP-19 (`\{[^}]*?`) puede dar falsos positivos con objetos que tengan claves `skip`/`only`/`todo` y falsos negativos con `{}` anidados antes de la opción. Hoy 0 falsos positivos sobre la suite.
+- El commit `1f4aac0` junta el GREEN de P11 y el refactor de `hc08`; el registro TDD sí los separa (#26, #27).
 
 ## 5. Revisión de seguridad
 
-<!-- RELLENAR: veredicto del subagente security-reviewer si state.md dice security_review: required. Si no, «No aplica: <motivo>». -->
+Veredicto: aprobado
+
+No obligatoria (`security_review: not-required`), pedida por DA-4 porque el cambio toca guardas de HR-25. Subagente `security-reviewer`, dos pasadas (19/12/2026).
+
+**Primera pasada:** cambios necesarios. S1 (bloqueante): la lista blanca por prefijos dejaba pasar herramientas de variables de entorno, tokens, claves y enlaces (SEC-08, SEC-09). S2: la regla de PR permitía y salía antes de las listas blancas. S3: catálogo del plugin sin revisar. S4: un servidor de Vercel sin `vercel` en el nombre se salta la regla (ya existía). Resueltos S1, S2 y S3 con la lista de 16 nombres exactos y la regla de PR solo para GitHub (P10, reaperturas quinta y sexta); S4 a trabajo nuevo.
+
+**Segunda pasada** (sobre P10): aprobado, sin bloqueantes. Importantes:
+- `get_project`, `list_projects`, `get_team` y `list_teams` podrían devolver secretos si el plugin pasa la respuesta cruda de la API de Vercel (`deployHooks[].url`, claves de `protectionBypass`, `env[].value` de variables `plain`, `inviteCode`). No se puede comprobar leyendo el repositorio, y llamarlas desde esta sesión traería esos datos a la transcripción. Decisión de Dani: ver §5.1.
+- `get_runtime_logs` y `get_runtime_errors` incluyen rutas y query de las peticiones; si la aplicación añade enlaces de Supabase Auth con `token_hash` o `code`, un token sin usar podría llegar a la transcripción. Hoy no hay ese flujo: se anota para la tarea que lo añada (trabajo nuevo).
+- Al limitar la regla de PR a GitHub, un servidor de PR que no sea GitHub, Supabase ni Vercel (GitLab, git genérico) pasaría sin puerta de fase. Ninguno instalado hoy: trabajo nuevo (denegar nombres de PR en servidores no GitHub).
+
+### 5.1 Herramientas de proyecto y equipo de Vercel
+
+Pendiente de la decisión de Dani.
 
 ## 6. Ficheros fuera del alcance del plan
 
