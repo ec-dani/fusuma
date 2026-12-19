@@ -197,7 +197,7 @@ Lo que dice la ruta:
 
 ### 6.1 Reglas
 
-1. Un cambio por worktree y una sesión de Claude Code por worktree: `node scripts/harness/cli.ts new <id> <slug> --type <tipo> --worktree ../fusuma-<id>`, o `--worktree .worktrees/<id>` cuando la sesión solo puede trabajar dentro de la carpeta del repositorio, como las de los hilos del proyecto (DEV_FLOW §8, HARNESS_SPEC §3.5). `.worktrees/` está ignorada en git, TypeScript y ESLint.
+1. Un cambio por worktree y una sesión de Claude Code por worktree: `node scripts/harness/cli.ts new <id> <slug> --type <tipo> --worktree ../fusuma-<id>`, o `--worktree .worktrees/<id>` cuando la sesión solo puede trabajar dentro de la carpeta del repositorio, como las de los hilos del proyecto (DEV_FLOW §8, HARNESS_SPEC §3.5). `.worktrees/` está ignorada en git y en ESLint, y TypeScript no recorre carpetas que empiezan por punto. Cada worktree instala sus dependencias con `npm ci`; sin `node_modules` propio, Node usa el del checkout principal.
 2. Un carril es una secuencia de tareas que hace la misma sesión, una detrás de otra. Cada tarea empieza a implementarse cuando sus dependencias están fusionadas en `main` (DEFINITION_OF_DONE §1), salvo la preparación que permite DM-08.
 3. Dos carriles activos a la vez nunca editan el mismo fichero. Crear ficheros nuevos en la misma carpeta sí está permitido. Las excepciones conocidas y su regla están en §6.4.
 4. Antes de fusionar, rebase sobre `main` y, si el cambio trae migraciones, `supabase db reset` (IMPLEMENTATION_PLAN §6.4).
