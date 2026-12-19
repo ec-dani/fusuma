@@ -58,7 +58,7 @@ No aplica: no toca AI_SPECIFICATION, el prompt, el esquema ni el modelo. Las her
 | La lista blanca de Vercel deja fuera una herramienta de lectura útil con un nombre que no empieza por `list_`/`get_`/`search_`. | Lista blanca por prefijo más nombres concretos, con prueba que recorre lecturas y escrituras reales del plugin. Falso positivo = denegación con motivo; se amplía en un cambio `harness`. |
 | Tocar `bashguard.ts` o el hook de escritura introduce un hueco en otras guardas. | Toda la suite HT en verde antes y después; `code-reviewer` y `security-reviewer` en fase 7. |
 | HR-40: el harness protege frente a la deriva, no frente a un agente hostil. | Sin cambio; CI y la revisión de Dani siguen siendo la última barrera. |
-| El fixture `gctx` arreglado oculta un fallo real de la guarda en Windows. | Comprobado en la revisión de arranque (BI-05) con rutas de Windows; la especificación añade un caso con rutas tipo `D:\repo\…` para que la prueba lo cubra en las dos plataformas. |
+| El fixture `gctx` arreglado oculta un fallo real de la guarda en Windows. | Comprobado en la revisión de arranque (BI-05) con rutas de Windows. El fixture usa las rutas nativas de cada plataforma (DD-2 de la especificación), así que HT-09 prueba rutas `D:\…` en Windows y POSIX en CI; no se añade un caso cruzado. |
 | HV-01 requiere la máquina de Dani y una sesión real; puede no completarse a tiempo. | La aprobación de T1-09 ya ejerce el canal `prompt` (`APRUEBO T1-09`); el plan B es `approve` en su terminal (HARNESS_SPEC §4.4). |
 
 ## Skills aplicadas

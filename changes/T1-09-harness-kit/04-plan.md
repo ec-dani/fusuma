@@ -8,7 +8,7 @@ Primero se pone en verde lo que ya falla, porque la suite del harness es la red 
 
 Todas las pruebas son de nivel U con `node:test` (HARNESS_SPEC §12); no hay pruebas DB ni E2E. El CLI decide RED/GREEN por el código de salida (ejecutor no Vitest, HARNESS_SPEC §6.1). Las RED de P1 y P4 solo se reproducen en Windows; esta máquina lo es.
 
-HT-01 (CA-13) ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPEC durante la especificación; P7 la ejecuta.
+CA-13 ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPEC durante la especificación; P7 lo comprueba con el `check` del CLI.
 
 ## 2. Tareas
 
@@ -20,7 +20,7 @@ HT-01 (CA-13) ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPE
 - **Comando:** `node --test --test-name-pattern="HT-09|HT-19" scripts/harness/test/units.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.5
-- **Hecho cuando:** RED registrado con los fallos actuales del fixture `gctx` en Windows; el fixture construye `cwd`, `root` y `rel` con rutas de la plataforma (DD-2) y las pruebas HT-09 y HT-19 de `units.test.ts` pasan sin cambiar ni quitar ninguna aserción ni caso.
+- **Hecho cuando:** RED registrado con los fallos actuales del fixture `gctx` en Windows; el fixture construye `cwd`, `root` y `rel` con rutas de la plataforma (DD-2) y las pruebas HT-09 y HT-19 de `units.test.ts` pasan. El diff de GREEN solo toca la definición de `gctx` (sin cambiar ni quitar ninguna aserción ni caso), y se deja constancia con `note`.
 
 ### P2 · Lista blanca MCP de Vercel
 
@@ -40,17 +40,17 @@ HT-01 (CA-13) ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPE
 - **Comando:** `node --test --test-name-pattern="HT-07|HT-09" scripts/harness/test/units.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.5
-- **Hecho cuando:** HT-07 tiene casos para `.gitattributes` (denegado en un cambio no `harness`, permitido en uno `harness` en `implementation` con aprobación y tarea en curso) y HT-09 uno de escritura por shell denegada; fallan antes del cambio en `zones.ts` y pasan después (CA-10).
+- **Hecho cuando:** HT-07 tiene casos para `.gitattributes` (denegado en un cambio no `harness`, permitido en uno `harness` en `implementation` con aprobación y tarea en curso) y HT-09 uno de escritura por shell denegada; fallan antes del cambio en `zones.ts` y pasan después (CA-10). El motivo de denegación de la zona harness (`zones.ts`, mensaje de HR-09) nombra `.gitattributes`, y `changes/README.md` sigue en la zona como hasta ahora (HARNESS_SPEC §11 v1.2).
 
 ### P4 · Hook de escritura por debajo de 500 ms en Windows
 
 - **Depende de:** P2, P3
-- **Ficheros:** `scripts/harness/lib/repo.ts`, `scripts/harness/lib/hooks.ts`, `scripts/harness/lib/util.ts`
-- **Pruebas:** HT-17, HT-18
-- **Comando:** `node --test --test-name-pattern="HT-17|HT-18" scripts/harness/test/repo.test.ts`
+- **Ficheros:** `scripts/harness/lib/repo.ts`, `scripts/harness/lib/hooks.ts`, `scripts/harness/lib/util.ts`, `scripts/harness/test/repo.test.ts`, `scripts/harness/test/units.test.ts`
+- **Pruebas:** HT-17, HT-18, HT-08
+- **Comando:** `node --test --test-name-pattern="HT-17|HT-18|HT-08" "scripts/harness/test/*.test.ts"`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.5
-- **Hecho cuando:** RED registrado con HT-17 en rojo en Windows (p95 ≥ 500 ms); el camino del hook de escritura lanza menos procesos `git` (rama leída de `.git/HEAD`, también en worktrees, según DA-2) y HT-17 pasa con su umbral de 500 ms sin cambiar, con HT-18 (worktrees) en verde. Si no se consigue, `block` y `reopen` según DA-2.
+- **Hecho cuando:** RED registrado con HT-17 en rojo en Windows (p95 ≥ 500 ms) y con los casos nuevos de HT-08 para la lectura de la rama (rama normal, HEAD separado, worktree con `gitdir:`, `HARNESS_BRANCH` primero, `.git/HEAD` ilegible con respaldo a `git` y denegación si también falla: CA-16) en rojo; el camino del hook de escritura lanza menos procesos `git` (DD-6) y HT-17 pasa con su umbral de 500 ms sin cambiar, con HT-08 y HT-18 en verde. Si `tdd red` encuentra HT-17 en verde por la carga de la máquina, se anotan las mediciones con `note` y el RED se registra con los casos nuevos de HT-08; no se repite HT-17 hasta que falle. Si tras el cambio HT-17 no baja de 500 ms, `block` y `reopen` según DA-2.
 
 ### P5 · `CLAUDE.md` con lo que pide la ficha de T1-09
 
@@ -75,12 +75,12 @@ HT-01 (CA-13) ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPE
 ### P7 · Comprobación integral del harness
 
 - **Depende de:** P1, P2, P3, P4, P5, P6
-- **Ficheros:** `scripts/harness/test/*.test.ts`
-- **Pruebas:** HT-01, HV-01, HV-02, HV-03
+- **Ficheros:** `changes/T1-09-harness-kit/04-plan.md`
+- **Pruebas:** HT-17, HV-01, HV-02, HV-03
 - **Comando:** `node --test "scripts/harness/test/*.test.ts"`
-- **TDD:** no aplica: no añade comportamiento; comprueba la suite completa (CA-6) y prepara la evidencia manual
+- **TDD:** no aplica: no añade comportamiento ni modifica ficheros (el único fichero listado es este plan, que no se edita tras la aprobación); comprueba la suite completa (CA-6) y prepara la evidencia manual
 - **DoD:** §2, §3.5
-- **Hecho cuando:** las 30 pruebas del harness pasan en Windows, `npm run typecheck` en verde, y la lista de pasos de HV-01 y HV-02 queda escrita en la bitácora para que Dani los ejecute y adjunte la evidencia en el PR (CA-14, CA-15).
+- **Hecho cuando:** todas las pruebas de `scripts/harness/test/*.test.ts` pasan en Windows con 0 fallidas y 0 omitidas, `npm run typecheck` en verde, la comprobación del harness sobre T1-09 sin HC-03 (CA-13), y la lista de pasos de HV-01 y HV-02 queda escrita en la bitácora para que Dani los ejecute y adjunte la evidencia en el PR (CA-14, CA-15).
 
 ## 3. Orden y paralelismo
 
@@ -105,4 +105,25 @@ P1 → P2 → P3 → P4 → P5 → P6 → P7, una tarea en curso cada vez (CLAUD
 
 ## 6. Revisión previa
 
-<!-- RELLENAR -->
+`spec-reviewer` (19/12/2026), veredicto «cambios necesarios» con 3 bloqueantes y 13 observaciones. Todos resueltos antes de solicitar la aprobación:
+
+| Hallazgo | Resolución |
+| --- | --- |
+| R1 · HARNESS_SPEC §1 y §4.4 seguían diciendo que T1-09 instala el kit, en contradicción con la ficha nueva | §1 y §4.4 reescritas con el arranque real (BI-01) en la v1.2; listado en la §7 de la especificación |
+| R2 · CA-11 y CA-12 citaban HV-03, que solo revisaba `CLAUDE.md` | HV-03 ampliada al backlog, a `REVISION_ARRANQUE.md` y al `check` de HD-01 |
+| R3 · P4 cambiaba la lectura de la rama sin CA ni prueba, y sin ficheros de prueba en el plan | CA-16 con prueba HT-08 (descripción ampliada en HARNESS_SPEC) y HT-18; DD-6; ficheros de prueba añadidos a P4 |
+| O1 · GREEN de P1 editando la prueba | «Hecho cuando» de P1 y DD-2: solo cambia `gctx`, ninguna aserción; `note` |
+| O2 · caso cruzado `D:\…` prometido en el impacto | Quitada la promesa: cada plataforma prueba sus rutas nativas |
+| O3 · número fijo de pruebas en CA-6 | «0 fallidas y 0 omitidas» y máquinas concretas |
+| O4 · CA-13 con HT-01, que no lee el documento real | CA-13 con HV-03 y el `check` del CLI |
+| O5 · CA-14 y CA-15 solapados | CA-14 solo HV-01; CA-15 con HV-02 completo |
+| O6 · CA-10 sin HT-09 y mensaje de `zones.ts` sin `.gitattributes` | CA-10 cita HT-07 y HT-09; P3 actualiza el mensaje |
+| O7 · P7 sin TDD con permiso para editar todas las pruebas | P7 lista solo este plan y declara que no modifica ficheros |
+| O8 · HT-17 puede pasar en el RED por la carga | P4 dice qué hacer: anotar mediciones y registrar el RED con HT-08, sin repetir |
+| O9 · `access` deniega `list_access_groups` | Exclusión limitada a `access_to`; `list_access_groups` en CA-7 |
+| O10 · HD-03 obsoleta | Marcada «Superada» en la v1.2 |
+| O11 · `install` sin mencionar | Fuera de alcance: Dani ya lo ejecutó (`core.hooksPath` comprobado) |
+| O12 · HV fuera de §3.4 y `changes/README.md` fuera de §11 | Corregidas las dos en la v1.2 |
+| O13 · línea `Estado` incompleta | Completada |
+
+Preguntas del revisor para Dani, que quedan en el resumen de la puerta: capturas de HV-01 al aprobar T1-09; máquina de referencia de HT-17 (CA-6 la fija); si se acepta ya un umbral por plataforma (DA-2 propone decidirlo al reabrir).
