@@ -6,7 +6,7 @@
 
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
-| [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | harness | verification | — | — | `t1-09-harness-kit` |
+| [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | harness | completion | — | — | `t1-09-harness-kit` |
 
 ## Cambios cerrados
 
@@ -16,7 +16,7 @@ Ninguno.
 
 | Fase | Tareas | Hechas | En curso |
 | --- | --- | --- | --- |
-| F1. Foundation & tooling | 11 | 2 (T1-02, T1-11) | 1 (T1-09) |
+| F1. Foundation & tooling | 11 | 3 (T1-02, T1-09, T1-11) | 0 |
 | F2. Database & authentication | 14 | 0 | 0 |
 | F3. Ticket domain | 11 | 0 | 0 |
 | F4. AI classification | 13 | 0 | 0 |

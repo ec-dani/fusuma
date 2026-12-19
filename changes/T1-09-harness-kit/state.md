@@ -3,7 +3,7 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: verification
+phase: completion
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
@@ -14,7 +14,7 @@ request_plan_sha256: 1f6bcaa10830052308509ea53579eb1166834d682b30f023930c928f2b5
 request_docs_sha256: 684dfe6e18af8e10d1d73ed27865af3af8d43aef37512c1b976c2800628c3107
 requested_at: 2026-12-19T19:51:41Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:55:22Z
+updated_at: 2026-12-19T19:56:23Z
 ---
 # Estado del cambio
 
@@ -73,6 +73,7 @@ updated_at: 2026-12-19T19:55:22Z
 | 2026-12-19T19:51:41Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec b40ce620, plan 1f6bcaa1, docs 684dfe6e) |
 | 2026-12-19T19:52:17Z | awaiting-approval | implementation | J.Daniel (prompt) | Especificación y plan aprobados |
 | 2026-12-19T19:55:22Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-19T19:56:23Z | verification | completion | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
