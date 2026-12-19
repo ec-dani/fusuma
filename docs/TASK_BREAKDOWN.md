@@ -282,7 +282,7 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
 - [ ] `node --test "scripts/harness/test/*.test.ts"` en verde en Windows y en CI, sin relajar ninguna prueba.
 - [ ] HV-01 y HV-02 con evidencia en el PR.
 
-**Pruebas:** HT-01 a HT-20, HV-01, HV-02, HV-03 (HARNESS_SPEC §12).
+**Pruebas:** TP-19 (HT-01 a HT-21), REV-03 (HV-01, HV-02, HV-03) (HARNESS_SPEC §12, TEST_PLAN §3.2).
 
 **Cubre:** RNF-07
 

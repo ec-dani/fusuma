@@ -3,7 +3,7 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:05:21Z
+updated_at: 2026-12-19T19:06:14Z
 ---
 # Estado del cambio
 
@@ -46,6 +46,7 @@ updated_at: 2026-12-19T19:05:21Z
 | 2026-12-19T18:45:08Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec a80c33ba, plan eca4422b, docs 613b13be) |
 | 2026-12-19T18:48:07Z | awaiting-approval | implementation | J.Daniel (prompt) | Especificación y plan aprobados |
 | 2026-12-19T19:05:21Z | implementation | specification | Claude | Reapertura: HC-08 solo busca títulos de prueba en tests/; TP-19 (suite del harness) vive en scripts/harness/test/. Dani elige P8 mínima: HC-08 busca también en scripts/harness/test/ en cambios harness, con prueba TP-19 real |
+| 2026-12-19T19:06:14Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
