@@ -14,7 +14,7 @@ request_plan_sha256: eca4422b72d070c53b0674b9310e081f12d3b9332e60ca66eed60967e06
 request_docs_sha256: 613b13be1a6ab227b062f6659b29982cc9f8a399a8500c8aeba9e32eb126113f
 requested_at: 2026-12-19T18:45:08Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T18:48:07Z
+updated_at: 2026-12-19T18:48:59Z
 ---
 # Estado del cambio
 
@@ -24,7 +24,7 @@ updated_at: 2026-12-19T18:48:07Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Suite de la guarda de Bash en verde en Windows | pending | — |
+| P1 | Suite de la guarda de Bash en verde en Windows | done | #4 CHECK |
 | P2 | Lista blanca MCP de Vercel | pending | — |
 | P3 | `.gitattributes` en la zona harness | pending | — |
 | P4 | HT-17 con umbral por plataforma | pending | — |
@@ -52,3 +52,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 
 - 2026-12-19T18:25:24Z · Hallazgo: el catálogo de ids (scripts/harness/lib/catalog.ts, boldRe) no reconoce decisiones escritas como '**HD-01. Resuelta (…).**' en HARNESS_SPEC §14; HC-03 da HD-01 por inexistente. Se evita citarlo y se propone arreglarlo en este cambio (DA en la especificación).
 - 2026-12-19T18:35:47Z · Hallazgo: HC-04 (artifacts.ts:114 y :216) solo acepta AT/TP/VER/REV como prueba de un CA y en Pruebas del plan; un cambio harness no puede citar HT/HV solos. Se resuelve con TP-19 y REV-03 en TEST_PLAN v1.3. Trabajo nuevo propuesto: aceptar HT/HV en cambios de tipo harness (cambio harness posterior).
+- 2026-12-19T18:48:59Z · P1: el GREEN solo cambia la definición de gctx en units.test.ts (rutas nativas con path.resolve/relative, GROOT y grel) y añade el import de node:path; ninguna aserción ni caso tocado.

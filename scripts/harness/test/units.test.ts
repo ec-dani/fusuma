@@ -1,6 +1,7 @@
 // Pruebas unitarias de parsers, zonas y guardas (sin repositorio).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { parseState, serializeState, type State } from '../lib/state.ts';
 import { parseSpec, parsePlan, checkSections } from '../lib/artifacts.ts';
 import { parseFrontmatter, serializeFrontmatter, splitSections, parseTables } from '../lib/md.ts';
@@ -202,11 +203,19 @@ test('HT-08 fallo en cerrado: con error de estado se deniegan las zonas controla
 
 // ---------------------------------------------------------------- guarda de Bash (HT-09)
 
+// Rutas nativas de la plataforma, como `Repo.relPath` (en Windows, `D:\repo`).
+const GROOT = resolve('/repo');
+const grel = (abs: string): string | null => {
+  const r = relative(GROOT, abs).split(sep).join('/');
+  if (r === '') return '';
+  return r === '..' || r.startsWith('../') || isAbsolute(r) ? null : r;
+};
+
 const gctx = (over: Partial<WriteContext> = {}, branch = 't3-04-assign-confirm'): GuardContext => ({
-  cwd: '/repo',
-  root: '/repo',
+  cwd: GROOT,
+  root: GROOT,
   branch,
-  rel: (abs: string) => (abs.startsWith('/repo/') ? abs.slice(6) : abs === '/repo' ? '' : null),
+  rel: grel,
   write: ctx({ branch, ...over }),
   type: over.type ?? 'feature',
 });
