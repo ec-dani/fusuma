@@ -3,18 +3,18 @@ id: T1-01
 title: "Repositorio, salvaguardas y documentación base"
 type: docs
 source: backlog
-phase: impact
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t1-01-repo-safeguards
-security_review: not-required
+security_review: required
 current_task: ""
 request_spec_sha256: ""
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-19T22:01:47Z
-updated_at: 2026-12-19T22:02:39Z
+updated_at: 2026-12-19T22:03:14Z
 ---
 # Estado del cambio
 
@@ -31,6 +31,7 @@ updated_at: 2026-12-19T22:02:39Z
 | --- | --- | --- | --- | --- |
 | 2026-12-19T22:01:47Z | — | discovery | Claude | Cambio creado |
 | 2026-12-19T22:02:39Z | discovery | impact | Claude | Criterios de salida comprobados |
+| 2026-12-19T22:03:14Z | impact | specification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
