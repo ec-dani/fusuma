@@ -14,7 +14,7 @@ request_plan_sha256: eca4422b72d070c53b0674b9310e081f12d3b9332e60ca66eed60967e06
 request_docs_sha256: 613b13be1a6ab227b062f6659b29982cc9f8a399a8500c8aeba9e32eb126113f
 requested_at: 2026-12-19T18:45:08Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T18:49:52Z
+updated_at: 2026-12-19T18:51:11Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-19T18:49:52Z
 | --- | --- | --- | --- |
 | P1 | Suite de la guarda de Bash en verde en Windows | done | #4 CHECK |
 | P2 | Lista blanca MCP de Vercel | done | #8 CHECK |
-| P3 | `.gitattributes` en la zona harness | pending | — |
+| P3 | `.gitattributes` en la zona harness | done | #12 CHECK |
 | P4 | HT-17 con umbral por plataforma | pending | — |
 | P5 | `CLAUDE.md` con lo que pide la ficha de T1-09 | pending | — |
 | P6 | Estado de `REVISION_ARRANQUE.md` | pending | — |

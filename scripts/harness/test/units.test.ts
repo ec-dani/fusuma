@@ -174,6 +174,11 @@ test('HT-07 matriz zona × fase × tarea de §11', () => {
   assert.equal(allowed('scripts/harness/cli.ts', { type: 'harness' }), true);
   assert.equal(allowed('CLAUDE.md', { type: 'harness', phase: 'planning' }), false);
   assert.equal(allowed('.claude/settings.local.json', { type: 'harness' }), false);
+  assert.equal(allowed('.gitattributes'), false);
+  assert.equal(allowed('.gitattributes', { type: 'harness' }), true);
+  assert.equal(allowed('.gitattributes', { type: 'harness', approvalValid: false, approvalReasons: ['x'] }), false);
+  assert.equal(allowed('.gitattributes', { type: 'harness', taskId: null, taskStatus: null }), false);
+  assert.match(decideWrite(classify('.gitattributes', 'T3-04'), ctx()).reason, /\.gitattributes/);
   // Producción: implementation, aprobación válida y RED (o tarea sin TDD).
   assert.equal(allowed('src/a.ts'), true);
   assert.equal(allowed('src/a.ts', { taskStatus: 'in-progress' }), false);
@@ -274,6 +279,7 @@ test('HT-09 la guarda de Bash deniega cada patrón de §8.2 en todas sus variant
     'cd sub && git push -f',
     'echo $(git push --force)',
     'echo x > .claude/settings.local.json',
+    "printf '* text=auto\\n' > .gitattributes",
   ];
   for (const c of denied) assert.ok(guardBash(c, gctx()).deny, `debería denegar: ${c}`);
 });
