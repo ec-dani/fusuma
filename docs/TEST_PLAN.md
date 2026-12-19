@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.3, 19/12/2026 (T1-09: TP-19 para la suite del harness y REV-03 para su validación manual. v1.2: §4 cita el índice de SECURITY_SPEC §10, DP-09) |
+| Estado | Borrador v1.4, 19/12/2026 (T1-01: VER-09 para la protección de `main` y REV-04 para la plantilla de PR, `docs/` y el README. v1.3, T1-09: TP-19 para la suite del harness y REV-03 para su validación manual. v1.2: §4 cita el índice de SECURITY_SPEC §10, DP-09) |
 | Fuentes | [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) · [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) §9 |
 | Documentos relacionados | [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
@@ -117,9 +117,11 @@ Cubren lo que las AT no cubren o lo cubren solo de forma indirecta. Los ids `TP`
 | VER-06 | Despliegue | Volcado de datos tras importar, guardado fuera del repositorio. | DP-12 | T8-06 |
 | VER-07 | Despliegue | El proyecto Supabase está activo y la URL responde el día de la entrega. | D-06 · R-01 | T8-09 |
 | VER-08 | Despliegue | `signUp` con la clave publicable se rechaza en producción. | SECURITY_SPEC §2 | T8-02 |
+| VER-09 | Despliegue | La rama `main` de GitHub tiene un ruleset activo que exige PR para fusionar y prohíbe el borrado y el force-push. | RNF-07 · DP-08 | T1-01 |
 | REV-01 | Revisión | El historial de commits es legible: un commit por tarea con su id. | RNF-07 | T8-08 |
 | REV-02 | Revisión | Los logs del ensayo general y de producción no contienen asuntos, cuerpos ni respuestas. | RNF-13 | T7-05, T8-06 |
 | REV-03 | Revisión | Validación manual del harness y de la guía para agentes (HV-01, HV-02 y HV-03 de HARNESS_SPEC §12), con evidencia en el PR. | HARNESS_SPEC §12 · RNF-07 | T1-09 |
+| REV-04 | Revisión | La plantilla de PR tiene «Tarea: T?-??» y una casilla por apartado de DEFINITION_OF_DONE §2; `docs/` contiene las 8 especificaciones y los 6 documentos de planificación, y el README una sección por cada punto del entregable 3 de PRODUCT_SPEC §10. | RNF-07 · PRODUCT_SPEC §10 | T1-01 |
 
 ### 3.3 Pruebas propuestas para los opcionales
 
@@ -224,7 +226,7 @@ El método y los criterios están en [AI_SPECIFICATION](AI_SPECIFICATION.md) §9
 La aplicación está lista para entregar cuando:
 
 - [ ] Las 40 AT automáticas pasan en CI en tres ejecuciones seguidas (T7-01).
-- [ ] TP-01 a TP-18 en verde; VER-01 a VER-08 con evidencia; REV-01 y REV-02 hechas.
+- [ ] TP-01 a TP-18 en verde; VER-01 a VER-09 con evidencia; REV-01 a REV-04 hechas.
 - [ ] AT-38 ≥ 90 % con 3 de 3 inyecciones, y AT-39 ≥ 45 de 50 con `MAIL-017` en `acceso`.
 - [ ] AT-40 en verde sobre la URL pública.
 - [ ] Los controles críticos SEC-01 a SEC-11 tienen su prueba en verde o su verificación con evidencia.
