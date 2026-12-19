@@ -9,17 +9,17 @@ Resultado de `node scripts/harness/cli.ts verify T1-01`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 4.5 |
-| lint | `npm run lint` | ok | 9.1 |
+| typecheck | `npm run typecheck` | ok | 3.4 |
+| lint | `npm run lint` | ok | 5.8 |
 | format | `npm run format:check` | no disponible | 0 |
 | unit | `npm run test:unit` | no disponible | 0 |
 | db | `npm run test:db` | no aplica | 0 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 9 |
-| audit | `npm audit --audit-level=high` | ok | 2.9 |
-| harness | `node scripts/harness/cli.ts check --change T1-01` | ok | 0.9 |
+| build | `npm run build` | ok | 8.4 |
+| audit | `npm audit --audit-level=high` | ok | 2.4 |
+| harness | `node scripts/harness/cli.ts check --change T1-01` | ok | 1 |
 
-Commit verificado: `e699f8c66acb` · Árbol limpio: sí · Fecha (UTC): 2026-12-19T22:12:56Z
+Commit verificado: `aec9119b4ab0` · Árbol limpio: sí · Fecha (UTC): 2026-12-19T22:16:02Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
