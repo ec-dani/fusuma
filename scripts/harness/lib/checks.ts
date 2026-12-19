@@ -306,15 +306,22 @@ function hc08(ctx: Ctx): void {
   };
   const wanted = unique(p.tasks.flatMap((t) => t.tests)).filter((id) => /^(AT|TP)-/.test(id) && levelOf(id).some((l) => ['U', 'DB', 'E2E'].includes(l)));
   if (wanted.length === 0) return;
-  const corpus = testCorpus(ctx.repo);
+  const type = ctx.state.fm.type ?? '';
+  const where = type === 'harness' ? 'tests/ ni en scripts/harness/test/' : 'tests/';
   for (const id of wanted) {
-    const re = new RegExp(`\\b(?:it|test|describe)(?:\\.\\w+)?\\s*\\(\\s*['"\`]${id}\\b`);
-    if (!corpus.some((c) => re.test(c))) ctx.findings.push(err('HC-08', `No hay en tests/ ninguna prueba cuyo título empiece por ${id}.`, `Titula la prueba «${id} …» (TEST_PLAN §1).`));
+    if (!hasTestTitle(ctx.repo, id, type)) ctx.findings.push(err('HC-08', `No hay en ${where} ninguna prueba cuyo título empiece por ${id}.`, `Titula la prueba «${id} …» (TEST_PLAN §1).`));
   }
 }
 
-function testCorpus(repo: Repo): string[] {
-  const root = repo.abs('tests');
+// Si alguna prueba de las carpetas que cuentan para un cambio de ese tipo empieza por `id` (HC-08, HT-21).
+export function hasTestTitle(repo: Repo, id: string, changeType: string): boolean {
+  const re = new RegExp(`\\b(?:it|test|describe)(?:\\.\\w+)?\\s*\\(\\s*['"\`]${id}\\b`);
+  return testCorpus(repo, changeType).some((c) => re.test(c));
+}
+
+// Pruebas de `tests/` y, en un cambio de tipo `harness`, también de `scripts/harness/test/` (DD-8 de T1-09).
+function testCorpus(repo: Repo, changeType: string): string[] {
+  const roots = changeType === 'harness' ? [repo.abs('tests'), repo.abs('scripts/harness/test')] : [repo.abs('tests')];
   const out: string[] = [];
   const walk = (dir: string): void => {
     if (!existsSync(dir)) return;
@@ -325,7 +332,7 @@ function testCorpus(repo: Repo): string[] {
       else if (/\.[cm]?[jt]sx?$/.test(name)) out.push(readTextIfExists(full) ?? '');
     }
   };
-  walk(root);
+  for (const root of roots) walk(root);
   return out;
 }
 

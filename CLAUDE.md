@@ -44,13 +44,28 @@ Proceso completo para personas: `docs/process/DEV_FLOW.md`. Reglas mecánicas: `
 ## Fuentes de verdad
 
 - Las especificaciones de `docs/` mandan sobre el código. Se citan por id (`RF-07`, `SEC-03`, `AT-15`, `DATA_MODEL §5.1`); no se copian.
-- Antes de tocar una tarea, lee su ficha en TASK_BREAKDOWN y todas sus referencias.
+- Antes de tocar una tarea, lee su ficha en [TASK_BREAKDOWN](docs/TASK_BREAKDOWN.md) y todas sus referencias. Para localizarla, busca `#### <id> ·` (por ejemplo, `grep -n "#### T3-04 ·" docs/TASK_BREAKDOWN.md`). Cada referencia se abre por su id en el documento que la define (`grep -n "RF-07" docs/FUNCTIONAL_REQUIREMENTS.md`) y después en el resto de `docs/` para ver quién más la usa. El mapa de prefijos está en la skill `sdd-workflow` §1.
 - Si dos documentos se contradicen, o la especificación no basta para decidir, no elijas tú: escribe una decisión abierta con tu propuesta (`> **DA-<n>.** … **Propuesta:** …`) y deja que Dani decida en la puerta.
-- Contratos congelados (IMPLEMENTATION_PLAN §5, C-01 a C-10): no se cambian sin actualizar antes la especificación que los define en un cambio aprobado.
+- Contratos congelados ([IMPLEMENTATION_PLAN](docs/IMPLEMENTATION_PLAN.md) §5): no se cambian sin actualizar antes, en un cambio aprobado, la especificación que los define. Una tarea que usa un contrato aún no fusionado no puede empezar.
+
+  | Id | Contrato | Lo congela |
+  | --- | --- | --- |
+  | C-01 | Tablas, tipos, `CHECK` y RLS | T2-02 a T2-06 |
+  | C-02 | Factoría y clientes de pruebas DB | T2-08 |
+  | C-03 | Esquema de configuración | T1-05 |
+  | C-04 | Tipos de dominio, etiquetas y catálogo de errores | T3-01 |
+  | C-05 | Firma y errores de cada función de Postgres | T3-02 a T3-07 |
+  | C-06 | Contrato del clasificador | T4-01 |
+  | C-07 | Programación del clasificador falso | T4-04 |
+  | C-08 | Forma de los datos de lectura | T3-09 |
+  | C-09 | Firmas de las Server Actions | T3-10, T3-11, T5-04, T5-05 |
+  | C-10 | Informe de importación | T5-02 |
+
+- Una tarea está terminada cuando cumple la [Definition of Done](docs/DEFINITION_OF_DONE.md): sus criterios, la lista común de §2 y la de su tipo en §3.
 
 ## Reglas de trabajo
 
-- Una tarea por rama, un PR por tarea, fusión squash con título `tipo(ámbito): descripción [T?-??]` (DP-08). Commits pequeños con el mismo formato.
+- Una tarea por rama, un PR por tarea, fusión squash con título `tipo(ámbito): descripción [T?-??]` (DP-08, [IMPLEMENTATION_PLAN](docs/IMPLEMENTATION_PLAN.md) §7). Commits pequeños con el mismo formato.
 - TDD siempre: prueba que falla → código mínimo → refactor con todo en verde. El título de cada prueba empieza por su id (`AT-15 …`, `TP-04 …`).
 - Nada fuera del alcance del plan. Lo que descubras fuera se anota como trabajo nuevo.
 - Termina cada fase dejando sus ficheros al día y confirmados en git antes de pasar a la siguiente.
@@ -91,4 +106,5 @@ Los del harness funcionan desde T1-09; los de la aplicación, desde T1-02, T1-04
 
 - Identificadores de código y base de datos en inglés; textos de interfaz, documentación y commits en español (DATA_MODEL §2, RNF-12).
 - Estructura de carpetas: ARCHITECTURE §4. `src/domain/`, `src/server/tickets/` y `src/server/classifier/` no importan nada de Next.
+- Next.js 16 tiene cambios de API respecto a versiones anteriores: antes de escribir código de Next, lee la guía de la versión instalada en `node_modules/next/dist/docs/` (R-14). `AGENTS.md` lo genera Next y no se importa aquí: su bloque de actualizaciones choca con DP-15.
 - Buenas prácticas de código: skill `coding-standards`. Reglas por carpeta en `.claude/rules/`, que se cargan solas al tocar esos ficheros.

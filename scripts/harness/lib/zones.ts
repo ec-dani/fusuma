@@ -26,7 +26,7 @@ export const CONTROLLED_ZONES: readonly Zone[] = ['secret', 'emergency', 'cli-on
 /** Zonas cuyo primer commit debe ser posterior a la aprobación (HC-07) y que exigen aprobación (HC-06). */
 export const CODE_ZONES: readonly Zone[] = ['production', 'tests', 'config', 'harness'];
 
-const HARNESS_GLOBS = ['CLAUDE.md', '.claude/**', 'scripts/harness/**', '.githooks/**', '.github/workflows/**', '.github/pull_request_template.md', 'changes/README.md'];
+const HARNESS_GLOBS = ['CLAUDE.md', '.gitattributes', '.claude/**', 'scripts/harness/**', '.githooks/**', '.github/workflows/**', '.github/pull_request_template.md', 'changes/README.md'];
 const REGISTRY_GLOBS = ['docs/TASK_BREAKDOWN.md', 'docs/TRACEABILITY_MATRIX.md', 'README.md'];
 const PRODUCTION_GLOBS = ['src/**', 'supabase/**', 'scripts/**', 'data/**'];
 const CONFIG_GLOBS = ['package.json', 'package-lock.json', '**/*.config.*', 'tsconfig*.json', '.env.example', '.nvmrc', '.gitignore', 'public/**', '.github/**'];
@@ -144,7 +144,7 @@ export function decideWrite(c: Classified, ctx: WriteContext): Decision {
     case 'production':
     case 'tests':
     case 'config': {
-      if (z === 'harness' && ctx.type !== 'harness') return deny(`${phaseMsg}; el harness (CLAUDE.md, .claude/, scripts/harness/, .githooks/, workflows) solo cambia en un cambio de tipo \`harness\` aprobado (HR-09).`);
+      if (z === 'harness' && ctx.type !== 'harness') return deny(`${phaseMsg}; el harness (CLAUDE.md, .gitattributes, .claude/, scripts/harness/, .githooks/, workflows) solo cambia en un cambio de tipo \`harness\` aprobado (HR-09).`);
       if (phase !== 'implementation') {
         const next = atLeast(phase, 'verification') ? `Para corregir, vuelve con \`back ${id}\`.` : 'El código necesita especificación y plan aprobados. Siguiente paso: completar la fase y `advance`; después, la aprobación de Dani.';
         return deny(`${phaseMsg}; ${zoneName(z)} solo se escribe en implementation. ${next}`);

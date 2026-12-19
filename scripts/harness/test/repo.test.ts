@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { TestRepo, discovery, sh, toImplementation } from './helpers.ts';
+import { Repo } from '../lib/repo.ts';
+import { hasTestTitle } from '../lib/checks.ts';
 
 const DIR = 'changes/T3-04-assign-confirm';
 
@@ -205,7 +207,7 @@ test('HT-19 pre-push: nunca a main y la rama solo con aprobación válida', () =
   }
 });
 
-test('HT-17 el hook de escritura responde en menos de 500 ms (p95)', () => {
+test('HT-17 el hook de escritura responde en menos de 500 ms (p95) en Linux y macOS; en Windows solo informa', (t) => {
   const r = TestRepo.create();
   try {
     toImplementation(r);
@@ -216,10 +218,32 @@ test('HT-17 el hook de escritura responde en menos de 500 ms (p95)', () => {
       times.push(performance.now() - t0);
     }
     times.sort((a, b) => a - b);
+    const p50 = times[Math.ceil(times.length * 0.5) - 1] ?? 0;
     const p95 = times[Math.ceil(times.length * 0.95) - 1] ?? 0;
-    assert.ok(p95 < 500, `p95 = ${Math.round(p95)} ms`);
+    const summary = `p50 = ${Math.round(p50)} ms · p95 = ${Math.round(p95)} ms`;
+    // En Windows el tiempo lo dominan el arranque de Node y de git y varía con la carga (HARNESS_SPEC §12, DD-7 de T1-09).
+    if (process.platform === 'win32') t.diagnostic(`HT-17 (informativa en Windows): ${summary}`);
+    else assert.ok(p95 < 500, summary);
   } finally {
     r.cleanup();
   }
 });
 
+test('HT-21 HC-08 cuenta las pruebas de scripts/harness/test/ solo en cambios harness', () => {
+  const r = TestRepo.create();
+  try {
+    r.write('tests/unit/a.test.ts', "test('TP-07 una prueba de la aplicación', () => {});\n");
+    r.write('scripts/harness/test/b.test.ts', "test('TP-19 una prueba del harness', () => {});\n");
+    const repo = new Repo(r.root);
+    // tests/ cuenta siempre.
+    assert.equal(hasTestTitle(repo, 'TP-07', 'feature'), true);
+    assert.equal(hasTestTitle(repo, 'TP-07', 'harness'), true);
+    // scripts/harness/test/ solo en un cambio harness.
+    assert.equal(hasTestTitle(repo, 'TP-19', 'harness'), true);
+    assert.equal(hasTestTitle(repo, 'TP-19', 'feature'), false);
+    // Un id sin prueba no se encuentra en ningún caso.
+    assert.equal(hasTestTitle(repo, 'TP-18', 'harness'), false);
+  } finally {
+    r.cleanup();
+  }
+});

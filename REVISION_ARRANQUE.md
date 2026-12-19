@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Estado | Pendiente de revisión de Dani, 19/12/2026 |
+| Estado | Decidido por Dani el 19/12/2026: aceptadas todas las propuestas de BI-01 a BI-09. Las pendientes (BI-02, BI-04 a BI-07) se aplicaron en T1-09 |
 | Qué es | La base del primer push: especificaciones, kit del harness y esqueleto de Next.js con las dependencias. Sin lógica de negocio |
-| Qué falta | Las decisiones marcadas abajo (BI-01 a BI-09) y los pasos de Dani de la §4 |
+| Qué falta | Nada de este documento. De la §4, las protecciones de GitHub siguen en T1-01 |
 
-Este documento recoge lo que se hizo al crear la base, lo que se desvía de la planificación y lo que necesita tu decisión. Cuando esté todo decidido, se puede borrar en el cambio de T1-09 o dejar como registro.
+Este documento recoge lo que se hizo al crear la base, lo que se desvía de la planificación y las decisiones que tomó Dani. Se conserva como registro del commit cero (decisión DA-3 de T1-09).
 
 ## 1. Qué contiene la base
 

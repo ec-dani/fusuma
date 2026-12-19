@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.1, 19/12/2026 (implementación incluida en el kit por excepción de Dani, HD-01 resuelta; push y PR con puerta, HR-25; trabajo en paralelo, §3.5) |
+| Estado | Borrador v1.2, 19/12/2026 (T1-09: §1 y §4.4 con el arranque real, BI-01; HD-03 superada; HR-25 con lista blanca MCP de Supabase y de Vercel (de Vercel, 12 nombres exactos; regla de PR solo para GitHub) y HT-20; `.gitattributes` y `changes/README.md` en la zona harness; HV en el catálogo §3.4; HT-09 en Windows; HT-17 con umbral por plataforma; HC-08 cuenta `scripts/harness/test/` en cambios harness y HT-21; HV-03 nueva; formato de HD-01. v1.1: kit por excepción de Dani, HD-01; push y PR con puerta, HR-25; trabajo en paralelo, §3.5) |
 | Fuentes | [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §5, §6.4, DP-02, DP-08, DP-15 · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) §1 · [TEST_PLAN](TEST_PLAN.md) · documentación oficial de Claude Code citada al final |
 | Documentos relacionados | [DEV_FLOW](process/DEV_FLOW.md) · `CLAUDE.md` · `.claude/skills/dev-flow/SKILL.md` |
 
-Este documento especifica el **harness**: el conjunto de reglas, ficheros de estado, comprobaciones automáticas, hooks de Claude Code y jobs de CI que obligan a que cada implementación siga las ocho fases de [DEV_FLOW](process/DEV_FLOW.md), con especificación y plan aprobados por Dani antes de escribir código y con TDD durante la implementación. La implementación viene en el propio kit (`scripts/harness/`, `.claude/settings.json`, `.githooks/` y `.github/workflows/harness.yml`), escrita por excepción autorizada por Dani (HD-01), y se instala en T1-09 pasando por el mismo flujo (§4.4). Cualquier cambio posterior del harness es un cambio de tipo `harness` (HR-09) que mantiene este documento y la implementación de acuerdo.
+Este documento especifica el **harness**: el conjunto de reglas, ficheros de estado, comprobaciones automáticas, hooks de Claude Code y jobs de CI que obligan a que cada implementación siga las ocho fases de [DEV_FLOW](process/DEV_FLOW.md), con especificación y plan aprobados por Dani antes de escribir código y con TDD durante la implementación. La implementación viene en el propio kit (`scripts/harness/`, `.claude/settings.json`, `.githooks/` y `.github/workflows/harness.yml`), escrita por excepción autorizada por Dani (HD-01), confirmada en `main` con la base inicial del repositorio y validada en T1-09 (§4.4). Cualquier cambio posterior del harness es un cambio de tipo `harness` (HR-09) que mantiene este documento y la implementación de acuerdo.
 
 ## 1. Objetivos y no objetivos
 
@@ -204,7 +204,7 @@ HC-03 comprueba que todo id citado en un artefacto existe en su documento de def
 | C, DP, IC, IR | IMPLEMENTATION_PLAN |
 | T | TASK_BREAKDOWN |
 | D, R, A | `analisis/` (04-decisiones, 05-riesgos, 03-ambiguedades-y-supuestos) |
-| HR, HC, HD, HT | HARNESS_SPEC |
+| HR, HC, HD, HT, HV | HARNESS_SPEC |
 
 Un id nuevo solo es válido si la §7 de la especificación del cambio añade el documento que lo define.
 
@@ -239,13 +239,11 @@ Una aprobación es válida (HC-06) si `decision: approved`, el canal es `prompt`
 
 ### 4.4 Arranque
 
-El kit trae el CLI, los hooks y los git hooks, así que la puerta es mecánica desde la primera tarea. T1-09 instala el kit siguiendo el flujo normal:
+El kit trae el CLI, los hooks y los git hooks, así que la puerta es mecánica desde la primera tarea. El arranque previsto era instalar el kit dentro de T1-09 (copiarlo sin confirmar, confirmarlo tras `APRUEBO T1-09`). Por decisión de Dani del 19/12/2026 (BI-01 de la revisión de arranque, `REVISION_ARRANQUE.md`), el kit entró en `main` en el commit cero junto con las especificaciones y el esqueleto de Next.js, fuera de la puerta. El arranque real es:
 
-1. Dani copia el kit en la raíz del repositorio, en `main`, **sin confirmarlo** (ficheros sin seguimiento), y ejecuta `node scripts/harness/cli.ts install`.
-2. `node scripts/harness/cli.ts new T1-09 harness-kit --type harness` crea la rama y la carpeta. Los ficheros del kit viajan sin confirmar a la rama.
-3. Claude Code, abierto en el repositorio, ya carga `.claude/settings.json`: hooks y permisos activos. T1-09 pasa por discovery, impact, specification y planning confirmando solo `changes/T1-09-*/` y `changes/INDEX.md`; el pre-commit rechaza confirmar los ficheros del kit (zona harness) antes de la aprobación.
-4. Dani aprueba con `APRUEBO T1-09`. Claude confirma la aprobación y después, por tareas, los ficheros del kit. HC-07 queda satisfecha.
-5. Los git hooks se confirman ejecutables en cualquier sistema: `git add --chmod=+x .githooks/*`. Sin eso, en un clon de Linux o macOS no se ejecutan hasta que `install` les da permisos, y entonces git los ve como modificados. Las carpetas compartidas pueden perder el bit de ejecución al copiar el kit; `install` lo restaura en Linux y macOS.
+1. Commit cero en `main` con el kit, los git hooks confirmados ejecutables (`git add --chmod=+x .githooks/*`) y `.gitattributes` con `eol=lf`; primer push de Dani.
+2. Dani ejecuta `node scripts/harness/cli.ts install` después del primer push (el `pre-push` rechaza empujar a `main`). Sin el bit de ejecución confirmado, en un clon de Linux o macOS los hooks no se ejecutan hasta que `install` les da permisos; `install` lo restaura.
+3. Desde ese momento, todo cambio pasa por la puerta, empezando por T1-09, que **valida** el kit en lugar de instalarlo: suite HT en verde en Windows y en CI, ajustes de las guardas detectados en la revisión de arranque y evidencia manual de HV-01 y HV-02. HC-07 no se ve afectada: CI compara cada rama con `origin/main`, que ya contiene el kit.
 
 **Plan B.** Si el hook `UserPromptSubmit` no funciona en la máquina de Dani (HV-01 falla), Dani aprueba con el canal `cli` desde su terminal: `node scripts/harness/cli.ts approve T1-09`. No existe aprobación a mano: el canal `manual` de versiones anteriores de este documento se ha retirado porque el kit ya trae los dos canales, y HC-06 lo rechaza.
 
@@ -260,7 +258,7 @@ El kit trae el CLI, los hooks y los git hooks, así que la puerta es mecánica d
 | HC-05 | El plan cumple la gramática (§3.3.4); las dependencias existen y no forman ciclos; toda tarea con TDD obligatorio tiene comando; `DoD` cita secciones existentes de DEFINITION_OF_DONE. | advance, CI | Sí |
 | HC-06 | La aprobación es válida (§4.3). | hook de escritura, pre-commit, CI | Sí |
 | HC-07 | En la historia de la rama, un commit con `05-approval.md` en `decision: approved` es anterior al primer commit que toca producción, pruebas, configuración o harness. La vigencia de esa aprobación la comprueba HC-06 (tras un `reopen`, el código ya confirmado no se reescribe). | CI | Sí |
-| HC-08 | Cada tarea con TDD obligatorio tiene en `06-tdd-log.md` un RED seguido de un GREEN, y el último registro de cada tarea está en verde; las pruebas AT y TP de nivel U, DB o E2E de la tarea existen en `tests/` con su id al inicio del título. | advance, CI | Sí |
+| HC-08 | Cada tarea con TDD obligatorio tiene en `06-tdd-log.md` un RED seguido de un GREEN, y el último registro de cada tarea está en verde; las pruebas AT y TP de nivel U, DB o E2E de la tarea existen en `tests/` con su id al inicio del título (en un cambio de tipo `harness`, también cuentan las de `scripts/harness/test/`, donde viven las pruebas del harness). | advance, CI | Sí |
 | HC-09 | El bloque de verificación registra todos los gates aplicables en verde, con árbol limpio, sobre el `HEAD` actual o sobre un commit tras el cual solo han cambiado `changes/**` y documentos de registro. | advance, CI | Sí |
 | HC-10 | En `07-verification.md` §4 (y §5 si `security_review: required`) el **último** «Veredicto:» es `aprobado` y no queda ninguna casilla `- [ ]` (hallazgo sin resolver). | advance, CI | Sí |
 | HC-11 | Al cerrar una tarea del backlog: su ficha en TASK_BREAKDOWN tiene `**Estado:** hecha`; `changes/INDEX.md` coincide con lo que genera `index`; los requisitos nuevos de la §2 de la especificación aparecen en TRACEABILITY_MATRIX. | advance, CI | Sí |
@@ -337,7 +335,7 @@ Registrados en `.claude/settings.json` en forma *exec* (`"command": "node"` con 
 | HR-21 | `UserPromptSubmit` | Si el prompt es `APRUEBO <id>` o `RECHAZO <id>: …`, ejecuta el canal `prompt` (§4.2) y devuelve el resultado como `additionalContext` y `systemMessage`. En cualquier otro prompt, si hay cambio activo, añade una línea con su fase. | Mensaje al usuario; la aprobación no se registra |
 | HR-22 | `PreToolUse` (`Write\|Edit\|MultiEdit\|NotebookEdit`) | Clasifica la ruta por zonas (§11) y deniega con `permissionDecision: "deny"` y un motivo accionable si la fase, la aprobación o el estado de la tarea no lo permiten. Deniega también editar el bloque generado de `07-verification.md`, los `.env*` (salvo `.env.example`) y `.claude/settings.local.json`. | **Deniega** en zonas controladas (HR-08) |
 | HR-23 | `PreToolUse` (`Bash\|PowerShell`) | Analiza el comando (secuencias, tuberías, `$(…)`, `bash -c`, `env`, `xargs`, `npx`…) y deniega, como defensa en profundidad, las intenciones de §8.2 en cualquier variante, cualquier mención de `cli.ts … approve\|reject\|hook`, y las escrituras por shell (redirecciones, `tee`, `cp`, `mv`, `rm`, `sed -i`…) a rutas que HR-22 denegaría. | Permite y avisa (la barrera real son §8, los git hooks y CI) |
-| HR-25 | `PreToolUse` (`Bash\|PowerShell` y `mcp__.*`) | **Push y PR con puerta.** `git push` solo desde la rama del cambio activo, sin forzar, nunca a `main`, y con el cambio en `implementation` o posterior y aprobación válida. `gh pr create`/`ready`, `gh api` de escritura sobre `pulls` y las herramientas MCP equivalentes, solo en `completion` o `done` con aprobación válida. Fusionar o aprobar PR (CLI, API o MCP), escribir ramas o ficheros por la API de GitHub y las operaciones remotas de Supabase o Vercel, nunca. Además, `git push` y `gh pr create` están en `ask` (§8.2): Dani confirma cada uno. | **Deniega** |
+| HR-25 | `PreToolUse` (`Bash\|PowerShell` y `mcp__.*`) | **Push y PR con puerta.** `git push` solo desde la rama del cambio activo, sin forzar, nunca a `main`, y con el cambio en `implementation` o posterior y aprobación válida. `gh pr create`/`ready`, `gh api` de escritura sobre `pulls` y las herramientas MCP equivalentes, solo en `completion` o `done` con aprobación válida. Fusionar o aprobar PR (CLI, API o MCP), escribir ramas o ficheros por la API de GitHub y las operaciones remotas de Supabase o Vercel, nunca. Las herramientas MCP de Supabase y de Vercel se tratan como **lista blanca de lectura**: de Supabase pasan las que empiezan por `list_`, `get_`, `search_` o `fetch` y `generate_typescript_types`; de Vercel, solo estas, por su nombre exacto (revisadas una a una sobre el catálogo del plugin el 19/12/2026, T1-09): `search_vercel_documentation`, `list_project_domains`, `list_deployments`, `get_deployment`, `list_deployment_events`, `get_git_deployment_context`, `get_runtime_errors`, `get_runtime_logs`, `list_ai_gateway_models`, `get_ai_gateway_model`, `list_security_vulnerabilities` y `get_security_vulnerability`. Quedan fuera `get_project`, `list_projects`, `get_team` y `list_teams` porque el objeto proyecto o equipo de la API puede traer secretos (URL de deploy hooks, clave de `protectionBypass`, valores de variables `plain`, `inviteCode`). Cualquier otra, incluidas las que el plugin añada en el futuro, se deniega; añadir un nombre exige un cambio `harness`. Las reglas de crear o editar PR solo se aplican a servidores de GitHub, para que una herramienta de Supabase o Vercel nunca se salte su lista blanca. Además, `git push` y `gh pr create` están en `ask` (§8.2): Dani confirma cada uno. | **Deniega** |
 | HR-24 | `Stop` | Si hay cambio activo en `implementation` o `verification` y `check --change <id>` encuentra incoherencias de estado (tarea en curso sin registro, gates sin ejecutar tras modificar código al cerrar verificación), bloquea una vez con el motivo. Respeta `stop_hook_active` para no entrar en bucle. En `awaiting-approval` nunca bloquea. | Permite |
 
 El motivo de cada denegación nombra la regla (`HR-22`), el estado actual y el comando que desbloquea, por ejemplo: «Bloqueado por el harness (HR-22): T3-04 está en `planning`; el código de producción necesita especificación y plan aprobados. Siguiente paso: completar el plan y `advance` para solicitar aprobación.»
@@ -395,7 +393,7 @@ Necesita `fetch-depth: 0` para HC-07 y HC-14, y la rama en `HARNESS_BRANCH` porq
 | Otros cambios | `changes/<otro id>/**` | Nunca |
 | Especificación normativa | Documentos normativos de §3.3.8 | Fases `specification` y `planning` |
 | Registro del proyecto | `docs/TASK_BREAKDOWN.md`, `docs/TRACEABILITY_MATRIX.md`, `README.md` | Fases `specification`, `planning` y `completion` |
-| Harness | `CLAUDE.md`, `.claude/**`, `scripts/harness/**`, `.githooks/**`, `.github/workflows/**`, `.github/pull_request_template.md` | Cambio de tipo `harness` en `implementation` con aprobación válida y tarea en curso |
+| Harness | `CLAUDE.md`, `.gitattributes`, `.claude/**`, `scripts/harness/**`, `.githooks/**`, `.github/workflows/**`, `.github/pull_request_template.md`, `changes/README.md` | Cambio de tipo `harness` en `implementation` con aprobación válida y tarea en curso |
 | Producción | `src/**`, `supabase/**`, `scripts/**` (salvo harness), `data/**` | `implementation`, aprobación válida y tarea en `red` o `green` (o `in-progress` si `TDD: no aplica`) |
 | Pruebas | `tests/**` | `implementation`, aprobación válida y tarea en curso |
 | Configuración | `package.json`, `package-lock.json`, `*.config.*`, `tsconfig*.json`, `.env.example`, `.nvmrc`, `.gitignore`, `public/**`, resto de `.github/**` | `implementation`, aprobación válida y tarea en curso |
@@ -419,7 +417,7 @@ Pruebas con `node:test` en `scripts/harness/test/*.test.ts`, sobre repositorios 
 | HT-06 | Editar la especificación, el plan o un documento normativo listado invalida la aprobación (HC-06) y el hook de escritura vuelve a bloquear producción. | `flow.test.ts` |
 | HT-07 | Tabla zona × fase × estado de tarea → permitir o denegar, para cada fila de §11. | `units.test.ts` |
 | HT-08 | Ante un error interno (state.md corrupto, entrada ilegible), el hook de escritura deniega en zonas controladas. | `units.test.ts`, `repo.test.ts` |
-| HT-09 | El hook de Bash deniega cada patrón de §8.2 en sus variantes y las escrituras por shell a ficheros de solo CLI, y permite el trabajo normal. | `units.test.ts` |
+| HT-09 | El hook de Bash deniega cada patrón de §8.2 en sus variantes y las escrituras por shell a ficheros de solo CLI, y permite el trabajo normal, con el contexto de la guarda construido con rutas de la plataforma donde corre (POSIX en Linux y macOS, `D:\…` en Windows), de modo que pasa igual en las dos. | `units.test.ts` |
 | HT-10 | `tdd`: RED con comando que pasa se rechaza; GREEN sin RED se rechaza; un comando sin pruebas o sin informe no cuenta como RED; RED → GREEN → REFACTOR → CHECK se registra en orden. | `flow.test.ts`, `units.test.ts` |
 | HT-11 | `verify` registra el commit y si el árbol está limpio; el bloque generado no se puede editar con Write ni Edit. | `flow.test.ts` |
 | HT-12 | HC-07 detecta un commit de producción anterior al de la aprobación y acepta el orden correcto; HC-12 valida títulos. | `repo.test.ts`, `units.test.ts` |
@@ -427,11 +425,14 @@ Pruebas con `node:test` en `scripts/harness/test/*.test.ts`, sobre repositorios 
 | HT-14 | `index` es determinista y HC-19 detecta un índice editado a mano. | `repo.test.ts` |
 | HT-15 | La salida de `SessionStart` incluye fase y siguiente acción y no pasa de 2.000 caracteres. | `repo.test.ts` |
 | HT-16 | `Stop` bloquea una vez ante una incoherencia y no vuelve a bloquear con `stop_hook_active`. | `repo.test.ts` |
-| HT-17 | El hook de escritura responde en menos de 500 ms (p95) sobre el repositorio de ejemplo. | `repo.test.ts` |
+| HT-17 | El hook de escritura responde en menos de 500 ms (p95 de 12 llamadas) sobre el repositorio de ejemplo en Linux y macOS, que es donde corre CI. En Windows la prueba mide las mismas llamadas y publica p50 y p95 como diagnóstico, sin umbral: el tiempo allí lo dominan el arranque de Node y de los procesos `git` y varía con la carga (T1-09). | `repo.test.ts` |
 | HT-18 | Trabajo en paralelo: `new --worktree` crea otro cambio en su worktree; su sesión ve su propio cambio, deniega producción según su fase y la carpeta del otro cambio, y no puede aprobar el otro. | `repo.test.ts` |
 | HT-19 | Push y PR (HR-25): denegados antes de la aprobación; push permitido tras ella; PR solo en `completion`; fusionar nunca; `pre-push` rechaza `main` y ramas sin aprobación; las herramientas MCP siguen las mismas reglas. | `flow.test.ts`, `units.test.ts`, `repo.test.ts` |
+| HT-20 | Lista blanca MCP (HR-25): de Vercel se permiten exactamente las 12 herramientas de HR-25 y se deniegan las demás: lecturas que no están en la lista (`list_access_groups`, `get_bypass_ip`, `get_project`, `list_projects`, `get_team`, `list_teams`, un nombre inventado de lectura como `get_project_vars`), escrituras (`put_page_integrity_config`, `modify_team_firewall_config_draft`, `upload_file`, `sandbox_desktop_run`, `generate_ai_gateway_image`, `get_or_create_drive`, `get_access_to_vercel_url`), las de lectura que pueden devolver secretos o generar enlaces (`get_project_env`, `filter_project_envs`, `get_shared_env_var`, `get_global_config_token`, `list_global_config_tokens`, `list_feature_flag_sdk_keys`, `get_project_deletion_link`), un nombre de PR en fase `completion` (`mark_x_ready`) y un nombre inventado; la lista blanca de Supabase se mantiene. | `units.test.ts` |
+| HT-21 | HC-08 encuentra el título de una prueba TP en `tests/` en cualquier cambio y en `scripts/harness/test/` solo en un cambio de tipo `harness`; en un cambio de otro tipo, una prueba que solo está en `scripts/harness/test/` no cuenta. | `repo.test.ts` |
 | HV-01 | Manual, en la máquina de Dani (Windows): en una sesión real de Claude Code, una escritura en `src/` sin aprobación se deniega con el motivo de HR-22; `APRUEBO <id>` aprueba; `git push` antes de la aprobación se deniega; el bloqueo se mantiene en modo auto. Evidencia: captura en el PR de T1-09. | — |
 | HV-02 | Manual: una sesión de Claude Code en el repositorio lista las 9 skills y los 3 subagentes del kit, carga una regla de `.claude/rules/` al abrir un fichero de su ruta, y `claude plugin validate .claude/skills` no da errores. Evidencia: captura en el PR de T1-09. | — |
+| HV-03 | Revisión: `CLAUDE.md` explica cómo localizar una tarea en TASK_BREAKDOWN y leer sus referencias por id; lista los contratos C-01 a C-10 de IMPLEMENTATION_PLAN §5 con su nombre y prohíbe cambiarlos sin actualizar antes su especificación; enlaza DEFINITION_OF_DONE y la convención de commits (DP-08); y remite a la documentación de Next.js instalada en `node_modules/next/dist/docs/` sin importar `AGENTS.md`. Además, para el arranque (§4.4): TASK_BREAKDOWN marca T1-02 como hecha con fecha y origen y describe en la ficha de T1-09 la validación del kit con sus criterios originales; la cabecera de `REVISION_ARRANQUE.md` registra que Dani aceptó BI-01 a BI-09; y `node scripts/harness/cli.ts check --change T1-09` no da HC-03 con HD-01 citado. Evidencia: revisión de `code-reviewer` en `07-verification.md` de T1-09 y revisión de Dani en el PR. | — |
 
 ## 13. Límites y riesgos residuales
 
@@ -447,11 +448,11 @@ Pruebas con `node:test` en `scripts/harness/test/*.test.ts`, sobre repositorios 
 
 ## 14. Decisiones abiertas
 
-> **HD-01. Resuelta (19/12/2026).** Dani autorizó, solo para este caso, escribir el código del harness en el hilo de planificación. El kit incluye el CLI, los hooks, los git hooks, el workflow y sus pruebas; T1-12 a T1-15 dejan de ser necesarias y T1-09 instala y valida el kit (§4.4).
+> **HD-01.** Resuelta (19/12/2026). Dani autorizó, solo para este caso, escribir el código del harness en el hilo de planificación. El kit incluye el CLI, los hooks, los git hooks, el workflow y sus pruebas; T1-12 a T1-15 dejan de ser necesarias y T1-09 instala y valida el kit (§4.4).
 
 > **HD-02.** ¿En qué lenguaje se escribe el CLI? **Propuesta:** TypeScript ejecutado directamente por Node 24 (eliminación de tipos, solo sintaxis borrable), sin dependencias de npm y con `node:test`. Funciona antes de que exista `package.json` y en Windows sin Git Bash. Alternativa: `.mjs`, más simple pero fuera del `strict` del proyecto; o esperar a T1-02 y usar Vitest y `tsx`.
 
-> **HD-03.** ¿Se bloquea T1-02 hasta que el kit esté instalado? **Propuesta:** sí. Orden T1-01 → T1-09 → resto, para que todo el código de la aplicación pase por la puerta mecánica. Con el código ya escrito, T1-09 pasa de S a M y la ruta crítica sube 1 unidad (de 16 a 17), en lugar de las 2,5 de la versión anterior. Alternativa: arrancar T1-02 en paralelo con T1-09 y aceptar que su primera parte no pase por las guardas.
+> **HD-03.** Superada (19/12/2026) por BI-01 y BI-02 de la revisión de arranque: el kit y T1-02 entraron juntos en el commit cero y T1-09 solo valida. Texto original: ¿Se bloquea T1-02 hasta que el kit esté instalado? **Propuesta:** sí. Orden T1-01 → T1-09 → resto, para que todo el código de la aplicación pase por la puerta mecánica. Con el código ya escrito, T1-09 pasa de S a M y la ruta crítica sube 1 unidad (de 16 a 17), en lugar de las 2,5 de la versión anterior. Alternativa: arrancar T1-02 en paralelo con T1-09 y aceptar que su primera parte no pase por las guardas.
 
 > **HD-04.** ¿El alcance del plan (`Ficheros`) bloquea o avisa? **Propuesta:** bloquea en CI salvo justificación fichero a fichero en `07-verification.md` §6 (HC-17). Así el desvío de alcance se ve sin obligar a reaprobar por un fichero auxiliar. Alternativa: solo aviso; o exigir reapertura.
 
@@ -476,6 +477,7 @@ Pruebas con `node:test` en `scripts/harness/test/*.test.ts`, sobre repositorios 
 | `scripts/harness/package.json`, `tsconfig.json` | Módulo ES sin dependencias y comprobación de tipos estricta (`tsc -p scripts/harness` cuando exista TypeScript en T1-02; el `tsconfig` raíz debe excluir `scripts/harness`) |
 | `.claude/settings.json` | Permisos (§8) y registro de hooks (§7) |
 | `.githooks/` | `pre-commit`, `commit-msg`, `pre-push` (§9) |
+| `.gitattributes` | Fines de línea LF en el repositorio (`* text=auto eol=lf`), para que los git hooks y los scripts de shell funcionen igual con `core.autocrlf=true` en Windows |
 | `.github/workflows/harness.yml` | CI (§10) |
 
 ## Fuentes
