@@ -6,13 +6,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const MARKERS = ['only', 'skip', 'todo'].join('|');
-/** Marcador como método de test, it, describe o suite. */
-const METHOD = new RegExp(`\\b(?:test|it|describe|suite)\\.(?:${MARKERS})\\s*\\(`);
-/** Marcador como opción en el objeto que se pasa a la prueba. */
-const OPTION = new RegExp(`\\{[^}]*\\b(?:${MARKERS})\\s*:`);
+// Marcador como método de cualquier receptor: test, it, describe, suite o el contexto `t`.
+const METHOD = new RegExp(`\\b\\w+\\.(?:${MARKERS})\\s*\\(`, 'g');
+// Marcador como opción del objeto que se pasa a la prueba, aunque ocupe varias líneas.
+const OPTION = new RegExp(`\\{[^}]*?\\b(?:${MARKERS})\\s*:`, 'g');
 
+// Se analiza el fichero entero, no línea a línea, para ver las opciones repartidas en varias líneas.
 function markers(source: string): string[] {
-  return source.split('\n').filter((line) => METHOD.test(line) || OPTION.test(line));
+  return [...source.matchAll(METHOD), ...source.matchAll(OPTION)].map((m) => m[0].replace(/\s+/g, ' '));
 }
 
 test('TP-19 ninguna prueba del harness usa .only, .skip ni .todo', () => {
