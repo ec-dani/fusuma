@@ -1,0 +1,76 @@
+# Especificación · T1-09 · Guía para agentes en el repositorio
+
+> Fase 3. Qué debe cumplir el cambio, de forma verificable. Cita las especificaciones de `docs/` por id; no las copies. Lo aprobado es este fichero, el plan y los documentos de §7, con sus hashes.
+
+## 1. Objetivo
+
+Dejar el harness que ya está en `main` validado y alineado con su especificación: suite HT en verde también en Windows, guardas MCP de Supabase y Vercel de solo lectura (HR-25), `.gitattributes` protegido como fichero del harness, `CLAUDE.md` con lo que pide la ficha de T1-09 y la documentación de Next instalada, el backlog con el estado real de T1-02 y T1-09, y evidencia manual de HV-01 y HV-02. Contexto y problema: [01-discovery.md](01-discovery.md); impacto: [02-impact.md](02-impact.md).
+
+## 2. Requisitos
+
+| Id | Requisito | Existente, nuevo o modificado | Dónde se define |
+| --- | --- | --- | --- |
+| RNF-07 | Historial de commits pequeños y descriptivos. `CLAUDE.md` enlaza la convención (DP-08). | Existente | FUNCTIONAL_REQUIREMENTS |
+| HR-25 | Push y PR con puerta; operaciones remotas de Supabase y Vercel nunca. Se concreta como lista blanca de lectura para las herramientas MCP de los dos plugins. | Modificado | HARNESS_SPEC §7 |
+| HR-22 | Zonas de escritura. La zona harness incluye `.gitattributes`. | Modificado (vía §11) | HARNESS_SPEC §7, §11 |
+| HR-09 | El harness solo cambia en un cambio de tipo `harness`. | Existente | HARNESS_SPEC §2 |
+| HR-23 | Guarda de Bash; sus pruebas (HT-09) pasan con rutas de Windows. | Existente | HARNESS_SPEC §7 |
+
+## 3. Criterios de aceptación
+
+| Id | Criterio | Prueba | Nivel |
+| --- | --- | --- | --- |
+| CA-1 | Dado un agente que empieza una tarea, cuando lee `CLAUDE.md`, entonces encuentra cómo localizar la ficha en TASK_BREAKDOWN y leer todas sus referencias por id antes de tocar nada. | HV-03 | REV |
+| CA-2 | Dado `CLAUDE.md`, cuando se busca la lista de contratos congelados, entonces aparecen C-01 a C-10 con su nombre según IMPLEMENTATION_PLAN §5 y la prohibición de cambiarlos sin actualizar antes su especificación en un cambio aprobado. | HV-03 | REV |
+| CA-3 | Dado `CLAUDE.md`, cuando se busca la Definition of Done y la convención de commits, entonces hay un enlace a `docs/DEFINITION_OF_DONE.md` y a DP-08 (IMPLEMENTATION_PLAN §7). | HV-03 | REV |
+| CA-4 | Dado `CLAUDE.md`, cuando un agente va a escribir código de Next.js, entonces la guía le remite a `node_modules/next/dist/docs/` de la versión instalada, sin importar `AGENTS.md` ni su bloque de actualizaciones. | HV-03 | REV |
+| CA-5 | Dada la guarda de Bash con su contexto construido con rutas de la plataforma (POSIX o `D:\…`), cuando se ejecutan los casos de HT-09 y HT-19 en Windows y en Linux, entonces pasan todos sin cambiar ni quitar ninguna aserción. | HT-09 | U |
+| CA-6 | Dada la suite del harness, cuando se ejecuta `node --test "scripts/harness/test/*.test.ts"` en Windows (máquina de Dani o esta) y en CI, entonces pasan las 30 pruebas (las 29 actuales más HT-20), incluida HT-17 con su umbral de 500 ms sin cambiar. | HT-17 | U |
+| CA-7 | Dada una herramienta MCP de Vercel de lectura (`list_projects`, `get_deployment`, `get_runtime_logs`, `search_vercel_documentation`), cuando pasa por la guarda MCP, entonces se permite. | HT-20 | U |
+| CA-8 | Dada una herramienta MCP de Vercel que no es de lectura, incluidas `put_page_integrity_config`, `modify_team_firewall_config_draft`, `upload_file`, `sandbox_desktop_run`, `generate_ai_gateway_image`, `get_or_create_drive`, `get_access_to_vercel_url` y un nombre inventado, cuando pasa por la guarda MCP, entonces se deniega con motivo que cita DP-16 y dice que las operaciones de Vercel las hace Dani. | HT-20 | U |
+| CA-9 | Dada la lista blanca de Supabase y las reglas de GitHub de HR-25, cuando se ejecuta HT-19 y HT-20, entonces su comportamiento no cambia: `execute_sql` y `apply_migration` siguen denegadas, `list_tables` permitida, `merge_pull_request` denegada. | HT-20 | U |
+| CA-10 | Dado un cambio activo de tipo distinto de `harness`, cuando se intenta escribir `.gitattributes` con Write o por shell, entonces se deniega como zona harness; en un cambio `harness` en `implementation` con aprobación válida y tarea en curso, se permite. | HT-07 | U |
+| CA-11 | Dado el backlog, cuando se lee la ficha de T1-02, entonces dice «hecha» con fecha y origen; y la ficha de T1-09 describe la validación del kit, conserva sus tres criterios originales y lista sus pruebas. | HV-03 | REV |
+| CA-12 | Dada `REVISION_ARRANQUE.md`, cuando se lee su cabecera, entonces su estado dice que Dani aceptó BI-01 a BI-09 el 19/12/2026 y en qué cambio se aplicaron las pendientes. | HV-03 | REV |
+| CA-13 | Dada HARNESS_SPEC §14, cuando el catálogo de ids lee el documento, entonces reconoce HD-01 y HC-03 no la da por inexistente. | HT-01 | U |
+| CA-14 | Dada una sesión real de Claude Code en la máquina de Dani, cuando se ejecutan los pasos de HV-01 (escritura en `src/` sin aprobación denegada con HR-22, `APRUEBO T1-09` aprueba, `git push` antes de la aprobación denegado, bloqueo en modo auto) y HV-02 (9 skills, 3 subagentes, regla cargada, `claude plugin validate .claude/skills` sin errores), entonces cada paso da el resultado esperado y la captura va en el PR. | HV-01 | REV |
+| CA-15 | Igual que CA-14, para la carga de skills, subagentes y reglas. | HV-02 | REV |
+
+## 4. Decisiones de diseño
+
+| Id | Decisión | Motivo | Alternativa descartada |
+| --- | --- | --- | --- |
+| DD-1 | Vercel MCP: lista blanca por prefijos de lectura (`list_`, `get_`, `search_`, `count_`, `aggregate_`, `filter_`, `find_`, `read_`) que excluye nombres con `create` o `access`. | El plugin tiene más de 200 herramientas y añade nuevas; la lista negra deja pasar escrituras con nombres no previstos (01-discovery, problema 2). Excluir `create`/`access` cubre `get_or_create_drive` y `get_access_to_vercel_url`, que empiezan por `get_` y escriben o conceden acceso. | Enumerar nombres permitidos uno a uno: más exacto pero se rompe con cada versión del plugin. Ampliar la lista negra: mismo problema que hoy. |
+| DD-2 | El fixture `gctx` construye `cwd`, `root` y `rel` con `path.resolve`/`path.relative` de la plataforma en lugar de `/repo/` literal. | La guarda real usa `Repo.relPath` con rutas nativas; el fixture debe parecerse a ella para que HT-09 pruebe lo mismo en las dos plataformas. | Saltar las pruebas en Windows: prohibido (CLAUDE.md, relajar pruebas). |
+| DD-3 | HD-01 se corrige en el documento (`> **HD-01.** Resuelta (…).`) y no en el catálogo. | Es la única decisión del repositorio con texto dentro de las negritas; el formato `> **DA-<n>.** …` de HARNESS_SPEC §3.3.3 ya es el canónico. Cero código. | Ampliar `boldRe` en `catalog.ts`: más permisivo, podría catalogar ids citados en negrita en mitad de un texto. |
+| DD-4 | `CLAUDE.md` cita la documentación de Next con una línea propia; `AGENTS.md` se deja como lo genera Next y no se importa. | BI-07 aceptada: el bloque de actualizaciones de `AGENTS.md` empuja a actualizar Next, contra DP-15. | `@AGENTS.md` en `CLAUDE.md`. |
+| DD-5 | `REVISION_ARRANQUE.md` se conserva con su estado actualizado (ver DA-3). | Es el único registro escrito de BI-01 a BI-09, que justifican el commit cero y este cambio. | Borrarlo. |
+
+## 5. Contratos
+
+No usa ni cambia ningún contrato C-01 a C-10 (IMPLEMENTATION_PLAN §5): solo los lista en `CLAUDE.md`. Las interfaces internas del harness que cambian (`guardMcp`, clasificación de zonas) no son contratos C-xx; las define HARNESS_SPEC (§7, §11).
+
+## 6. Fuera de alcance
+
+- Lo listado en [01-discovery.md](01-discovery.md) § «Fuera de alcance» (protecciones de GitHub de T1-01, ESLint y formato de T1-03, Supabase CLI, plugins, PDF del enunciado, HD-02 a HD-07).
+- Cambiar el tamaño de T1-09 en TASK_BREAKDOWN o la ruta crítica de IMPLEMENTATION_PLAN §6: T1-09 no está en la ruta crítica y la validación cabe en S.
+- `docs/TASK_BREAKDOWN.md` es documento de registro (HARNESS_SPEC §3.3.8): se actualiza en esta fase para que Dani lo vea en la puerta, pero no entra en el hash de la aprobación.
+- Cualquier otra herramienta MCP (GitHub, Claude Docs…) fuera de las reglas actuales de HR-25.
+
+## 7. Documentos de especificación afectados
+
+| Documento | Versión anterior | Versión nueva | Cambio |
+| --- | --- | --- | --- |
+| `docs/HARNESS_SPEC.md` | Borrador v1.1 | Borrador v1.2 | HR-25 con lista blanca MCP de Supabase y Vercel; `.gitattributes` en la zona harness (§11) y en §15; HT-09 con rutas de la plataforma; HT-20 nueva; HV-03 nueva; formato de HD-01 |
+
+`docs/TASK_BREAKDOWN.md` (registro) pasa de v1.2 a v1.3: T1-02 hecha; ficha de T1-09 con la validación del kit, sus criterios y pruebas.
+
+## 8. Decisiones abiertas
+
+> **DA-1.** T1-09 depende de T1-01, que no está cerrada (faltan secret scanning, push protection, Dependabot y la protección de `main`, que haces tú). ¿Se empieza igualmente? **Propuesta:** sí. Lo que T1-09 usa de T1-01 (`.gitignore`, plantilla de PR, `docs/`) ya está en `main`; las protecciones de GitHub no afectan a este cambio y siguen pendientes en T1-01. Alternativa: bloquear T1-09 hasta cerrar T1-01.
+
+> **DA-2.** HT-17 falla en Windows (p95 = 527 ms, límite 500 ms): el tiempo es de arrancar Node (~110 ms) y varios procesos `git` (~150 ms cada uno en esta máquina). ¿Cómo se pone en verde? **Propuesta:** tratar HT-17 como la prueba en rojo de la tarea y reducir procesos en el camino del hook de escritura (leer la rama de `.git/HEAD`, y del fichero `.git` en los worktrees, en lugar de lanzar `git symbolic-ref`; no repetir `rev-parse` cuando el directorio ya es la raíz del proyecto), sin tocar el umbral. Si aun así no baja de 500 ms en tu máquina, `reopen` para decidir un umbral por plataforma en HARNESS_SPEC §12. Alternativa: subir el umbral en Windows ya, que es relajar la prueba.
+
+> **DA-3.** ¿Qué se hace con `REVISION_ARRANQUE.md`? **Propuesta:** conservarlo en la raíz con la cabecera actualizada («Decidido por Dani el 19/12/2026: todas las propuestas aceptadas; aplicadas en T1-09») como registro de por qué existe el commit cero. Alternativa: borrarlo, o moverlo a `docs/process/`.
+
+> **DA-4.** El cambio no exige revisión de seguridad (`security_review: not-required`), pero endurece una guarda de HR-25. ¿Se pide igualmente `security-reviewer` en la fase 7? **Propuesta:** sí, además de `code-reviewer`, limitado a `bashguard.ts`, al camino del hook de escritura y a las zonas. Alternativa: solo `code-reviewer`.

@@ -3,7 +3,7 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: impact
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T18:25:24Z
+updated_at: 2026-12-19T18:25:26Z
 ---
 # Estado del cambio
 
@@ -31,6 +31,7 @@ updated_at: 2026-12-19T18:25:24Z
 | --- | --- | --- | --- | --- |
 | 2026-12-19T18:18:29Z | — | discovery | Claude | Cambio creado |
 | 2026-12-19T18:23:39Z | discovery | impact | Claude | Criterios de salida comprobados |
+| 2026-12-19T18:25:26Z | impact | specification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 

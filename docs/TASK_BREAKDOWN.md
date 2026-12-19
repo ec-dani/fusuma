@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.2, 19/12/2026 (decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
+| Estado | Borrador v1.3, 19/12/2026 (T1-02 hecha en la base inicial; T1-09 valida el kit del harness. v1.2: decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
 | Fuentes | Las 8 especificaciones de `docs/`; decisiones D-01 a D-07 y riesgos R-01 a R-16 de `analisis/` |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [TEST_PLAN](TEST_PLAN.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
@@ -146,10 +146,12 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
 
 **Criterios de aceptación:**
 
-- [ ] `tsconfig.json` con `strict: true`; `npm run typecheck` (`tsc --noEmit`) en verde.
-- [ ] Instaladas con versión exacta (sin `^` ni `~`) todas las dependencias de ARCHITECTURE §2: `next`, `react`, `@supabase/supabase-js`, `@supabase/ssr`, `ai`, `zod`, `@dnd-kit/core`, `tailwindcss`, `server-only`, `vitest`, `@playwright/test`, `tsx` (DP-15).
-- [ ] `package-lock.json` versionado; Node 24 en `engines` y `.nvmrc`.
-- [ ] Carpetas de ARCHITECTURE §4 creadas; `<html lang="es">`; `npm run build` en verde sin ninguna variable de entorno.
+**Estado:** hecha el 19/12/2026 en la base inicial del repositorio (commit `650cff1`, decisión BI-02 de la revisión de arranque); registrada en T1-09.
+
+- [x] `tsconfig.json` con `strict: true`; `npm run typecheck` (`tsc --noEmit`) en verde.
+- [x] Instaladas con versión exacta (sin `^` ni `~`) todas las dependencias de ARCHITECTURE §2: `next`, `react`, `@supabase/supabase-js`, `@supabase/ssr`, `ai`, `zod`, `@dnd-kit/core`, `tailwindcss`, `server-only`, `vitest`, `@playwright/test`, `tsx` (DP-15).
+- [x] `package-lock.json` versionado; Node 24 en `engines` y `.nvmrc`.
+- [x] Carpetas de ARCHITECTURE §4 creadas; `<html lang="es">`; `npm run build` en verde sin ninguna variable de entorno.
 
 **Pruebas:** TP-02
 
@@ -268,17 +270,19 @@ Fase F1 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T1-02**
 
 Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
 
-**Referencias:** IMPLEMENTATION_PLAN §5 · DEFINITION_OF_DONE · TASK_BREAKDOWN §1
+**Referencias:** IMPLEMENTATION_PLAN §5 · DEFINITION_OF_DONE · TASK_BREAKDOWN §1 · HARNESS_SPEC §4.4, §11, §12
 
-**Alcance:** Escribir `CLAUDE.md` (o `AGENTS.md`) con las reglas de trabajo para agentes: una tarea por rama, contratos congelados, documentos de referencia y DoD.
+**Alcance:** Escribir `CLAUDE.md` (o `AGENTS.md`) con las reglas de trabajo para agentes: una tarea por rama, contratos congelados, documentos de referencia y DoD. Como el kit del harness (HARNESS_SPEC) ya está en `main` desde la base inicial, T1-09 lo valida en lugar de instalarlo (HARNESS_SPEC §4.4): suite del harness en verde también en Windows, guardas MCP de solo lectura para Supabase y Vercel, `.gitattributes` en la zona harness y evidencia manual de HV-01 y HV-02.
 
 **Criterios de aceptación:**
 
 - [ ] Explica cómo localizar la tarea y leer las referencias por id antes de empezar.
 - [ ] Lista los contratos congelados (IMPLEMENTATION_PLAN §5) y prohíbe cambiarlos sin actualizar la especificación.
 - [ ] Enlaza DEFINITION_OF_DONE y la convención de commits (DP-08).
+- [ ] `node --test "scripts/harness/test/*.test.ts"` en verde en Windows y en CI, sin relajar ninguna prueba.
+- [ ] HV-01 y HV-02 con evidencia en el PR.
 
-**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+**Pruebas:** HT-01 a HT-20, HV-01, HV-02, HV-03 (HARNESS_SPEC §12).
 
 **Cubre:** RNF-07
 
