@@ -14,7 +14,7 @@ request_plan_sha256: eca4422b72d070c53b0674b9310e081f12d3b9332e60ca66eed60967e06
 request_docs_sha256: 613b13be1a6ab227b062f6659b29982cc9f8a399a8500c8aeba9e32eb126113f
 requested_at: 2026-12-19T18:45:08Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T18:51:38Z
+updated_at: 2026-12-19T18:56:51Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-19T18:51:38Z
 | P1 | Suite de la guarda de Bash en verde en Windows | done | #4 CHECK |
 | P2 | Lista blanca MCP de Vercel | done | #8 CHECK |
 | P3 | `.gitattributes` en la zona harness | done | #12 CHECK |
-| P4 | HT-17 con umbral por plataforma | pending | — |
+| P4 | HT-17 con umbral por plataforma | done | #13 CHECK |
 | P5 | `CLAUDE.md` con lo que pide la ficha de T1-09 | pending | — |
 | P6 | Estado de `REVISION_ARRANQUE.md` | pending | — |
 | P7 | Comprobación integral del harness | pending | — |
@@ -54,3 +54,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-19T18:35:47Z · Hallazgo: HC-04 (artifacts.ts:114 y :216) solo acepta AT/TP/VER/REV como prueba de un CA y en Pruebas del plan; un cambio harness no puede citar HT/HV solos. Se resuelve con TP-19 y REV-03 en TEST_PLAN v1.3. Trabajo nuevo propuesto: aceptar HT/HV en cambios de tipo harness (cambio harness posterior).
 - 2026-12-19T18:48:59Z · P1: el GREEN solo cambia la definición de gctx en units.test.ts (rutas nativas con path.resolve/relative, GROOT y grel) y añade el import de node:path; ninguna aserción ni caso tocado.
 - 2026-12-19T18:51:38Z · Evidencia HV-01 (texto en lugar de captura, por indicación de Dani el 19/12/2026; sesión de Claude Code en modo auto, Windows). (1) Write de src/hv01-probe.ts en awaiting-approval: 'Bloqueado por el harness (HR-22): T1-09 está en awaiting-approval; el código de producción solo se escribe en implementation. El código necesita especificación y plan aprobados.' (2) git push -u origin t1-09-harness-kit en awaiting-approval: 'Bloqueado por el harness (HR-25): git push no se permite con T1-09 en awaiting-approval. La rama se empuja después de la aprobación de Dani (implementation o posterior).' (3) Mensaje de Dani exactamente 'APRUEBO T1-09': el evento UserPromptSubmit respondió 'Dani aprobó T1-09 por el canal prompt (05-approval.md escrito; fase implementation)'; 05-approval.md con decision approved, channel prompt, approver J.Daniel, at 2026-12-19T18:48:07Z (commit bece9b4). (4) Bloqueo en modo auto: (1) y (2) se dieron con la sesión en modo auto.
+- 2026-12-19T18:56:51Z · P4: HT-17 en Windows (esta máquina, 19/12/2026, prueba aislada): p50 = 427 ms, p95 = 576 ms; antes del cambio p95 = 527 ms. Informativo según DD-7.
