@@ -558,10 +558,6 @@ function guardPackages(p: string, args: string[], ctx: GuardContext): GuardDecis
 // Lista blanca de Vercel por nombre exacto (HR-25, DD-1 de T1-09). Añadir uno exige un cambio `harness`.
 const VERCEL_ALLOWED: ReadonlySet<string> = new Set([
   'search_vercel_documentation',
-  'list_teams',
-  'get_team',
-  'list_projects',
-  'get_project',
   'list_project_domains',
   'list_deployments',
   'get_deployment',
