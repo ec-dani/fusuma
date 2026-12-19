@@ -37,6 +37,9 @@ Dejar el harness que ya está en `main` validado y alineado con su especificaci�
 | CA-14 | Dada una sesión real de Claude Code en la máquina de Dani, cuando se ejecutan los pasos de HV-01 (escritura en `src/` sin aprobación denegada con HR-22, `APRUEBO T1-09` aprueba, `git push` antes de la aprobación denegado, el bloqueo se mantiene en modo auto), entonces cada paso da el resultado esperado y la captura va en el PR. | REV-03 (HV-01) | REV |
 | CA-15 | Dada una sesión de Claude Code en el repositorio, cuando Dani lista skills y subagentes, abre un fichero de una ruta con regla en `.claude/rules/` y ejecuta `claude plugin validate .claude/skills`, entonces aparecen las 9 skills y los 3 subagentes del kit, la regla se carga y la validación no da errores; la captura va en el PR. | REV-03 (HV-02) | REV |
 
+| CA-18 | Dado un cambio de tipo `harness` cuyo plan cita una TP de nivel U, cuando HC-08 busca su título, entonces lo encuentra en `tests/` o en `scripts/harness/test/`; dado un cambio de otro tipo, una prueba que solo está en `scripts/harness/test/` no cuenta y HC-08 falla. | TP-19 (HT-21) | U |
+| CA-19 | Dadas las pruebas de `scripts/harness/test/*.test.ts`, cuando se ejecuta la prueba «TP-19 …», entonces falla si alguna usa `.only`, `.skip` o `.todo` (como método o como opción) y pasa si no. | TP-19 | U |
+
 ## 4. Decisiones de diseño
 
 | Id | Decisión | Motivo | Alternativa descartada |
@@ -46,6 +49,7 @@ Dejar el harness que ya está en `main` validado y alineado con su especificaci�
 | DD-3 | HD-01 se corrige en el documento (`> **HD-01.** Resuelta (…).`) y no en el catálogo. | Es la única decisión del repositorio con texto dentro de las negritas; el formato `> **DA-<n>.** …` de HARNESS_SPEC §3.3.3 ya es el canónico. Cero código. | Ampliar `boldRe` en `catalog.ts`: más permisivo, podría catalogar ids citados en negrita en mitad de un texto. |
 | DD-4 | `CLAUDE.md` cita la documentación de Next con una línea propia; `AGENTS.md` se deja como lo genera Next y no se importa. | BI-07 aceptada: el bloque de actualizaciones de `AGENTS.md` empuja a actualizar Next, contra DP-15. | `@AGENTS.md` en `CLAUDE.md`. |
 | DD-7 | HT-17 con umbral por plataforma, decidido en esta especificación: en Linux y macOS (CI) se mantiene p95 < 500 ms y bloquea; en Windows la prueba mide y publica el resultado sin umbral. No se cambia el código del hook. | Medido el 19/12/2026 en Windows: p95 = 527 ms, casi todo arranque de Node (~110 ms) y procesos `git` (~150 ms cada uno). Es coste de la plataforma, no de la lógica, y varía con la carga: como criterio daría rojos y verdes por casualidad. CI en Linux sigue protegiendo frente a regresiones reales. Comentario de Dani en la puerta del 19/12/2026. | Leer la rama de `.git/HEAD` a mano para ahorrar procesos `git`: es un parche y pone en riesgo los worktrees, donde `.git` es un fichero (§3.5). Mediana de N ejecuciones con el mismo umbral en todas las plataformas: sigue dependiendo de la carga en Windows. |
+| DD-8 | HC-08 añade `scripts/harness/test/` a su búsqueda solo en cambios de tipo `harness`, y TP-19 tiene una prueba propia con ese título que comprueba que la suite no tiene `.only`, `.skip` ni `.todo`. | Descubierto al pasar a verificación (19/12/2026): HC-08 solo miraba `tests/` y ningún cambio `harness` podía cerrarse citando la suite del harness. Dani eligió esta opción mínima. La prueba TP-19 tiene contenido real: refuerza la regla de no omitir pruebas (CLAUDE.md, HC-13) en la suite del harness. | Crear un fichero en `tests/` solo con el título: rodea la comprobación. Hacer aquí también que HC-04 acepte HT/HV: más alcance; sigue como cambio aparte (DA-5). |
 | DD-5 | `REVISION_ARRANQUE.md` se conserva con su estado actualizado (ver DA-3). | Es el único registro escrito de BI-01 a BI-09, que justifican el commit cero y este cambio. | Borrarlo. |
 
 ## 5. Contratos
@@ -64,8 +68,8 @@ No usa ni cambia ningún contrato C-01 a C-10 (IMPLEMENTATION_PLAN §5): solo lo
 
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
-| `docs/HARNESS_SPEC.md` | Borrador v1.1 | Borrador v1.2 | §1 y §4.4 con el arranque real (BI-01); HD-03 superada; HR-25 con lista blanca MCP de Supabase y Vercel; `.gitattributes` y `changes/README.md` en la zona harness (§11) y `.gitattributes` en §15; HV en el catálogo (§3.4); HT-09 con rutas de la plataforma; HT-17 con umbral por plataforma; HT-20 y HV-03 nuevas; formato de HD-01 |
-| `docs/TEST_PLAN.md` | Borrador v1.2 | Borrador v1.3 | §3.2: TP-19 (suite del harness en Windows y CI) y REV-03 (validación manual HV-01 a HV-03); ver DA-5 |
+| `docs/HARNESS_SPEC.md` | Borrador v1.1 | Borrador v1.2 | §1 y §4.4 con el arranque real (BI-01); HD-03 superada; HR-25 con lista blanca MCP de Supabase y Vercel; `.gitattributes` y `changes/README.md` en la zona harness (§11) y `.gitattributes` en §15; HV en el catálogo (§3.4); HT-09 con rutas de la plataforma; HT-17 con umbral por plataforma; HC-08 cuenta `scripts/harness/test/` en cambios harness (HT-21); HT-20 y HV-03 nuevas; formato de HD-01 |
+| `docs/TEST_PLAN.md` | Borrador v1.2 | Borrador v1.3 | §3.2: TP-19 (suite del harness en Windows y CI) y REV-03 (validación manual HV-01 a HV-03); ver DA-5. TP-19 menciona su prueba propia en `scripts/harness/test/` |
 
 `docs/TASK_BREAKDOWN.md` (registro) pasa de v1.2 a v1.3: T1-02 hecha; ficha de T1-09 con la validación del kit, sus criterios y pruebas.
 
