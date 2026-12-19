@@ -92,9 +92,19 @@ CA-13 ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPEC durant
 - **DoD:** §2, §3.5
 - **Hecho cuando:** RED registrado con HT-21 en rojo (HC-08 no ve `scripts/harness/test/` en un cambio `harness`) y la prueba «TP-19 …» de `suite.test.ts` escrita (comprueba que ninguna prueba de `scripts/harness/test/` usa `.only`, `.skip` ni `.todo`, sin detectarse a sí misma). GREEN: HC-08 añade `scripts/harness/test/` al corpus solo si el cambio es de tipo `harness` (DD-8); HT-21 y TP-19 en verde (CA-18, CA-19); y el `advance` de T1-09 a verificación ya no da HC-08.
 
+### P9 · Tipos de HC-08
+
+- **Depende de:** P8
+- **Ficheros:** `scripts/harness/lib/checks.ts`
+- **Pruebas:** TP-19, HT-21
+- **Comando:** `npm run typecheck`
+- **TDD:** no aplica: corrige un error de tipos sin cambiar el comportamiento (`ctx.state.fm.type` puede ser `undefined`); HT-21 y TP-19 ya cubren el comportamiento y deben seguir en verde
+- **DoD:** §2, §3.5
+- **Hecho cuando:** `npm run typecheck` en verde, HT-21 y TP-19 en verde y `verify T1-09` sin fallos en typecheck.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8, una tarea en curso cada vez (CLAUDE.md). P2 y P3 tocan el mismo fichero de pruebas, así que no irían en paralelo aunque se permitiera. P5 y P6 no dependen de las demás y podrían ir antes, pero se dejan al final para que `CLAUDE.md` describa el harness ya validado.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9, una tarea en curso cada vez (CLAUDE.md). P2 y P3 tocan el mismo fichero de pruebas, así que no irían en paralelo aunque se permitiera. P5 y P6 no dependen de las demás y podrían ir antes, pero se dejan al final para que `CLAUDE.md` describa el harness ya validado.
 
 ## 4. Riesgos del plan
 
@@ -149,3 +159,5 @@ Preguntas del revisor para Dani: capturas de HV-01 al aprobar T1-09; máquina de
 Sin segunda pasada de `spec-reviewer`: los cambios reducen el alcance (se quita código del hook y un criterio) y no añaden comportamiento nuevo. `check --change T1-09` en verde.
 
 **Tercera ronda, reapertura durante la implementación (19/12/2026):** con P1 a P7 hechas, el `advance` a verificación falló con HC-08: «No hay en tests/ ninguna prueba cuyo título empiece por TP-19». HC-08 solo mira `tests/`, y las pruebas del harness están en `scripts/harness/test/`. Dani eligió la opción mínima: P8 (DD-8, CA-18, CA-19, HT-21). P1 a P7 no cambian y siguen hechas.
+
+**Cuarta ronda (19/12/2026):** `verify` falló en typecheck por P8 (`checks.ts`, `ctx.state.fm.type` es `string | undefined`). Tras `back`, el harness no deja reabrir una tarea `done`, así que Dani eligió añadir P9 con la corrección. P1 a P8 siguen hechas.

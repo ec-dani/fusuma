@@ -3,18 +3,18 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: implementation
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
 security_review: not-required
 current_task: ""
-request_spec_sha256: e18b4150f6f6f20e0fb131ea9cb0c3900d77581baaac84538e02801013e69550
-request_plan_sha256: 4354459bc10ec0c0fa31cfa713511e5043d7c9a9090ab8c66c6a399fdd429629
-request_docs_sha256: 85664bb00aca9a84cb9fa3118333c5300ce47778a2ba43c1f19db8f5047cd935
-requested_at: 2026-12-19T19:06:53Z
+request_spec_sha256: ""
+request_plan_sha256: ""
+request_docs_sha256: ""
+requested_at: ""
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:10:55Z
+updated_at: 2026-12-19T19:14:12Z
 ---
 # Estado del cambio
 
@@ -52,6 +52,7 @@ updated_at: 2026-12-19T19:10:55Z
 | 2026-12-19T19:08:02Z | awaiting-approval | implementation | J.Daniel (prompt) | Especificación y plan aprobados |
 | 2026-12-19T19:09:47Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-19T19:10:34Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
+| 2026-12-19T19:14:12Z | implementation | planning | Claude | Reapertura: verify falla en typecheck (checks.ts:311) y back no permite reabrir P8; Dani elige añadir P9 al plan |
 
 ## Bitácora
 
