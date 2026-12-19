@@ -32,3 +32,4 @@
 | 26 | 2026-12-19T19:39:05Z | P11 | GREEN | `node --test --test-name-pattern="TP-19|HT-21" "scripts/harness/test/*.test.ts"` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | caa22c4+ |
 | 27 | 2026-12-19T19:39:09Z | P11 | REFACTOR | `node --test --test-name-pattern="TP-19|HT-21" "scripts/harness/test/*.test.ts"` | exit 0 · sin informe (unknown) · typecheck ok, lint ok | ejecutor no reconocido: verde por código de salida | caa22c4+ |
 | 28 | 2026-12-19T19:39:33Z | P11 | CHECK | `node --test --test-name-pattern="TP-19|HT-21" "scripts/harness/test/*.test.ts"` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | caa22c4+ |
+| 29 | 2026-12-19T19:52:32Z | P12 | RED | `node --test --test-name-pattern="HT-20" scripts/harness/test/units.test.ts` | exit 1 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | 2a7641f+ |

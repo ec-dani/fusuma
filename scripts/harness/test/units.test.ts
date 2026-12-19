@@ -334,9 +334,9 @@ test('HT-19 la guarda de MCP: fusionar y escribir por API, nunca; PR solo en com
 
 test('HT-20 la guarda MCP de Vercel solo deja pasar los nombres exactos de HR-25', () => {
   const v = (action: string): string => `mcp__plugin_vercel_vercel__${action}`;
-  // Los 16 nombres de HR-25 (HARNESS_SPEC §7).
+  // Los 12 nombres de HR-25 (HARNESS_SPEC §7).
   const allowed = [
-    'search_vercel_documentation', 'list_teams', 'get_team', 'list_projects', 'get_project', 'list_project_domains',
+    'search_vercel_documentation', 'list_project_domains',
     'list_deployments', 'get_deployment', 'list_deployment_events', 'get_git_deployment_context',
     'get_runtime_errors', 'get_runtime_logs', 'list_ai_gateway_models', 'get_ai_gateway_model',
     'list_security_vulnerabilities', 'get_security_vulnerability',
@@ -345,6 +345,8 @@ test('HT-20 la guarda MCP de Vercel solo deja pasar los nombres exactos de HR-25
   const denied = [
     // Lecturas fuera de la lista y un nombre inventado con prefijo de lectura.
     'list_access_groups', 'get_bypass_ip', 'get_project_vars', 'count_events', 'read_session_file',
+    // Proyecto y equipo: el objeto de la API puede traer deploy hooks, protectionBypass, variables plain o inviteCode.
+    'get_project', 'list_projects', 'get_team', 'list_teams',
     // Variables de entorno, tokens, claves y enlaces (S1).
     'get_project_env', 'filter_project_envs', 'get_shared_env_var', 'get_global_config_token', 'list_global_config_tokens', 'list_feature_flag_sdk_keys', 'get_project_deletion_link',
     // Escrituras.
