@@ -3,7 +3,7 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:50:49Z
+updated_at: 2026-12-19T19:51:22Z
 ---
 # Estado del cambio
 
@@ -68,6 +68,7 @@ updated_at: 2026-12-19T19:50:49Z
 | 2026-12-19T19:37:13Z | awaiting-approval | implementation | J.Daniel (prompt) | Especificación y plan aprobados |
 | 2026-12-19T19:41:57Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-19T19:50:49Z | verification | specification | Claude | Reapertura: Segunda pasada de security-reviewer: get_project, list_projects, get_team y list_teams podrían devolver secretos (deploy hooks, protectionBypass, env plain, inviteCode). Dani elige quitarlas de la lista blanca de Vercel (16 a 12) |
+| 2026-12-19T19:51:22Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 

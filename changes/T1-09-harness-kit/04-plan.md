@@ -122,9 +122,19 @@ CA-13 ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPEC durant
 - **DoD:** §2, §3.5
 - **Hecho cuando:** RED: la prueba «TP-19 …» comprueba que el detector reconoce `t.skip(`, `t.todo(` y una opción `skip` repartida en varias líneas, y falla. GREEN: el detector acepta cualquier receptor y analiza cada fichero entero (CA-19). Después, con todo en verde: `hc08` usa `hasTestTitle` para cada id, sin repetir la combinación de corpus y título (CA-18, hallazgo I1); y los comentarios JSDoc de constantes y funciones internas en `checks.ts` y `bashguard.ts` pasan a comentarios de línea (M4). `npm run typecheck` en verde (P9).
 
+### P12 · Lista blanca de Vercel sin proyectos ni equipos
+
+- **Depende de:** P11
+- **Ficheros:** `scripts/harness/lib/bashguard.ts`, `scripts/harness/test/units.test.ts`
+- **Pruebas:** TP-19, HT-20
+- **Comando:** `node --test --test-name-pattern="HT-20" scripts/harness/test/units.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.5
+- **Hecho cuando:** RED: HT-20 pasa `get_project`, `list_projects`, `get_team` y `list_teams` de permitidas a denegadas, y falla. GREEN: `VERCEL_ALLOWED` queda con los 12 nombres de HR-25 (CA-7, CA-8, DD-1); HT-20 en verde, y typecheck y lint en verde en el REFACTOR.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9 → P10 → P11, una tarea en curso cada vez (CLAUDE.md). P2 y P3 tocan el mismo fichero de pruebas, así que no irían en paralelo aunque se permitiera. P5 y P6 no dependen de las demás y podrían ir antes, pero se dejan al final para que `CLAUDE.md` describa el harness ya validado.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9 → P10 → P11 → P12, una tarea en curso cada vez (CLAUDE.md). P2 y P3 tocan el mismo fichero de pruebas, así que no irían en paralelo aunque se permitiera. P5 y P6 no dependen de las demás y podrían ir antes, pero se dejan al final para que `CLAUDE.md` describa el harness ya validado.
 
 ## 4. Riesgos del plan
 
@@ -202,3 +212,5 @@ Sin segunda pasada de `spec-reviewer`: los cambios reducen el alcance (se quita 
 Además se corrigió una línea en blanco que partía la tabla de criterios de la especificación (CA-18 y CA-19 quedaban fuera).
 
 **Sexta ronda, comentario de Dani en la puerta (19/12/2026):** prefijos con exclusiones por palabra son una lista negra disfrazada; la lista blanca de Vercel pasa a 16 nombres exactos sacados de la revisión S3 (HR-25, DD-1, CA-7, CA-8, P10). S2 y P11 sin cambios. Es la última ronda: tras ella T1-09 se cierra, y lo pendiente de `08-completion.md` §6 va a tareas aparte, incluido aplicar el mismo criterio de nombres exactos a la lista blanca de Supabase.
+
+**Séptima ronda, segunda pasada de `security-reviewer` (19/12/2026):** aprobado, pero `get_project`, `list_projects`, `get_team` y `list_teams` podrían devolver secretos si el plugin pasa la respuesta cruda de la API. Dani eligió quitarlas ahora (P12; HR-25 y HT-20 con 12 nombres). El resto de hallazgos de la segunda pasada (logs con tokens de Supabase Auth, servidores de PR que no son GitHub) y los menores de `code-reviewer` van a `08-completion.md` §6.
