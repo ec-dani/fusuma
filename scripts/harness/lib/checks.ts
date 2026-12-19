@@ -306,7 +306,7 @@ function hc08(ctx: Ctx): void {
   };
   const wanted = unique(p.tasks.flatMap((t) => t.tests)).filter((id) => /^(AT|TP)-/.test(id) && levelOf(id).some((l) => ['U', 'DB', 'E2E'].includes(l)));
   if (wanted.length === 0) return;
-  const type = ctx.state.fm.type;
+  const type = ctx.state.fm.type ?? '';
   const where = type === 'harness' ? 'tests/ ni en scripts/harness/test/' : 'tests/';
   const corpus = testCorpus(ctx.repo, type);
   for (const id of wanted) {

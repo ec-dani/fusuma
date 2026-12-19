@@ -14,7 +14,7 @@ request_plan_sha256: 8228025d8dededa275ccd2b1807f0c657d92ef3780fb5262739638f7939
 request_docs_sha256: 85664bb00aca9a84cb9fa3118333c5300ce47778a2ba43c1f19db8f5047cd935
 requested_at: 2026-12-19T19:14:52Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:15:27Z
+updated_at: 2026-12-19T19:18:52Z
 ---
 # Estado del cambio
 
@@ -32,7 +32,7 @@ updated_at: 2026-12-19T19:15:27Z
 | P6 | Estado de `REVISION_ARRANQUE.md` | done | #15 CHECK |
 | P7 | Comprobación integral del harness | done | #16 CHECK |
 | P8 | HC-08 cuenta las pruebas del harness en cambios harness | done | #19 CHECK |
-| P9 | Tipos de HC-08 | pending | — |
+| P9 | Tipos de HC-08 | done | #20 CHECK |
 
 ## Historial
 
