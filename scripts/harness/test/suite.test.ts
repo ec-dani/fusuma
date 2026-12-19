@@ -20,6 +20,8 @@ test('TP-19 ninguna prueba del harness usa .only, .skip ni .todo', () => {
   for (const m of ['only', 'skip', 'todo']) {
     assert.equal(markers(`test.${m}('x', () => {});`).length, 1, `método ${m}`);
     assert.equal(markers(`test('x', { ${m}: true }, () => {});`).length, 1, `opción ${m}`);
+    assert.equal(markers(`test('x', (t) => { t.${m}('motivo'); });`).length, 1, `contexto t.${m}`);
+    assert.equal(markers(`test('x', {\n  timeout: 10,\n  ${m}: true,\n}, () => {});`).length, 1, `opción ${m} en varias líneas`);
   }
   assert.equal(markers("test('TP-19 normal', () => {});").length, 0);
 

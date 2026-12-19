@@ -28,3 +28,4 @@
 | 22 | 2026-12-19T19:37:57Z | P10 | GREEN | `node --test --test-name-pattern="HT-20|HT-19" scripts/harness/test/units.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 8b46184+ |
 | 23 | 2026-12-19T19:37:57Z | P10 | REFACTOR | `node --test --test-name-pattern="HT-20|HT-19" scripts/harness/test/units.test.ts` | exit 0 · sin informe (unknown) · typecheck ok, lint ok | ejecutor no reconocido: verde por código de salida | 8b46184+ |
 | 24 | 2026-12-19T19:38:17Z | P10 | CHECK | `node --test --test-name-pattern="HT-20|HT-19" scripts/harness/test/units.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 8b46184+ |
+| 25 | 2026-12-19T19:38:30Z | P11 | RED | `node --test --test-name-pattern="TP-19|HT-21" "scripts/harness/test/*.test.ts"` | exit 1 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | 577e1b5+ |
