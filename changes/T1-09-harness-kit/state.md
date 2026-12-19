@@ -3,18 +3,18 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: awaiting-approval
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
 security_review: not-required
 current_task: ""
-request_spec_sha256: 84f41ad38669bd099908ca1b059239ceabc21d2890d39c28d424669178558515
-request_plan_sha256: 77c152ded2c7f92611f209b9c1d79f860c6bbbb7d455499e930adb2211b6efc7
-request_docs_sha256: ea9b06f08ede61c7fbf42cfd691f6108aadecbd08321428e6e833bb9485f9a40
-requested_at: 2026-12-19T19:24:04Z
+request_spec_sha256: ""
+request_plan_sha256: ""
+request_docs_sha256: ""
+requested_at: ""
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:24:04Z
+updated_at: 2026-12-19T19:33:48Z
 ---
 # Estado del cambio
 
@@ -62,6 +62,7 @@ updated_at: 2026-12-19T19:24:04Z
 | 2026-12-19T19:22:43Z | verification | specification | Claude | Reapertura: Revisiones de fase 7: security-reviewer S1 (la lista blanca de Vercel deja pasar herramientas de variables de entorno, tokens y enlaces), S2 (la regla de PR de HR-25 va antes de las listas blancas), S3 (catálogo del plugin); code-reviewer I1 (HT-21 no prueba hc08), M1 (TP-19 no ve t.skip ni opciones multilínea), M4 (JSDoc interno) |
 | 2026-12-19T19:23:36Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-19T19:24:04Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec 84f41ad3, plan 77c152de, docs ea9b06f0) |
+| 2026-12-19T19:33:48Z | awaiting-approval | specification | Claude | Reapertura: Comentario de Dani: la lista blanca de Vercel debe ser de nombres exactos, sacados de la revisión S3, denegando todo lo demás; sin prefijos ni exclusiones por palabra. S2 y P11 se mantienen. Última ronda: lo pendiente va a tareas aparte |
 
 ## Bitácora
 
