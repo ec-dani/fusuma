@@ -3,10 +3,10 @@ change: T1-09
 decision: approved
 approver: J.Daniel
 channel: prompt
-at: 2026-12-19T19:37:13Z
-spec_sha256: 4bdcb54abb9218227ac7391523eaa975bc3f7c0a1aa3d9c44dc45465a56da4ce
-plan_sha256: 6acddb61448bef7856837e962de317765c85b960c7e219773598d2c5768f436b
-docs_sha256: 1c3ef1bef879469373c27dede9ddeba1e2417b3cc1f2628fbf71a3aadac054f9
+at: 2026-12-19T19:52:17Z
+spec_sha256: b40ce62022731b81371eb67e77b267d378b008afc1843ff77747f66b2e92fda1
+plan_sha256: 1f6bcaa10830052308509ea53579eb1166834d682b30f023930c928f2b5d6e8c
+docs_sha256: 684dfe6e18af8e10d1d73ed27865af3af8d43aef37512c1b976c2800628c3107
 reason: ""
 ---
 # Aprobación del cambio
@@ -21,3 +21,4 @@ reason: ""
 | 2026-12-19T19:08:02Z | approved | J.Daniel | prompt | — |
 | 2026-12-19T19:15:27Z | approved | J.Daniel | prompt | — |
 | 2026-12-19T19:37:13Z | approved | J.Daniel | prompt | — |
+| 2026-12-19T19:52:17Z | approved | J.Daniel | prompt | — |
