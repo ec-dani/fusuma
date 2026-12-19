@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T18:28:05Z
+updated_at: 2026-12-19T18:35:47Z
 ---
 # Estado del cambio
 
@@ -39,3 +39,4 @@ updated_at: 2026-12-19T18:28:05Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-19T18:25:24Z · Hallazgo: el catálogo de ids (scripts/harness/lib/catalog.ts, boldRe) no reconoce decisiones escritas como '**HD-01. Resuelta (…).**' en HARNESS_SPEC §14; HC-03 da HD-01 por inexistente. Se evita citarlo y se propone arreglarlo en este cambio (DA en la especificación).
+- 2026-12-19T18:35:47Z · Hallazgo: HC-04 (artifacts.ts:114 y :216) solo acepta AT/TP/VER/REV como prueba de un CA y en Pruebas del plan; un cambio harness no puede citar HT/HV solos. Se resuelve con TP-19 y REV-03 en TEST_PLAN v1.3. Trabajo nuevo propuesto: aceptar HT/HV en cambios de tipo harness (cambio harness posterior).

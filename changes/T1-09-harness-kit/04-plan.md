@@ -16,7 +16,7 @@ CA-13 ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPEC durant
 
 - **Depende de:** —
 - **Ficheros:** `scripts/harness/test/units.test.ts`
-- **Pruebas:** HT-09, HT-19
+- **Pruebas:** TP-19, HT-09, HT-19
 - **Comando:** `node --test --test-name-pattern="HT-09|HT-19" scripts/harness/test/units.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.5
@@ -26,7 +26,7 @@ CA-13 ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPEC durant
 
 - **Depende de:** P1
 - **Ficheros:** `scripts/harness/lib/bashguard.ts`, `scripts/harness/test/units.test.ts`
-- **Pruebas:** HT-20, HT-19
+- **Pruebas:** TP-19, HT-20, HT-19
 - **Comando:** `node --test --test-name-pattern="HT-20|HT-19" scripts/harness/test/units.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.5
@@ -36,7 +36,7 @@ CA-13 ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPEC durant
 
 - **Depende de:** P1
 - **Ficheros:** `scripts/harness/lib/zones.ts`, `scripts/harness/test/units.test.ts`
-- **Pruebas:** HT-07, HT-09
+- **Pruebas:** TP-19, HT-07, HT-09
 - **Comando:** `node --test --test-name-pattern="HT-07|HT-09" scripts/harness/test/units.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.5
@@ -46,7 +46,7 @@ CA-13 ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPEC durant
 
 - **Depende de:** P2, P3
 - **Ficheros:** `scripts/harness/lib/repo.ts`, `scripts/harness/lib/hooks.ts`, `scripts/harness/lib/util.ts`, `scripts/harness/test/repo.test.ts`, `scripts/harness/test/units.test.ts`
-- **Pruebas:** HT-17, HT-18, HT-08
+- **Pruebas:** TP-19, HT-17, HT-18, HT-08
 - **Comando:** `node --test --test-name-pattern="HT-17|HT-18|HT-08" "scripts/harness/test/*.test.ts"`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.5
@@ -56,7 +56,7 @@ CA-13 ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPEC durant
 
 - **Depende de:** —
 - **Ficheros:** `CLAUDE.md`
-- **Pruebas:** HV-03
+- **Pruebas:** REV-03, HV-03
 - **Comando:** `node -e "const t=require('fs').readFileSync('CLAUDE.md','utf8');const m=['docs/DEFINITION_OF_DONE.md','DP-08','node_modules/next/dist/docs/','TASK_BREAKDOWN','C-01','C-05','C-10'].filter(s=>!t.includes(s));if(m.length||t.includes('@AGENTS.md')){console.error('falta',m);process.exit(1)}"`
 - **TDD:** no aplica: documentación para agentes; su contenido lo revisa HV-03 y el comando comprueba que están las piezas
 - **DoD:** §2
@@ -66,7 +66,7 @@ CA-13 ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPEC durant
 
 - **Depende de:** —
 - **Ficheros:** `REVISION_ARRANQUE.md`
-- **Pruebas:** HV-03
+- **Pruebas:** REV-03, HV-03
 - **Comando:** `node -e "const t=require('fs').readFileSync('REVISION_ARRANQUE.md','utf8');if(t.includes('Pendiente de revisión')||!t.includes('T1-09'))process.exit(1)"`
 - **TDD:** no aplica: documento de registro sin comportamiento
 - **DoD:** §2
@@ -76,7 +76,7 @@ CA-13 ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPEC durant
 
 - **Depende de:** P1, P2, P3, P4, P5, P6
 - **Ficheros:** `changes/T1-09-harness-kit/04-plan.md`
-- **Pruebas:** HT-17, HV-01, HV-02, HV-03
+- **Pruebas:** TP-19, REV-03, HT-17, HV-01, HV-02, HV-03
 - **Comando:** `node --test "scripts/harness/test/*.test.ts"`
 - **TDD:** no aplica: no añade comportamiento ni modifica ficheros (el único fichero listado es este plan, que no se edita tras la aprobación); comprueba la suite completa (CA-6) y prepara la evidencia manual
 - **DoD:** §2, §3.5
