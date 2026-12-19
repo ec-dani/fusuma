@@ -4,7 +4,9 @@
 
 ## Cambios abiertos
 
-Ninguno.
+| Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
+| --- | --- | --- | --- | --- | --- | --- |
+| [CHG-001](CHG-001-mvp-scope/state.md) | Alcance del MVP y ajustes del backlog | docs | discovery | — | — | `chg-001-mvp-scope` |
 
 ## Cambios cerrados
 
