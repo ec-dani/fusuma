@@ -14,7 +14,7 @@ request_plan_sha256: 03e47845f4e8887670f0704590a461f2048fa62d43c3aa29a55d3276105
 request_docs_sha256: dee11652c76f4a6206d5325a262845ac281253d89e26ca328b2ae61a4ab31250
 requested_at: 2026-12-19T22:10:53Z
 created_at: 2026-12-19T22:01:47Z
-updated_at: 2026-12-19T22:12:51Z
+updated_at: 2026-12-19T22:16:01Z
 ---
 # Estado del cambio
 
@@ -43,3 +43,4 @@ updated_at: 2026-12-19T22:12:51Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-19T22:07:20Z · spec-reviewer: HC-04 exige id de prueba en cada CA; se proponen VER-09 (main protegida) y REV-04 (plantilla de PR, docs/ y README) en TEST_PLAN v1.4 (DA-1). CA-6 sale de la tabla: es el cierre de HC-11.
+- 2026-12-19T22:16:01Z · M2: camino de error de P1 comprobado por spec-reviewer en planning (copia en scratchpad sin '## Credenciales demo'): 'T1-01 incumplida { ign: false, docs: [], secs: [ ''## Credenciales demo'' ], dod: [] }', exit 1. Para completion §6: alinear allowed_merge_methods del ruleset a squash; activar secret_scanning_non_provider_patterns (S4); reglas de .gitignore para *.key, *.p12, *.pfx, id_rsa*, service-account*.json (S3); listas desfasadas de TEST_PLAN (DA-4).

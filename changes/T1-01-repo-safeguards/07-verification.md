@@ -48,6 +48,18 @@ $ git rev-list --max-parents=0 HEAD | cut -c1-7
 650cff1
 ```
 
+Ampliación tras S2 de `security-reviewer` (2026-12-19T22:15:24Z, `be0df46e7f73`). La regla ya estaba en el primer commit, y nunca se ha versionado un `.env*` que no sea `.env.example`, en ninguna rama:
+
+```text
+$ git show 650cff1:.gitignore | grep -n env
+33:# env files: ningún secreto en git (T1-01, SEC-08). Solo se versiona la plantilla.
+34:.env*
+35:!.env.example
+55:next-env.d.ts
+$ git log --all --format= --name-only -- '.env*' ':!.env.example' | sort -u
+(salida vacía)
+```
+
 ### 2.2 CA-2 · Secret scanning, push protection y Dependabot (VER-02)
 
 ```text
@@ -73,7 +85,18 @@ $ gh api repos/ec-dani/fusuma/rulesets --jq '.[] | {name, enforcement}'
 {"enforcement":"active","name":"main"}
 ```
 
-No hay ningún check de CI obligatorio: llega con T1-06. El ruleset admite fusión con merge, squash y rebase, frente a DP-08, que fija squash; queda como recomendación en `08-completion.md` §6.
+`required_linear_history` es una regla de más que CA-3 no exige y refuerza DP-08. No hay ningún check de CI obligatorio: llega con T1-06.
+
+Método de fusión, tras I1 de `code-reviewer` y S1 de `security-reviewer` (2026-12-19T22:15:24Z):
+
+```text
+$ gh api repos/ec-dani/fusuma --jq '{allow_merge_commit,allow_squash_merge,allow_rebase_merge}'
+{"allow_merge_commit":false,"allow_rebase_merge":false,"allow_squash_merge":true}
+$ gh api repos/ec-dani/fusuma/rulesets/29996193 --jq '{bypass_actors, merge: (.rules[]|select(.type=="pull_request").parameters.allowed_merge_methods)}'
+{"bypass_actors":[],"merge":["merge","squash","rebase"]}
+```
+
+El repositorio solo permite squash, así que DP-08 se cumple hoy. El ruleset declara los tres métodos, de modo que si se reactivara otro método en el repositorio, la regla no lo impediría. La recomendación de `08-completion.md` §6 es limitar `allowed_merge_methods` del ruleset a `["squash"]`. `bypass_actors` está vacío: ni el administrador se salta la regla. `required_approving_review_count: 0` tiene sentido con un solo desarrollador.
 
 ### 2.4 CA-4 · Plantilla de PR (REV-04)
 
@@ -87,7 +110,18 @@ $ grep -n "Tarea: T?-??\|(§2\.[1-5])" .github/pull_request_template.md | cut -c
 42:- [ ] CI en verde, incluidos `harness-consistency` y `harness-ready`; revisión por un
 ```
 
-Cada una de las líneas 38 a 42 termina en su apartado, de (§2.1) a (§2.5). P1 lo comprueba de forma literal.
+Tras M1 de `code-reviewer`, esta es la casilla de cada apartado, con su línea y el sufijo, sin recortar:
+
+```text
+$ grep -n "^- \[ \] .*(§2\.[1-5])$" .github/pull_request_template.md | sed -E 's/^([0-9]+):.*(\(§2\.[1-5]\))$/\1: … \2/'
+38: … (§2.1)
+39: … (§2.2)
+40: … (§2.3)
+41: … (§2.4)
+42: … (§2.5)
+```
+
+P1 comprueba que cada sufijo aparece en la plantilla. Este `grep` comprueba además que cada uno cierra una casilla `- [ ]`.
 
 ### 2.5 CA-5 · `docs/` y README (REV-04)
 
@@ -123,7 +157,7 @@ Están las 8 especificaciones y los 6 documentos de planificación. HARNESS_SPEC
 **§2.3 Pruebas**
 
 - [x] Las pruebas de la ficha están hechas: AT-36 (parte gitignore), VER-02, VER-09 y REV-04. Son manuales o por comando (DA-1, DA-3), con evidencia en §2.
-- [x] El camino de error está cubierto: el comando de P1 sale con 1 si falta una sección, un documento o una casilla, como comprobó `spec-reviewer` en una copia sin «## Credenciales demo».
+- [x] El camino de error está cubierto: el comando de P1 sale con 1 si falta una sección, un documento o una casilla. `spec-reviewer` lo comprobó en planning, en una copia del repositorio en el scratchpad sin «## Credenciales demo» en el README. Esta es la salida que comunicó, literal: `T1-01 incumplida { ign: false, docs: [], secs: [ '## Credenciales demo' ], dod: [] }`, exit 1. No la he repetido en verification porque el harness deniega editar ficheros llamados `README.md` fuera de las fases de registro (HR-23), aunque estén en el scratchpad. Queda anotada en la bitácora (M2).
 - [x] Ninguna prueba desactivada ni relajada.
 - No aplica: ninguna prueba de CI usa el modelo ni secretos.
 
@@ -143,11 +177,27 @@ Están las 8 especificaciones y los 6 documentos de planificación. HARNESS_SPEC
 
 ## 4. Revisión de código
 
-<!-- RELLENAR: veredicto del subagente code-reviewer (aprobado / cambios necesarios), hallazgos por severidad y cómo se resolvió cada bloqueante. Formato del veredicto: «Veredicto: aprobado». -->
+`code-reviewer`, 19/12/2026, sobre `be0df46`. No hay bloqueantes.
+
+- **I1 (importante).** La frase sobre el método de fusión solo describía el ruleset. Resuelto en §2.3 con la configuración del repositorio, que solo permite squash. La recomendación de completion pasa a ser alinear el ruleset.
+- **M1.** `cut` recortaba el sufijo `(§2.x)`. Resuelto en §2.4 con la salida sin recortar.
+- **M2.** El camino de error de P1 no estaba en ningún fichero. Resuelto en §3 (§2.3) y en la bitácora.
+- **M3.** Faltaba explicar `required_linear_history`. Resuelto en §2.3.
+- Comprobado sin hallazgos: los hashes de la especificación y del plan coinciden con `05-approval.md`, el alcance, TEST_PLAN v1.4, la evidencia de CA-1 a CA-5, el TDD y la DoD.
+
+Veredicto: aprobado
 
 ## 5. Revisión de seguridad
 
-<!-- RELLENAR: veredicto del subagente security-reviewer si state.md dice security_review: required. Si no, «No aplica: <motivo>». -->
+`security-reviewer`, 19/12/2026, sobre `be0df46` (`security_review: required` por SEC-08 y SEC-09). No hay bloqueantes. El diff y la evidencia no contienen secretos: buscó `sb_secret`, `sb_publishable`, JWT, `ghp_`, `github_pat_` y `vck_`. No leyó ningún `.env*` salvo `.env.example`.
+
+- **S1 (importante).** Es el mismo punto que I1: el repositorio solo permite squash. Resuelto en §2.3, donde además se anotan `bypass_actors: []` y `required_approving_review_count: 0`.
+- **S2 (importante).** La evidencia no demostraba que `.env*` estuviera en el primer commit ni que nunca se hubiera versionado un `.env*`. Resuelto en §2.1 con `git show 650cff1:.gitignore` y `git log --all` (salida vacía).
+- **S3 (menor).** `.env*` cubre todas las variantes probadas, también en subcarpetas. Faltan reglas para otros ficheros de credenciales (`*.key`, `*.p12`, `*.pfx`, `id_rsa*`, `service-account*.json`). Queda fuera de alcance y pasa a trabajo nuevo en `08-completion.md` §6.
+- **S4 (menor).** `secret_scanning_non_provider_patterns` está desactivado. Push protection no detecta secretos sin prefijo de proveedor, como `DEMO_PASSWORD`. VER-02 no lo exige. Se recomienda a Dani activarlo en `08-completion.md` §6.
+- **S5 (informativo).** El repositorio es público, tiene 0 alertas de secret scanning y de Dependabot, y la protección de `main` vive en el ruleset, por eso `branches/main/protection` devuelve 404. Sin acción.
+
+Veredicto: aprobado
 
 ## 6. Ficheros fuera del alcance del plan
 
