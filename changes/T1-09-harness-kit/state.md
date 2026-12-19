@@ -3,18 +3,18 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
-request_plan_sha256: ""
-request_docs_sha256: ""
-requested_at: ""
+request_spec_sha256: 4bdcb54abb9218227ac7391523eaa975bc3f7c0a1aa3d9c44dc45465a56da4ce
+request_plan_sha256: 6acddb61448bef7856837e962de317765c85b960c7e219773598d2c5768f436b
+request_docs_sha256: 1c3ef1bef879469373c27dede9ddeba1e2417b3cc1f2628fbf71a3aadac054f9
+requested_at: 2026-12-19T19:34:57Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:34:35Z
+updated_at: 2026-12-19T19:34:57Z
 ---
 # Estado del cambio
 
@@ -33,7 +33,7 @@ updated_at: 2026-12-19T19:34:35Z
 | P7 | Comprobación integral del harness | done | #16 CHECK |
 | P8 | HC-08 cuenta las pruebas del harness en cambios harness | done | #19 CHECK |
 | P9 | Tipos de HC-08 | done | #20 CHECK |
-| P10 | Lista blanca de Vercel sin secretos y regla de PR solo para GitHub | pending | — |
+| P10 | Lista blanca de Vercel con nombres exactos y regla de PR solo para GitHub | pending | — |
 | P11 | HC-08 sin búsqueda duplicada, detector de TP-19 y comentarios | pending | — |
 
 ## Historial
@@ -64,6 +64,7 @@ updated_at: 2026-12-19T19:34:35Z
 | 2026-12-19T19:24:04Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec 84f41ad3, plan 77c152de, docs ea9b06f0) |
 | 2026-12-19T19:33:48Z | awaiting-approval | specification | Claude | Reapertura: Comentario de Dani: la lista blanca de Vercel debe ser de nombres exactos, sacados de la revisión S3, denegando todo lo demás; sin prefijos ni exclusiones por palabra. S2 y P11 se mantienen. Última ronda: lo pendiente va a tareas aparte |
 | 2026-12-19T19:34:35Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-19T19:34:57Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec 4bdcb54a, plan 6acddb61, docs 1c3ef1be) |
 
 ## Bitácora
 
