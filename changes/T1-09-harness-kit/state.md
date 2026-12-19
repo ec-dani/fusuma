@@ -3,18 +3,18 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
-request_plan_sha256: ""
-request_docs_sha256: ""
-requested_at: ""
+request_spec_sha256: e18b4150f6f6f20e0fb131ea9cb0c3900d77581baaac84538e02801013e69550
+request_plan_sha256: 8228025d8dededa275ccd2b1807f0c657d92ef3780fb5262739638f793995ab4
+request_docs_sha256: 85664bb00aca9a84cb9fa3118333c5300ce47778a2ba43c1f19db8f5047cd935
+requested_at: 2026-12-19T19:14:52Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:14:12Z
+updated_at: 2026-12-19T19:14:52Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-19T19:14:12Z
 | P6 | Estado de `REVISION_ARRANQUE.md` | done | #15 CHECK |
 | P7 | Comprobación integral del harness | done | #16 CHECK |
 | P8 | HC-08 cuenta las pruebas del harness en cambios harness | done | #19 CHECK |
+| P9 | Tipos de HC-08 | pending | — |
 
 ## Historial
 
@@ -53,6 +54,7 @@ updated_at: 2026-12-19T19:14:12Z
 | 2026-12-19T19:09:47Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-19T19:10:34Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-19T19:14:12Z | implementation | planning | Claude | Reapertura: verify falla en typecheck (checks.ts:311) y back no permite reabrir P8; Dani elige añadir P9 al plan |
+| 2026-12-19T19:14:52Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec e18b4150, plan 8228025d, docs 85664bb0) |
 
 ## Bitácora
 
