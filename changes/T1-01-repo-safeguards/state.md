@@ -14,7 +14,7 @@ request_plan_sha256: 03e47845f4e8887670f0704590a461f2048fa62d43c3aa29a55d3276105
 request_docs_sha256: dee11652c76f4a6206d5325a262845ac281253d89e26ca328b2ae61a4ab31250
 requested_at: 2026-12-19T22:10:53Z
 created_at: 2026-12-19T22:01:47Z
-updated_at: 2026-12-19T22:12:40Z
+updated_at: 2026-12-19T22:12:47Z
 ---
 # Estado del cambio
 
@@ -24,7 +24,7 @@ updated_at: 2026-12-19T22:12:40Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Comprobación local de los criterios de T1-01 | pending | — |
+| P1 | Comprobación local de los criterios de T1-01 | done | #1 CHECK |
 
 ## Historial
 
