@@ -268,7 +268,7 @@ Fase F1 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T1-02**
 
 #### T1-09 · Guía para agentes en el repositorio
 
-**Estado:** hecha el 19/12/2026 (cambio `changes/T1-09-harness-kit/`; PR en `08-completion.md` §7).
+**Estado:** hecha el 19/12/2026 (cambio `changes/T1-09-harness-kit/`; PR #1).
 
 Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
 

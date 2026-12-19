@@ -79,4 +79,4 @@ Todos son cambios de tipo `harness`, salvo donde se indica otra cosa.
 
 ## 7. Pull request
 
-Pendiente de abrir (DP-08). Título previsto: `chore(harness): validación del kit del harness y guía para agentes [T1-09]`.
+[PR #1](https://github.com/ec-dani/fusuma/pull/1), abierto por Dani el 19/12/2026 con el cuerpo de la plantilla. Título de la fusión squash según DP-08: `chore(harness): validación del kit del harness y guía para agentes [T1-09]`.
