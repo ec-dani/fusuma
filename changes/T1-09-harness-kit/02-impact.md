@@ -11,7 +11,7 @@
 ## Arquitectura
 
 - No toca `src/` ni las capas de ARCHITECTURE §4 ni sus reglas de importación.
-- Toca la zona **harness** de HARNESS_SPEC §11: `CLAUDE.md`, `scripts/harness/lib/bashguard.ts` (guarda MCP), `scripts/harness/lib/` en el camino del hook de escritura (HT-17, ver Riesgos), `scripts/harness/test/units.test.ts` (fixture `gctx`) y, para BI-06, la lista de ficheros del harness (HARNESS_SPEC §11 y §15) con `.gitattributes`.
+- Toca la zona **harness** de HARNESS_SPEC §11: `CLAUDE.md`, `scripts/harness/lib/bashguard.ts` (guarda MCP), `scripts/harness/lib/zones.ts`, `scripts/harness/test/units.test.ts` (fixture `gctx`), `scripts/harness/test/repo.test.ts` (HT-17, ver Riesgos) y, para BI-06, la lista de ficheros del harness (HARNESS_SPEC §11 y §15) con `.gitattributes`.
 - Toca la zona **registro del proyecto**: `docs/TASK_BREAKDOWN.md` (fichas de T1-02 y T1-09).
 - Toca la zona **resto**: `REVISION_ARRANQUE.md` en la raíz.
 - **AGENTS.md** (generado por Next, confirmado en la base, BI-07) no se modifica: `next dev` lo reescribe.
@@ -39,7 +39,7 @@ No aplica: no toca AI_SPECIFICATION, el prompt, el esquema ni el modelo. Las her
   - Herramientas MCP de Vercel que hoy pasan y dejarán de pasar: todas las que no sean de lectura (por ejemplo `put_page_integrity_config`, `modify_team_firewall_config_draft`, `upload_file`, `sandbox_desktop_run`, `generate_ai_gateway_image`). Las de lectura (`list_*`, `get_*`, `search_*`, `search_vercel_documentation`…) siguen permitidas.
   - `CLAUDE.md` gana el enlace a DEFINITION_OF_DONE, la lista de contratos C-01 a C-10 por nombre y la línea de la documentación de Next.
   - El backlog muestra T1-02 «hecha» y la ficha de T1-09 con su alcance real.
-- **Pruebas del harness que deben seguir en verde:** HT-01 a HT-19 (HARNESS_SPEC §12). Hoy fallan HT-09 (2), HT-17 y HT-19 en Windows; el cambio debe dejarlas en verde sin relajar ninguna aserción. Se añade una prueba nueva para la lista blanca de Vercel (dentro de HT-19 o con un id nuevo de HARNESS_SPEC §12, a decidir en la especificación).
+- **Pruebas del harness que deben seguir en verde:** HT-01 a HT-19 (HARNESS_SPEC §12). Hoy fallan HT-09 (2), HT-17 y HT-19 en Windows; el cambio debe dejarlas en verde sin relajar ninguna aserción, salvo el umbral de HT-17 en Windows, que la especificación cambia a informativo con la decisión de Dani (DD-7). Se añade una prueba nueva para la lista blanca de Vercel (dentro de HT-19 o con un id nuevo de HARNESS_SPEC §12, a decidir en la especificación).
 - **HV-01 y HV-02:** manuales, las ejecuta Dani y adjunta la evidencia en el PR.
 
 ## Dependencias y contratos
@@ -54,7 +54,7 @@ No aplica: no toca AI_SPECIFICATION, el prompt, el esquema ni el modelo. Las her
 
 | Riesgo | Mitigación |
 | --- | --- |
-| **HT-17 en Windows.** Medido el 19/12/2026: p95 = 527 ms con límite de 500 ms. Cada llamada al hook arranca Node (~110 ms) y varios `git` (~150 ms cada uno desde Git Bash en esta máquina): `rev-parse --show-toplevel` en `Repo.fromCwd` y las lecturas de `buildWriteContext`. El tiempo es de procesos, no de lógica. | Decisión abierta. Propuesta: tratar HT-17 como RED ya existente y reducir procesos `git` en el camino del hook de escritura (por ejemplo, leer la rama de `.git/HEAD` en lugar de lanzar `git`) hasta que pase, sin tocar el umbral. Si no basta, reabrir para decidir con Dani si HARNESS_SPEC §12 fija un umbral por plataforma. |
+| **HT-17 en Windows.** Medido el 19/12/2026: p95 = 527 ms con límite de 500 ms. Cada llamada al hook arranca Node (~110 ms) y varios `git` (~150 ms cada uno desde Git Bash en esta máquina): `rev-parse --show-toplevel` en `Repo.fromCwd` y las lecturas de `buildWriteContext`. El tiempo es de procesos, no de lógica. | Decidido en la puerta del 19/12/2026 (comentario de Dani): umbral por plataforma. En Linux y macOS (CI) sigue p95 < 500 ms y bloquea; en Windows la prueba solo informa. No se toca el código del hook: leer `.git/HEAD` a mano sería un parche y pondría en riesgo los worktrees (DD-7 de la especificación). |
 | La lista blanca de Vercel deja fuera una herramienta de lectura útil con un nombre que no empieza por `list_`/`get_`/`search_`. | Lista blanca por prefijo más nombres concretos, con prueba que recorre lecturas y escrituras reales del plugin. Falso positivo = denegación con motivo; se amplía en un cambio `harness`. |
 | Tocar `bashguard.ts` o el hook de escritura introduce un hueco en otras guardas. | Toda la suite HT en verde antes y después; `code-reviewer` y `security-reviewer` en fase 7. |
 | HR-40: el harness protege frente a la deriva, no frente a un agente hostil. | Sin cambio; CI y la revisión de Dani siguen siendo la última barrera. |
@@ -66,4 +66,4 @@ No aplica: no toca AI_SPECIFICATION, el prompt, el esquema ni el modelo. Las her
 - `dev-flow`: fases, zonas y orden de commits; de ahí sale que antes de la aprobación solo se confirman `changes/` y los `docs/` de la §7.
 - `sdd-workflow`: citas por id y sección, decisiones abiertas con propuesta; me hizo comprobar cada id citado (RNF-07, DP-08, DP-15, DP-16, R-14, C-01 a C-10, HT-xx, HV-xx).
 - `supabase-security` y `ai-classification`: no aplican (sin base de datos ni clasificador). Se revisó la relación con el clasificador solo para las herramientas MCP de AI Gateway.
-- Regla `.claude/rules/harness.md`: las guardas no se debilitan; HT-17 no se arregla subiendo el umbral sin cambiar antes la especificación.
+- Regla `.claude/rules/harness.md`: las guardas no se debilitan; HT-17 no se arregla subiendo el umbral sin cambiar antes la especificación; por eso el umbral por plataforma va en HARNESS_SPEC §12 v1.2 y pasa por la puerta.

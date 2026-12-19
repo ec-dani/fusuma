@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.2, 19/12/2026 (T1-09: §1 y §4.4 con el arranque real, BI-01; HD-03 superada; HR-25 con lista blanca MCP de Supabase y Vercel y HT-20; `.gitattributes` y `changes/README.md` en la zona harness; HV en el catálogo §3.4; HT-08 con la lectura de la rama; HT-09 en Windows; HV-03 nueva; formato de HD-01. v1.1: kit por excepción de Dani, HD-01; push y PR con puerta, HR-25; trabajo en paralelo, §3.5) |
+| Estado | Borrador v1.2, 19/12/2026 (T1-09: §1 y §4.4 con el arranque real, BI-01; HD-03 superada; HR-25 con lista blanca MCP de Supabase y Vercel y HT-20; `.gitattributes` y `changes/README.md` en la zona harness; HV en el catálogo §3.4; HT-09 en Windows; HT-17 con umbral por plataforma; HV-03 nueva; formato de HD-01. v1.1: kit por excepción de Dani, HD-01; push y PR con puerta, HR-25; trabajo en paralelo, §3.5) |
 | Fuentes | [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §5, §6.4, DP-02, DP-08, DP-15 · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) §1 · [TEST_PLAN](TEST_PLAN.md) · documentación oficial de Claude Code citada al final |
 | Documentos relacionados | [DEV_FLOW](process/DEV_FLOW.md) · `CLAUDE.md` · `.claude/skills/dev-flow/SKILL.md` |
 
@@ -416,7 +416,7 @@ Pruebas con `node:test` en `scripts/harness/test/*.test.ts`, sobre repositorios 
 | HT-05 | Canal `cli`: sin TTY, `approve` sale con error y no escribe nada. | `flow.test.ts` |
 | HT-06 | Editar la especificación, el plan o un documento normativo listado invalida la aprobación (HC-06) y el hook de escritura vuelve a bloquear producción. | `flow.test.ts` |
 | HT-07 | Tabla zona × fase × estado de tarea → permitir o denegar, para cada fila de §11. | `units.test.ts` |
-| HT-08 | Ante un error interno (state.md corrupto, entrada ilegible), el hook de escritura deniega en zonas controladas. La rama se obtiene sin lanzar `git` cuando es posible: `HARNESS_BRANCH` primero; después `.git/HEAD` (en un worktree, siguiendo `gitdir:` del fichero `.git`), con el mismo resultado que `git symbolic-ref --short HEAD` en una rama y `HEAD` con HEAD separado; ante una forma inesperada o ilegible, se recurre a `git symbolic-ref` y, si también falla, el hook deniega en zonas controladas (HR-08). | `units.test.ts`, `repo.test.ts` |
+| HT-08 | Ante un error interno (state.md corrupto, entrada ilegible), el hook de escritura deniega en zonas controladas. | `units.test.ts`, `repo.test.ts` |
 | HT-09 | El hook de Bash deniega cada patrón de §8.2 en sus variantes y las escrituras por shell a ficheros de solo CLI, y permite el trabajo normal, con el contexto de la guarda construido con rutas de la plataforma donde corre (POSIX en Linux y macOS, `D:\…` en Windows), de modo que pasa igual en las dos. | `units.test.ts` |
 | HT-10 | `tdd`: RED con comando que pasa se rechaza; GREEN sin RED se rechaza; un comando sin pruebas o sin informe no cuenta como RED; RED → GREEN → REFACTOR → CHECK se registra en orden. | `flow.test.ts`, `units.test.ts` |
 | HT-11 | `verify` registra el commit y si el árbol está limpio; el bloque generado no se puede editar con Write ni Edit. | `flow.test.ts` |
@@ -425,7 +425,7 @@ Pruebas con `node:test` en `scripts/harness/test/*.test.ts`, sobre repositorios 
 | HT-14 | `index` es determinista y HC-19 detecta un índice editado a mano. | `repo.test.ts` |
 | HT-15 | La salida de `SessionStart` incluye fase y siguiente acción y no pasa de 2.000 caracteres. | `repo.test.ts` |
 | HT-16 | `Stop` bloquea una vez ante una incoherencia y no vuelve a bloquear con `stop_hook_active`. | `repo.test.ts` |
-| HT-17 | El hook de escritura responde en menos de 500 ms (p95) sobre el repositorio de ejemplo. | `repo.test.ts` |
+| HT-17 | El hook de escritura responde en menos de 500 ms (p95 de 12 llamadas) sobre el repositorio de ejemplo en Linux y macOS, que es donde corre CI. En Windows la prueba mide las mismas llamadas y publica p50 y p95 como diagnóstico, sin umbral: el tiempo allí lo dominan el arranque de Node y de los procesos `git` y varía con la carga (T1-09). | `repo.test.ts` |
 | HT-18 | Trabajo en paralelo: `new --worktree` crea otro cambio en su worktree; su sesión ve su propio cambio, deniega producción según su fase y la carpeta del otro cambio, y no puede aprobar el otro. | `repo.test.ts` |
 | HT-19 | Push y PR (HR-25): denegados antes de la aprobación; push permitido tras ella; PR solo en `completion`; fusionar nunca; `pre-push` rechaza `main` y ramas sin aprobación; las herramientas MCP siguen las mismas reglas. | `flow.test.ts`, `units.test.ts`, `repo.test.ts` |
 | HT-20 | Lista blanca MCP (HR-25): de Vercel se permiten las herramientas de lectura (`list_projects`, `get_deployment`, `search_vercel_documentation`, `get_runtime_logs`…) y se deniegan las demás, incluidas las que hoy no casan con ninguna palabra de escritura (`put_page_integrity_config`, `modify_team_firewall_config_draft`, `upload_file`, `sandbox_desktop_run`, `generate_ai_gateway_image`, `get_or_create_drive`, `get_access_to_vercel_url`) y un nombre inventado; la lista blanca de Supabase se mantiene. | `units.test.ts` |

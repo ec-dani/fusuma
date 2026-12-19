@@ -108,7 +108,7 @@ Cubren lo que las AT no cubren o lo cubren solo de forma indirecta. Los ids `TP`
 | TP-16 | E2E | La precarga de un enlace al detalle no quita la marca «Reasignado». | RF-36 · IR-07 | T6-06 |
 | TP-17 | U | El proxy envía a `/login` las rutas protegidas sin sesión y no intercepta los estáticos. | RF-39 · ARCHITECTURE §6 | T2-12 |
 | TP-18 | U | El login responde igual ante usuario inexistente y contraseña incorrecta, y redirige por rol. | SECURITY_SPEC §2 · RF-39 | T2-13 |
-| TP-19 | U | La suite del harness (`node --test "scripts/harness/test/*.test.ts"`, HT-01 a HT-20 de HARNESS_SPEC §12) pasa entera, sin pruebas omitidas, en Windows y en CI (Linux). | HARNESS_SPEC §12 · RNF-07 | T1-09 y cada cambio de tipo `harness` |
+| TP-19 | U | La suite del harness (`node --test "scripts/harness/test/*.test.ts"`, HT-01 a HT-20 de HARNESS_SPEC §12) pasa entera, sin pruebas omitidas, en Windows y en CI (Linux); en Windows, HT-17 solo informa del tiempo. | HARNESS_SPEC §12 · RNF-07 | T1-09 y cada cambio de tipo `harness` |
 | VER-01 | Despliegue | En Vercel, las variables secretas solo existen en Production; Preview no tiene secretos. | SECURITY_SPEC §4 (regla 4) | T8-04 |
 | VER-02 | Despliegue | Secret scanning, push protection y Dependabot activos en GitHub. | SECURITY_SPEC §4 (regla 5), §7 | T1-01 |
 | VER-03 | Despliegue | Límite de gasto o alerta en AI Gateway configurado, o anotado que la cuenta no lo permite. | SECURITY_SPEC §4 (regla 6) | T4-12, T8-04 |
