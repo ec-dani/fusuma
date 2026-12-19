@@ -4,14 +4,13 @@
 
 ## Cambios abiertos
 
-| Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
-| --- | --- | --- | --- | --- | --- | --- |
-| [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | docs | completion | — | — | `t1-01-repo-safeguards` |
+Ninguno.
 
 ## Cambios cerrados
 
 | Cambio | Título | Fase final | PR |
 | --- | --- | --- | --- |
+| [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | done | #2 |
 | [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | done | #1 |
 
 ## Progreso del backlog
