@@ -3,7 +3,7 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: awaiting-approval
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
@@ -14,7 +14,7 @@ request_plan_sha256: eca4422b72d070c53b0674b9310e081f12d3b9332e60ca66eed60967e06
 request_docs_sha256: 613b13be1a6ab227b062f6659b29982cc9f8a399a8500c8aeba9e32eb126113f
 requested_at: 2026-12-19T18:45:08Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T18:45:08Z
+updated_at: 2026-12-19T18:48:07Z
 ---
 # Estado del cambio
 
@@ -44,6 +44,7 @@ updated_at: 2026-12-19T18:45:08Z
 | 2026-12-19T18:43:03Z | awaiting-approval | specification | Claude | Reapertura: Comentarios de Dani: DA-2 sin leer .git/HEAD a mano, umbral de HT-17 por plataforma decidido ahora; CA-6 informativo en Windows; HC-04 como cambio aparte (se explica la circularidad) |
 | 2026-12-19T18:44:21Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-19T18:45:08Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec a80c33ba, plan eca4422b, docs 613b13be) |
+| 2026-12-19T18:48:07Z | awaiting-approval | implementation | J.Daniel (prompt) | Especificación y plan aprobados |
 
 ## Bitácora
 
