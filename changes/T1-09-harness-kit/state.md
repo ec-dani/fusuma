@@ -3,18 +3,18 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: verification
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
 security_review: not-required
 current_task: ""
-request_spec_sha256: e18b4150f6f6f20e0fb131ea9cb0c3900d77581baaac84538e02801013e69550
-request_plan_sha256: 8228025d8dededa275ccd2b1807f0c657d92ef3780fb5262739638f793995ab4
-request_docs_sha256: 85664bb00aca9a84cb9fa3118333c5300ce47778a2ba43c1f19db8f5047cd935
-requested_at: 2026-12-19T19:14:52Z
+request_spec_sha256: ""
+request_plan_sha256: ""
+request_docs_sha256: ""
+requested_at: ""
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:19:07Z
+updated_at: 2026-12-19T19:22:43Z
 ---
 # Estado del cambio
 
@@ -57,6 +57,7 @@ updated_at: 2026-12-19T19:19:07Z
 | 2026-12-19T19:14:52Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec e18b4150, plan 8228025d, docs 85664bb0) |
 | 2026-12-19T19:15:27Z | awaiting-approval | implementation | J.Daniel (prompt) | Especificación y plan aprobados |
 | 2026-12-19T19:19:07Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-19T19:22:43Z | verification | specification | Claude | Reapertura: Revisiones de fase 7: security-reviewer S1 (la lista blanca de Vercel deja pasar herramientas de variables de entorno, tokens y enlaces), S2 (la regla de PR de HR-25 va antes de las listas blancas), S3 (catálogo del plugin); code-reviewer I1 (HT-21 no prueba hc08), M1 (TP-19 no ve t.skip ni opciones multilínea), M4 (JSDoc interno) |
 
 ## Bitácora
 

@@ -24,8 +24,9 @@ No aplica: no hay tablas, funciones, RLS ni migraciones.
 ## Seguridad
 
 - **DP-16** (IMPLEMENTATION_PLAN §7, «operaciones de producción las hace Dani») y la regla de `CLAUDE.md` «Prohibido: ejecutar operaciones de producción (`supabase db push`, `vercel`)». La guarda MCP de Vercel pasa de lista negra a lista blanca de lecturas, igual que la de Supabase en `guardMcp`. Endurece una guarda; no la relaja.
-- Las reglas HR-25 de `guardMcp` (fusionar, aprobar PR, escribir en GitHub por MCP) no cambian y siguen antes de la regla de Vercel.
-- No entra la clave secreta, ninguna entrada externa de la aplicación ni superficie nueva. Ningún SEC de SECURITY_SPEC §10 se toca.
+- Las reglas HR-25 de `guardMcp` que fusionan, aprueban o escriben en GitHub no cambian y siguen antes de la regla de Vercel. La de crear o editar PR pasa a aplicarse solo a servidores de GitHub, porque en `completion` permitía y salía antes de las listas blancas (hallazgo S2 de `security-reviewer`).
+- **SEC-08 y SEC-09** (SECURITY_SPEC §10, críticos) sí entran: las herramientas MCP de Vercel de lectura de variables de entorno, tokens o claves podrían traer `SUPABASE_SECRET_KEY` u otros secretos de Production a la transcripción. La primera versión de la lista blanca las dejaba pasar (hallazgo S1); la lista blanca las excluye y HT-20 lo prueba. Corrección del análisis inicial, que decía que ningún SEC se tocaba.
+- No entra ninguna entrada externa de la aplicación ni superficie nueva.
 - **Revisión de seguridad:** no obligatoria según `state.md` (`security_review: not-required`) ni según el criterio de la skill `dev-flow` (no toca `supabase/**`, sesión, Server Actions ni clasificador). Como el cambio sí toca una guarda (HR-25/DP-16), propongo pedir también `security-reviewer` en la fase 7 aunque no sea obligatorio.
 
 ## Clasificador IA
