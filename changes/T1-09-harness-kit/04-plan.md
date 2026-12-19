@@ -102,7 +102,7 @@ CA-13 ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPEC durant
 - **DoD:** §2, §3.5
 - **Hecho cuando:** `npm run typecheck` en verde, HT-21 y TP-19 en verde y `verify T1-09` sin fallos en typecheck.
 
-### P10 · Lista blanca de Vercel sin secretos y regla de PR solo para GitHub
+### P10 · Lista blanca de Vercel con nombres exactos y regla de PR solo para GitHub
 
 - **Depende de:** P9
 - **Ficheros:** `scripts/harness/lib/bashguard.ts`, `scripts/harness/test/units.test.ts`
@@ -110,7 +110,7 @@ CA-13 ya queda cubierta por el formato de HD-01 corregido en HARNESS_SPEC durant
 - **Comando:** `node --test --test-name-pattern="HT-20|HT-19" scripts/harness/test/units.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.5
-- **Hecho cuando:** RED: HT-20 pasa `filter_project_envs` de permitidas a denegadas y añade como denegadas `get_project_env`, `get_shared_env_var`, `get_global_config_token`, `list_global_config_tokens`, `list_feature_flag_sdk_keys`, `get_project_deletion_link` y `mcp__plugin_vercel_vercel__mark_x_ready` en `completion`, y falla. GREEN: `VERCEL_NOT_READ` excluye `env|secret|token|key|credential|oidc|bypass|link` además de `create|access_to`, y la regla de crear o editar PR de `guardMcp` solo se aplica a servidores de GitHub (CA-8, CA-20, DD-1); HT-19 y HT-20 en verde.
+- **Hecho cuando:** RED: HT-20 permite exactamente las 16 herramientas de HR-25 y deniega `list_access_groups`, `get_bypass_ip`, `get_project_vars`, `filter_project_envs`, `get_project_env`, `get_shared_env_var`, `get_global_config_token`, `list_global_config_tokens`, `list_feature_flag_sdk_keys`, `get_project_deletion_link` y `mcp__plugin_vercel_vercel__mark_x_ready` en `completion`, y falla. GREEN: `guardMcp` sustituye prefijos y exclusiones por un conjunto de 16 nombres exactos (DD-1), y la regla de crear o editar PR solo se aplica a servidores de GitHub (CA-7, CA-8, CA-20); HT-19 y HT-20 en verde.
 
 ### P11 · HC-08 sin búsqueda duplicada, detector de TP-19 y comentarios
 
@@ -188,7 +188,7 @@ Sin segunda pasada de `spec-reviewer`: los cambios reducen el alcance (se quita 
 | --- | --- |
 | S1 (bloqueante) · la lista blanca de Vercel deja pasar variables de entorno, tokens, claves y enlaces | P10; DD-1, CA-8 y HR-25 ampliados; impacto corregido (SEC-08, SEC-09) |
 | S2 · la regla de PR permite y sale antes de las listas blancas | P10; CA-20 |
-| S3 · catálogo del plugin sin revisar | En verificación: lista de las herramientas del catálogo actual que pasan el filtro, revisadas una a una, en `07-verification.md` |
+| S3 · catálogo del plugin sin revisar | Hecho en la sexta ronda: la revisión produce los 16 nombres de HR-25 |
 | S4 · un servidor de Vercel sin `vercel` en el nombre se salta la regla | Ya existía; trabajo nuevo en `08-completion.md` §6 |
 | I1 · HT-21 no prueba `hc08` | P11: `hc08` usa `hasTestTitle` |
 | I2 · evidencias de HV-01, HV-02 y CI | En verificación: texto de HV-01 y HV-02 en `07-verification.md`; CI en el PR |
@@ -200,3 +200,5 @@ Sin segunda pasada de `spec-reviewer`: los cambios reducen el alcance (se quita 
 | Menores de seguridad (corpus de HC-08 en cambios harness; `.gitattributes` solo en la raíz) | Trabajo nuevo en `08-completion.md` §6 |
 
 Además se corrigió una línea en blanco que partía la tabla de criterios de la especificación (CA-18 y CA-19 quedaban fuera).
+
+**Sexta ronda, comentario de Dani en la puerta (19/12/2026):** prefijos con exclusiones por palabra son una lista negra disfrazada; la lista blanca de Vercel pasa a 16 nombres exactos sacados de la revisión S3 (HR-25, DD-1, CA-7, CA-8, P10). S2 y P11 sin cambios. Es la última ronda: tras ella T1-09 se cierra, y lo pendiente de `08-completion.md` §6 va a tareas aparte, incluido aplicar el mismo criterio de nombres exactos a la lista blanca de Supabase.

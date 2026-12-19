@@ -3,7 +3,7 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:33:48Z
+updated_at: 2026-12-19T19:34:35Z
 ---
 # Estado del cambio
 
@@ -63,6 +63,7 @@ updated_at: 2026-12-19T19:33:48Z
 | 2026-12-19T19:23:36Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-19T19:24:04Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec 84f41ad3, plan 77c152de, docs ea9b06f0) |
 | 2026-12-19T19:33:48Z | awaiting-approval | specification | Claude | Reapertura: Comentario de Dani: la lista blanca de Vercel debe ser de nombres exactos, sacados de la revisión S3, denegando todo lo demás; sin prefijos ni exclusiones por palabra. S2 y P11 se mantienen. Última ronda: lo pendiente va a tareas aparte |
+| 2026-12-19T19:34:35Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
