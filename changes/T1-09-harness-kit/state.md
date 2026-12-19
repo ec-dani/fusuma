@@ -3,18 +3,18 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
-request_plan_sha256: ""
-request_docs_sha256: ""
-requested_at: ""
+request_spec_sha256: b40ce62022731b81371eb67e77b267d378b008afc1843ff77747f66b2e92fda1
+request_plan_sha256: 1f6bcaa10830052308509ea53579eb1166834d682b30f023930c928f2b5d6e8c
+request_docs_sha256: 684dfe6e18af8e10d1d73ed27865af3af8d43aef37512c1b976c2800628c3107
+requested_at: 2026-12-19T19:51:41Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:51:22Z
+updated_at: 2026-12-19T19:51:41Z
 ---
 # Estado del cambio
 
@@ -35,6 +35,7 @@ updated_at: 2026-12-19T19:51:22Z
 | P9 | Tipos de HC-08 | done | #20 CHECK |
 | P10 | Lista blanca de Vercel con nombres exactos y regla de PR solo para GitHub | done | #24 CHECK |
 | P11 | HC-08 sin búsqueda duplicada, detector de TP-19 y comentarios | done | #28 CHECK |
+| P12 | Lista blanca de Vercel sin proyectos ni equipos | pending | — |
 
 ## Historial
 
@@ -69,6 +70,7 @@ updated_at: 2026-12-19T19:51:22Z
 | 2026-12-19T19:41:57Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-19T19:50:49Z | verification | specification | Claude | Reapertura: Segunda pasada de security-reviewer: get_project, list_projects, get_team y list_teams podrían devolver secretos (deploy hooks, protectionBypass, env plain, inviteCode). Dani elige quitarlas de la lista blanca de Vercel (16 a 12) |
 | 2026-12-19T19:51:22Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-19T19:51:41Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec b40ce620, plan 1f6bcaa1, docs 684dfe6e) |
 
 ## Bitácora
 
