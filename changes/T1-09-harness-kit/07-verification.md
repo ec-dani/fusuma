@@ -9,22 +9,22 @@ Resultado de `node scripts/harness/cli.ts verify T1-09`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 8.4 |
-| lint | `npm run lint` | ok | 10.5 |
+| typecheck | `npm run typecheck` | ok | 9.4 |
+| lint | `npm run lint` | ok | 9.5 |
 | format | `npm run format:check` | no disponible | 0 |
 | unit | `npm run test:unit` | no disponible | 0 |
 | db | `npm run test:db` | no disponible | 0 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 11.2 |
-| audit | `npm audit --audit-level=high` | ok | 3.5 |
+| build | `npm run build` | ok | 11.7 |
+| audit | `npm audit --audit-level=high` | ok | 3.4 |
 | harness | `node scripts/harness/cli.ts check --change T1-09` | ok | 1.7 |
 
-Commit verificado: `eb56d3614174` · Árbol limpio: sí · Fecha (UTC): 2026-12-19T19:41:59Z
+Commit verificado: `2e79f8f1638a` · Árbol limpio: sí · Fecha (UTC): 2026-12-19T19:55:25Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
 
-La suite del harness no es un gate de `verify` (no hay `test:unit` hasta T1-04). Se ejecutó aparte sobre el mismo commit `eb56d3614174` en Windows: `node --test "scripts/harness/test/*.test.ts"` → 32 pruebas, 32 en verde, 0 fallidas, 0 omitidas, 0 todo. En CI (Linux) la ejecuta el job `harness-consistency` del PR.
+La suite del harness no es un gate de `verify` (no hay `test:unit` hasta T1-04). Se ejecutó aparte sobre el mismo commit `2e79f8f1638a` en Windows: `node --test "scripts/harness/test/*.test.ts"` → 32 pruebas, 32 en verde, 0 fallidas, 0 omitidas, 0 todo. En CI (Linux) la ejecuta el job `harness-consistency` del PR.
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
@@ -32,18 +32,18 @@ La suite del harness no es un gate de `verify` (no hay `test:unit` hasta T1-04).
 | CA-2 | REV-03 (HV-03) | Cumple | `CLAUDE.md`: tabla C-01 a C-10 con nombre y tarea según IMPLEMENTATION_PLAN §5, y la prohibición; §4 |
 | CA-3 | REV-03 (HV-03) | Cumple | `CLAUDE.md`: enlaces a `docs/DEFINITION_OF_DONE.md` y a DP-08 (IMPLEMENTATION_PLAN §7); CHECK de P5 (#14) |
 | CA-4 | REV-03 (HV-03) | Cumple | `CLAUDE.md` § «Convenciones»: `node_modules/next/dist/docs/`, sin `@AGENTS.md`; CHECK de P5 (#14) |
-| CA-5 | TP-19 (HT-09) | Verde | Suite en `eb56d3614174`; RED de P1 (#1) con los fallos previos en Windows, GREEN (#2) |
-| CA-6 | TP-19 (HT-09, HT-19, HT-20) | Verde en Windows; CI pendiente del PR | Suite 32/32 en `eb56d3614174`; job `harness-consistency` en el PR |
-| CA-7 | TP-19 (HT-20) | Verde | HT-20 permite los 16 nombres exactos de HR-25; P10: RED (#21) por `list_access_groups` permitida, GREEN (#22) |
-| CA-8 | TP-19 (HT-20) | Verde | HT-20 deniega 24 nombres (lecturas fuera de la lista, `get_project_vars` inventada, variables de entorno, tokens, claves, enlaces y escrituras) con motivo DP-16 |
+| CA-5 | TP-19 (HT-09) | Verde | Suite en `2e79f8f1638a`; RED de P1 (#1) con los fallos previos en Windows, GREEN (#2) |
+| CA-6 | TP-19 (HT-09, HT-19, HT-20) | Verde en Windows; CI pendiente del PR | Suite 32/32 en `2e79f8f1638a`; job `harness-consistency` en el PR |
+| CA-7 | TP-19 (HT-20) | Verde | HT-20 permite los 12 nombres exactos de HR-25; P10: RED (#21), GREEN (#22); P12: RED (#29) por `get_project` permitida, GREEN (#30) |
+| CA-8 | TP-19 (HT-20) | Verde | HT-20 deniega 28 nombres (lecturas fuera de la lista, proyectos y equipos, `get_project_vars` inventada, variables de entorno, tokens, claves, enlaces y escrituras) con motivo DP-16 |
 | CA-9 | TP-19 (HT-20) | Verde | HT-20 y HT-19: Supabase y GitHub sin cambios |
 | CA-10 | TP-19 (HT-07, HT-09) | Verde | RED (#9), GREEN (#10) de P3; mensaje con `.gitattributes` comprobado en HT-07 |
 | CA-11 | REV-03 (HV-03) | Cumple | `docs/TASK_BREAKDOWN.md` v1.3: T1-02 «hecha» con commit `650cff1`; ficha de T1-09 con validación, tres criterios originales y pruebas |
 | CA-12 | REV-03 (HV-03) | Cumple | Cabecera de `REVISION_ARRANQUE.md`; CHECK de P6 (#15) |
-| CA-13 | REV-03 (HV-03) | Cumple | Gate `harness` en verde sobre `eb56d3614174` con HD-01 citada en `01-discovery.md` del cambio |
+| CA-13 | REV-03 (HV-03) | Cumple | Gate `harness` en verde sobre `2e79f8f1638a` con HD-01 citada en `01-discovery.md` del cambio |
 | CA-14 | REV-03 (HV-01) | Cumple | Evidencia en texto, abajo (§2.1) |
 | CA-15 | REV-03 (HV-02) | Pendiente de Dani | Salida de texto de los pasos de HV-02 (§2.2) |
-| CA-17 | TP-19 (HT-17) | Verde; informativa en Windows | Suite en `eb56d3614174`: «HT-17 (informativa en Windows): p50 = 512 ms · p95 = 624 ms» (otras ejecuciones: 427/576, 457/573, 729/859; antes del cambio p95 = 527 ms). Información, no criterio (DD-7). En Linux la aserción p95 < 500 ms la ejecuta CI |
+| CA-17 | TP-19 (HT-17) | Verde; informativa en Windows | Suite en `2e79f8f1638a`: «HT-17 (informativa en Windows): p50 = 551 ms · p95 = 654 ms» (otras ejecuciones: 427/576, 457/573, 729/859, 512/624; antes del cambio p95 = 527 ms). Información, no criterio (DD-7). En Linux la aserción p95 < 500 ms la ejecuta CI |
 | CA-18 | TP-19 (HT-21) | Verde | RED (#17) por `hasTestTitle` inexistente, GREEN (#18); P9 (#20) corrige el tipo; P11 hace que `hc08` use `hasTestTitle`, así que HT-21 prueba el camino real |
 | CA-19 | TP-19 | Verde | `suite.test.ts` «TP-19 …»: el detector reconoce método de cualquier receptor (`t.skip(` incluido) y opción en varias líneas, para `only`, `skip` y `todo`; la suite real no tiene marcadores. RED propio en P11 (#25), GREEN (#26) |
 | CA-20 | TP-19 (HT-20) | Verde | HT-20: `mark_x_ready` de Vercel y `update_pull_request_x` de Supabase denegadas en `completion`; `create_pull_request` de GitHub permitida. P10 (#21, #22) |
@@ -129,7 +129,7 @@ No obligatoria (`security_review: not-required`), pedida por DA-4 porque el camb
 
 ### 5.1 Herramientas de proyecto y equipo de Vercel
 
-Pendiente de la decisión de Dani.
+Decisión de Dani (19/12/2026): quitarlas. Séptima reapertura y P12: `get_project`, `list_projects`, `get_team` y `list_teams` salen de HR-25 y de `VERCEL_ALLOWED`, que queda con 12 nombres; HT-20 las deniega (RED #29, GREEN #30, REFACTOR #31 con typecheck y lint en verde). No se repitió la revisión: el cambio solo quita cuatro nombres, que es el lado seguro de lo que pidió la segunda pasada. `verify` en verde sobre `2e79f8f1638a`; suite del harness 32/32 en Windows.
 
 ## 6. Ficheros fuera del alcance del plan
 
