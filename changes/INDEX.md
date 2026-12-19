@@ -4,13 +4,13 @@
 
 ## Cambios abiertos
 
-| Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
-| --- | --- | --- | --- | --- | --- | --- |
-| [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | harness | completion | — | — | `t1-09-harness-kit` |
+Ninguno.
 
 ## Cambios cerrados
 
-Ninguno.
+| Cambio | Título | Fase final | PR |
+| --- | --- | --- | --- |
+| [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | done | #1 |
 
 ## Progreso del backlog
 
