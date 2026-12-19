@@ -6,7 +6,7 @@
 
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
-| [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | docs | specification | — | — | `t1-01-repo-safeguards` |
+| [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | docs | planning | — | — | `t1-01-repo-safeguards` |
 
 ## Cambios cerrados
 
