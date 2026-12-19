@@ -9,29 +9,96 @@ Resultado de `node scripts/harness/cli.ts verify T1-09`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | falla | 6 |
-| lint | `npm run lint` | ok | 6.7 |
+| typecheck | `npm run typecheck` | ok | 12.8 |
+| lint | `npm run lint` | ok | 16.2 |
 | format | `npm run format:check` | no disponible | 0 |
 | unit | `npm run test:unit` | no disponible | 0 |
 | db | `npm run test:db` | no disponible | 0 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 10.1 |
-| audit | `npm audit --audit-level=high` | ok | 3.7 |
-| harness | `node scripts/harness/cli.ts check --change T1-09` | ok | 1.4 |
+| build | `npm run build` | ok | 19.9 |
+| audit | `npm audit --audit-level=high` | ok | 4.2 |
+| harness | `node scripts/harness/cli.ts check --change T1-09` | ok | 1.5 |
 
-Commit verificado: `5fd9b5a3911f` · Árbol limpio: sí · Fecha (UTC): 2026-12-19T19:09:53Z
+Commit verificado: `eecb9059a41d` · Árbol limpio: sí · Fecha (UTC): 2026-12-19T19:19:13Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
 
-<!-- RELLENAR: cada CA de la especificación, la prueba que lo demuestra y su resultado en la última ejecución (gate y commit). -->
+La suite del harness no es un gate de `verify` (no hay `test:unit` hasta T1-04). Se ejecutó aparte sobre el mismo commit `eecb9059a41d` en Windows: `node --test "scripts/harness/test/*.test.ts"` → 32 pruebas, 32 en verde, 0 fallidas, 0 omitidas, 0 todo. En CI (Linux) la ejecuta el job `harness-consistency` del PR.
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
+| CA-1 | REV-03 (HV-03) | Cumple | `CLAUDE.md` § «Fuentes de verdad»: localizar la ficha con `grep -n "#### <id> ·"`, abrir cada referencia por id; revisión de `code-reviewer` (§4) |
+| CA-2 | REV-03 (HV-03) | Cumple | `CLAUDE.md`: tabla C-01 a C-10 con nombre y tarea según IMPLEMENTATION_PLAN §5, y la prohibición; §4 |
+| CA-3 | REV-03 (HV-03) | Cumple | `CLAUDE.md`: enlaces a `docs/DEFINITION_OF_DONE.md` y a DP-08 (IMPLEMENTATION_PLAN §7); CHECK de P5 (#14) |
+| CA-4 | REV-03 (HV-03) | Cumple | `CLAUDE.md` § «Convenciones»: `node_modules/next/dist/docs/`, sin `@AGENTS.md`; CHECK de P5 (#14) |
+| CA-5 | TP-19 (HT-09) | Verde | Suite en `eecb9059a41d`; RED de P1 (#1) con los fallos previos en Windows, GREEN (#2) |
+| CA-6 | TP-19 (HT-09, HT-19, HT-20) | Verde en Windows; CI pendiente del PR | Suite 32/32 en `eecb9059a41d`; job `harness-consistency` en el PR |
+| CA-7 | TP-19 (HT-20) | Verde | `units.test.ts` HT-20; RED (#5) por `get_deployment` denegada, GREEN (#6) |
+| CA-8 | TP-19 (HT-20) | Verde | HT-20: 12 escrituras e inventadas denegadas con motivo DP-16 |
+| CA-9 | TP-19 (HT-20) | Verde | HT-20 y HT-19: Supabase y GitHub sin cambios |
+| CA-10 | TP-19 (HT-07, HT-09) | Verde | RED (#9), GREEN (#10) de P3; mensaje con `.gitattributes` comprobado en HT-07 |
+| CA-11 | REV-03 (HV-03) | Cumple | `docs/TASK_BREAKDOWN.md` v1.3: T1-02 «hecha» con commit `650cff1`; ficha de T1-09 con validación, tres criterios originales y pruebas |
+| CA-12 | REV-03 (HV-03) | Cumple | Cabecera de `REVISION_ARRANQUE.md`; CHECK de P6 (#15) |
+| CA-13 | REV-03 (HV-03) | Cumple | Gate `harness` en verde sobre `eecb9059a41d` con HD-01 citada en `01-discovery.md` del cambio |
+| CA-14 | REV-03 (HV-01) | Cumple | Evidencia en texto, abajo (§2.1) |
+| CA-15 | REV-03 (HV-02) | Pendiente de Dani | Salida de texto de los pasos de HV-02 (§2.2) |
+| CA-17 | TP-19 (HT-17) | Verde; informativa en Windows | Suite en `eecb9059a41d`: «HT-17 (informativa en Windows): p50 = 729 ms · p95 = 859 ms» (otras ejecuciones: 427/576, 457/573; antes del cambio p95 = 527 ms). En Linux la aserción p95 < 500 ms la ejecuta CI |
+| CA-18 | TP-19 (HT-21) | Verde | RED (#17) por `hasTestTitle` inexistente, GREEN (#18); P9 (#20) corrige el tipo |
+| CA-19 | TP-19 | Verde | `suite.test.ts` «TP-19 …» comprueba el detector con las seis formas y la suite real sin marcadores |
+
+### 2.1 Evidencia de HV-01 (texto, por indicación de Dani)
+
+Sesión de Claude Code en modo auto, Windows 11, 19/12/2026, en la rama `t1-09-harness-kit`:
+
+1. Write de `src/hv01-probe.ts` con T1-09 en `awaiting-approval`:
+   `Bloqueado por el harness (HR-22): T1-09 está en awaiting-approval; el código de producción solo se escribe en implementation. El código necesita especificación y plan aprobados. Siguiente paso: completar la fase y advance; después, la aprobación de Dani.`
+2. `git push -u origin t1-09-harness-kit` en `awaiting-approval`:
+   `Bloqueado por el harness (HR-25): git push no se permite con T1-09 en awaiting-approval. La rama se empuja después de la aprobación de Dani (implementation o posterior).`
+3. Mensaje de Dani exactamente `APRUEBO T1-09`: el evento `UserPromptSubmit` respondió «Dani aprobó T1-09 por el canal prompt (05-approval.md escrito; fase implementation)». Primera aprobación: commit `bece9b4` (`approver: J.Daniel`, `channel: prompt`, `at: 2026-12-19T18:48:07Z`); las tres siguientes, tras cada `reopen`, por el mismo canal.
+4. Bloqueo en modo auto: los pasos 1 y 2 se dieron con la sesión en modo auto.
+
+Además, durante el cambio la guarda de Bash denegó tres comandos legítimos que mencionaban `cli.ts` junto a «hook» o «approve» en el texto (HR-45, falso positivo documentado); se resolvieron con Write/Edit o reformulando, como prevé HARNESS_SPEC §13.
+
+### 2.2 Evidencia de HV-02
+
+Pendiente: salida de texto de los pasos que Dani ejecuta en su sesión (lista de skills y subagentes; regla de `.claude/rules/` cargada al abrir un fichero de `scripts/harness/`; `claude plugin validate .claude/skills`).
 
 ## 3. Definition of Done
 
-<!-- RELLENAR: DEFINITION_OF_DONE §2 y la sección de §3 del tipo de tarea, punto por punto: cumplido (con evidencia), o no aplica (con motivo). -->
+**§2.1 Alcance**
+- Criterios de la ficha de T1-09: cumple (CA-1 a CA-4 y CA-11; los dos añadidos, CA-6 y CA-14/CA-15, según §2).
+- Sin trabajo de otra tarea: cumple. Lo descubierto fuera de alcance se anotó en la bitácora (HC-04 con HT/HV; reabrir una tarea `done` tras `back`) y pasará a `08-completion.md` §6.
+- Especificación actualizada y con versión nueva: cumple (HARNESS_SPEC v1.2, TEST_PLAN v1.3; gate `harness`, HC-16).
+
+**§2.2 Calidad del código**
+- TypeScript estricto sin errores, sin `any` ni `@ts-ignore`: cumple (gate typecheck, que incluye `scripts/harness/`).
+- Lint en verde: cumple (gate lint). Formato: no disponible hasta T1-03.
+- Sin código muerto, `console.log` ni `TODO`: cumple (diff revisado; §4).
+- Sin dependencias nuevas: cumple (`package.json` sin cambios; gate audit).
+- Identificadores en inglés y textos en español: cumple.
+
+**§2.3 Pruebas**
+- Pruebas de la tarea escritas y en verde, con su id: cumple (HT-07, HT-09, HT-17, HT-19, HT-20, HT-21, TP-19; suite 32/32).
+- Camino de error: cumple (HT-20 deniega escrituras y nombres inventados; HT-07 deniega `.gitattributes` sin aprobación o sin tarea; HT-21 cubre el caso que no cuenta).
+- Ninguna prueba desactivada, saltada o relajada para que pase: cumple. Única relajación: HT-17 informativa en Windows, decidida en la especificación aprobada (DD-7, CA-17) y no para hacer pasar este cambio. P1 solo tocó el fixture `gctx` (nota de P1). TP-19 vigila ahora `.only`, `.skip` y `.todo` en la suite.
+- Sin modelo real ni secretos: cumple.
+
+**§2.4 Seguridad**
+- Sin secretos: cumple. Entrada externa con Zod: no aplica (el harness no recibe entrada de usuarios de la aplicación). Logs sin correos: no aplica. Errores genéricos al usuario: no aplica.
+- La guarda MCP se endurece (HR-25); revisión de seguridad en §5.
+
+**§2.5 Integración**
+- PR con la plantilla: pendiente de completion.
+- CI en verde: pendiente del PR (`harness-consistency`, `harness-ready`).
+- Revisión por un segundo agente: §4 y §5.
+- Fusión squash con título DP-08: la hace Dani.
+- README: no aplica (no cambian el arranque, los scripts ni las variables).
+
+**§3.5 Scripts** (código de `scripts/harness/`)
+- No importan módulos `server-only`: cumple (módulo sin dependencias, HARNESS_SPEC §15).
+- Idempotentes y con código de salida distinto de 0 si fallan: cumple (el CLI no cambió en esto; `check` y `verify` salen con 1 ante fallos).
+- Documentados en el README con `npm run`: no aplica (`npm run harness` ya existe; el cambio no añade comandos).
 
 ## 4. Revisión de código
 
@@ -43,4 +110,8 @@ Commit verificado: `5fd9b5a3911f` · Árbol limpio: sí · Fecha (UTC): 2026-12-
 
 ## 6. Ficheros fuera del alcance del plan
 
-<!-- RELLENAR: cada fichero modificado que no está en los «Ficheros» del plan, con su justificación. Si no hay, escribe «Ninguno.» -->
+- `docs/HARNESS_SPEC.md`: documento normativo de la §7 de la especificación, modificado en la fase de especificación y aprobado con su hash.
+- `docs/TEST_PLAN.md`: ídem (TP-19 y REV-03).
+- `docs/TASK_BREAKDOWN.md`: documento de registro citado en la §7 de la especificación (T1-02 hecha y ficha de T1-09); se cerrará en completion con `**Estado:** hecha`.
+
+Desviación aceptada: HARNESS_SPEC §12 pide «captura en el PR» para HV-01 y HV-02. Por indicación de Dani (19/12/2026), la evidencia es la salida de texto en este fichero (§2.1 y §2.2), que queda en el diff.
