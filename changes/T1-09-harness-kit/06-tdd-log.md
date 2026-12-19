@@ -18,3 +18,4 @@
 | 12 | 2026-12-19T18:51:11Z | P3 | CHECK | `node --test --test-name-pattern="HT-07|HT-09" scripts/harness/test/units.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 665c731+ |
 | 13 | 2026-12-19T18:56:39Z | P4 | CHECK | `node --test --test-name-pattern="HT-17" scripts/harness/test/repo.test.ts` | exit 0 | — | 5560ff9+ |
 | 14 | 2026-12-19T18:57:15Z | P5 | CHECK | `node -e "const t=require('fs').readFileSync('CLAUDE.md','utf8');const m=['docs/DEFINITION_OF_DONE.md','DP-08','node_modules/next/dist/docs/','TASK_BREAKDOWN','C-01','C-05','C-10'].filter(s=>!t.includes(s));if(m.length||t.includes('@AGENTS.md')){console.error('falta',m);process.exit(1)}"` | exit 0 | — | d1dc204+ |
+| 15 | 2026-12-19T18:57:28Z | P6 | CHECK | `node -e "const t=require('fs').readFileSync('REVISION_ARRANQUE.md','utf8');if(t.includes('Pendiente de revisión')||!t.includes('T1-09'))process.exit(1)"` | exit 0 | — | 56b10eb+ |
