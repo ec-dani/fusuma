@@ -3,7 +3,7 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: awaiting-approval
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
@@ -14,7 +14,7 @@ request_plan_sha256: 8228025d8dededa275ccd2b1807f0c657d92ef3780fb5262739638f7939
 request_docs_sha256: 85664bb00aca9a84cb9fa3118333c5300ce47778a2ba43c1f19db8f5047cd935
 requested_at: 2026-12-19T19:14:52Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:14:52Z
+updated_at: 2026-12-19T19:15:27Z
 ---
 # Estado del cambio
 
@@ -55,6 +55,7 @@ updated_at: 2026-12-19T19:14:52Z
 | 2026-12-19T19:10:34Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-19T19:14:12Z | implementation | planning | Claude | Reapertura: verify falla en typecheck (checks.ts:311) y back no permite reabrir P8; Dani elige añadir P9 al plan |
 | 2026-12-19T19:14:52Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec e18b4150, plan 8228025d, docs 85664bb0) |
+| 2026-12-19T19:15:27Z | awaiting-approval | implementation | J.Daniel (prompt) | Especificación y plan aprobados |
 
 ## Bitácora
 
