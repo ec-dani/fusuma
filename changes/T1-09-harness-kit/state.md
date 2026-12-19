@@ -3,18 +3,18 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: verification
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
 security_review: not-required
 current_task: ""
-request_spec_sha256: 4bdcb54abb9218227ac7391523eaa975bc3f7c0a1aa3d9c44dc45465a56da4ce
-request_plan_sha256: 6acddb61448bef7856837e962de317765c85b960c7e219773598d2c5768f436b
-request_docs_sha256: 1c3ef1bef879469373c27dede9ddeba1e2417b3cc1f2628fbf71a3aadac054f9
-requested_at: 2026-12-19T19:34:57Z
+request_spec_sha256: ""
+request_plan_sha256: ""
+request_docs_sha256: ""
+requested_at: ""
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T19:41:57Z
+updated_at: 2026-12-19T19:50:49Z
 ---
 # Estado del cambio
 
@@ -67,6 +67,7 @@ updated_at: 2026-12-19T19:41:57Z
 | 2026-12-19T19:34:57Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec 4bdcb54a, plan 6acddb61, docs 1c3ef1be) |
 | 2026-12-19T19:37:13Z | awaiting-approval | implementation | J.Daniel (prompt) | Especificación y plan aprobados |
 | 2026-12-19T19:41:57Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-19T19:50:49Z | verification | specification | Claude | Reapertura: Segunda pasada de security-reviewer: get_project, list_projects, get_team y list_teams podrían devolver secretos (deploy hooks, protectionBypass, env plain, inviteCode). Dani elige quitarlas de la lista blanca de Vercel (16 a 12) |
 
 ## Bitácora
 
