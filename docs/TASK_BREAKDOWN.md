@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.3, 19/12/2026 (T1-02 hecha en la base inicial; T1-09 valida el kit del harness. v1.2: decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
+| Estado | Borrador v1.4, 19/12/2026 (T1-01 hecha: casillas, VER-09 y REV-04. v1.3: T1-02 hecha en la base inicial; T1-09 valida el kit del harness. v1.2: decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
 | Fuentes | Las 8 especificaciones de `docs/`; decisiones D-01 a D-07 y riesgos R-01 a R-16 de `analisis/` |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [TEST_PLAN](TEST_PLAN.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
@@ -118,6 +118,8 @@ Las marcas `DP-xx` remiten a las decisiones de planificación de [IMPLEMENTATION
 
 #### T1-01 · Repositorio, salvaguardas y documentación base
 
+**Estado:** hecha el 19/12/2026 (cambio `changes/T1-01-repo-safeguards/`; PR #<n>).
+
 Fase F1 · Tamaño **S** · Responsable: Dani + agente · Depende de: **—**
 
 **Referencias:** RNF-05 · RNF-07 · SECURITY_SPEC §4 (reglas 3 y 5), §7
@@ -126,13 +128,13 @@ Fase F1 · Tamaño **S** · Responsable: Dani + agente · Depende de: **—**
 
 **Criterios de aceptación:**
 
-- [ ] `.gitignore` ignora `.env*` salvo `!.env.example` desde el primer commit; `git check-ignore .env.local` lo confirma.
-- [ ] Secret scanning, push protection y Dependabot (alertas y actualizaciones de seguridad) activados (VER-02).
-- [ ] Rama `main` protegida: solo se fusiona por PR; el check de CI se marcará obligatorio en T1-06.
-- [ ] `.github/pull_request_template.md` con campo «Tarea: T?-??» y la lista de DEFINITION_OF_DONE §2.
-- [ ] Las 8 especificaciones y los 6 documentos de planificación copiados en `docs/`; README esqueleto con las secciones de PRODUCT_SPEC §10.
+- [x] `.gitignore` ignora `.env*` salvo `!.env.example` desde el primer commit; `git check-ignore .env.local` lo confirma.
+- [x] Secret scanning, push protection y Dependabot (alertas y actualizaciones de seguridad) activados (VER-02).
+- [x] Rama `main` protegida: solo se fusiona por PR; el check de CI se marcará obligatorio en T1-06.
+- [x] `.github/pull_request_template.md` con campo «Tarea: T?-??» y la lista de DEFINITION_OF_DONE §2.
+- [x] Las 8 especificaciones y los 6 documentos de planificación copiados en `docs/`; README esqueleto con las secciones de PRODUCT_SPEC §10.
 
-**Pruebas:** AT-36 (parte: gitignore), VER-02
+**Pruebas:** AT-36 (parte: gitignore), VER-02, VER-09, REV-04
 
 **Cubre:** RNF-05, RNF-07, SEC-08, SEC-09, SEC-16
 

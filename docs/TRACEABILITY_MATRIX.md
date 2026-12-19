@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.2, 19/12/2026 (T1-09: TP-19 y REV-03 en RNF-07; T1-09 deja de estar entre las tareas sin prueba propia. v1.1: inconsistencias resueltas). Generada a partir de [TASK_BREAKDOWN](TASK_BREAKDOWN.md); si cambia una tarea, se regenera. |
+| Estado | Borrador v1.3, 19/12/2026 (T1-01: VER-09 y REV-04 en RNF-07. v1.2, T1-09: TP-19 y REV-03 en RNF-07; T1-09 deja de estar entre las tareas sin prueba propia. v1.1: inconsistencias resueltas). Generada a partir de [TASK_BREAKDOWN](TASK_BREAKDOWN.md); si cambia una tarea, se regenera. |
 | Fuentes | [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) §9 · [SECURITY_SPEC](SECURITY_SPEC.md) §10 · [TEST_PLAN](TEST_PLAN.md) §3, §4 · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) |
 
@@ -140,7 +140,7 @@ Cada fila se lee requisito → tareas que lo implementan → pruebas que lo veri
 | RNF-04 | URL pública en Vercel | T1-08, T8-05, T8-07, T8-09 | AT-40 |
 | RNF-05 | Secretos solo en servidor | T1-01, T1-05, T2-14, T8-04 | AT-36, TP-15 |
 | RNF-06 | Planes gratuitos | T1-08, T8-01, T8-05, T8-07 | AT-40 |
-| RNF-07 | Commits legibles | T1-01, T1-09, T8-08 | REV-01, TP-19, REV-03 |
+| RNF-07 | Commits legibles | T1-01, T1-09, T8-08 | REV-01, TP-19, REV-03, VER-09, REV-04 |
 | RNF-08 | Autorización en BD | T2-06, T2-10 | AT-31, AT-32 |
 | RNF-09 | Kanban persistente | T6-05 | AT-20 |
 | RNF-10 | Rendimiento | T5-01, T5-02, T6-05, T7-05, T8-06, T8-07 | AT-05, AT-20, AT-40, TP-06 |

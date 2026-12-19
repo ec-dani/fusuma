@@ -6,7 +6,7 @@
 
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
-| [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | docs | verification | — | — | `t1-01-repo-safeguards` |
+| [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | docs | completion | — | — | `t1-01-repo-safeguards` |
 
 ## Cambios cerrados
 
@@ -18,7 +18,7 @@
 
 | Fase | Tareas | Hechas | En curso |
 | --- | --- | --- | --- |
-| F1. Foundation & tooling | 11 | 3 (T1-02, T1-09, T1-11) | 1 (T1-01) |
+| F1. Foundation & tooling | 11 | 4 (T1-01, T1-02, T1-09, T1-11) | 0 |
 | F2. Database & authentication | 14 | 0 | 0 |
 | F3. Ticket domain | 11 | 0 | 0 |
 | F4. AI classification | 13 | 0 | 0 |
