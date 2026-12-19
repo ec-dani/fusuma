@@ -28,7 +28,7 @@ No aplica: ninguna tabla, función, vista, política ni migración cambia. DATA_
 - Ningún control SEC cambia de texto ni de criticidad (SECURITY_SPEC §10).
 - **T7-02 sale del MVP (DM-03).** Sus comprobaciones siguen cubiertas en la entrega: TP-04 en CI desde T2-10, TP-10 en cada Server Action (T2-11, T3-10, T3-11, T5-04, T5-05), TP-14 desde T1-06 y el subagente `security-reviewer` en cada cambio que lo exija. Los 11 controles críticos SEC-01 a SEC-11 conservan al menos una tarea del MVP y una prueba; lo comprueba la matriz regenerada. Se pierde la tabla de evidencias de T7-02 hasta después del MVP.
 - **DM-06:** T1-06, T2-09, T2-14 y T6-03 se crean como cambios `harness`, que exigen además la suite del harness (TP-19). No debilita ninguna guarda: el harness no cambia.
-- El cambio no toca `supabase/**`, la sesión, Server Actions, la clave secreta ni el clasificador. **Revisión de seguridad: no obligatoria** (`security_review: not-required`).
+- El cambio no toca `supabase/**`, la sesión, Server Actions, la clave secreta ni el clasificador. Aun así, el harness fijó `security_review: required` al pasar a specification, porque este análisis cita controles SEC críticos (SEC-06, por T3-12). La verificación pasa por `security-reviewer`, con el alcance de comprobar que ningún control pierde tarea y prueba en el MVP.
 - Ignorar `.worktrees/` en git reduce un riesgo: que un `git add` en la copia principal meta otro worktree en un commit.
 
 ## Clasificador IA
@@ -60,7 +60,7 @@ No aplica al contrato, al prompt, al esquema, al modelo, a los reintentos ni a l
 | Nuevo: cifras a mano | TRACEABILITY_MATRIX §1 y IMPLEMENTATION_PLAN §6 contienen cifras (dependencias, oleadas, unidades) que, escritas a mano, se desincronizan. | Se recalculan con un script sobre TASK_BREAKDOWN §2 y la salida literal queda como evidencia en `07-verification.md`. |
 | Nuevo: diff grande de documentación | Muchas filas tocadas en seis documentos; una revisión superficial deja pasar incoherencias. | Revisión de `spec-reviewer` antes de la puerta y de `code-reviewer` en la verificación, con la lista de ajustes de `MVP_SCOPE` §4 como guía. |
 | Nuevo: canal de aprobación | El harness solo reconoce `APRUEBO CHG-001` si es el mensaje entero de la sesión (`APPROVE_RE`); los mensajes del hilo pueden llegar envueltos y no registrarse. | Si no se registra, Dani aprueba desde su terminal con `approve` en el worktree (DEV_FLOW §5). Se explica en el resumen de la puerta. |
-| Nuevo: worktrees dentro del repositorio | En la copia principal, `tsc` y ESLint recorren `.worktrees/` (el `include` de `tsconfig.json` es `**/*.ts`) y un `git add` lo incluiría. | Ignorar `.worktrees/` en `.gitignore`, `tsconfig.json` y `eslint.config.mjs` (pregunta abierta 4 de discovery). |
+| Nuevo: worktrees dentro del repositorio | En la copia principal, ESLint recorre `.worktrees/` (solo ignora `node_modules/` y `.git/`) y un `git add` lo incluiría. `tsc` no: el `**` de TypeScript no entra en carpetas que empiezan por punto. Un worktree anidado sin `node_modules` propio usa el de la copia principal. | Ignorar `.worktrees/` en `.gitignore` y `eslint.config.mjs`, y `npm ci` en cada worktree (pregunta abierta 4 de discovery; DD-5). |
 
 ## Skills aplicadas
 

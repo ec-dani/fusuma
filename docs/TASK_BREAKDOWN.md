@@ -691,9 +691,9 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 
 - [ ] `assign`: solo administrador; pendiente o fallido; si ya está clasificado → `ticket_already_classified`; queda `manual_assignment`, sin datos del modelo, con responsable vigente, estado `new` y evento `category_assigned`.
 - [ ] `confirm`: solo administrador; solo `llm` (`not_llm_classified`); ya revisado → nada; evento `classification_confirmed`.
-- [ ] Pruebas DB: AT-27 y AT-28 (DB).
+- [ ] Pruebas DB: AT-27 y la parte de confirmar de AT-28 (las de umbral y corregir las escribe T3-09).
 
-**Pruebas:** AT-27 (DB), AT-28 (DB)
+**Pruebas:** AT-27 (DB), AT-28 (DB, parte: confirmar)
 
 **Cubre:** RF-29, RF-31, RF-32, SEC-02
 
@@ -1486,7 +1486,7 @@ Fase F7 · Tamaño **S** · Responsable: Agente · Depende de: **T7-01**
 
 Fase F7 · Tamaño **S** · Responsable: Agente · Depende de: **T7-01**
 
-**Fuera del MVP** (DM-03): 4.ª en el orden de [MVP_SCOPE](MVP_SCOPE.md) §3.1. Mientras tanto, cada pantalla se revisa sin axe según DEFINITION_OF_DONE §3.4.
+**Fuera del MVP** (DM-03): 4.ª en el orden de [MVP_SCOPE](MVP_SCOPE.md) §3.1. Mientras tanto, cada pantalla se revisa sin axe según DEFINITION_OF_DONE §3.4. Necesita antes un cambio de tipo `deps` que instale `@axe-core/playwright`, que no está en `package.json` (DP-15).
 
 **Referencias:** RNF-11 · RNF-14
 

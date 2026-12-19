@@ -65,7 +65,7 @@ Cuando una AT tiene varios niveles, cada tarea escribe la parte de su nivel. Ent
 | AT-25 | T3-08 (DB), T6-10 (E2E) |
 | AT-26 | T5-05 (U), T6-12 (E2E) |
 | AT-27 | T3-04 (DB), T6-13 (E2E); fuera del MVP (DM-02) |
-| AT-28 | T3-09 (DB: umbral y corregir), T6-09 (E2E: umbral), T3-04 (DB: confirmar), T6-13 (E2E: confirmar); la parte de confirmar, fuera del MVP (DM-02) |
+| AT-28 | T3-09 (DB: umbral, umbral configurable y corregir), T6-09 (E2E: umbral), T3-04 (DB: confirmar), T6-13 (E2E: confirmar). El umbral configurable y corregir solo se prueban en DB (§1, regla 5). La parte de confirmar, fuera del MVP (DM-02) |
 | AT-29 | T3-02 |
 | AT-30 | T2-07 (datos), T6-02 |
 | AT-31 | T2-10, T3-08 (resumen) |
@@ -122,7 +122,7 @@ Cubren lo que las AT no cubren o lo cubren solo de forma indirecta. Los ids `TP`
 | REV-02 | Revisión | Los logs del ensayo general y de producción no contienen asuntos, cuerpos ni respuestas. | RNF-13 | T7-05, T8-06 |
 | REV-03 | Revisión | Validación manual del harness y de la guía para agentes (HV-01, HV-02 y HV-03 de HARNESS_SPEC §12), con evidencia en el PR. | HARNESS_SPEC §12 · RNF-07 | T1-09 |
 | REV-04 | Revisión | La plantilla de PR tiene «Tarea: T?-??» y una casilla por apartado de DEFINITION_OF_DONE §2; `docs/` contiene las 8 especificaciones y los 6 documentos de planificación, y el README una sección por cada punto del entregable 3 de PRODUCT_SPEC §10. | RNF-07 · PRODUCT_SPEC §10 | T1-01 |
-| REV-05 | Revisión | Los ajustes de [MVP_SCOPE](MVP_SCOPE.md) §4 están aplicados en TASK_BREAKDOWN, IMPLEMENTATION_PLAN, DEFINITION_OF_DONE, TEST_PLAN, DEPLOYMENT_PLAN y TRACEABILITY_MATRIX sin contradicciones entre ellos, y las cifras (tareas, dependencias, oleadas y ruta crítica) coinciden con las que un script calcula desde el índice de TASK_BREAKDOWN §2. | MVP_SCOPE §4, §5 · RNF-07 | CHG-001 |
+| REV-05 | Revisión | Los ajustes de [MVP_SCOPE](MVP_SCOPE.md) §4 están aplicados en TASK_BREAKDOWN, IMPLEMENTATION_PLAN, DEFINITION_OF_DONE, TEST_PLAN, DEPLOYMENT_PLAN y TRACEABILITY_MATRIX sin contradicciones entre ellos; DEV_FLOW §8, HARNESS_SPEC §3.5 y MVP_SCOPE §6.1 admiten los worktrees en `.worktrees/<id>`; y las cifras (tareas, dependencias, oleadas, ruta crítica y criterios) coinciden con las que un script calcula desde TASK_BREAKDOWN. | MVP_SCOPE §4, §5, §6.1 | CHG-001 |
 | REV-06 | Revisión | Un worktree en `.worktrees/` no ensucia el repositorio principal: `git status` no lo lista, y `npm run typecheck` y `npm run lint` no recorren sus ficheros. | MVP_SCOPE §6.1 | CHG-001 |
 
 ### 3.3 Pruebas propuestas para los opcionales

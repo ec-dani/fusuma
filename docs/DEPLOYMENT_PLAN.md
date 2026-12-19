@@ -121,7 +121,7 @@ La importación se hace desde `/admin` y no por CLI porque así ejercita el cami
 
 ## 7. Puesta en producción paso a paso
 
-**Condiciones de partida:** los pasos 1 a 4 (T8-01 a T8-04) empiezan cuando están fusionadas las dependencias de T7-01, en paralelo al cierre de la suite (DM-04); el paso 5 (T8-05) espera al hito H7, es decir, a T7-01 y al ensayo general T7-05. Además: DP-04 decidida (DP-16 ya lo está; la región, DP-11, se elige en el paso 1); modelo elegido (T4-12) y AT-39 en verde (T7-04). La auditoría de seguridad (T7-02) y la accesibilidad con axe (T7-03) no bloquean el despliegue: van después del MVP (DM-03).
+**Condiciones de partida:** los pasos 1 a 4 (T8-01 a T8-04) empiezan cuando están fusionadas las dependencias de T7-01, en paralelo al cierre de la suite (DM-04); el paso 5 (T8-05) espera al hito H7, es decir, a T7-01 y al ensayo general T7-05. Si después del paso 2 se fusiona en `main` una migración nueva (por ejemplo, una corrección que salga de T7-01 o de T7-05), antes del paso 5 se repite el paso 2 con su verificación (VER-04, TP-04). Además: DP-04 decidida (DP-16 ya lo está; la región, DP-11, se elige en el paso 1); modelo elegido (T4-12) y AT-39 en verde (T7-04). La auditoría de seguridad (T7-02) y la accesibilidad con axe (T7-03) no bloquean el despliegue: van después del MVP (DM-03).
 
 | # | Tarea | Acción | Verificación | Si falla |
 | --- | --- | --- | --- | --- |
@@ -137,7 +137,7 @@ La importación se hace desde `/admin` y no por CLI porque así ejercita el cami
 
 **Decisión de salida:** se entrega si los pasos 1 a 8 tienen su verificación en verde y AT-38 y AT-39 cumplen sus criterios. Si AT-39 no llega a 45 de 50 tras los ciclos previstos, Dani decide si se entrega anotando el resultado en el README o si se sigue iterando.
 
-**Después del MVP:** lo de [MVP_SCOPE](MVP_SCOPE.md) §3.1 se despliega como cualquier cambio fusionado en `main`. Una tarea que trae una migración nueva (T3-04, T9-01, T9-02) obliga a Dani a aplicarla en producción con `supabase db push` antes de fusionarla, y a repetir VER-04 y TP-04 contra producción, para que Vercel no despliegue código que espera un esquema que producción aún no tiene (MR-03).
+**Después del MVP:** lo de [MVP_SCOPE](MVP_SCOPE.md) §3.1 se despliega como cualquier cambio fusionado en `main`. Una tarea que trae una migración nueva (T3-04, T9-01, T9-02) sigue §4.4 y §4.5: volcado, migración aplicada por Dani en producción antes de fusionar el código, VER-04 y TP-04 contra producción (MR-03).
 
 ## 8. Verificación tras desplegar
 

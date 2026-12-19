@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| Estado | v1.1, 19/12/2026 (CHG-001: entra al repositorio; DM-10 aceptada con la opción B; los ajustes de §4 quedan aplicados en [TASK_BREAKDOWN](TASK_BREAKDOWN.md) v1.5 y en los documentos que lista la especificación de CHG-001, que además añade T3-12 y T6-13 para lo recortado de T3-11 y T6-07, deja a T7-02 sin dependencia de T8-05 y admite worktrees en `.worktrees/`). v1.0, 19/12/2026: **aceptado por Dani el 19/12/2026**, DM-01 a DM-09 con la propuesta de cada una |
-| Fuentes | Enunciado `Prueba técnica Fusuma.pdf` (§4, §5, §8, §9) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) v1.3 · [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) v1.2 · [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) v1.4 · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) v1.2 · [HARNESS_SPEC](HARNESS_SPEC.md) v1.2 |
+| Estado | v1.1, 19/12/2026 (CHG-001: entra al repositorio; DM-10 aceptada con la opción B; los ajustes de §4 quedan aplicados en [TASK_BREAKDOWN](TASK_BREAKDOWN.md) v1.5 y en los documentos que lista la especificación de CHG-001, que además añade T3-12 y T6-13 para lo recortado de T3-11 y T6-07, deja a T7-02 sin dependencia de T8-05, admite worktrees en `.worktrees/` y pide un cambio `harness` antes de abrir los carriles, §6.2). v1.0, 19/12/2026: **aceptado por Dani el 19/12/2026**, DM-01 a DM-09 con la propuesta de cada una |
+| Fuentes | De la v1.0: enunciado `Prueba técnica Fusuma.pdf` (§4, §5, §8, §9) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) v1.3 · [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) v1.2 · [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) v1.4 · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) v1.2 · [HARNESS_SPEC](HARNESS_SPEC.md) v1.2 |
 | Documentos relacionados | [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [TEST_PLAN](TEST_PLAN.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) |
 | Dónde vive | `docs/` del repositorio desde CHG-001 (`changes/CHG-001-mvp-scope/`). La v1.0 se escribió en la carpeta del proyecto |
 
@@ -12,7 +12,7 @@ Este documento dice qué tareas del backlog forman el MVP, cuáles quedan fuera 
 ## 0. Resumen
 
 - **El MVP son 77 de las 85 tareas** (73 pendientes). Quedan fuera T3-04, T7-02, T7-03 y los tres opcionales T9-01 a T9-03, y se recortan T3-11 y T6-07. Lo recortado pasa a dos tareas nuevas, T3-12 y T6-13, también fuera (CHG-001); hasta entonces el backlog tenía 83.
-- **Recortar apenas ahorra esfuerzo.** El backlog ya estaba ceñido a lo obligatorio: el MVP pasa de 52 a 47 unidades pendientes (−10 %), y 3 de esas 5 unidades son los opcionales. Del núcleo solo salen 2 unidades (−4 %).
+- **Recortar apenas ahorra esfuerzo.** El backlog ya estaba ceñido a lo obligatorio: de las 52 unidades pendientes del backlog v1.4 el MVP pasa a 47 (−10 %), y 3 de esas 5 unidades son los opcionales. Del núcleo solo salen 2 unidades (−4 %).
 - **El recorte por sí solo no acorta la ruta crítica** (15,5 unidades con T1-01 ya hecha). Lo que la acorta es reordenar el final: con DM-02 y DM-04 baja a **14 unidades** y 21 tareas.
 - **El calendario real lo marcan las puertas, no el tamaño de las tareas.** Cada tarea es un cambio con su `APRUEBO` y su fusión, ambos de Dani, y la ruta crítica empieza con **8 cambios seguidos de base de datos** (T2-01 a T2-10, sin T2-07 ni T2-09) antes de poder crear la primera función. DM-08 solapa la preparación de cada cambio con la revisión del anterior, y DM-10 los agrupa en 4.
 - **Paralelismo útil:** 3 sesiones hasta T2-10 y una 4.ª temporal durante la ráfaga de funciones e interfaz. Con 5 o más no se gana nada.
@@ -172,7 +172,7 @@ Unidades como en IMPLEMENTATION_PLAN §6.2: S = ½, M = 1, cotas superiores para
 
 | Escenario | Unidades | Tareas pendientes en la ruta | Oleadas |
 | --- | --- | --- | --- |
-| Backlog actual | 15,5 | 22 | 23 |
+| Backlog v1.4 | 15,5 | 22 | 23 |
 | MVP solo con el recorte | 15,5 | 22 | 23 |
 | MVP con DM-02 y DM-04 | **14** | **21** | 22 |
 
@@ -209,7 +209,8 @@ Todo de Dani:
 1. ~~Fusionar el PR #1 (T1-09)~~. **Hecho el 19/12/2026.**
 2. ~~Terminar T1-01: secret scanning, push protection, Dependabot y protección de `main`~~. **Hecho y fusionado el 19/12/2026.**
 3. Fusionar CHG-001, el cambio `docs` que aplica las decisiones aceptadas (§9). Va primero porque toca TASK_BREAKDOWN, que todas las tareas actualizan al cerrarse.
-4. Puede arrancar ya, sin bloquear a nadie: T4-12 (modelo, acceso a AI Gateway y límite de gasto) y T1-08 (proyecto Vercel con el esqueleto).
+4. Fusionar un cambio `harness` pequeño que alinee `CLAUDE.md` y las skills `dev-flow` y `sdd-workflow` con este documento: «empezar» una tarea es empezar su implementación (DM-08), los worktrees pueden ir en `.worktrees/<id>`, C-09 incluye T3-12 y `next` no propone tareas de fuera del MVP. Sin él, las sesiones siguen las skills y no preparan una tarea con dependencias en PR, que es lo que DM-08 ahorra (DA-7 de CHG-001).
+5. Puede arrancar ya, sin bloquear a nadie: T4-12 (modelo, acceso a AI Gateway y límite de gasto) y T1-08 (proyecto Vercel con el esqueleto).
 
 ### 6.3 Carriles
 
@@ -267,7 +268,7 @@ Complementan IR-01 a IR-16 de IMPLEMENTATION_PLAN §7.
 | Id | Riesgo | Mitigación |
 | --- | --- | --- |
 | MR-01 | Dani es el cuello de botella: con 4 sesiones puede tener hasta 4 puertas y 4 PR abiertos a la vez. | Prioridad fija a L1 en las puertas; DM-08 para que cada sesión llegue a la puerta con el plan ya hecho; DM-10 quita 4 puertas de la cadena de base de datos; no abrir L4 hasta T2-10. |
-| MR-02 | Abrir worktrees antes de arreglar DM-05 y DM-06 hace que T3-01, T1-10 o las tareas de CI se bloqueen a mitad. | Cambio `docs` de §9 antes de la etapa 1. |
+| MR-02 | Abrir worktrees antes de arreglar DM-05 y DM-06 hace que T3-01, T1-10 o las tareas de CI se bloqueen a mitad. | Cambio `docs` de §9 y cambio `harness` de §6.2 antes de la etapa 1. |
 | MR-03 | Un post-MVP con migraciones se fusiona y Vercel despliega código que espera un esquema que producción aún no tiene. | Dani aplica `supabase db push` antes de fusionar ese PR (§3.1). |
 | MR-04 | Recortar T3-04 deja tickets correctos marcados como «Baja confianza» para siempre si nadie los corrige. | Asumido en el MVP y explicado en el README; T3-04 es la 3.ª tarea post-MVP. |
 
@@ -315,4 +316,4 @@ Complementan IR-01 a IR-16 de IMPLEMENTATION_PLAN §7.
 1. ~~Dani revisa DM-01 a DM-10~~. **Aceptadas el 19/12/2026**, DM-10 con la opción B.
 2. CHG-001, de tipo `docs`, lleva este documento al repositorio y aplica los ajustes de §4, DM-10 incluida, con TRACEABILITY_MATRIX regenerada. Va antes de abrir worktrees (§6.2).
 3. ~~Prerrequisitos 1 y 2 de §6.2~~. **Hechos.** T4-12 y T1-08 (Dani) pueden empezar ya.
-4. Abrir L1 y L3. L2 abre en cuanto T1-04 está en `main`; con DM-08, su sesión puede preparar T3-01 mientras tanto.
+4. Con el cambio `harness` del paso 4 de §6.2 fusionado, abrir L1 y L3. L2 abre en cuanto T1-04 está en `main`; con DM-08, su sesión puede preparar T3-01 mientras tanto.

@@ -124,7 +124,7 @@ node scripts/harness/cli.ts new T3-05 change-state --type feature --worktree ../
 cd ../fusuma-t3-05 && claude
 ```
 
-Si la sesión solo puede trabajar dentro de la carpeta del repositorio, como las de los hilos del proyecto, el worktree va en `.worktrees/<id>`: `--worktree .worktrees/t3-05`. `.worktrees/` está ignorada en git y en ESLint, TypeScript no recorre carpetas que empiezan por punto y Vitest no recoge sus pruebas (T1-04), así que el checkout principal no ve lo que hay dentro. Cada worktree instala sus dependencias con `npm ci`: si no tiene `node_modules`, Node resuelve los paquetes desde el del checkout principal, que puede tener otras versiones.
+Si la sesión solo puede trabajar dentro de la carpeta del repositorio, como las de los hilos del proyecto, el worktree va en `.worktrees/<id>`: `--worktree .worktrees/t3-05`. `.worktrees/` está ignorada en git y en ESLint, TypeScript no recorre carpetas que empiezan por punto y Vitest no recogerá sus pruebas desde T1-04, así que el checkout principal no ve lo que hay dentro. Cada worktree instala sus dependencias con `npm ci`: si no tiene `node_modules`, Node resuelve los paquetes desde el del checkout principal, que puede tener otras versiones.
 
 - Cada sesión solo ve y escribe su cambio: los hooks calculan el cambio desde la rama del worktree, deniegan la carpeta de otros cambios y aplican la fase de su propio cambio.
 - `APRUEBO <id>` se escribe en la sesión del worktree de ese cambio.

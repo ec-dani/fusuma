@@ -161,7 +161,7 @@ Lo que dice la ruta crítica:
 
 ### 6.3 Carriles recomendados
 
-Los carriles y las etapas están en MVP_SCOPE §6.3 y §6.4 (DM-09): tres sesiones permanentes, L1 (base de datos e ingesta, toda la ruta crítica hasta T7-01), L2 (clasificador, SQL de sistema y administración) y L3 (plataforma, sesión y tablero), y una cuarta temporal, L4 (funciones de usuario, detalle y alta), desde que T2-10 está en `main` hasta acabar la interfaz. F8 y las cuentas son de Dani. Sustituyen a los carriles A a E de la v1.2 de este documento.
+Los carriles y las etapas están en MVP_SCOPE §6.3 y §6.4 (DM-09): tres sesiones permanentes, L1 (base de datos e ingesta: la ruta crítica hasta T6-07, y después T7-01), L2 (clasificador, SQL de sistema y administración) y L3 (plataforma, sesión y tablero), y una cuarta temporal, L4 (funciones de usuario, detalle y alta), desde que T2-10 está en `main` hasta acabar la interfaz. F8 y las cuentas son de Dani. Sustituyen a los carriles A a E de la v1.2 de este documento.
 
 ### 6.4 Paralelismo seguro
 

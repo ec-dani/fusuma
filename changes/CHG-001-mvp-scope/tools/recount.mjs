@@ -32,8 +32,11 @@ for (let i = 1; i < parts.length; i += 2) {
   const k = body.indexOf('**Criterios de aceptación:**');
   const caBlock = k < 0 ? '' : body.slice(k).split(/^\*\*Pruebas:\*\*/m)[0];
   const header = (body.match(/Depende de: (.*)$/m) ?? [, ''])[1];
+  const meta = /^Fase (F\d) · Tamaño \*\*([SM])\*\*/m.exec(body) ?? [];
   fichas.set(parts[i], {
     cas: (caBlock.match(/^- \[[ x]\] /gm) ?? []).length,
+    phase: meta[1], size: meta[2],
+    tests: [...((body.match(/^\*\*Pruebas:\*\*(.*)$/m) ?? [, ''])[1].matchAll(/\b(?:AT|TP)-\d{2}\b/g))].map((m) => m[0]),
     deps: header.startsWith('—') ? [] : [...header.replace(/\(.*?\)/g, '').matchAll(/T\d-\d{2}/g)].map((m) => m[0]),
     post: /\*\*Fuera del MVP\*\*/.test(body),
     done: /\*\*Estado:\*\*\s*hecha/i.test(body),
@@ -46,6 +49,7 @@ for (const [id, t] of tasks) {
   if (!f) continue;
   if (!same(t.deps, f.deps)) fail(`${id}: dependencias del índice (${t.deps.join(', ') || '—'}) distintas de las de la ficha (${f.deps.join(', ') || '—'}).`);
   if (t.post !== f.post) fail(`${id}: «fuera del MVP» no coincide entre el índice y la ficha.`);
+  if (t.phase !== f.phase || t.size !== f.size) fail(`${id}: fase y tamaño ${t.phase} ${t.size} en el índice, ${f.phase} ${f.size} en la ficha.`);
   if (f.cas === 0) fail(`${id}: ficha sin criterios de aceptación.`);
 }
 
@@ -133,12 +137,38 @@ for (const line of matrix.split('\n')) {
   if (!same(listed, cov.get(m[1]) ?? [])) fail(`TRACEABILITY_MATRIX ${m[1]}: ${listed.join(', ')}; según «Cubre»: ${sorted(cov.get(m[1]) ?? []).join(', ')}.`);
 }
 
-// 7. TEST_PLAN §3.1: AT-27 y AT-28 tienen tarea para cada parte
-for (const at of ['AT-27', 'AT-28']) if (!new RegExp(`^\\| ${at} \\| .*T6-13`, 'm').test(tp)) fail(`TEST_PLAN §3.1: ${at} sin T6-13.`);
+// 7. TEST_PLAN §3.1 y §3.2 frente al campo «Pruebas» de las fichas, en los dos sentidos
+const planned = new Map();
+for (const line of tp.split('\n')) {
+  const m = /^\| ((?:AT|TP)-\d{2}) \|/.exec(line);
+  if (!m) continue;
+  const cells = line.split('|').map((c) => c.trim()).filter(Boolean);
+  const cell = cells.length === 2 ? cells[1] : cells[cells.length - 1]; // §3.1: | AT | tareas |; §3.2 y §3.3: la última columna
+  planned.set(m[1], new Set(cell.match(/T\d-\d{2}/g) ?? []));
+}
+// T7-01 no escribe pruebas: cierra la suite y cita rangos («AT-01 a AT-37»).
+for (const [id, f] of fichas) for (const t of f.tests) if (id !== 'T7-01' && planned.has(t) && !planned.get(t).has(id)) fail(`${id} escribe ${t} según su ficha, pero TEST_PLAN no la asigna a ${id}.`);
+for (const [t, ids] of planned) for (const id of ids) if (fichas.has(id) && !fichas.get(id).tests.includes(t)) fail(`TEST_PLAN asigna ${t} a ${id}, pero su ficha no la lista en «Pruebas».`);
+const atParts = { 'AT-27': ['T3-04', 'T6-13'], 'AT-28': ['T3-09', 'T6-09', 'T3-04', 'T6-13'] };
+for (const [at, ids] of Object.entries(atParts)) for (const id of ids) if (!planned.get(at)?.has(id)) fail(`TEST_PLAN §3.1: ${at} sin ${id}.`);
 
 // Cifras
 const mvp = [...tasks.values()].filter((t) => !t.post);
 const fmt = (n) => String(n).replace('.', ',');
+const caTotal = [...fichas.values()].reduce((s, f) => s + f.cas, 0);
+const widest = Math.max(...[...byWave.values()].map((x) => x.length));
+const claims = [
+  [tm, `datos de las ${tasks.size} tareas`], [tm, `${depCount} de ${depCount}`], [tm, `(${caTotal} casillas en total`],
+  [tm, `${mvp.reduce((s, t) => s + fichas.get(t.id).cas, 0)} en las ${mvp.length} del MVP`],
+  [tm, `**${byWave.size} oleadas** para las ${mvp.length} tareas del MVP; la más ancha (oleada 10) tiene ${widest} tareas`],
+  [tm, `Ruta crítica del MVP de ${all.path.length} tareas** (${fmt(all.units)} unidades frente a ${fmt(all.effort)} de esfuerzo total del MVP; ${fmt(pending.units)} y ${fmt(pending.effort)}`],
+  [ip, `Son ${all.path.length} tareas.`], [ip, `suma ${fmt(all.units)} unidades (${fmt(pending.units)} sin T1-01, ya hecha) frente a ${fmt(all.effort)} de esfuerzo total del MVP (${fmt(pending.effort)} pendientes)`],
+  [ip, `${tasks.size - 3} tareas del núcleo, más tres opcionales`], [ip, `son ${mvp.length} de esas tareas`],
+  [ms, `El MVP son ${mvp.length} de las ${tasks.size} tareas`], [ms, `el MVP pasa a ${fmt(pending.effort)}`],
+  [ms, `| MVP con DM-02 y DM-04 | **${fmt(pending.units)}** | **${pending.path.length}** | ${byWave.size} |`],
+  [ms, `| **Total** | **${mvp.length}** | **${tasks.size - mvp.length}** |`],
+];
+for (const [doc, text] of claims) if (!doc.includes(text)) fail(`Cifra no encontrada en el documento: «${text}».`);
 console.log(`Tareas: ${tasks.size} (MVP ${mvp.length}, fuera ${tasks.size - mvp.length}: ${[...tasks.values()].filter((t) => t.post).map((t) => t.id).join(', ')})`);
 console.log(`Dependencias: ${depCount}`);
 console.log(`Criterios de aceptación: ${[...fichas.values()].reduce((s, f) => s + f.cas, 0)} (MVP ${mvp.reduce((s, t) => s + fichas.get(t.id).cas, 0)})`);

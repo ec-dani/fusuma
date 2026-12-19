@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-19T22:31:23Z
-updated_at: 2026-12-19T22:57:27Z
+updated_at: 2026-12-19T23:15:54Z
 ---
 # Estado del cambio
 
@@ -41,3 +41,5 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-19T22:57:26Z · Corrección de 02-impact (riesgo de worktrees): tsc no recorre .worktrees/ porque el ** de TypeScript no entra en carpetas que empiezan por punto (typescript.js, doubleAsteriskRegexFragment); ESLint sí (solo ignora node_modules/ y .git/). La tarea de configuración toca .gitignore y eslint.config.mjs, no tsconfig.json (DD-5).
 - 2026-12-19T22:57:26Z · Un worktree anidado en .worktrees/ sin node_modules propio resuelve los paquetes desde D:/Code/FUSUMA/node_modules (comprobado: npm run typecheck y npm run lint pasan en este worktree sin instalar nada). DEV_FLOW §8 y MVP_SCOPE §6.1 piden npm ci en cada worktree.
 - 2026-12-19T22:57:27Z · security_review quedó en required al pasar de impact a specification porque el impacto cita SEC críticos (SEC-06 por T3-12). En verificación hace falta security-reviewer: alcance, que ningún control pierda tarea y prueba del MVP (TRACEABILITY_MATRIX §1.8).
+- 2026-12-19T23:15:54Z · Planificación: rev06.mjs ejecutado antes de tocar la configuración. git status listaba .worktrees/sonda-rev06/a.ts, git check-ignore no la reconocía y npm run lint fallaba (no-explicit-any en la sonda); npm run typecheck pasaba con la sonda, lo que confirma DD-5. La sonda se borró.
+- 2026-12-19T23:15:54Z · spec-reviewer (1.ª pasada): 3 bloqueantes resueltos. R1, las skills dev-flow y sdd-workflow y CLAUDE.md contradicen DM-08 -> DA-7 y paso 4 de MVP_SCOPE §6.2 (cambio harness antes de abrir carriles). R2, T3-04 decía AT-28 (DB) entera -> parte: confirmar. R3, umbral configurable y corregir sin E2E -> solo DB, por TEST_PLAN §1 regla 5 (DA-6). Observaciones O1 a O12 aplicadas salvo O4 (MVP_SCOPE como normativo), que pasa al cambio harness.
