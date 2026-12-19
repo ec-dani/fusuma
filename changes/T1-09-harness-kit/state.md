@@ -3,18 +3,18 @@ id: T1-09
 title: "Guía para agentes en el repositorio"
 type: harness
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t1-09-harness-kit
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
-request_plan_sha256: ""
-request_docs_sha256: ""
-requested_at: ""
+request_spec_sha256: a3e05b458bed02fb583333ba13aab4fcec63bd7ba11fd68e56c10ff381ce0c02
+request_plan_sha256: 665e2835072a46851d0851692c384961139b7f9d44923783cf57fe71fa18a874
+request_docs_sha256: 9de91283603efa385776c02485e7cfa8f0025dfc9dd71c851d417afdaf4b92ea
+requested_at: 2026-12-19T18:35:55Z
 created_at: 2026-12-19T18:18:29Z
-updated_at: 2026-12-19T18:35:47Z
+updated_at: 2026-12-19T18:35:55Z
 ---
 # Estado del cambio
 
@@ -24,6 +24,13 @@ updated_at: 2026-12-19T18:35:47Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Suite de la guarda de Bash en verde en Windows | pending | — |
+| P2 | Lista blanca MCP de Vercel | pending | — |
+| P3 | `.gitattributes` en la zona harness | pending | — |
+| P4 | Hook de escritura por debajo de 500 ms en Windows | pending | — |
+| P5 | `CLAUDE.md` con lo que pide la ficha de T1-09 | pending | — |
+| P6 | Estado de `REVISION_ARRANQUE.md` | pending | — |
+| P7 | Comprobación integral del harness | pending | — |
 
 ## Historial
 
@@ -33,6 +40,7 @@ updated_at: 2026-12-19T18:35:47Z
 | 2026-12-19T18:23:39Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-19T18:25:26Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-19T18:28:05Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-19T18:35:55Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec a3e05b45, plan 665e2835, docs 9de91283) |
 
 ## Bitácora
 
