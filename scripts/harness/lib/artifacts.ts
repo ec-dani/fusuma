@@ -276,7 +276,13 @@ export function readArtifact(changeDir: string, file: string): string | null {
   return readTextIfExists(join(changeDir, file));
 }
 
-export function loadPlan(changeDir: string): PlanInfo {
+/** Las tareas de un cambio ligero están en la sección «3. Tareas» de 03-spec.md (§3.3.4); si no, en 04-plan.md. */
+export function loadPlan(changeDir: string, level?: string): PlanInfo {
+  if (level === 'light') {
+    const spec = readArtifact(changeDir, '03-spec.md');
+    if (spec === null) throw new HarnessError('No existe 03-spec.md.', 'HC-05');
+    return parsePlan(spec);
+  }
   const text = readArtifact(changeDir, '04-plan.md');
   if (text === null) throw new HarnessError('No existe 04-plan.md.', 'HC-05');
   return parsePlan(text);

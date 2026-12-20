@@ -243,7 +243,7 @@ export function evaluate(step: Step, o: Outcome, task: PlanTask): Evaluation {
 // ---------------------------------------------------------------- comandos task y tdd
 
 function planTask(change: ChangeRef, taskId: string): PlanTask {
-  const plan = loadPlan(change.dir);
+  const plan = loadPlan(change.dir, loadState(change.dir).fm.level);
   const t = plan.tasks.find((x) => x.id === taskId);
   if (!t) throw new HarnessError(`${taskId} no está en 04-plan.md.`, 'HC-05');
   return t;

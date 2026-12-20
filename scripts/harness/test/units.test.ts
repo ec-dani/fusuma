@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { parseState, serializeState, type State } from '../lib/state.ts';
 import { criteriaHash } from '../lib/approval.ts';
-import { parseSpec, parsePlan, checkSections } from '../lib/artifacts.ts';
+import { parseSpec, parsePlan, checkSections, loadPlan } from '../lib/artifacts.ts';
 import { parseFrontmatter, serializeFrontmatter, splitSections, parseTables } from '../lib/md.ts';
 import { classify, decideWrite, type WriteContext } from '../lib/zones.ts';
 import { guardBash, guardMcp, parseShell, type GuardContext } from '../lib/bashguard.ts';
@@ -12,7 +12,9 @@ import { checkCommitTitle, historyErrors } from '../lib/checks.ts';
 import { matchesGlob, normalizeText } from '../lib/util.ts';
 import { branchToId, isValidTransition, levelOf, nextPhase, startPhase } from '../lib/model.ts';
 import { parseVitest, parsePlaywright, evaluate, type Outcome } from '../lib/tdd.ts';
-import { spec, plan } from './helpers.ts';
+import { spec, plan, lightSpec } from './helpers.ts';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 
 const baseState = (): State => ({
   fm: {
@@ -445,4 +447,41 @@ test('TP-19 HT-23 criteriaHash: solo depende de la sección de criterios, ignora
   assert.throws(() => criteriaHash(base.replace('## 3. Criterios de aceptación', '## 3. Otra')), /Criterios de aceptación/);
   assert.throws(() => criteriaHash(`${base}\n## 9. Criterios de aceptación\n\nOtra.\n`), /repetida/);
   assert.throws(() => criteriaHash(base.replace(/## 3\. Criterios de aceptación[\s\S]*?## 4\./, '## 3. Criterios de aceptación\n\n## 4.')), /vacía/);
+});
+
+const lightTemplate = (): string => readFileSync(new URL('../../../.claude/skills/dev-flow/templates/03-spec-light.md', import.meta.url), 'utf8');
+
+test('TP-19 HT-22 plantilla ligera: seis secciones y HC-02 la rechaza sin rellenar', () => {
+  const t = lightTemplate();
+  for (const h of ['## 1. Objetivo', '## 2. Criterios de aceptación', '## 3. Tareas', '## 4. Fuera de alcance', '## 5. Documentos de especificación afectados', '## 6. Decisiones abiertas']) assert.ok(t.includes(h), h);
+  assert.doesNotMatch(t, /## 7\./);
+  const f = checkSections('03-spec-light.md', t, t);
+  assert.equal(f.length, 6, f.map((x) => x.message).join('\n'));
+  assert.deepEqual(checkSections('03-spec-light.md', lightSpec(), t), []);
+  assert.ok(checkSections('03-spec-light.md', lightSpec().replace('## 3. Tareas', '## 3. Otra'), t).some((x) => /falta la sección «Tareas»/.test(x.message)));
+});
+
+test('TP-19 HT-22 especificación ligera: criterios, documentos y tareas salen de un solo fichero', () => {
+  const text = lightSpec({ docs: ['docs/DATA_MODEL.md'], tests: ['AT-01', 'TP-01'] });
+  const s = parseSpec(text);
+  assert.deepEqual(s.criteria.map((c) => c.id), ['CA-1', 'CA-2']);
+  assert.deepEqual(s.docs, ['docs/DATA_MODEL.md']);
+  assert.deepEqual(s.errors, []);
+  const p = parsePlan(text);
+  assert.deepEqual(p.errors, []);
+  assert.deepEqual(p.tasks.map((t) => t.id), ['P1']);
+  assert.deepEqual(p.tasks[0]?.tests, ['AT-01', 'TP-01']);
+});
+
+test('TP-19 HT-22 loadPlan lee las tareas de 03-spec.md si el cambio es ligero y de 04-plan.md si no', () => {
+  const dir = mkdtempSync(`${tmpdir()}/lp-`);
+  try {
+    writeFileSync(`${dir}/03-spec.md`, lightSpec());
+    assert.deepEqual(loadPlan(dir, 'light').tasks.map((t) => t.id), ['P1']);
+    assert.throws(() => loadPlan(dir), /No existe 04-plan\.md/);
+    writeFileSync(`${dir}/04-plan.md`, plan([{ id: 'P7', files: ['a.ts'], tests: ['AT-01'], command: 'x' }]));
+    assert.deepEqual(loadPlan(dir).tasks.map((t) => t.id), ['P7']);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

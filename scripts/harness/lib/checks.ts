@@ -85,7 +85,7 @@ function spec(ctx: Ctx): SpecInfo | null {
 
 function plan(ctx: Ctx): PlanInfo | null {
   if (ctx.plan === undefined) {
-    const t = readTextIfExists(join(ctx.change.dir, '04-plan.md'));
+    const t = readTextIfExists(join(ctx.change.dir, ctx.state.fm.level === 'light' ? '03-spec.md' : '04-plan.md'));
     ctx.plan = t === null ? null : parsePlan(t);
   }
   return ctx.plan;
@@ -151,13 +151,15 @@ function hc02(ctx: Ctx, file: string): void {
     ctx.findings.push(err('HC-02', `Falta ${file}.`, 'Créalo desde la plantilla de la fase.'));
     return;
   }
+  // En un cambio ligero, 03-spec.md tiene las seis secciones de la plantilla ligera (§3.3.2).
+  const key = file === '03-spec.md' && ctx.state.fm.level === 'light' ? '03-spec-light.md' : file;
   let template: string | null = null;
   try {
-    template = readTemplate(ctx.repo, file);
+    template = readTemplate(ctx.repo, key);
   } catch {
     template = null;
   }
-  ctx.findings.push(...checkSections(file, text, template));
+  ctx.findings.push(...checkSections(key, text, template).map((f) => (key === file ? f : { ...f, message: f.message.replace(key, file) })));
 }
 
 function hc03(ctx: Ctx, files: readonly string[]): void {
@@ -191,7 +193,7 @@ function hc04(ctx: Ctx): void {
   const s = spec(ctx);
   const p = plan(ctx);
   if (!s || !p) {
-    ctx.findings.push(err('HC-04', 'Faltan 03-spec.md o 04-plan.md.'));
+    ctx.findings.push(err('HC-04', ctx.state.fm.level === 'light' ? 'Falta 03-spec.md.' : 'Faltan 03-spec.md o 04-plan.md.'));
     return;
   }
   ctx.findings.push(...s.errors.filter((e) => e.hc === 'HC-04'));
@@ -215,7 +217,7 @@ function hc04(ctx: Ctx): void {
 function hc05(ctx: Ctx): void {
   const p = plan(ctx);
   if (!p) {
-    ctx.findings.push(err('HC-05', 'Falta 04-plan.md.'));
+    ctx.findings.push(err('HC-05', ctx.state.fm.level === 'light' ? 'Falta 03-spec.md.' : 'Falta 04-plan.md.'));
     return;
   }
   ctx.findings.push(...p.errors);

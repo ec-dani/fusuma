@@ -112,6 +112,7 @@ export const REQUIRED_SECTIONS: Record<string, readonly string[]> = {
     'Documentos de especificación afectados',
     'Decisiones abiertas',
   ],
+  '03-spec-light.md': ['Objetivo', 'Criterios de aceptación', 'Tareas', 'Fuera de alcance', 'Documentos de especificación afectados', 'Decisiones abiertas'],
   '04-plan.md': ['Estrategia', 'Tareas', 'Orden y paralelismo', 'Riesgos del plan', 'Definition of Done aplicable', 'Revisión previa'],
   '07-verification.md': [
     'Quality gates',

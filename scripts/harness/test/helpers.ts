@@ -386,3 +386,38 @@ export function toLegacyFormat(r: TestRepo, dir: string): void {
     r.write(`${dir}/05-approval.md`, a.replace(/^spec_sha256: .*$/m, `spec_sha256: ${specHash}`).replace(/^plan_sha256: .*$/m, `plan_sha256: ${planHash}`).replace(/^docs_sha256: .*$/m, `docs_sha256: ${docsHash}`));
   }
 }
+
+/** Especificación ligera (§3.3.2): criterios, tareas con la gramática del plan y documentos en un solo fichero. */
+export function lightSpec(opts: { tests?: string[]; docs?: string[]; tasks?: PlanTaskOpts[] } = {}): string {
+  const tests = opts.tests ?? ['AT-01'];
+  const docs = opts.docs ?? [];
+  const tasks = opts.tasks ?? [{ id: 'P1', files: ['src/assign.ts', 'tests/unit/assign.test.ts'], tests, command: 'node --test' }];
+  const taskBody = plan(tasks).split('## 2. Tareas')[1]?.split('## 3. Orden')[0] ?? '';
+  const docsBody = docs.length ? ['| Documento | Versión anterior | Versión nueva | Cambio |', '| --- | --- | --- | --- |', ...docs.map((d) => `| \`${d}\` | v1.1 | pendiente | Ajuste |`)].join('\n') : 'Ninguno.';
+  return `# Especificación ligera
+
+## 1. Objetivo
+
+Confirmar asignaciones.
+
+## 2. Criterios de aceptación
+
+| Id | Criterio | Prueba | Nivel |
+| --- | --- | --- | --- |
+${tests.map((t, i) => `| CA-${i + 1} | Dado un ticket, cuando se confirma, entonces queda confirmado | ${t} | U |`).join('\n')}
+
+## 3. Tareas
+${taskBody}
+## 4. Fuera de alcance
+
+Nada más que la confirmación.
+
+## 5. Documentos de especificación afectados
+
+${docsBody}
+
+## 6. Decisiones abiertas
+
+Ninguna.
+`;
+}
