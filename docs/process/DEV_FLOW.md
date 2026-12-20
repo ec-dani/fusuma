@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.4, 20/12/2026 (CHG-004, harness ligero: dos niveles de tarea, una sola aprobación ligada a los criterios de aceptación y qué reabre y qué no). v1.3, 20/12/2026 (CHG-002: una sola ruta de worktree, `.worktrees/<id>`; `git pull` de `main` antes de crear un worktree y tras cada fusión; motivo completo de `npm ci`). v1.2, 19/12/2026 (CHG-001: worktrees dentro del repositorio en `.worktrees/<id>`; los carriles están en MVP_SCOPE §6). v1.1: ramas, push y PR con puerta; trabajo en paralelo; instalación del kit |
+| Estado | Borrador v1.5, 20/12/2026 (CHG-005: reverificar un cambio en `completion` tras integrar `main`, §6). v1.4, 20/12/2026 (CHG-004, harness ligero: dos niveles de tarea, una sola aprobación ligada a los criterios de aceptación y qué reabre y qué no). v1.3, 20/12/2026 (CHG-002: una sola ruta de worktree, `.worktrees/<id>`; `git pull` de `main` antes de crear un worktree y tras cada fusión; motivo completo de `npm ci`). v1.2, 19/12/2026 (CHG-001: worktrees dentro del repositorio en `.worktrees/<id>`; los carriles están en MVP_SCOPE §6). v1.1: ramas, push y PR con puerta; trabajo en paralelo; instalación del kit |
 | Fuentes | [HARNESS_SPEC](../HARNESS_SPEC.md) · [DEFINITION_OF_DONE](../DEFINITION_OF_DONE.md) · [TASK_BREAKDOWN](../TASK_BREAKDOWN.md) · [IMPLEMENTATION_PLAN](../IMPLEMENTATION_PLAN.md) |
 | Documentos relacionados | `CLAUDE.md` · `.claude/skills/dev-flow/SKILL.md` · `changes/README.md` |
 
@@ -122,6 +122,7 @@ Una sesión nueva de Claude Code, o una compactación de la conversación, recup
 | Durante la implementación aparece trabajo fuera de alcance | Se anota en la bitácora y en `08-completion.md` §6 como trabajo nuevo; no se hace de paso. |
 | La especificación resulta incorrecta durante la implementación | Si cambian los criterios de aceptación: `reopen` a `specification`, se corrige y se vuelve a pedir aprobación; lo ya hecho se conserva si sigue valiendo. Si cambia otra sección o el plan: se edita y se sigue, sin reabrir. |
 | El revisor encuentra un problema que pide más trabajo | `back` a implementación, una tarea nueva en el plan, ciclo TDD y a verificar otra vez. Sin `reopen` mientras los criterios no cambien. |
+| Un cambio en `completion` integra `main` (rebase o merge) y HC-09 falla | `back <id>` a verificación, `verify <id>` sobre el código integrado y `advance` a completion. La aprobación y `08-completion.md` se conservan; sin `reopen` mientras los criterios no cambien. |
 | Versión de un documento de `docs/` | Solo los cambios `docs` y `harness` la suben. Los demás ponen `pendiente` en su §7 y un cambio `docs` de consolidación, al cerrar cada oleada, sube una versión por documento (HC-16). |
 | Un contrato congelado (IMPLEMENTATION_PLAN §5) necesita cambiar | Primero un cambio de especificación aprobado; después las tareas que lo usan. |
 | Tareas sin cambios en el repositorio (DEFINITION_OF_DONE §4.2) | No usan este flujo: se cierran con su evidencia. |
