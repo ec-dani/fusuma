@@ -9,22 +9,22 @@ Resultado de `node scripts/harness/cli.ts verify CHG-002`. El bloque lo escribe 
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 6.6 |
-| lint | `npm run lint` | ok | 10.9 |
+| typecheck | `npm run typecheck` | ok | 12.9 |
+| lint | `npm run lint` | ok | 13 |
 | format | `npm run format:check` | no disponible | 0 |
 | unit | `npm run test:unit` | no disponible | 0 |
 | db | `npm run test:db` | no aplica | 0 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 17.9 |
-| audit | `npm audit --audit-level=high` | ok | 9.3 |
+| build | `npm run build` | ok | 15.3 |
+| audit | `npm audit --audit-level=high` | ok | 9.5 |
 | harness | `node scripts/harness/cli.ts check --change CHG-002` | ok | 2.5 |
 
-Commit verificado: `df20f2cece49` · Árbol limpio: sí · Fecha (UTC): 2026-12-20T01:46:51Z
+Commit verificado: `60046023b693` · Árbol limpio: sí · Fecha (UTC): 2026-12-20T01:58:43Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
 
-Salidas literales del commit `df20f2c` (verificado por `verify`), recortadas a la línea relevante.
+Salidas literales del commit `6004602` (segundo `verify`, tras corregir M2 y M3; el primero fue sobre `df20f2c`), recortadas a la línea relevante.
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
@@ -74,7 +74,16 @@ DEFINITION_OF_DONE §2. Ninguna sección de §3 aplica (cambio de texto del proc
 
 ## 4. Revisión de código
 
-<!-- RELLENAR: veredicto del subagente code-reviewer (aprobado / cambios necesarios), hallazgos por severidad y cómo se resolvió cada bloqueante. Formato del veredicto: «Veredicto: aprobado». -->
+Veredicto: aprobado
+
+Subagente `code-reviewer`, 20/12/2026, sobre `df20f2c`. Sin bloqueantes.
+
+- I1 (importante): faltaban §2, §3, §5 y §6 de este fichero cuando revisó. Resuelto: completados con salidas literales.
+- M1 (menor): el ejemplo de DEV_FLOW §8 usa `D:/Code/FUSUMA` en lugar de `<raíz>`. Aceptado sin cambio: DEV_FLOW está en el hash de la aprobación y tocarlo exige `reopen`; el ejemplo es la máquina de Dani. Propuesto para el siguiente cambio `docs` (08-completion §6).
+- M2 (menor): `CLAUDE.md` decía «Varios cambios a la vez» y `dev-flow`, «Cada cambio va en su worktree». Resuelto: `back` a implementation y `CLAUDE.md:27` dice «Cada cambio, uno por worktree».
+- M3 (menor): a `CLAUDE.md:27` le faltaba «no toques la raíz» de DA-3. Resuelto en el mismo commit.
+
+El revisor comprobó CA-1 a CA-8, DA-1 a DA-3, los enlaces relativos nuevos, las versiones de `docs/`, el alcance y el orden de commits (la aprobación primero).
 
 ## 5. Revisión de seguridad
 
