@@ -14,7 +14,7 @@ request_plan_sha256: bc097939ea6ee035d6acba0972ea9d60c23ba1759c1fb8bcfbe36e6087e
 request_docs_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 requested_at: 2026-12-20T12:41:03Z
 created_at: 2026-12-20T12:26:07Z
-updated_at: 2026-12-20T13:21:17Z
+updated_at: 2026-12-20T21:22:06Z
 ---
 # Estado del cambio
 
@@ -51,3 +51,4 @@ updated_at: 2026-12-20T13:21:17Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-20T13:18:26Z · Revisión de código I1 (no bloqueante): la guarda de pureza de P6 no recorre subcarpetas, ignora .tsx/.mts y acepta rutas './../'. El harness no permite reabrir una tarea hecha y CA-8 aprobado admite literalmente './'; corregirlo exige reabrir el plan. Se deja como trabajo nuevo para T1-03 (regla de lint no-restricted-imports en src/domain) en 08-completion §6.
+- 2026-12-20T21:22:06Z · Rebase sobre main (CHG-004, PR 7) hecho en completion. HC-09 falla: el commit verificado ya no es ancestro y main trajo ficheros de .claude/. verify solo corre en verification, back no sale de completion y reopen borra la solicitud de aprobación. Pendiente de que Dani decida cómo seguir.
