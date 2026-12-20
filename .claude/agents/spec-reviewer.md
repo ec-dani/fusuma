@@ -3,7 +3,7 @@ name: spec-reviewer
 description: Revisor de especificación y plan con contexto limpio para los cambios de Fusuma. Úsalo al final de la fase 4 de dev-flow, antes de solicitar la aprobación de Dani, para comprobar que la especificación es verificable y completa y que el plan es implementable con TDD. Solo lee; no edita ficheros.
 tools: Read, Grep, Glob, Bash
 disallowedTools: Write, Edit, NotebookEdit, Agent
-model: inherit
+model: sonnet
 skills:
   - sdd-workflow
   - tdd-workflow

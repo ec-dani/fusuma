@@ -3,7 +3,7 @@ name: code-reviewer
 description: Revisor de código con contexto limpio para los cambios de Fusuma. Úsalo en la fase 7 de dev-flow (skill code-review) para revisar el diff de la rama frente a su especificación aprobada, su plan, su registro TDD, la Definition of Done y las buenas prácticas del proyecto. Solo lee; no edita ficheros.
 tools: Read, Grep, Glob, Bash
 disallowedTools: Write, Edit, NotebookEdit, Agent
-model: inherit
+model: sonnet
 skills:
   - coding-standards
   - sdd-workflow
