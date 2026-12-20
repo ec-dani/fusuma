@@ -93,3 +93,16 @@ export function isClassificationSuccess(
 export type Classifier = {
   classify(input: ClassifierInput, context: ClassifyContext): Promise<ClassificationResult>;
 };
+
+/**
+ * Mensaje breve fijo de cada código (columna «Mensaje breve» de §7). Sin texto
+ * libre: nunca lleva texto del modelo ni del SDK (RN-09, SEC-13).
+ */
+export const CLASSIFIER_ERROR_MESSAGES = {
+  invalid_output: "La respuesta del modelo no cumple el esquema.",
+  timeout: "El modelo no respondió a tiempo.",
+  rate_limited: "Se superó el límite de peticiones al modelo.",
+  provider_error: "Error del proveedor del modelo o de la red.",
+  refused: "El modelo se negó a responder por sus filtros de seguridad.",
+  config_error: "Error de configuración del clasificador: credenciales o modelo.",
+} as const satisfies Record<ClassifierErrorCode, string>;
