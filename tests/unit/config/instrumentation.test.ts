@@ -29,16 +29,18 @@ function stubEnv(values: Record<string, string>): void {
 
 // process.exit y stderr se sustituyen en todos los casos: ninguno puede terminar Vitest.
 let exitSpy: ReturnType<typeof vi.spyOn>;
-let stderrSpy: ReturnType<typeof vi.spyOn>;
+let stderrChunks: string[];
 
 beforeEach(() => {
   exitSpy = vi
     .spyOn(process, "exit")
     .mockImplementation((() => undefined) as never);
-  stderrSpy = vi.spyOn(process.stderr, "write").mockImplementation(((
-    _chunk: unknown,
+  stderrChunks = [];
+  vi.spyOn(process.stderr, "write").mockImplementation(((
+    chunk: unknown,
     callback?: unknown,
   ) => {
+    stderrChunks.push(String(chunk));
     if (typeof callback === "function") callback();
     return true;
   }) as never);
@@ -50,7 +52,7 @@ afterEach(() => {
 });
 
 function stderrOutput(): string {
-  return stderrSpy.mock.calls.map(([chunk]) => String(chunk)).join("");
+  return stderrChunks.join("");
 }
 
 describe("register() valida la configuración al arrancar", () => {
