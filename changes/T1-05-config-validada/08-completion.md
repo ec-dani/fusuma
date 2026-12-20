@@ -38,4 +38,4 @@ Ficha de T1-05 en TASK_BREAKDOWN con `**Estado:** hecha`. Contribuye a F1 de IMP
 
 ## 7. Pull request
 
-Pendiente: se abre cuando Dani confirme el push y el PR. Título propuesto: `feat(config): configuración validada y .env.example [T1-05]`.
+https://github.com/ec-dani/fusuma/pull/8 · `feat(config): configuración validada y .env.example [T1-05]`
