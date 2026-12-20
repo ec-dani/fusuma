@@ -9,17 +9,17 @@ Resultado de `node scripts/harness/cli.ts verify CHG-005`. El bloque lo escribe 
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 16.9 |
-| lint | `npm run lint` | ok | 19 |
+| typecheck | `npm run typecheck` | ok | 9.1 |
+| lint | `npm run lint` | ok | 8.4 |
 | format | `npm run format:check` | no disponible | 0 |
-| unit | `npm run test:unit` | ok | 4 |
-| db | `npm run test:db` | ok | 3.3 |
+| unit | `npm run test:unit` | ok | 4.4 |
+| db | `npm run test:db` | ok | 2.5 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 20.7 |
-| audit | `npm audit --audit-level=high` | ok | 5.7 |
+| build | `npm run build` | ok | 14.9 |
+| audit | `npm audit --audit-level=high` | ok | 4.2 |
 | harness | `node scripts/harness/cli.ts check --change CHG-005` | ok | 1.3 |
 
-Commit verificado: `3afba89592ae` · Árbol limpio: sí · Fecha (UTC): 2026-12-20T22:40:23Z
+Commit verificado: `6ecaa58b047c` · Árbol limpio: sí · Fecha (UTC): 2026-12-20T22:43:01Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
