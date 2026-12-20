@@ -641,7 +641,14 @@ function hc16(ctx: Ctx): void {
     }
     const before = docVersion(ctx.repo.show(mb, l));
     const after = docVersion(readTextIfExists(ctx.repo.abs(l)));
-    if (before && (!after || !greater(after, before))) ctx.findings.push(err('HC-16', `${l}: la versión de la línea Estado no sube (${before.join('.')} → ${after?.join('.') ?? '?'}) (DEFINITION_OF_DONE §2.1).`));
+    const bumped = before !== null && after !== null && greater(after, before);
+    const type = ctx.state.fm.type ?? '';
+    if (type === 'docs' || type === 'harness') {
+      if (before && !bumped) ctx.findings.push(err('HC-16', `${l}: la versión de la línea Estado no sube (${before.join('.')} → ${after?.join('.') ?? '?'}) (DEFINITION_OF_DONE §2.1).`));
+    } else if (ctx.state.fm.level !== undefined && bumped) {
+      // Desde la v1.5 solo `docs` y `harness` suben versión; los carriles en paralelo chocaban en la línea Estado (§3.6).
+      ctx.findings.push(err('HC-16', `${l}: un cambio de tipo ${type} no sube la versión; la sube la consolidación (cambio docs) y la §7 pone «pendiente» como versión nueva.`, `Deja la línea Estado de ${l} como estaba en main.`));
+    }
   }
 }
 

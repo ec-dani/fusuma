@@ -346,19 +346,21 @@ export function setOutcome(repo: TestRepo, outcome: unknown): void {
 export const CMD = 'node tools/fake-vitest.mjs run tests/unit/assign.test.ts';
 
 /** Lleva T3-04 hasta implementation con la aprobación confirmada. */
-export function toImplementation(r: TestRepo, opts: { docs?: string[] } = {}): void {
+export function toImplementation(r: TestRepo, opts: { docs?: string[]; type?: string; bump?: boolean } = {}): void {
   const dir = 'changes/T3-04-assign-confirm';
   const run = (args: string[]): void => {
     const o = r.cli(args);
     if (o.status !== 0) throw new Error(`${args.join(' ')}: ${o.stdout}${o.stderr}`);
   };
-  run(['new', 'T3-04', 'assign-confirm', '--type', 'feature', '--level', 'full']);
+  run(['new', 'T3-04', 'assign-confirm', '--type', opts.type ?? 'feature', '--level', 'full']);
   r.write(`${dir}/01-discovery.md`, discovery('T3-04'));
   run(['advance', 'T3-04']);
   r.write(`${dir}/02-impact.md`, impact());
   run(['advance', 'T3-04']);
   r.write(`${dir}/03-spec.md`, spec({ docs: opts.docs }));
-  for (const d of opts.docs ?? []) r.write(d, r.read(d).replace(/v(\d+)\.(\d+)/, (_m, a: string, b: string) => `v${a}.${Number(b) + 1}`));
+  const bump = opts.bump ?? (opts.type === 'docs' || opts.type === 'harness');
+  // Sin subir la versión (cambios que no son docs ni harness), el documento cambia solo en su contenido.
+  for (const d of opts.docs ?? []) r.write(d, bump ? r.read(d).replace(/v(\d+)\.(\d+)/, (_m, a: string, b: string) => `v${a}.${Number(b) + 1}`) : `${r.read(d)}\nCambio de contenido.\n`);
   run(['advance', 'T3-04']);
   r.write(`${dir}/04-plan.md`, plan([{ id: 'P1', files: ['src/assign.ts', 'tests/unit/assign.test.ts'], tests: ['AT-01'], command: CMD }]));
   r.commitAll('docs(tickets): especificación y plan [T3-04]');

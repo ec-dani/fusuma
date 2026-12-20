@@ -87,7 +87,7 @@ test('HT-13 HC-06 en pre-commit: código sin la aprobación confirmada en HEAD s
 test('HT-13 HC-16: documentos de §7 con versión subida y ninguno más', () => {
   const r = TestRepo.create();
   try {
-    toImplementation(r, { docs: ['docs/DATA_MODEL.md'] });
+    toImplementation(r, { docs: ['docs/DATA_MODEL.md'], type: 'docs' });
     assert.match(r.read('docs/DATA_MODEL.md'), /v1\.3/);
     let out = r.cli(['check']);
     assert.doesNotMatch(out.stdout, /HC-16/);
@@ -97,6 +97,43 @@ test('HT-13 HC-16: documentos de §7 con versión subida y ninguno más', () => 
     assert.match(out.stdout, /HC-16 docs\/ARCHITECTURE\.md cambia en la rama pero no está en la §7/);
   } finally {
     r.cleanup();
+  }
+});
+
+test('TP-19 HT-13 HC-16: la versión sube en docs y harness; en otros tipos con level la sube la consolidación', () => {
+  const r = TestRepo.create();
+  try {
+    // Tipo docs: si no sube la versión, falla.
+    toImplementation(r, { docs: ['docs/DATA_MODEL.md'], type: 'docs' });
+    assert.doesNotMatch(r.cli(['check']).stdout, /HC-16/);
+    r.write('docs/DATA_MODEL.md', r.read('docs/DATA_MODEL.md').replace(/v1\.3/, 'v1.2').concat('\nOtro cambio.\n'));
+    assert.match(r.cli(['check']).stdout, /HC-16 docs\/DATA_MODEL\.md: la versión .* no sube/);
+  } finally {
+    r.cleanup();
+  }
+  const f = TestRepo.create();
+  try {
+    // Tipo feature con level: subir la versión es un error y no subirla, lo correcto.
+    toImplementation(f, { docs: ['docs/DATA_MODEL.md'], type: 'feature', bump: false });
+    assert.doesNotMatch(f.cli(['check']).stdout, /HC-16/);
+    f.write('docs/DATA_MODEL.md', f.read('docs/DATA_MODEL.md').replace(/v(\d+)\.(\d+)/, (_m, a: string, b: string) => `v${a}.${Number(b) + 1}`));
+    const out = f.cli(['check']).stdout;
+    assert.match(out, /HC-16 docs\/DATA_MODEL\.md.*consolidación/);
+    assert.match(out, /pendiente/);
+  } finally {
+    f.cleanup();
+  }
+  const g = TestRepo.create();
+  try {
+    // Sin level (cambio anterior a la v1.5): HC-16 no exige ni prohíbe subir la versión.
+    toImplementation(g, { docs: ['docs/DATA_MODEL.md'], type: 'feature', bump: false });
+    const dir = 'changes/T3-04-assign-confirm';
+    g.write(`${dir}/state.md`, g.read(`${dir}/state.md`).replace(/^level: .*\n/m, ''));
+    assert.doesNotMatch(g.cli(['check']).stdout, /HC-16/);
+    g.write('docs/DATA_MODEL.md', g.read('docs/DATA_MODEL.md').replace(/v(\d+)\.(\d+)/, (_m, a: string, b: string) => `v${a}.${Number(b) + 1}`));
+    assert.doesNotMatch(g.cli(['check']).stdout, /HC-16/);
+  } finally {
+    g.cleanup();
   }
 });
 
