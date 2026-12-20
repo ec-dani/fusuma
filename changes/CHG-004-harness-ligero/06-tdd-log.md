@@ -28,3 +28,6 @@
 | 22 | 2026-12-20T19:45:44Z | P8 | RED | `node --test scripts/harness/test/units.test.ts scripts/harness/test/repo.test.ts` | exit 1 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | 406683a+ |
 | 23 | 2026-12-20T20:03:32Z | P8 | GREEN | `node --test scripts/harness/test/units.test.ts scripts/harness/test/repo.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 406683a+ |
 | 24 | 2026-12-20T20:06:00Z | P8 | CHECK | `node --test scripts/harness/test/units.test.ts scripts/harness/test/repo.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 6bdf7f1+ |
+| 25 | 2026-12-20T20:08:49Z | P9 | RED | `node --test scripts/harness/test/repo.test.ts` | exit 1 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | 838a6fe+ |
+| 26 | 2026-12-20T20:31:12Z | P9 | GREEN | `node --test scripts/harness/test/repo.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 838a6fe+ |
+| 27 | 2026-12-20T20:34:02Z | P9 | CHECK | `node --test scripts/harness/test/repo.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 6963be6+ |
