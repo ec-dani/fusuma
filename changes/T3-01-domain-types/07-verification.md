@@ -24,8 +24,6 @@ Commit verificado: `51525ff09b37` · Árbol limpio: sí · Fecha (UTC): 2026-12-
 
 ## 2. Criterios de aceptación
 
-<!-- RELLENAR: cada CA de la especificación, la prueba que lo demuestra y su resultado en la última ejecución (gate y commit). -->
-
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
 | CA-1 | TP-11 · `tests/unit/domain/enums.test.ts` (7 pruebas, valores con `expect` y tipos con `expectTypeOf`) | Pasa | gate `unit`, commit `51525ff`; parte de tipos: gate `typecheck` ok en el mismo commit |
@@ -80,7 +78,17 @@ Commit verificado: `51525ff09b37` · Árbol limpio: sí · Fecha (UTC): 2026-12-
 
 ## 4. Revisión de código
 
-<!-- RELLENAR: veredicto del subagente code-reviewer (aprobado / cambios necesarios), hallazgos por severidad y cómo se resolvió cada bloqueante. Formato del veredicto: «Veredicto: aprobado». -->
+Subagente `code-reviewer`, 20/12/2026, sobre el commit `89da38b`.
+
+Veredicto: aprobado
+
+- **Bloqueantes:** ninguno.
+- **I1 (importante):** la guarda de pureza no recorre subcarpetas, ignora `.tsx` y `.mts` y acepta rutas que empiezan por `./` pero salen de la carpeta (`./../server/x`). Con los seis ficheros actuales CA-8 se cumple. Corregirlo cambia lo que CA-8 aprobado dice («rutas relativas `./`») y el harness no permite reabrir una tarea hecha sin reabrir el plan, así que no se corrige aquí: se propone como trabajo nuevo para T1-03 (regla `no-restricted-imports` sobre `src/domain/`) en `08-completion.md` §6 y consta en la bitácora.
+- **M1:** `BOARD_COLUMNS` sin `as const`. No afecta a ningún consumidor; queda anotado.
+- **M2:** dos líneas superan el ancho de Prettier; el gate `format` está «no disponible» hasta T1-03, que formateará el repositorio.
+- **M3:** comentarios `RELLENAR` en esta verificación: corregido.
+- **M4:** importaciones internas sin extensión; hoy son todas `import type`. Se anota para T2-07 y T5-02 en `08-completion.md` §6.
+- Riesgos para consumidores de C-04 (T3-09, T3-10, T3-11, T4-01, T4-02, T6-01, T2-07): se trasladan a `08-completion.md` §6.
 
 ## 5. Revisión de seguridad
 
