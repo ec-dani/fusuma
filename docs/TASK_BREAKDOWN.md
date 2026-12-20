@@ -625,7 +625,7 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-11**
 
 #### T3-01 · Tipos y reglas puras del dominio
 
-**Estado:** hecha el 20/12/2026 (cambio `changes/T3-01-domain-types/`; PR pendiente de abrir).
+**Estado:** hecha el 20/12/2026 (cambio `changes/T3-01-domain-types/`; PR #10).
 
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04** (TP-11 necesita Vitest, DM-05)
 

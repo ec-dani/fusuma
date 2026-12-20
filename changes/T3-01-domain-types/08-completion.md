@@ -29,7 +29,7 @@ TRACEABILITY_MATRIX ya recoge T3-01 y TP-11 en RF-17, RF-31 y RNF-12; no hay ids
 
 ## 4. Estado del proyecto
 
-- Ficha T3-01 de TASK_BREAKDOWN marcada como hecha; el número del PR se completa al abrirlo.
+- Ficha T3-01 de TASK_BREAKDOWN marcada como hecha (PR #10).
 - Contribuye al hito **H3** de IMPLEMENTATION_PLAN §3 (F3), que no queda cumplido: faltan las funciones de Postgres (T3-02 en adelante, tras T2-10).
 - Desbloquea T4-01 (siguiente del carril L2), T3-09, T3-10 y T6-01 en cuanto se fusione.
 - `changes/INDEX.md` regenerado con `index`.
@@ -53,4 +53,4 @@ Ninguna respecto a lo aprobado. Tras la revisión de código hubo una vuelta `ve
 
 ## 7. Pull request
 
-Pendiente de abrir con el permiso de Dani. Título: `feat(domain): tipos y reglas puras del dominio [T3-01]`.
+[PR #10](https://github.com/ec-dani/fusuma/pull/10): `feat(domain): tipos y reglas puras del dominio [T3-01]`.
