@@ -4,7 +4,9 @@
 
 ## Cambios abiertos
 
-Ninguno.
+| Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
+| --- | --- | --- | --- | --- | --- | --- |
+| [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | discovery | — | — | `chg-004-harness-ligero` |
 
 ## Cambios cerrados
 
