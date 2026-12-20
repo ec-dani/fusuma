@@ -9,17 +9,17 @@ Resultado de `node scripts/harness/cli.ts verify T2-01`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 25.5 |
-| lint | `npm run lint` | ok | 20.5 |
+| typecheck | `npm run typecheck` | ok | 9.6 |
+| lint | `npm run lint` | ok | 9.6 |
 | format | `npm run format:check` | no disponible | 0 |
-| unit | `npm run test:unit` | ok | 5.3 |
-| db | `npm run test:db` | ok | 4.3 |
+| unit | `npm run test:unit` | ok | 4 |
+| db | `npm run test:db` | ok | 3.2 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 22.1 |
-| audit | `npm audit --audit-level=high` | ok | 9.8 |
-| harness | `node scripts/harness/cli.ts check --change T2-01` | ok | 1.5 |
+| build | `npm run build` | ok | 14.3 |
+| audit | `npm audit --audit-level=high` | ok | 4.6 |
+| harness | `node scripts/harness/cli.ts check --change T2-01` | ok | 1.4 |
 
-Commit verificado: `fd1b83d4a5fd` · Árbol limpio: sí · Fecha (UTC): 2026-12-20T12:39:13Z
+Commit verificado: `89ad5f27335d` · Árbol limpio: sí · Fecha (UTC): 2026-12-20T23:05:00Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
@@ -49,6 +49,8 @@ $ node --test --test-concurrency=1 tests/db/schema/at-34-local-auth.test.ts test
 ```
 
 La prueba de CA-8 decide por el código de salida de `supabase db query -f`, sin marca de éxito (el riesgo 2 del plan §4 la mencionaba): el RED #9 demuestra que un `RAISE EXCEPTION` sale con código distinto de 0, y DD-7, tras el segundo `reopen`, ya lo describe así.
+
+Tras integrar main con CHG-004 y CHG-005 (commit `89ad5f2`), la misma orden da `ℹ tests 12`, `ℹ pass 12`, `ℹ fail 0` (21/12/2026). El código del cambio no varió en la integración; las revisiones de §4 y §5 siguen valiendo.
 
 Las pruebas se ejecutan en serie (`--test-concurrency=1`): cada fichero hace `supabase db reset` y, en paralelo, los reinicios de la base se pisan (lo comprobé: con la concurrencia por defecto fallan las pruebas de pila de dos ficheros). Se documenta así en el README. Estas pruebas no corren en el gate `db` de §1: T1-04 excluye `tests/db/schema/**` del proyecto `db` de Vitest (TEST_PLAN §2.1) hasta que T2-08 o T2-10 las migren.
 
