@@ -38,7 +38,7 @@ Las pruebas automáticas corrieron en `verify` sobre `752611276dee` (§1). Las e
 | CA-8 | TP-20 (las tres pruebas de configuración) | Pasa | Gate `unit`. |
 | CA-9 | REV-08 | Cumple | `task done T1-04 P7` ejecutó la comprobación del README (registro #24); TEST_PLAN v1.7 §2.1 contiene la convención. |
 | CA-10 | TP-20 (`tests/unit/vitest-config.test.ts`) | Pasa | Gate `unit`: `resolve.tsconfigPaths` y `import("@/app/page")`. |
-| CA-11 | TP-20 (`tests/unit/vitest-config.test.ts`) | Pasa | Gate `unit`; §2.1 (b): `vitest list --project db` solo lista `tests/db/test-infra.test.ts`. |
+| CA-11 | TP-20 (`tests/unit/vitest-config.test.ts`) | Pasa (configuración) | Gate `unit`: el `exclude` de `db` contiene `tests/db/schema/**`. La parte de comportamiento no se puede demostrar aún: `tests/db/schema/` no existe hasta que se fusione T2-01. Al rebasar sobre T2-01 se repetirá `vitest list --project db` (`08-completion.md` §6). |
 
 ### 2.1 Salida de las comprobaciones manuales
 
@@ -97,6 +97,7 @@ DEFINITION_OF_DONE §2. Ninguna sección de §3 aplica (plan §5).
 | §2.2 Sin dependencias nuevas | Cumple | `package.json` solo cambia en `scripts`; `package-lock.json` intacto. Chromium se instaló con el permiso de Dani y no es una dependencia del repositorio. |
 | §2.2 Identificadores en inglés, textos en español | Cumple | Variables y opciones en inglés; títulos de pruebas y mensajes en español. |
 | §2.3 Pruebas de la ficha en verde con id | Cumple | TP-20 en los cuatro niveles; todos los títulos empiezan por `TP-20`. REV-08 hecha. |
+| §2.3 Cada prueba se vio fallar | Cumple con desviación | P3, P4 y P6: RED con aserciones que fallan. P5: RED por script ausente, aceptado por código de salida. P1 y P2: con Vitest, el harness exige su informe y no acepta un script ausente, así que el RED se hizo con el script y una configuración mínima ya escritos. Tres pruebas no se vieron fallar: la trivial U, el `include` de `unit` y la DB «sin abrir conexión». Bitácora de `state.md`; se propone trabajo `harness` en `08-completion.md` §6. |
 | §2.3 Camino de error | Cumple | Configuración de humo sin `SMOKE_BASE_URL` (prueba U y salida §2.1 c). |
 | §2.3 Ninguna prueba desactivada | Cumple | No había pruebas previas de la aplicación; sin `.only`, `.skip` ni `.todo` (además, `allowOnly: false` y `forbidOnly: true`). |
 | §2.3 Sin modelo real ni secretos | Cumple | Ninguna prueba lee secretos ni llama al modelo. |
@@ -109,7 +110,20 @@ DEFINITION_OF_DONE §2. Ninguna sección de §3 aplica (plan §5).
 
 ## 4. Revisión de código
 
-<!-- RELLENAR: veredicto del subagente code-reviewer (aprobado / cambios necesarios), hallazgos por severidad y cómo se resolvió cada bloqueante. Formato del veredicto: «Veredicto: aprobado». -->
+Subagente `code-reviewer` sobre el diff frente a `origin/main` en `19de40c`.
+
+Veredicto: aprobado
+
+Sin bloqueantes. Hallazgos y qué se hizo:
+
+| Id | Severidad | Hallazgo | Resolución |
+| --- | --- | --- | --- |
+| I1 | Importante | El RED de P1 y P2 no es el del plan §1: se escribió la configuración mínima antes, y tres pruebas no se vieron fallar. La nota de P1 decía que aplicaba también a P5, y no fue así. | Desviación documentada en §3 (fila §2.3). Nota corregida con `note`. Trabajo `harness` propuesto en `08-completion.md` §6. |
+| I2 | Importante | Aserciones no nulas `!` sin comentario en las pruebas (coding-standards §3). | No se puede corregir en este cambio: tras `back`, HC-19 no deja reabrir tareas `done` (limitación ya anotada por T1-09), y sin tarea en curso la zona de pruebas está cerrada. Se volvió a verification sin tocar código. Va a `08-completion.md` §6 como corrección para la siguiente tarea de L3 que toque estas pruebas. |
+| M1 | Menor | La segunda mitad de CA-11 no tiene evidencia real: `tests/db/schema/` aún no existe. | Evidencia de CA-11 corregida en §2; se repetirá tras rebasar sobre T2-01. |
+| M2 | Menor | La prueba DB repite la aserción de `fileParallelism` de la prueba U. | Se acepta: es lo que dio un RED real en P2. |
+| M3 | Menor | El GREEN de P5 formateó la prueba E2E con prettier. | Se acepta: solo formato, sin cambio de comportamiento. |
+| M4 | Menor | `trace: "retain-on-failure"` no lo pide ningún CA. | Se acepta: es inocuo y ayuda a diagnosticar fallos de E2E (IR-08). |
 
 ## 5. Revisión de seguridad
 
