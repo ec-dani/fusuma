@@ -7,7 +7,7 @@
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
-| [T4-01](T4-01-classifier-contract/state.md) | Contrato del clasificador | feature | implementation | — | — | `t4-01-classifier-contract` |
+| [T4-01](T4-01-classifier-contract/state.md) | Contrato del clasificador | feature | verification | — | — | `t4-01-classifier-contract` |
 
 ## Cambios cerrados
 
