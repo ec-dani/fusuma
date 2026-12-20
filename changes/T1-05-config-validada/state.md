@@ -3,7 +3,7 @@ id: T1-05
 title: "Configuración validada y `.env.example`"
 type: feature
 source: backlog
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: t1-05-config-validada
@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-20T12:29:03Z
-updated_at: 2026-12-20T12:36:34Z
+updated_at: 2026-12-20T12:38:49Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-20T12:36:34Z
 | 2026-12-20T12:29:03Z | — | discovery | Claude | Cambio creado |
 | 2026-12-20T12:35:58Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-20T12:36:34Z | impact | specification | Claude | Criterios de salida comprobados |
+| 2026-12-20T12:38:49Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
