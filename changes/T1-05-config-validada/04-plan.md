@@ -8,7 +8,9 @@ De dentro hacia fuera: primero el esquema puro por secciones (Supabase, clasific
 
 Cada RED es una prueba U que falla porque el módulo o la regla aún no existen: Vitest informa del fallo, que el harness exige (lección de T1-04). Las pruebas usan valores inventados con la forma correcta, nunca `process.env` real ni secretos.
 
-Fuera de `tdd`, en verificación, se demuestran dos cosas con su salida literal en `07-verification.md`: que el build funciona sin variables (CA-9, gate `build` en un worktree sin `.env*`) y que `next start` no arranca con `fake` en producción (parte REV de CA-6).
+Fuera de `tdd`, en verificación, se demuestran tres cosas con su salida literal en `07-verification.md`: que el build funciona sin variables (CA-9, gate `build` en un worktree sin `.env.local`), que `next start` no arranca con `fake` en producción (parte manual de CA-6) y que `npm run test:e2e` pasa con variables de Supabase inventadas en el entorno del proceso, nunca en un `.env*` (parte manual de CA-15).
+
+No se pudo comprobar antes de la aprobación que un `register()` que lanza impide servir peticiones en Next 16.5.3: el harness deniega crear una app de prueba en el scratchpad (HR-23, por el nombre `package.json`). Es el riesgo 2.
 
 ## 2. Tareas
 
@@ -68,9 +70,9 @@ Fuera de `tdd`, en verificación, se demuestran dos cosas con su salida literal 
 - **Ficheros:** `.env.example`, `tests/unit/config/env-example.test.ts`
 - **Pruebas:** TP-21
 - **Comando:** `npm run test:unit -- tests/unit/config/env-example.test.ts`
-- **TDD:** obligatorio
+- **TDD:** no aplica: `.env.example` ya existe desde T1-02 con los diez nombres y sin valores; la prueba de CA-14 lo caracteriza y lo protege
 - **DoD:** §2
-- **Hecho cuando:** `.env.example` declara exactamente las diez variables de ARCHITECTURE §7 con `NOMBRE=` y sin valor, con comentarios en español, y solo las dos públicas de Supabase llevan `NEXT_PUBLIC_` (CA-14).
+- **Hecho cuando:** la prueba pasa: `.env.example` declara exactamente las diez variables de ARCHITECTURE §7 con `NOMBRE=` y sin valor, y solo las dos públicas de Supabase llevan `NEXT_PUBLIC_` (CA-14). La cabecera deja de decir que la validación «llega con T1-05» y remite a ARCHITECTURE §7.1.
 
 ### P7 · Clasificador falso en E2E
 
@@ -80,7 +82,7 @@ Fuera de `tdd`, en verificación, se demuestran dos cosas con su salida literal 
 - **Comando:** `npm run test:unit -- tests/unit/playwright-config.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2
-- **Hecho cuando:** el `webServer` lleva `env` con `CLASSIFIER_MODE: "fake"` y el resto del entorno del proceso; las pruebas de T1-04 siguen en verde (CA-15, DA-2).
+- **Hecho cuando:** un caso nuevo titulado «TP-21 …» comprueba que el `webServer` lleva `env` con `CLASSIFIER_MODE: "fake"` y el resto del entorno del proceso; los casos de TP-20 de T1-04 no se tocan y siguen en verde (CA-15, DA-2).
 
 ## 3. Orden y paralelismo
 
@@ -99,8 +101,26 @@ P1 → P2 → P3 → P4 → P5 → P6 → P7, una tarea en curso cada vez. P6 y 
 
 ## 5. Definition of Done aplicable
 
-DEFINITION_OF_DONE §2 y §3.3 (servicios: dependencias inyectadas; aquí, el entorno se pasa como parámetro a cada función del esquema). Sin excepciones de §4. Revisión de seguridad con `security-reviewer` (DD-7).
+DEFINITION_OF_DONE §2 y §3.3 por analogía: §3.3 es la lista de servicios y clasificador (T4 y T5); de ella aplica la inyección de dependencias (aquí, el entorno se pasa como parámetro a cada función del esquema) y no aplican las casillas sobre otras carpetas. Sin excepciones de §4. Revisión de seguridad con `security-reviewer` (DD-7).
 
 ## 6. Revisión previa
 
-<!-- Se completa tras el subagente spec-reviewer. -->
+Subagente `spec-reviewer`, veredicto «cambios necesarios», con dos bloqueantes, los dos resueltos:
+
+- **R1.** `.env.example` ya existía desde T1-02, así que no había RED posible para P6. Resuelto: discovery corregido; P6 pasa a `TDD: no aplica` con la prueba de CA-14 como comando, y actualiza la cabecera.
+- **R2.** `schema.ts` e `instrumentation.ts` no cumplen la regla 2 de SECURITY_SPEC §4 tal como está escrita. Resuelto: regla 9 en ARCHITECTURE §7.1 (solo `index.ts` e `instrumentation.ts` leen `process.env`), CA-1 comprueba que `schema.ts` no contiene `process.env`, y DA-5 deja la excepción a decisión de Dani.
+
+Observaciones aplicadas:
+
+- O1: CA-3 cita `parseClassifierConfig`.
+- O2: variables vacías en CA-10.
+- O3: no se pudo hacer el experimento previo; queda en §1 y en el riesgo 2.
+- O4: niveles de CA-6, CA-9 y CA-15 como verificación manual; CA-9 sin «ningún `.env*`».
+- O5: E2E con variables inventadas en verificación.
+- O6: DA-2 fija T1-06.
+- O7: estado de la revisión de seguridad.
+- O8: P7 añade un caso TP-21 sin tocar TP-20.
+- O9: §3.3 por analogía.
+- O10: DA-1 y la regla 6 usan `VERCEL_ENV` en lugar de `VERCEL=1`, y CA-7 y CA-8 se ajustan.
+
+Preguntas del revisor para Dani: la excepción de DA-5 y quién pone las variables en CI (DA-2 propone T1-06).

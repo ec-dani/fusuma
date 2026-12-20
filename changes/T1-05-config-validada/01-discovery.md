@@ -17,7 +17,7 @@ Que la aplicación se niegue a arrancar con una configuración incorrecta, con u
 
 ## Problema que resuelve
 
-Hoy no hay validación de la configuración ni `.env.example`. Si falta una variable, el error aparece en la primera petición que la usa, lejos de su causa y quizá con el valor en un log. Un despliegue con `CLASSIFIER_MODE=fake` clasificaría con respuestas inventadas sin que nada lo impidiera.
+Hoy no hay validación de la configuración. `.env.example` existe desde T1-02 con los diez nombres y sin valores, pero su cabecera remite a T1-05 y nada comprueba que siga completo. Si falta una variable, el error aparece en la primera petición que la usa, lejos de su causa y quizá con el valor en un log. Un despliegue con `CLASSIFIER_MODE=fake` clasificaría con respuestas inventadas sin que nada lo impidiera.
 
 Sin C-03 congelado no pueden empezar a implementarse:
 

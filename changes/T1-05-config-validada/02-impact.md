@@ -26,7 +26,7 @@ No aplica: no toca tablas, funciones, RLS ni migraciones.
 
 - SEC-08 (crítico) y SEC-18 (alto). Entra el manejo de `SUPABASE_SECRET_KEY`, `AI_GATEWAY_API_KEY` y `DEMO_PASSWORD`.
 - Los mensajes de error nombran la variable, nunca su valor. Ningún log ni prueba contiene un valor real; las pruebas usan valores inventados con la forma correcta.
-- **Revisión de seguridad:** el CLI creó el cambio con `security_review: not-required`. Por la skill dev-flow (fase 2), tocar un SEC crítico y la clave secreta la hace obligatoria. Se pedirá el subagente `security-reviewer` en la fase 7 aunque el estado no lo exija, y así se dice en la especificación.
+- **Revisión de seguridad obligatoria** (`state.md`: `security_review: required`): toca un SEC crítico y la clave secreta. Se pedirá el subagente `security-reviewer` en la fase 7.
 
 ## Clasificador IA
 
