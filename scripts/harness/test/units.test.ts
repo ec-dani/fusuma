@@ -8,7 +8,7 @@ import { parseSpec, parsePlan, checkSections, loadPlan } from '../lib/artifacts.
 import { parseFrontmatter, serializeFrontmatter, splitSections, parseTables } from '../lib/md.ts';
 import { classify, decideWrite, type WriteContext } from '../lib/zones.ts';
 import { guardBash, guardMcp, parseShell, type GuardContext } from '../lib/bashguard.ts';
-import { checkCommitTitle, historyErrors } from '../lib/checks.ts';
+import { checkCommitTitle, historyErrors, sensitiveTaskFiles } from '../lib/checks.ts';
 import { matchesGlob, normalizeText } from '../lib/util.ts';
 import { branchToId, isValidTransition, defaultLevel, levelOf, nextPhase, startPhase } from '../lib/model.ts';
 import { parseVitest, parsePlaywright, evaluate, type Outcome } from '../lib/tdd.ts';
@@ -493,4 +493,10 @@ test('TP-19 HT-22 nivel por defecto: completo para harness, T2-xx y T4-xx; liger
   assert.equal(defaultLevel('T2-03', 'feature'), 'full');
   assert.equal(defaultLevel('T4-01', 'feature'), 'full');
   assert.equal(defaultLevel('T1-05', 'chore'), 'light');
+});
+
+test('TP-19 HT-22 sensitiveTaskFiles: rutas de SENSITIVE_GLOBS en las tareas del plan', () => {
+  const p = parsePlan(lightSpec({ tasks: [{ id: 'P1', files: ['src/ui/a.ts', 'src/server/actions/assign.ts'], tests: ['AT-01'], command: 'x' }, { id: 'P2', files: ['supabase/migrations/1.sql', 'src/proxy.ts'], tests: ['AT-01'], command: 'x' }] }));
+  assert.deepEqual(sensitiveTaskFiles(p.tasks), ['src/proxy.ts', 'src/server/actions/assign.ts', 'supabase/migrations/1.sql']);
+  assert.deepEqual(sensitiveTaskFiles(parsePlan(lightSpec()).tasks), []);
 });

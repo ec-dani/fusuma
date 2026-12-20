@@ -2,7 +2,7 @@
 import { join } from 'node:path';
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { readTextIfExists, matchesAny, unique, HarnessError } from './util.ts';
-import { findSection, stripComments, codeSpans, firstTable } from './md.ts';
+import { findSection, stripComments, codeSpans, firstTable, splitRow } from './md.ts';
 import {
   ADVANCE_NEXT,
   DEPS_IDS,
@@ -15,8 +15,9 @@ import {
   type Phase,
   isPhase,
   PHASES,
+  SENSITIVE_GLOBS,
 } from './model.ts';
-import { checkSections, citedIds, parsePlan, parseSpec, readTemplate, dodSections, type Finding, type PlanInfo, type SpecInfo } from './artifacts.ts';
+import { checkSections, citedIds, parsePlan, parseSpec, readTemplate, dodSections, type Finding, type PlanInfo, type PlanTask, type SpecInfo } from './artifacts.ts';
 import { buildCatalog, prefixOf, catalogLevels } from './catalog.ts';
 import { approvalValidity, readApproval, parseApproval } from './approval.ts';
 import { loadState, type HistoryRow, type State } from './state.ts';
@@ -227,6 +228,41 @@ function hc05(ctx: Ctx): void {
     return;
   }
   for (const t of p.tasks) for (const d of t.dod) if (!dod.has(d)) ctx.findings.push(err('HC-05', `04-plan.md ${t.id}: DoD §${d} no existe en DEFINITION_OF_DONE.`));
+}
+
+// ---------------------------------------------------------------- HC-21
+
+/** Identificadores SEC marcados como críticos en SECURITY_SPEC. */
+export function criticalSecIds(repo: Repo): Set<string> {
+  const text = readTextIfExists(repo.abs('docs/SECURITY_SPEC.md')) ?? '';
+  const out = new Set<string>();
+  for (const line of text.split('\n')) {
+    if (!line.trim().startsWith('|')) continue;
+    const cells = splitRow(line);
+    if (/^SEC-\d+$/.test(cells[0] ?? '') && cells.some((c) => /^cr[ií]tico$/i.test(c))) out.add(cells[0] as string);
+  }
+  return out;
+}
+
+/** Rutas de las tareas que caen en SENSITIVE_GLOBS (§3.6), sin repetir y ordenadas. */
+export function sensitiveTaskFiles(tasks: readonly PlanTask[]): string[] {
+  const hit = (f: string): boolean => matchesAny(f, SENSITIVE_GLOBS) || SENSITIVE_GLOBS.some((g) => f.startsWith(g.replace('/**', '/')));
+  return unique(tasks.flatMap((t) => t.files.filter(hit))).sort();
+}
+
+function hc21(ctx: Ctx): void {
+  const { state, change, repo } = ctx;
+  if (state.fm.level !== 'light') return;
+  const f = ctx.findings;
+  const fix = 'Pasa el cambio a nivel completo con `promote` (antes de pedir la aprobación) o abre un cambio nuevo de nivel completo.';
+  if (state.fm.type === 'harness') f.push(err('HC-21', `${change.id} es de tipo harness y no puede ser de nivel ligero.`, fix));
+  const p = plan(ctx);
+  const sensitive = p ? sensitiveTaskFiles(p.tasks) : [];
+  if (sensitive.length) f.push(err('HC-21', `El plan de ${change.id} toca rutas sensibles (${sensitive.join(', ')}); un cambio ligero no puede.`, fix));
+  const text = readTextIfExists(join(change.dir, '03-spec.md')) ?? '';
+  const critical = criticalSecIds(repo);
+  const cited = citedIds(text).filter((id) => critical.has(id));
+  if (cited.length) f.push(err('HC-21', `La especificación cita controles críticos (${cited.join(', ')}); un cambio ligero no puede.`, fix));
 }
 
 // ---------------------------------------------------------------- HC-06 y HC-07
@@ -683,12 +719,13 @@ function hc19(ctx: Ctx, checkIndex: boolean): void {
 
 // ---------------------------------------------------------------- orquestación
 
-function exitArtifactsBefore(phase: Phase): string[] {
+function exitArtifactsBefore(phase: Phase, level?: string): string[] {
   const out: string[] = [];
   for (const p of PHASES) {
     if (p === 'cancelled' || phaseIndex(p) >= phaseIndex(phase)) break;
     const a = EXIT_ARTIFACT[p];
-    if (a) out.push(a);
+    // En el nivel ligero la única definición es 03-spec.md (§3.6).
+    if (a && (level !== 'light' || a === '03-spec.md' || phaseIndex(p) > phaseIndex('planning'))) out.push(a);
   }
   return out;
 }
@@ -725,6 +762,7 @@ export function runChecks(repo: Repo, change: ChangeRef, opts: CheckOptions): Fi
         if (state.fm.level === 'light') {
           hc04(ctx);
           hc05(ctx);
+          hc21(ctx);
         }
         hc16(ctx);
         break;
@@ -792,13 +830,14 @@ export function runChecks(repo: Repo, change: ChangeRef, opts: CheckOptions): Fi
     if (opts.ready) f.push(err('HC-20', `${change.id} está cancelado; no se fusiona.`));
     return f;
   }
-  const done = exitArtifactsBefore(phase);
+  const done = exitArtifactsBefore(phase, state.fm.level);
   for (const a of done) hc02(ctx, a);
   hc03(ctx, done.filter((a) => a.startsWith('0') && Number(a[1]) <= 4));
   if (atLeast(phase, 'awaiting-approval')) {
     hc04(ctx);
     hc05(ctx);
     hc16(ctx);
+    hc21(ctx);
   }
   if (atLeast(phase, 'implementation')) hc06(ctx);
   if (opts.mode === 'ci') hc07(ctx);

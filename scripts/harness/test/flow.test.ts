@@ -450,3 +450,77 @@ test('TP-19 HT-22 un cambio ligero llega a implementación con una sola especifi
     r.cleanup();
   }
 });
+
+test('TP-19 HT-22 HC-21: un cambio ligero con ruta sensible o SEC crítico no pide aprobación y propone promote', () => {
+  const r = TestRepo.create();
+  try {
+    const dir = 'changes/T3-04-assign-confirm';
+    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature']).status, 0);
+    r.write(`${dir}/03-spec.md`, lightSpec({ tasks: [{ id: 'P1', files: ['supabase/migrations/0001_x.sql', 'tests/unit/assign.test.ts'], tests: ['AT-01'], command: 'node --test' }] }));
+    r.commitAll('docs(tickets): especificación ligera [T3-04]');
+    let o = r.cli(['advance', 'T3-04']);
+    assert.notEqual(o.status, 0);
+    assert.match(o.stdout, /HC-21/);
+    assert.match(o.stdout, /promote/);
+    assert.match(r.read(`${dir}/state.md`), /phase: specification/);
+    // SEC crítico citado en la especificación.
+    r.write(`${dir}/03-spec.md`, lightSpec().replace('Confirmar asignaciones.', 'Confirmar asignaciones (SEC-01).'));
+    r.commitAll('docs(tickets): cita SEC crítico [T3-04]');
+    o = r.cli(['advance', 'T3-04']);
+    assert.notEqual(o.status, 0);
+    assert.match(o.stdout, /HC-21.*SEC-01|SEC-01.*HC-21/s);
+    // Sin ruta sensible ni SEC crítico, pasa.
+    r.write(`${dir}/03-spec.md`, lightSpec());
+    r.commitAll('docs(tickets): especificación sin zona sensible [T3-04]');
+    o = r.cli(['advance', 'T3-04']);
+    assert.equal(o.status, 0, o.stdout);
+    assert.match(r.cli(['check']).stdout, /^(?!.*HC-0[2-5] 0[1-24]).*$/s);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-22 promote pasa un ligero a completo mientras no se haya pedido la aprobación', () => {
+  const r = TestRepo.create();
+  try {
+    const dir = 'changes/T3-04-assign-confirm';
+    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature']).status, 0);
+    r.write(`${dir}/03-spec.md`, lightSpec());
+    r.commitAll('docs(tickets): especificación ligera [T3-04]');
+    const o = r.cli(['promote', 'T3-04']);
+    assert.equal(o.status, 0, o.stdout + o.stderr);
+    const st = r.read(`${dir}/state.md`);
+    assert.match(st, /^level: full$/m);
+    assert.match(st, /^phase: discovery$/m);
+    assert.match(st, /\| specification \| discovery \|/);
+    for (const f of ['01-discovery.md', '02-impact.md', '04-plan.md']) assert.equal(r.exists(`${dir}/${f}`), true, f);
+    assert.equal(r.exists(`${dir}/03-spec-light.md`), true);
+    assert.match(r.read(`${dir}/03-spec.md`), /## 7\. Documentos/, 'vuelve la plantilla completa');
+    assert.match(r.read(`${dir}/03-spec-light.md`), /## 3\. Tareas/);
+    // Un cambio completo no se promueve.
+    const again = r.cli(['promote', 'T3-04']);
+    assert.notEqual(again.status, 0);
+    assert.match(`${again.stdout}${again.stderr}`, /ligero/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-22 promote falla si ya se pidió la aprobación o hay tareas iniciadas', () => {
+  const r = TestRepo.create();
+  try {
+    const dir = 'changes/T3-04-assign-confirm';
+    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature']).status, 0);
+    r.write(`${dir}/03-spec.md`, lightSpec());
+    r.commitAll('docs(tickets): especificación ligera [T3-04]');
+    assert.equal(r.cli(['advance', 'T3-04']).status, 0);
+    r.hook('user-prompt-submit', { prompt: 'RECHAZO T3-04: criterios incompletos' });
+    assert.match(r.read(`${dir}/state.md`), /phase: specification/);
+    const o = r.cli(['promote', 'T3-04']);
+    assert.notEqual(o.status, 0);
+    assert.match(`${o.stdout}${o.stderr}`, /aprobación|awaiting-approval|nuevo/i);
+    assert.match(r.read(`${dir}/state.md`), /^level: light$/m);
+  } finally {
+    r.cleanup();
+  }
+});

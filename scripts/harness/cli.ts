@@ -4,7 +4,7 @@ import { existsSync, readFileSync, chmodSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
-import { HarnessError, nowIso, readText, readTextIfExists, writeText, matchesAny, run } from './lib/util.ts';
+import { HarnessError, nowIso, readText, readTextIfExists, writeText, run } from './lib/util.ts';
 import { Repo, type ChangeRef } from './lib/repo.ts';
 import {
   ADVANCE_NEXT,
@@ -13,7 +13,6 @@ import {
   ID_RE,
   NEXT_ACTION,
   PHASE_ARTIFACT,
-  SENSITIVE_GLOBS,
   SLUG_MAX,
   SLUG_RE,
   branchName,
@@ -30,14 +29,13 @@ import {
 import { loadState, saveState, addHistory, serializeState, statePath, type State } from './lib/state.ts';
 import { readTemplate, instantiate, loadPlan, parseSpec, citedIds } from './lib/artifacts.ts';
 import { computeHashes, approve, reject, approvalValidity, isLegacyHash } from './lib/approval.ts';
-import { runChecks, formatFindings, hasErrors, checkCommitTitle, type Finding } from './lib/checks.ts';
+import { runChecks, formatFindings, hasErrors, checkCommitTitle, criticalSecIds, sensitiveTaskFiles, type Finding } from './lib/checks.ts';
 import { taskStart, taskDone, tddStep } from './lib/tdd.ts';
 import { verify } from './lib/verify.ts';
 import { writeIndex } from './lib/indexgen.ts';
 import { collectStatus, renderStatus } from './lib/status.ts';
 import { dispatch, type HookInput } from './lib/hooks.ts';
 import { nextChgId } from './lib/catalog.ts';
-import { splitRow } from './lib/md.ts';
 
 const USAGE = `Uso: node scripts/harness/cli.ts <comando> [opciones]
 
@@ -45,6 +43,7 @@ const USAGE = `Uso: node scripts/harness/cli.ts <comando> [opciones]
   status [<id>] [--brief] [--json]
   advance <id>                      back <id>
   reopen <id> --to specification|planning --reason "…"
+  promote <id>
   block <id> --reason "…"           unblock <id>
   cancel <id> --reason "…"          note <id> "…"
   task start|done <id> <P>          tdd red|green|refactor <id> <P>
@@ -199,17 +198,6 @@ function cmdNew(repo: Repo, p: Parsed): number {
   return 0;
 }
 
-function criticalSecIds(repo: Repo): Set<string> {
-  const text = readTextIfExists(repo.abs('docs/SECURITY_SPEC.md')) ?? '';
-  const out = new Set<string>();
-  for (const line of text.split('\n')) {
-    if (!line.trim().startsWith('|')) continue;
-    const cells = splitRow(line);
-    if (/^SEC-\d+$/.test(cells[0] ?? '') && cells.some((c) => /^cr[ií]tico$/i.test(c))) out.add(cells[0] as string);
-  }
-  return out;
-}
-
 function cmdAdvance(repo: Repo, p: Parsed): number {
   const change = changeOrThrow(repo, need(p.positional[1], 'el id'));
   const state = loadState(change.dir);
@@ -243,7 +231,7 @@ function cmdAdvance(repo: Repo, p: Parsed): number {
       if (citedIds(impact).some((id) => critical.has(id))) required = true;
     } else {
       const plan = loadPlan(change.dir, state.fm.level);
-      if (plan.tasks.some((t) => t.files.some((f) => matchesAny(f, SENSITIVE_GLOBS) || SENSITIVE_GLOBS.some((g) => f.startsWith(g.replace('/**', '/')))))) required = true;
+      if (sensitiveTaskFiles(plan.tasks).length) required = true;
     }
     if (required) state.fm.security_review = 'required';
   }
@@ -268,6 +256,31 @@ function cmdAdvance(repo: Repo, p: Parsed): number {
   if (to === 'awaiting-approval') {
     console.log(`Presenta a Dani el resumen de la skill dev-flow y termina el turno. Dani aprueba escribiendo exactamente \`APRUEBO ${change.id}\` o rechaza con \`RECHAZO ${change.id}: <motivo>\`.`);
   } else console.log(`Siguiente: ${NEXT_ACTION[to]}`);
+  return 0;
+}
+
+/** `promote`: pasa un cambio ligero a completo antes de pedir la aprobación (§3.6). */
+function cmdPromote(repo: Repo, p: Parsed): number {
+  const change = changeOrThrow(repo, need(p.positional[1], 'el id'));
+  const state = loadState(change.dir);
+  const fail = (m: string): never => {
+    throw new HarnessError(m, 'HC-21');
+  };
+  if (state.fm.level !== 'light') fail(`${change.id} no es un cambio ligero: \`promote\` solo pasa de ligero a completo.`);
+  if (state.fm.phase !== 'specification') fail(`${change.id} está en ${state.fm.phase}: \`promote\` solo se usa en specification.`);
+  if (existsSync(join(change.dir, '05-approval.md')) || state.history.some((h) => h.to === 'awaiting-approval')) {
+    fail(`${change.id} ya pidió la aprobación (awaiting-approval): el alcance ha cambiado. Cancela el cambio con \`cancel\` y abre uno nuevo de nivel completo.`);
+  }
+  if (state.tasks.some((t) => t.status !== 'pending') || state.fm.current_task) fail(`${change.id} tiene tareas iniciadas: cancela el cambio y abre uno nuevo de nivel completo.`);
+  const light = readText(join(change.dir, '03-spec.md'));
+  writeText(join(change.dir, '03-spec-light.md'), light);
+  const title = state.fm.title ?? '';
+  for (const f of ['01-discovery.md', '02-impact.md', '03-spec.md', '04-plan.md']) writeText(join(change.dir, f), instantiate(readTemplate(repo, f), change.id, title));
+  state.fm.level = 'full';
+  state.tasks = [];
+  transition(repo, change, state, 'discovery', actor(repo), 'Promovido a nivel completo (promote); el contenido ligero queda en 03-spec-light.md');
+  console.log(`${change.id}: nivel ligero → completo, specification → discovery. Se crearon 01, 02, 03 y 04 desde las plantillas; tu especificación ligera sigue en 03-spec-light.md para reaprovecharla.`);
+  console.log(`Siguiente: ${NEXT_ACTION.discovery}`);
   return 0;
 }
 
@@ -523,6 +536,8 @@ export async function main(argv: readonly string[]): Promise<number> {
     }
     case 'advance':
       return cmdAdvance(repo, p);
+    case 'promote':
+      return cmdPromote(repo, p);
     case 'back':
       return cmdBack(repo, p);
     case 'reopen':
