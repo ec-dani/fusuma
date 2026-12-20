@@ -24,7 +24,7 @@ Commit verificado: `071dad86e712` · Árbol limpio: sí · Fecha (UTC): 2026-12-
 
 ## 2. Criterios de aceptación
 
-Última ejecución: gate `unit` y `harness` del bloque de §1 sobre `071dad86e712` (`node --test scripts/harness/test/*.test.ts`, 62 pruebas del harness en verde en la ejecución previa al cierre de P10; ninguna `.only`, `.skip` ni `.todo`).
+Última ejecución: gate `unit` y `harness` del bloque de §1 sobre `071dad86e712` (`node --test scripts/harness/test/*.test.ts` en verde en el gate `harness` y `check` sin incidencias; ninguna `.only`, `.skip` ni `.todo`).
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ Veredicto del subagente `code-reviewer`: cambios necesarios (1 bloqueante, 2 imp
 - **I2 (importante): `criticalSecIds` devuelve vacío si falta `docs/SECURITY_SPEC.md` y HC-21 deja pasar.** Mismo tratamiento: trabajo nuevo. Mitigación: el fichero existe en el repositorio y HC-21 también comprueba tipo y rutas sensibles.
 - **I3:** resuelto con este fichero.
 - **M1:** §4.2 de HARNESS_SPEC cambia solo en su texto sobre el hash; el comportamiento de los canales no cambia (constancia en §6).
-- **M2:** los RED y GREEN se registraron por código de salida (ejecutor `node:test` no reconocido por el registro); se revisó el diff de las pruebas y cada RED falló por la aserción nueva (imports y funciones inexistentes en las tareas P2 a P6; aserciones de comportamiento en P1, P3, P5, P7, P8 y P9).
+- **M2:** los RED y GREEN se registraron por código de salida (ejecutor `node:test` no reconocido por el registro); se revisó el diff de las pruebas y los RED de P2, P4 y P6 fallaron por un export o función inexistente (la prueba importa lo que aún no existe) y los de P1, P3, P5, P7, P8 y P9 por aserciones de comportamiento.
 - **M3:** una aprobación antigua sobre una especificación sin la sección de criterios falla en cerrado; el mensaje se puede mejorar (trabajo nuevo, no abre hueco).
 
 ## 5. Revisión de seguridad
