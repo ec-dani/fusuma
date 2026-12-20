@@ -54,4 +54,4 @@ Todo queda escrito también en las fichas de TASK_BREAKDOWN citadas:
 
 ## 7. Pull request
 
-Pendiente de la confirmación de Dani para `git push` y `gh pr create`. Título previsto (DP-08, DM-10): `feat(db): Supabase local, tipos enumerados, profiles y categories [T2-01]`; el cuerpo cita T2-02 y T2-03.
+[PR 11](https://github.com/ec-dani/fusuma/pull/11): `feat(db): Supabase local, tipos enumerados, profiles y categories [T2-01]`. El cuerpo cita T2-02 y T2-03 (DM-10). Fusión squash por Dani.
