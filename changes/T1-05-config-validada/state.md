@@ -3,7 +3,7 @@ id: T1-05
 title: "Configuración validada y `.env.example`"
 type: feature
 source: backlog
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: t1-05-config-validada
@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-20T12:29:03Z
-updated_at: 2026-12-20T13:23:56Z
+updated_at: 2026-12-20T13:24:39Z
 ---
 # Estado del cambio
 
@@ -44,6 +44,7 @@ updated_at: 2026-12-20T13:23:56Z
 | 2026-12-20T12:48:01Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-20T13:20:18Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-20T13:23:56Z | verification | specification | Claude | Reapertura: CA-6: register() que lanza no detiene next start en Next 16.5.3 (el proceso sigue vivo y responde 500). Hay que decidir el mecanismo (DA-6). |
+| 2026-12-20T13:24:39Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 

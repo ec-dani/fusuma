@@ -8,7 +8,7 @@ De dentro hacia fuera: primero el esquema puro por secciones (Supabase, clasific
 
 Cada RED es una prueba U que falla porque el módulo o la regla aún no existen: Vitest informa del fallo, que el harness exige (lección de T1-04). Las pruebas usan valores inventados con la forma correcta, nunca `process.env` real ni secretos.
 
-Fuera de `tdd`, en verificación, se demuestran tres cosas con su salida literal en `07-verification.md`: que el build funciona sin variables (CA-9, gate `build` en un worktree sin `.env.local`), que `next start` no arranca con `fake` en producción (parte manual de CA-6) y que `npm run test:e2e` pasa con variables de Supabase inventadas en el entorno del proceso, nunca en un `.env*` (parte manual de CA-15).
+Fuera de `tdd`, en verificación, se demuestran tres cosas con su salida literal en `07-verification.md`: que el build funciona sin variables (CA-9, gate `build` en un worktree sin `.env.local`), que `next start` no arranca con `fake` en producción (parte manual de CA-6) y que `npm run test:e2e` pasa con variables de Supabase inventadas en el entorno del proceso, nunca en un `.env*` (parte manual de CA-15). Tras P8, además: `next start` con `fake`, `VERCEL_ENV=production` y sin peticiones termina en menos de 30 s con código 1, y `next dev` con un entorno inválido también termina (parte REV de CA-6, DA-6), comprobado en Windows.
 
 No se pudo comprobar antes de la aprobación que un `register()` que lanza impide servir peticiones en Next 16.5.3: el harness deniega crear una app de prueba en el scratchpad (HR-23, por el nombre `package.json`). Es el riesgo 2.
 
@@ -92,7 +92,7 @@ No se pudo comprobar antes de la aprobación que un `register()` que lanza impid
 - **Comando:** `npm run test:unit -- tests/unit/config/instrumentation.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
-- **Hecho cuando:** fuera de Vercel, con un entorno inválido, `register()` escribe en stderr el mensaje de `ConfigError` (que nombra la variable) y llama a `process.exit(1)`, sustituido en la prueba con `vi.spyOn`. Con `VERCEL=1` sigue lanzando `ConfigError`. Los casos de P5 que esperan el lanzamiento fijan `VERCEL=1`, sin quitar ni relajar ninguna aserción (DA-6). En verificación, `next start` con `fake` y `VERCEL_ENV=production` termina con código distinto de 0 (CA-6).
+- **Hecho cuando:** con un entorno inválido y `VERCEL_ENV` ausente o igual a `development`, `register()` escribe en stderr el mensaje de `ConfigError`, que nombra la variable y no contiene ningún valor, llama a `process.exit(1)` (sustituido con `vi.spyOn`) y no lanza. Con `VERCEL_ENV=production` o `preview` sigue lanzando `ConfigError`. Con un entorno válido, durante el build o en edge, `process.exit` no se llama. `VERCEL_ENV` entra en la lista de variables que la prueba limpia. Los casos de P5 que esperan el lanzamiento fijan `VERCEL_ENV=production` y su título pasa a «… en Vercel lanza ConfigError»; no se quita ni relaja ninguna aserción (DA-6).
 
 ## 3. Orden y paralelismo
 
@@ -103,7 +103,7 @@ P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8, una tarea en curso cada vez
 | # | Riesgo | Qué se hará |
 | --- | --- | --- |
 | 1 | `register()` también se ejecuta durante `next build` y la guarda `NEXT_PHASE` no basta. | El gate `build` de `verify` corre en el worktree sin `.env*`. Si falla, se diagnostica, y si hay que cambiar el diseño de DD-2, `reopen`. |
-| 2 | Lanzar en `register()` no impide que `next start` sirva peticiones. **Ocurrió:** el proceso siguió vivo y respondió 500; se reabrió con DA-6 y P8. | Se comprueba en verificación (parte REV de CA-6). Si el servidor arranca igual, `reopen` para decidir otro mecanismo. |
+| 2 | Lanzar en `register()` no impide que `next start` sirva peticiones. **Ocurrió:** el proceso siguió vivo y respondió 500; se reabrió con DA-6 y P8. | En verificación se comprueba que `next start` y `next dev` terminan con código 1 sin peticiones. Si `process.exit` tampoco basta, o el mensaje se pierde, `reopen` otra vez y se lleva a Dani la alternativa (c) de DA-6. |
 | 3 | La API de Zod 4 difiere de la recordada (R-14). | Se consultan los tipos de `node_modules/zod`. Los mensajes del `ConfigError` se construyen con los nombres de variable, sin depender del texto de Zod. |
 | 4 | `vi.mock("server-only")` o la importación dinámica con `vi.resetModules` no se comportan como se espera. | Se ajusta la prueba sin cambiar lo que comprueba. Si no hay forma de probarlo en U, `reopen` y CA-2 pasa a revisión. |
 | 5 | Playwright reemplaza el entorno en lugar de combinarlo cuando se pasa `webServer.env`. | La configuración combina `process.env` de forma explícita. |
@@ -134,3 +134,19 @@ Observaciones aplicadas:
 - O10: DA-1 y la regla 6 usan `VERCEL_ENV` en lugar de `VERCEL=1`, y CA-7 y CA-8 se ajustan.
 
 Preguntas del revisor para Dani: la excepción de DA-5 y quién pone las variables en CI (DA-2 propone T1-06).
+
+Segunda revisión, tras reabrir por DA-6: veredicto «cambios necesarios», con dos bloqueantes, los dos resueltos.
+
+- **R1.** DA-6 usaba `VERCEL=1`, en contra de DA-1. Ahora usa `VERCEL_ENV` igual a `production` o `preview`.
+- **R2.** CA-6 no fijaba el procedimiento. Ahora: sin peticiones, termina en menos de 30 s con código 1.
+
+Observaciones aplicadas:
+
+- O1 y O2: P8 limpia `VERCEL_ENV` y prueba que no sale con un entorno válido, ni en build ni en edge, que stderr no lleva valores y que no lanza tras la salida.
+- O3: títulos de P5.
+- O4: `next dev` aceptado en DA-6 y comprobado en el REV.
+- O5: la salida espera a que se escriba stderr; se comprueba en Windows.
+- O6: fila de ARCHITECTURE en §7.
+- O8: la parte REV, en §1.
+- O9: riesgo 2.
+- O11: DA-6 al final.
