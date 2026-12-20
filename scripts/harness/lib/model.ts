@@ -224,7 +224,7 @@ export const APPROVED_PHASES: readonly Phase[] = ['implementation', 'verificatio
 export const NEXT_ACTION: Record<Phase, string> = {
   discovery: 'Completar 01-discovery.md (skill dev-flow, fase 1), confirmarlo en git y `advance`.',
   impact: 'Completar 02-impact.md con las nueve dimensiones, confirmarlo y `advance`.',
-  specification: 'Completar 03-spec.md y los documentos de docs/ que cambian (con versión subida), confirmarlo y `advance`.',
+  specification: 'Completar 03-spec.md y los documentos de docs/ que cambian (en el nivel ligero, con la sección Tareas y sin 01, 02 ni 04), confirmarlo y `advance`; el ligero pide la aprobación aquí.',
   planning: 'Completar 04-plan.md, pasar spec-reviewer, confirmar en git y `advance` para solicitar la aprobación.',
   'awaiting-approval': 'Esperar a Dani: `APRUEBO <id>` o `RECHAZO <id>: <motivo>`. No escribir nada del cambio.',
   implementation: 'Confirmar la aprobación en git si no lo está; después, por cada tarea: `task start`, `tdd red`, `tdd green`, `tdd refactor`, `task done`.',

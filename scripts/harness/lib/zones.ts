@@ -77,6 +77,8 @@ export interface WriteContext {
   /** El cambio activo tiene carpeta y state.md legible. */
   phase: Phase | null;
   type: string | null;
+  /** `light` o `full` (§3.6); ausente en cambios anteriores a la v1.5. */
+  level?: string | null;
   approvalValid: boolean;
   approvalReasons: string[];
   taskId: string | null;
@@ -125,9 +127,14 @@ export function decideWrite(c: Classified, ctx: WriteContext): Decision {
     case 'change-def': {
       const created = DEF_FILES[c.file ?? ''] as Phase;
       if (atLeast(phase, created) && phaseIndex(phase) <= phaseIndex('planning')) return allow;
-      if (phase === 'awaiting-approval') return deny(`${phaseMsg}; la especificación y el plan están en revisión de Dani. Cualquier cambio invalida la solicitud. Si hace falta cambiar algo: \`reopen ${id} --to specification|planning --reason "…"\`.`);
+      // La especificación y el plan se ajustan tras la aprobación (HR-05): lo que liga son los criterios de aceptación y
+      // HC-06 bloquea la producción en cuanto cambian.
+      if ((c.file === '03-spec.md' || c.file === '04-plan.md') && (phase === 'implementation' || phase === 'verification')) return allow;
+      const reopenTo = ctx.level === 'light' ? 'specification' : 'specification|planning';
+      if (phase === 'awaiting-approval') return deny(`${phaseMsg}; los criterios de aceptación están en revisión de Dani y la solicitud guarda su hash. Si hace falta cambiar algo: \`reopen ${id} --to ${reopenTo} --reason "…"\`.`);
       if (phaseIndex(phase) < phaseIndex(created)) return deny(`${phaseMsg}; ${c.file} se escribe a partir de la fase ${created}. Completa la fase actual y \`advance\`.`);
-      return deny(`${phaseMsg}; ${c.file} está aprobado y no cambia. Para cambiar el alcance: \`reopen ${id} --to specification|planning --reason "…"\`.`);
+      if (c.file === '03-spec.md' || c.file === '04-plan.md') return deny(`${phaseMsg}; ${c.file} ya no se edita. Para cambiar el alcance: \`reopen ${id} --to ${reopenTo} --reason "…"\`.`);
+      return deny(`${phaseMsg}; ${c.file} es de una fase ya cerrada y no cambia. Para cambiar el alcance: \`reopen ${id} --to ${reopenTo} --reason "…"\`.`);
     }
     case 'change-close':
       if (phase === 'verification' || phase === 'completion') return allow;
@@ -149,7 +156,7 @@ export function decideWrite(c: Classified, ctx: WriteContext): Decision {
         const next = atLeast(phase, 'verification') ? `Para corregir, vuelve con \`back ${id}\`.` : 'El código necesita especificación y plan aprobados. Siguiente paso: completar la fase y `advance`; después, la aprobación de Dani.';
         return deny(`${phaseMsg}; ${zoneName(z)} solo se escribe en implementation. ${next}`);
       }
-      if (!ctx.approvalValid) return deny(`${phaseMsg}, pero la aprobación no es válida (${ctx.approvalReasons.join('; ')}). Hace falta una nueva aprobación de Dani: \`reopen\` y \`advance\`.`);
+      if (!ctx.approvalValid) return deny(`${phaseMsg}, pero la aprobación no es válida (${ctx.approvalReasons.join('; ')}). Si cambiaron los criterios de aceptación, hace falta una nueva aprobación de Dani: \`reopen --to specification\`, \`advance\` y su APRUEBO.`);
       if (!ctx.taskId || !ctx.taskStatus) return deny(`${phaseMsg} sin tarea en curso. Empieza la siguiente del plan con \`node scripts/harness/cli.ts task start ${id} <P>\`.`);
       if (z === 'production' && ctx.taskTdd && ctx.taskStatus === 'in-progress') {
         return deny(`${phaseMsg}; la tarea ${ctx.taskId} tiene TDD obligatorio y aún no tiene RED. Escribe primero la prueba (tests/) y regístrala con \`node scripts/harness/cli.ts tdd red ${id} ${ctx.taskId}\` (HR-06).`);

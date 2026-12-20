@@ -151,6 +151,19 @@ test('HT-15 SessionStart inyecta fase y siguiente acción en menos de 2.000 cara
   }
 });
 
+test('TP-19 HT-25 SessionStart y status muestran el nivel del cambio', () => {
+  const r = TestRepo.create();
+  try {
+    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature']).status, 0);
+    const out = r.hook('session-start', { hook_event_name: 'SessionStart', source: 'startup' });
+    const ctx = String((out?.hookSpecificOutput as { additionalContext?: string }).additionalContext);
+    assert.match(ctx, /Fase: specification · nivel ligero/);
+    assert.match(r.cli(['status']).stdout, /nivel ligero/);
+  } finally {
+    r.cleanup();
+  }
+});
+
 test('HT-16 Stop bloquea una vez ante una incoherencia y respeta stop_hook_active', () => {
   const r = TestRepo.create();
   try {

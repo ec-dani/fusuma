@@ -11,7 +11,7 @@ import { classify, decideWrite, type WriteContext } from '../lib/zones.ts';
 import { guardBash, guardMcp, parseShell, type GuardContext } from '../lib/bashguard.ts';
 import { checkCommitTitle, historyErrors, sensitiveTaskFiles } from '../lib/checks.ts';
 import { matchesGlob, normalizeText } from '../lib/util.ts';
-import { branchToId, isValidTransition, defaultLevel, levelOf, nextPhase, startPhase } from '../lib/model.ts';
+import { NEXT_ACTION, branchToId, isValidTransition, defaultLevel, levelOf, nextPhase, startPhase } from '../lib/model.ts';
 import { parseVitest, parsePlaywright, evaluate, type Outcome } from '../lib/tdd.ts';
 import { spec, plan, lightSpec } from './helpers.ts';
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
@@ -161,7 +161,19 @@ test('HT-07 matriz zona × fase × tarea de §11', () => {
   assert.equal(allowed(`${D}/01-discovery.md`, { phase: 'planning' }), true);
   assert.equal(allowed(`${D}/04-plan.md`, { phase: 'planning' }), true);
   assert.equal(allowed(`${D}/03-spec.md`, { phase: 'awaiting-approval' }), false);
-  assert.equal(allowed(`${D}/04-plan.md`, { phase: 'implementation' }), false);
+  // La especificación y el plan se ajustan tras la aprobación (HR-05): la validez la guardan los criterios.
+  for (const f of ['03-spec.md', '04-plan.md']) {
+    assert.equal(allowed(`${D}/${f}`, { phase: 'implementation' }), true, `${f} en implementation`);
+    assert.equal(allowed(`${D}/${f}`, { phase: 'verification' }), true, `${f} en verification`);
+    assert.equal(allowed(`${D}/${f}`, { phase: 'awaiting-approval' }), false, `${f} en awaiting-approval`);
+    assert.equal(allowed(`${D}/${f}`, { phase: 'completion' }), false, `${f} en completion`);
+  }
+  for (const f of ['01-discovery.md', '02-impact.md']) assert.equal(allowed(`${D}/${f}`, { phase: 'implementation' }), false, `${f} sigue cerrado`);
+  assert.equal(allowed(`${D}/03-spec.md`, { phase: 'specification', level: 'light' }), true);
+  assert.equal(allowed(`${D}/03-spec.md`, { phase: 'discovery' }), false);
+  const waiting = decideWrite(classify(`${D}/03-spec.md`, 'T3-04'), ctx({ phase: 'awaiting-approval' })).reason;
+  assert.doesNotMatch(waiting, /Cualquier cambio invalida/);
+  assert.match(waiting, /criterios de aceptación/);
   // Cierre del cambio.
   assert.equal(allowed(`${D}/07-verification.md`, { phase: 'implementation' }), false);
   assert.equal(allowed(`${D}/07-verification.md`, { phase: 'verification' }), true);
@@ -510,4 +522,11 @@ test('TP-19 HT-24 syncTasksWithPlan: security_review solo sube y una tarea inici
   assert.deepEqual(st.tasks.map((t) => `${t.id}:${t.status}`), ['P1:done', 'P3:pending']);
   assert.equal(st.fm.security_review, 'required', 'no baja');
   assert.throws(() => syncTasksWithPlan(st, parsePlan(lightSpec({ tasks: [{ id: 'P3', files: ['src/b.ts'], tests: ['AT-01'], command: 'x' }] }))), /P1/);
+});
+
+test('TP-19 HT-25 NEXT_ACTION describe el recorrido del nivel y no dice que cualquier cambio invalida', () => {
+  assert.match(NEXT_ACTION.specification, /ligero/);
+  assert.match(NEXT_ACTION.specification, /Tareas/);
+  assert.match(NEXT_ACTION['awaiting-approval'], /Dani/);
+  for (const v of Object.values(NEXT_ACTION)) assert.doesNotMatch(v, /cualquier cambio.*invalida/i);
 });

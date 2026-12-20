@@ -57,6 +57,7 @@ export function buildWriteContext(repo: Repo): WriteContext {
     const state = loadState(change.dir);
     ctx.phase = state.fm.phase as Phase;
     ctx.type = state.fm.type ?? null;
+    ctx.level = state.fm.level ?? null;
     if (atLeast(ctx.phase, 'implementation')) {
       const v = approvalValidity(repo, change);
       ctx.approvalValid = v.valid;
