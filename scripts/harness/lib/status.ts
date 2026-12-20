@@ -10,6 +10,7 @@ export interface StatusInfo {
   change: string | null;
   title: string | null;
   type: string | null;
+  level: string | null;
   phase: Phase | null;
   blocked: string | null;
   currentTask: string | null;
@@ -29,6 +30,7 @@ export function collectStatus(repo: Repo, id?: string): StatusInfo {
     change: null,
     title: null,
     type: null,
+    level: null,
     phase: null,
     blocked: null,
     currentTask: null,
@@ -77,6 +79,7 @@ export function collectStatus(repo: Repo, id?: string): StatusInfo {
   const phase = state.fm.phase as Phase;
   info.title = state.fm.title ?? '';
   info.type = state.fm.type ?? '';
+  info.level = state.fm.level ?? null;
   info.phase = phase;
   info.blocked = state.fm.blocked === 'true' ? state.fm.blocked_reason || 'sí' : null;
   const cur = currentTask(state);
@@ -94,7 +97,7 @@ export function collectStatus(repo: Repo, id?: string): StatusInfo {
     if (cur) next = cur.status === 'in-progress' ? `Tarea ${cur.id}: prueba en tests/ y \`tdd red ${change.id} ${cur.id}\` (o \`task done\` si no lleva TDD).` : cur.status === 'red' ? `Tarea ${cur.id}: código mínimo y \`tdd green ${change.id} ${cur.id}\`.` : `Tarea ${cur.id}: \`tdd refactor\` o \`task done ${change.id} ${cur.id}\`.`;
     else if (pending) next = `\`task start ${change.id} ${pending.id}\`.`;
     else next = `Todas las tareas hechas: \`advance ${change.id}\` a verification.`;
-    if (info.approval === 'no válida') next = `La aprobación no es válida (${info.approvalReasons.join('; ')}). No escribas código: \`reopen\` y nueva solicitud.`;
+    if (info.approval === 'no válida') next = `La aprobación no es válida (${info.approvalReasons.join('; ')}). No escribas código: si cambiaron los criterios, \`reopen --to specification\`, nueva solicitud y APRUEBO de Dani.`;
   }
   info.next = next;
   return info;
@@ -105,7 +108,7 @@ export function renderStatus(s: StatusInfo, brief: boolean): string {
   lines.push(`[harness] Rama \`${s.branch}\`${s.change ? ` · cambio ${s.change}${s.title ? ` «${s.title}»` : ''}${s.type ? ` (${s.type})` : ''}` : ' · sin cambio activo'}`);
   if (s.error) lines.push(`Error: ${s.error}`);
   if (s.phase) {
-    lines.push(`Fase: ${s.phase}${s.currentTask ? ` · tarea en curso: ${s.currentTask}` : ''}${s.approval !== 'no aplica' ? ` · aprobación: ${s.approval}` : ''}`);
+    lines.push(`Fase: ${s.phase}${s.level ? ` · nivel ${s.level === 'light' ? 'ligero' : 'completo'}` : ''}${s.currentTask ? ` · tarea en curso: ${s.currentTask}` : ''}${s.approval !== 'no aplica' ? ` · aprobación: ${s.approval}` : ''}`);
     if (s.blocked) lines.push(`BLOQUEADO: ${s.blocked}`);
     if (s.tasks.length) lines.push(`Tareas: ${s.tasks.map((t) => `${t.id} ${t.status}`).join(', ')}`);
   }

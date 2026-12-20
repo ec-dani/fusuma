@@ -11,7 +11,7 @@ const DIR = 'changes/T3-04-assign-confirm';
 test('HT-12 HC-07 detecta un commit de producción anterior al de la aprobación', () => {
   const r = TestRepo.create();
   try {
-    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature']).status, 0);
+    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature', '--level', 'full']).status, 0);
     r.write('src/assign.ts', 'export const x = 1;\n');
     r.commitAll('feat(tickets): código adelantado [T3-04]');
     const out = r.cli(['check', '--ci', '--base', 'main'], { HARNESS_BRANCH: 't3-04-assign-confirm' });
@@ -74,7 +74,7 @@ test('HT-13 HC-13, HC-14, HC-15 y HC-18 en el pre-commit sobre diffs de ejemplo'
 test('HT-13 HC-06 en pre-commit: código sin la aprobación confirmada en HEAD se rechaza', () => {
   const r = TestRepo.create({ hooks: true });
   try {
-    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature']).status, 0);
+    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature', '--level', 'full']).status, 0);
     r.write('src/a.ts', 'export {};\n');
     const c = r.commitWithHooks('feat(tickets): x [T3-04]');
     assert.notEqual(c.status, 0);
@@ -87,7 +87,7 @@ test('HT-13 HC-06 en pre-commit: código sin la aprobación confirmada en HEAD s
 test('HT-13 HC-16: documentos de §7 con versión subida y ninguno más', () => {
   const r = TestRepo.create();
   try {
-    toImplementation(r, { docs: ['docs/DATA_MODEL.md'] });
+    toImplementation(r, { docs: ['docs/DATA_MODEL.md'], type: 'docs' });
     assert.match(r.read('docs/DATA_MODEL.md'), /v1\.3/);
     let out = r.cli(['check']);
     assert.doesNotMatch(out.stdout, /HC-16/);
@@ -100,10 +100,47 @@ test('HT-13 HC-16: documentos de §7 con versión subida y ninguno más', () => 
   }
 });
 
+test('TP-19 HT-13 HC-16: la versión sube en docs y harness; en otros tipos con level la sube la consolidación', () => {
+  const r = TestRepo.create();
+  try {
+    // Tipo docs: si no sube la versión, falla.
+    toImplementation(r, { docs: ['docs/DATA_MODEL.md'], type: 'docs' });
+    assert.doesNotMatch(r.cli(['check']).stdout, /HC-16/);
+    r.write('docs/DATA_MODEL.md', r.read('docs/DATA_MODEL.md').replace(/v1\.3/, 'v1.2').concat('\nOtro cambio.\n'));
+    assert.match(r.cli(['check']).stdout, /HC-16 docs\/DATA_MODEL\.md: la versión .* no sube/);
+  } finally {
+    r.cleanup();
+  }
+  const f = TestRepo.create();
+  try {
+    // Tipo feature con level: subir la versión es un error y no subirla, lo correcto.
+    toImplementation(f, { docs: ['docs/DATA_MODEL.md'], type: 'feature', bump: false });
+    assert.doesNotMatch(f.cli(['check']).stdout, /HC-16/);
+    f.write('docs/DATA_MODEL.md', f.read('docs/DATA_MODEL.md').replace(/v(\d+)\.(\d+)/, (_m, a: string, b: string) => `v${a}.${Number(b) + 1}`));
+    const out = f.cli(['check']).stdout;
+    assert.match(out, /HC-16 docs\/DATA_MODEL\.md.*consolidación/);
+    assert.match(out, /pendiente/);
+  } finally {
+    f.cleanup();
+  }
+  const g = TestRepo.create();
+  try {
+    // Sin level (cambio anterior a la v1.5): HC-16 no exige ni prohíbe subir la versión.
+    toImplementation(g, { docs: ['docs/DATA_MODEL.md'], type: 'feature', bump: false });
+    const dir = 'changes/T3-04-assign-confirm';
+    g.write(`${dir}/state.md`, g.read(`${dir}/state.md`).replace(/^level: .*\n/m, ''));
+    assert.doesNotMatch(g.cli(['check']).stdout, /HC-16/);
+    g.write('docs/DATA_MODEL.md', g.read('docs/DATA_MODEL.md').replace(/v(\d+)\.(\d+)/, (_m, a: string, b: string) => `v${a}.${Number(b) + 1}`));
+    assert.doesNotMatch(g.cli(['check']).stdout, /HC-16/);
+  } finally {
+    g.cleanup();
+  }
+});
+
 test('HT-08 el hook de escritura deniega en zonas controladas si state.md está corrupto', () => {
   const r = TestRepo.create();
   try {
-    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature']).status, 0);
+    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature', '--level', 'full']).status, 0);
     r.write(`${DIR}/state.md`, 'no es un state.md\n');
     assert.match(r.writeDenied(`${DIR}/01-discovery.md`) ?? '', /HR-08/);
     assert.match(r.writeDenied('src/a.ts') ?? '', /HR-08/);
@@ -119,7 +156,7 @@ test('HT-08 el hook de escritura deniega en zonas controladas si state.md está 
 test('HT-14 index es determinista', () => {
   const r = TestRepo.create();
   try {
-    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature']).status, 0);
+    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature', '--level', 'full']).status, 0);
     const first = r.read('changes/INDEX.md');
     assert.match(first, /T3-04.*discovery/);
     assert.match(first, /F3\. Ticket domain \| 2 \| 0 \| 1 \(T3-04\)/);
@@ -138,7 +175,7 @@ test('HT-15 SessionStart inyecta fase y siguiente acción en menos de 2.000 cara
     let out = r.hook('session-start', { hook_event_name: 'SessionStart', source: 'startup' });
     let ctx = String((out?.hookSpecificOutput as { additionalContext?: string }).additionalContext);
     assert.match(ctx, /sin cambio activo/);
-    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature']).status, 0);
+    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature', '--level', 'full']).status, 0);
     for (let i = 0; i < 30; i++) r.cli(['note', 'T3-04', `Decisión número ${i} con bastante texto para ocupar sitio en la bitácora del cambio`]);
     out = r.hook('session-start', { hook_event_name: 'SessionStart', source: 'compact' });
     ctx = String((out?.hookSpecificOutput as { additionalContext?: string }).additionalContext);
@@ -146,6 +183,19 @@ test('HT-15 SessionStart inyecta fase y siguiente acción en menos de 2.000 cara
     assert.match(ctx, /Siguiente acción: /);
     assert.match(ctx, /Decisión número 29/);
     assert.ok(ctx.length <= 2000, `ocupa ${ctx.length}`);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-25 SessionStart y status muestran el nivel del cambio', () => {
+  const r = TestRepo.create();
+  try {
+    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature']).status, 0);
+    const out = r.hook('session-start', { hook_event_name: 'SessionStart', source: 'startup' });
+    const ctx = String((out?.hookSpecificOutput as { additionalContext?: string }).additionalContext);
+    assert.match(ctx, /Fase: specification · nivel ligero/);
+    assert.match(r.cli(['status']).stdout, /nivel ligero/);
   } finally {
     r.cleanup();
   }
@@ -172,7 +222,7 @@ test('HT-18 trabajo en paralelo: un worktree por cambio, cada sesión ve y prote
     toImplementation(r);
     r.git('checkout', '-q', 'main');
     const wt = `${r.root}-wt-t3-05`;
-    let out = r.cli(['new', 'T3-05', 'change-state', '--type', 'feature', '--worktree', wt]);
+    let out = r.cli(['new', 'T3-05', 'change-state', '--type', 'feature', '--level', 'full', '--worktree', wt]);
     assert.equal(out.status, 0, out.stdout + out.stderr);
     assert.equal(sh(wt, 'git', ['branch', '--show-current']).stdout.trim(), 't3-05-change-state');
     // La sesión del worktree ve T3-05 en discovery; producción bloqueada allí aunque T3-04 esté aprobado.
@@ -194,7 +244,7 @@ test('HT-18 trabajo en paralelo: un worktree por cambio, cada sesión ve y prote
 test('HT-19 pre-push: nunca a main y la rama solo con aprobación válida', () => {
   const r = TestRepo.create();
   try {
-    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature']).status, 0);
+    assert.equal(r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature', '--level', 'full']).status, 0);
     const line = (remote: string): string => `refs/heads/t3-04-assign-confirm abc ${remote} 000\n`;
     let out = r.cli(['pre-push', 'origin'], {}, line('refs/heads/main'));
     assert.equal(out.status, 1);

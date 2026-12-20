@@ -3,15 +3,19 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { parseState, serializeState, type State } from '../lib/state.ts';
-import { parseSpec, parsePlan, checkSections } from '../lib/artifacts.ts';
+import { criteriaHash } from '../lib/approval.ts';
+import { syncTasksWithPlan } from '../lib/tdd.ts';
+import { parseSpec, parsePlan, checkSections, loadPlan } from '../lib/artifacts.ts';
 import { parseFrontmatter, serializeFrontmatter, splitSections, parseTables } from '../lib/md.ts';
 import { classify, decideWrite, type WriteContext } from '../lib/zones.ts';
 import { guardBash, guardMcp, parseShell, type GuardContext } from '../lib/bashguard.ts';
-import { checkCommitTitle } from '../lib/checks.ts';
+import { checkCommitTitle, historyErrors, sensitiveTaskFiles } from '../lib/checks.ts';
 import { matchesGlob, normalizeText } from '../lib/util.ts';
-import { branchToId } from '../lib/model.ts';
+import { NEXT_ACTION, branchToId, isValidTransition, defaultLevel, levelOf, nextPhase, startPhase } from '../lib/model.ts';
 import { parseVitest, parsePlaywright, evaluate, type Outcome } from '../lib/tdd.ts';
-import { spec, plan } from './helpers.ts';
+import { spec, plan, lightSpec } from './helpers.ts';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 
 const baseState = (): State => ({
   fm: {
@@ -157,7 +161,19 @@ test('HT-07 matriz zona × fase × tarea de §11', () => {
   assert.equal(allowed(`${D}/01-discovery.md`, { phase: 'planning' }), true);
   assert.equal(allowed(`${D}/04-plan.md`, { phase: 'planning' }), true);
   assert.equal(allowed(`${D}/03-spec.md`, { phase: 'awaiting-approval' }), false);
-  assert.equal(allowed(`${D}/04-plan.md`, { phase: 'implementation' }), false);
+  // La especificación y el plan se ajustan tras la aprobación (HR-05): la validez la guardan los criterios.
+  for (const f of ['03-spec.md', '04-plan.md']) {
+    assert.equal(allowed(`${D}/${f}`, { phase: 'implementation' }), true, `${f} en implementation`);
+    assert.equal(allowed(`${D}/${f}`, { phase: 'verification' }), true, `${f} en verification`);
+    assert.equal(allowed(`${D}/${f}`, { phase: 'awaiting-approval' }), false, `${f} en awaiting-approval`);
+    assert.equal(allowed(`${D}/${f}`, { phase: 'completion' }), false, `${f} en completion`);
+  }
+  for (const f of ['01-discovery.md', '02-impact.md']) assert.equal(allowed(`${D}/${f}`, { phase: 'implementation' }), false, `${f} sigue cerrado`);
+  assert.equal(allowed(`${D}/03-spec.md`, { phase: 'specification', level: 'light' }), true);
+  assert.equal(allowed(`${D}/03-spec.md`, { phase: 'discovery' }), false);
+  const waiting = decideWrite(classify(`${D}/03-spec.md`, 'T3-04'), ctx({ phase: 'awaiting-approval' })).reason;
+  assert.doesNotMatch(waiting, /Cualquier cambio invalida/);
+  assert.match(waiting, /criterios de aceptación/);
   // Cierre del cambio.
   assert.equal(allowed(`${D}/07-verification.md`, { phase: 'implementation' }), false);
   assert.equal(allowed(`${D}/07-verification.md`, { phase: 'verification' }), true);
@@ -392,4 +408,125 @@ test('HT-10 informes de Vitest y Playwright y relación con la tarea', () => {
   assert.equal(evaluate('RED', { ...base, failedFiles: ['tests/unit/a.test.ts'], cases: [] }, task).ok, true, 'un fichero de la tarea que no compila es un RED');
   assert.equal(evaluate('RED', { ...base, runner: 'unknown', report: false, output: 'No test files found' }, task).ok, false);
   assert.equal(evaluate('GREEN', { ...base, status: 0, cases: [{ name: 'AT-01 algo', file: 'tests/unit/a.test.ts', status: 'passed' }] }, task).ok, true);
+});
+
+test('TP-19 HT-22 level opcional en state.md: ida y vuelta, ausencia = completo y valores inválidos', () => {
+  const light = baseState();
+  light.fm.level = 'light';
+  light.fm.phase = 'specification';
+  const text = serializeState(light);
+  assert.match(text, /^level: light$/m);
+  assert.equal(parseState(text).fm.level, 'light');
+  assert.equal(serializeState(parseState(text)), text);
+  // Sin `level` no se escribe y se lee como nivel completo.
+  const legacy = serializeState(baseState());
+  assert.doesNotMatch(legacy, /^level:/m);
+  assert.equal(levelOf(parseState(legacy).fm), 'full');
+  assert.equal(levelOf(parseState(text).fm), 'light');
+  assert.throws(() => parseState(text.replace('level: light', 'level: medio')), /HC-01|level/);
+});
+
+test('TP-19 HT-22 fases por nivel: el ligero salta discovery, impact y planning y se puede promover', () => {
+  assert.equal(startPhase('light'), 'specification');
+  assert.equal(startPhase('full'), 'discovery');
+  assert.equal(nextPhase('light', 'specification'), 'awaiting-approval');
+  assert.equal(nextPhase('full', 'specification'), 'planning');
+  assert.equal(nextPhase('light', 'implementation'), 'verification');
+  assert.equal(isValidTransition('specification', 'discovery'), true, 'promote');
+  assert.equal(isValidTransition('specification', 'awaiting-approval'), true);
+  assert.equal(isValidTransition('discovery', 'awaiting-approval'), false);
+});
+
+test('TP-19 HT-22 HC-01 historial: el ligero empieza en specification y el promovido sigue en discovery', () => {
+  const row = (from: string, to: string) => ({ at: '2026-12-19T10:00:00Z', from, to, actor: 'Claude', note: '' });
+  const light = [row('—', 'specification'), row('specification', 'awaiting-approval'), row('awaiting-approval', 'implementation')];
+  assert.deepEqual(historyErrors(light, 'light', 'implementation'), []);
+  assert.deepEqual(historyErrors(light, undefined, 'implementation').length > 0, true, 'sin level debe empezar en discovery');
+  const promoted = [row('—', 'specification'), row('specification', 'discovery'), row('discovery', 'impact')];
+  assert.deepEqual(historyErrors(promoted, 'full', 'impact'), []);
+  const jump = [row('—', 'discovery'), row('discovery', 'awaiting-approval')];
+  assert.match(historyErrors(jump, 'full', 'awaiting-approval').join('\n'), /no es una transición válida/);
+});
+
+test('TP-19 HT-23 criteriaHash: solo depende de la sección de criterios, ignora comentarios y exige una sección', () => {
+  const base = spec();
+  const h = criteriaHash(base);
+  assert.match(h, /^[0-9a-f]{64}$/);
+  assert.equal(criteriaHash(base.replace(/\n/g, '\r\n')), h, 'LF y CRLF');
+  assert.equal(criteriaHash(base.replace('Confirmar asignaciones.', 'Otro objetivo.')), h, 'otra sección');
+  assert.equal(criteriaHash(base.replace('| U |', '| U |<!-- nota -->')), h, 'comentarios HTML');
+  assert.notEqual(criteriaHash(base.replace('entonces queda confirmado', 'entonces queda confirmada')), h);
+  assert.notEqual(criteriaHash(base.replace('| AT-01 | U |', '| AT-01 | DB |')), h);
+  assert.throws(() => criteriaHash(base.replace('## 3. Criterios de aceptación', '## 3. Otra')), /Criterios de aceptación/);
+  assert.throws(() => criteriaHash(`${base}\n## 9. Criterios de aceptación\n\nOtra.\n`), /repetida/);
+  assert.throws(() => criteriaHash(base.replace(/## 3\. Criterios de aceptación[\s\S]*?## 4\./, '## 3. Criterios de aceptación\n\n## 4.')), /vacía/);
+});
+
+const lightTemplate = (): string => readFileSync(new URL('../../../.claude/skills/dev-flow/templates/03-spec-light.md', import.meta.url), 'utf8');
+
+test('TP-19 HT-22 plantilla ligera: seis secciones y HC-02 la rechaza sin rellenar', () => {
+  const t = lightTemplate();
+  for (const h of ['## 1. Objetivo', '## 2. Criterios de aceptación', '## 3. Tareas', '## 4. Fuera de alcance', '## 5. Documentos de especificación afectados', '## 6. Decisiones abiertas']) assert.ok(t.includes(h), h);
+  assert.doesNotMatch(t, /## 7\./);
+  const f = checkSections('03-spec-light.md', t, t);
+  assert.equal(f.length, 6, f.map((x) => x.message).join('\n'));
+  assert.deepEqual(checkSections('03-spec-light.md', lightSpec(), t), []);
+  assert.ok(checkSections('03-spec-light.md', lightSpec().replace('## 3. Tareas', '## 3. Otra'), t).some((x) => /falta la sección «Tareas»/.test(x.message)));
+});
+
+test('TP-19 HT-22 especificación ligera: criterios, documentos y tareas salen de un solo fichero', () => {
+  const text = lightSpec({ docs: ['docs/DATA_MODEL.md'], tests: ['AT-01', 'TP-01'] });
+  const s = parseSpec(text);
+  assert.deepEqual(s.criteria.map((c) => c.id), ['CA-1', 'CA-2']);
+  assert.deepEqual(s.docs, ['docs/DATA_MODEL.md']);
+  assert.deepEqual(s.errors, []);
+  const p = parsePlan(text);
+  assert.deepEqual(p.errors, []);
+  assert.deepEqual(p.tasks.map((t) => t.id), ['P1']);
+  assert.deepEqual(p.tasks[0]?.tests, ['AT-01', 'TP-01']);
+});
+
+test('TP-19 HT-22 loadPlan lee las tareas de 03-spec.md si el cambio es ligero y de 04-plan.md si no', () => {
+  const dir = mkdtempSync(`${tmpdir()}/lp-`);
+  try {
+    writeFileSync(`${dir}/03-spec.md`, lightSpec());
+    assert.deepEqual(loadPlan(dir, 'light').tasks.map((t) => t.id), ['P1']);
+    assert.throws(() => loadPlan(dir), /No existe 04-plan\.md/);
+    writeFileSync(`${dir}/04-plan.md`, plan([{ id: 'P7', files: ['a.ts'], tests: ['AT-01'], command: 'x' }]));
+    assert.deepEqual(loadPlan(dir).tasks.map((t) => t.id), ['P7']);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('TP-19 HT-22 nivel por defecto: completo para harness, T2-xx y T4-xx; ligero en el resto', () => {
+  assert.equal(defaultLevel('T3-04', 'feature'), 'light');
+  assert.equal(defaultLevel('CHG-005', 'fix'), 'light');
+  assert.equal(defaultLevel('CHG-005', 'harness'), 'full');
+  assert.equal(defaultLevel('T2-03', 'feature'), 'full');
+  assert.equal(defaultLevel('T4-01', 'feature'), 'full');
+  assert.equal(defaultLevel('T1-05', 'chore'), 'light');
+});
+
+test('TP-19 HT-22 sensitiveTaskFiles: rutas de SENSITIVE_GLOBS en las tareas del plan', () => {
+  const p = parsePlan(lightSpec({ tasks: [{ id: 'P1', files: ['src/ui/a.ts', 'src/server/actions/assign.ts'], tests: ['AT-01'], command: 'x' }, { id: 'P2', files: ['supabase/migrations/1.sql', 'src/proxy.ts'], tests: ['AT-01'], command: 'x' }] }));
+  assert.deepEqual(sensitiveTaskFiles(p.tasks), ['src/proxy.ts', 'src/server/actions/assign.ts', 'supabase/migrations/1.sql']);
+  assert.deepEqual(sensitiveTaskFiles(parsePlan(lightSpec()).tasks), []);
+});
+
+test('TP-19 HT-24 syncTasksWithPlan: security_review solo sube y una tarea iniciada no se puede quitar', () => {
+  const st = baseState();
+  st.tasks = [{ id: 'P1', title: 'Uno', status: 'done', last: '#1 GREEN' }, { id: 'P2', title: 'Dos', status: 'pending', last: '' }];
+  st.fm.security_review = 'required';
+  syncTasksWithPlan(st, parsePlan(lightSpec({ tasks: [{ id: 'P1', files: ['src/a.ts'], tests: ['AT-01'], command: 'x' }, { id: 'P3', files: ['src/b.ts'], tests: ['AT-01'], command: 'x' }] })));
+  assert.deepEqual(st.tasks.map((t) => `${t.id}:${t.status}`), ['P1:done', 'P3:pending']);
+  assert.equal(st.fm.security_review, 'required', 'no baja');
+  assert.throws(() => syncTasksWithPlan(st, parsePlan(lightSpec({ tasks: [{ id: 'P3', files: ['src/b.ts'], tests: ['AT-01'], command: 'x' }] }))), /P1/);
+});
+
+test('TP-19 HT-25 NEXT_ACTION describe el recorrido del nivel y no dice que cualquier cambio invalida', () => {
+  assert.match(NEXT_ACTION.specification, /ligero/);
+  assert.match(NEXT_ACTION.specification, /Tareas/);
+  assert.match(NEXT_ACTION['awaiting-approval'], /Dani/);
+  for (const v of Object.values(NEXT_ACTION)) assert.doesNotMatch(v, /cualquier cambio.*invalida/i);
 });

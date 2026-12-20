@@ -28,6 +28,15 @@ Orquesta un cambio de principio a fin. Las reglas mecánicas están en `docs/HAR
    - **`next`:** propone la siguiente tarea del MVP: descarta las fichas con la marca «Fuera del MVP» y las que ya tienen carpeta en `changes/`, ordena por la columna Oleada de TASK_BREAKDOWN §2 y prioriza la ruta crítica y los carriles de MVP_SCOPE §5 y §6. Puede proponer una tarea cuyas dependencias estén en PR para prepararla (DM-08); dilo. No la empieces sin que te lo pidan.
 3. Si el cambio está `blocked`, explica el bloqueo y qué lo desbloquea antes de seguir.
 
+## Dos niveles de tarea
+
+Al crear el cambio, `new` fija el nivel (HARNESS_SPEC §3.6):
+
+- **Ligero** (por defecto): un solo `03-spec.md` con Objetivo, Criterios de aceptación, **Tareas**, Fuera de alcance, Documentos afectados y Decisiones abiertas. Sin discovery, impact ni planning y sin `spec-reviewer`. Recorrido: `specification → awaiting-approval → implementation → verification → completion`.
+- **Completo**: las ocho fases con `01` a `04`. Obligatorio para el tipo `harness`, las tareas `T2-xx` y `T4-xx`, y todo lo que toque base de datos, RLS, autenticación, Server Actions o el clasificador (`supabase/**`, `src/server/supabase/**`, `src/server/actions/**`, `src/proxy.ts`, `src/server/classifier/**`) o cite un SEC crítico.
+
+HC-21 impide mecánicamente que un cambio ligero sea sensible; en ese caso `advance` se niega y propone `promote <id>` (solo antes de pedir la aprobación). Ante la duda, nivel completo: `new --level full`.
+
 ## Qué hacer en cada fase
 
 Al entrar en una fase, abre su sección en [phases.md](phases.md) y su plantilla en `templates/`. Al terminarla: artefacto completo, confirmado en git (`docs(<ámbito>): … [<id>]`) y `node scripts/harness/cli.ts advance <id>`. Si `advance` falla, corrige lo que cita la HC y repite; no edites `state.md` para forzarlo.
@@ -36,8 +45,8 @@ Al entrar en una fase, abre su sección en [phases.md](phases.md) y su plantilla
 | --- | --- | --- |
 | discovery | `01-discovery.md`: qué, por qué, problema, origen, fuera de alcance, preguntas abiertas | `sdd-workflow` |
 | impact | `02-impact.md`: las nueve dimensiones, con ids | `sdd-workflow`, `supabase-security` y `ai-classification` si aplican |
-| specification | `03-spec.md` y los cambios en `docs/` con su versión subida | `sdd-workflow` |
-| planning | `04-plan.md` y revisión del subagente `spec-reviewer` | `tdd-workflow` |
+| specification | `03-spec.md` y los cambios en `docs/` (versión subida solo en cambios `docs` y `harness`); en el nivel ligero, con las tareas dentro y la solicitud de aprobación | `sdd-workflow` |
+| planning | `04-plan.md` y revisión del subagente `spec-reviewer` (solo nivel completo) | `tdd-workflow` |
 | awaiting-approval | El resumen para Dani (abajo). Nada más | |
 | implementation | Tareas en orden con su ciclo TDD | `tdd-workflow`, `implementation`, `coding-standards` |
 | verification | Gates, criterios, DoD y revisión en `07-verification.md` | `verification`, `code-review` |
@@ -58,7 +67,7 @@ Tras `advance` desde `planning`, presenta este resumen y **termina tu turno**:
 **Decisiones abiertas** (si apruebas, se aplica la propuesta):
 - DA-1: <pregunta> → propuesta: <opción>
 **Riesgos:** <los relevantes del plan>
-**Revisión previa:** spec-reviewer sin bloqueantes (<n> observaciones resueltas)
+**Revisión previa:** spec-reviewer sin bloqueantes (<n> observaciones resueltas) | no aplica (nivel ligero)
 
 Ficheros: `changes/<carpeta>/03-spec.md` · `changes/<carpeta>/04-plan.md`
 
@@ -69,7 +78,7 @@ Para rechazar: `RECHAZO <id>: <motivo>` (empieza por `plan:` si solo afecta al p
 Mientras el cambio espera:
 
 - No escribas código, pruebas ni configuración de este cambio, ni «prepares» nada en otro sitio para adelantar.
-- Si Dani responde con comentarios en lugar de `APRUEBO`/`RECHAZO`, no son una aprobación: aplica los cambios con `reopen <id> --to specification|planning --reason "…"`, vuelve a solicitar y presenta el resumen de nuevo.
+- Si Dani responde con comentarios en lugar de `APRUEBO`/`RECHAZO`, no son una aprobación: aplica los cambios con `reopen <id> --to specification|planning --reason "…"` (en el nivel ligero, solo `specification`), vuelve a solicitar y presenta el resumen de nuevo.
 - Si Dani pregunta algo, responde y recuérdale cómo aprobar.
 
 ## Después de la aprobación
@@ -87,8 +96,10 @@ El hook te avisará: «Dani aprobó `<id>`» (o lo verás con `status`). Entonce
 
 | Situación | Qué haces |
 | --- | --- |
-| La especificación o el plan no sirven tal como están aprobados | Para. `reopen <id> --to specification\|planning --reason "…"`, corrige, vuelve a solicitar. |
-| Necesitas tocar un fichero que el plan no lista | Si es auxiliar y del mismo alcance, hazlo y justifícalo en `07-verification.md` §6. Si amplía el alcance, `reopen`. |
+| Cambian los criterios de aceptación aprobados | Para. `reopen <id> --to specification --reason "…"`, corrige, vuelve a solicitar. |
+| El plan se queda corto o hay que añadir una tarea (por ejemplo, un hallazgo del revisor) | No reabras: añade la tarea al plan (`04-plan.md` o la sección «Tareas» del ligero) y `task start` la sincroniza. Si amplía lo que prometían los criterios, es un cambio de criterios. |
+| Rebase de `main` o cambio de versión en `docs/` | No reabre nada: la aprobación solo mira los criterios. |
+| Necesitas tocar un fichero que el plan no lista | Si es auxiliar y del mismo alcance, hazlo y justifícalo en `07-verification.md` §6. Si amplía lo que prometían los criterios, `reopen`. |
 | Aparece trabajo fuera de alcance | `note <id> "Fuera de alcance: …"` y, al cerrar, en `08-completion.md` §6. No lo hagas. |
 | Dependencia, credencial o decisión que no puedes resolver | `block <id> --reason "…"` y explica a Dani qué necesitas. |
 | Un hook te deniega una escritura | Lee el motivo, corrige el estado con el CLI. No busques otra vía para escribir el fichero. |

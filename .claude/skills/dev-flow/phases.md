@@ -55,7 +55,9 @@ Si toca un SEC crítico, `supabase/**`, la sesión, las Server Actions o el clas
 2. Criterios de aceptación (§3): uno por comportamiento observable, *Dado / Cuando / Entonces*, cada uno con su prueba (AT, TP o VER) y nivel. Si la tarea del backlog ya trae criterios, se incorporan todos; puedes concretarlos, no quitarlos.
 3. Decisiones de diseño (§4): las que no estén ya en ARCHITECTURE, con alternativa descartada y motivo. Si una decisión es de arquitectura, va también a ARCHITECTURE como AD nueva.
 4. Contratos (§5): los que usa (congelados) y los que crea o cambia.
-5. Actualiza los documentos de `docs/` que haga falta y sube su versión en la línea `Estado`. Lístalos en §7.
+5. Actualiza los documentos de `docs/` que haga falta y lístalos en §7. Solo en un cambio `docs` o `harness` se sube la versión de la línea `Estado`; en los demás, «Versión nueva» es `pendiente` y la sube la consolidación.
+
+**Nivel ligero:** `03-spec.md` usa la plantilla `03-spec-light.md` (Objetivo, Criterios de aceptación, Tareas con la gramática de HARNESS_SPEC §3.3.4, Fuera de alcance, Documentos afectados, Decisiones abiertas). No hay fases discovery, impact ni planning ni `spec-reviewer`: `advance` desde specification comprueba HC-02 a HC-05, HC-16 y HC-21 y pide la aprobación. Un `RECHAZO` vuelve siempre a `specification`.
 6. Decisiones abiertas (§8) con tu propuesta.
 
 **Sale cuando:** HC-02, HC-03 y HC-16. Cada criterio se puede comprobar con una prueba concreta; nada dice «correctamente» o «adecuado» sin definirlo.
@@ -72,7 +74,7 @@ Si toca un SEC crítico, `supabase/**`, la sesión, las Server Actions o el clas
 2. Orden por dependencias; ninguna tarea depende de otra posterior.
 3. `TDD: no aplica` solo para configuración, andamiaje o documentación, con motivo; aun así lleva un `Comando` que demuestra que está hecha.
 4. Cada CA de la especificación aparece en las `Pruebas` de alguna tarea.
-5. Lanza el subagente `spec-reviewer` sobre la carpeta del cambio. Corrige los hallazgos bloqueantes y resume el resultado en §6 «Revisión previa».
+5. Lanza el subagente `spec-reviewer` sobre la carpeta del cambio (solo en el nivel completo). Corrige los hallazgos bloqueantes y resume el resultado en §6 «Revisión previa».
 6. Confirma especificación, plan y `docs/` en git y ejecuta `advance`: guarda la solicitud de aprobación.
 
 **Sale cuando:** HC-02, HC-03, HC-04 y HC-05, y el resumen de la puerta presentado a Dani.

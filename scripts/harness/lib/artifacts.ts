@@ -1,9 +1,9 @@
 // Artefactos del cambio: plantillas, secciones obligatorias, especificación y plan (§3.3.2 a §3.3.4).
 import { join } from 'node:path';
 import { existsSync } from 'node:fs';
-import { readText, readTextIfExists, HarnessError, unique } from './util.ts';
+import { readText, readTextIfExists, HarnessError, unique, matchesAny } from './util.ts';
 import { stripComments, splitSections, normalizeTitle, findSection, firstTable, codeSpans } from './md.ts';
-import { REQUIRED_SECTIONS, TEST_LEVELS } from './model.ts';
+import { REQUIRED_SECTIONS, SENSITIVE_GLOBS, TEST_LEVELS } from './model.ts';
 import type { Repo } from './repo.ts';
 
 export const TEMPLATES_DIR = '.claude/skills/dev-flow/templates';
@@ -272,11 +272,23 @@ function findCycle(tasks: readonly PlanTask[]): string[] | null {
   return null;
 }
 
+/** Rutas de las tareas que caen en SENSITIVE_GLOBS (§3.6), sin repetir y ordenadas. */
+export function sensitiveTaskFiles(tasks: readonly PlanTask[]): string[] {
+  const hit = (f: string): boolean => matchesAny(f, SENSITIVE_GLOBS) || SENSITIVE_GLOBS.some((g) => f.startsWith(g.replace('/**', '/')));
+  return unique(tasks.flatMap((t) => t.files.filter(hit))).sort();
+}
+
 export function readArtifact(changeDir: string, file: string): string | null {
   return readTextIfExists(join(changeDir, file));
 }
 
-export function loadPlan(changeDir: string): PlanInfo {
+/** Las tareas de un cambio ligero están en la sección «3. Tareas» de 03-spec.md (§3.3.4); si no, en 04-plan.md. */
+export function loadPlan(changeDir: string, level?: string): PlanInfo {
+  if (level === 'light') {
+    const spec = readArtifact(changeDir, '03-spec.md');
+    if (spec === null) throw new HarnessError('No existe 03-spec.md.', 'HC-05');
+    return parsePlan(spec);
+  }
   const text = readArtifact(changeDir, '04-plan.md');
   if (text === null) throw new HarnessError('No existe 04-plan.md.', 'HC-05');
   return parsePlan(text);

@@ -2,7 +2,7 @@
 import { join } from 'node:path';
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { readTextIfExists, matchesAny, unique, HarnessError } from './util.ts';
-import { findSection, stripComments, codeSpans, firstTable } from './md.ts';
+import { findSection, stripComments, codeSpans, firstTable, splitRow } from './md.ts';
 import {
   ADVANCE_NEXT,
   DEPS_IDS,
@@ -16,10 +16,10 @@ import {
   isPhase,
   PHASES,
 } from './model.ts';
-import { checkSections, citedIds, parsePlan, parseSpec, readTemplate, dodSections, type Finding, type PlanInfo, type SpecInfo } from './artifacts.ts';
+import { checkSections, citedIds, parsePlan, parseSpec, readTemplate, dodSections, sensitiveTaskFiles, type Finding, type PlanInfo, type SpecInfo } from './artifacts.ts';
 import { buildCatalog, prefixOf, catalogLevels } from './catalog.ts';
 import { approvalValidity, readApproval, parseApproval } from './approval.ts';
-import { loadState, type State } from './state.ts';
+import { loadState, type HistoryRow, type State } from './state.ts';
 import { readTddLog, type TddRow } from './tdd.ts';
 import { gateSpecs, parseBlock } from './verify.ts';
 import { generateIndex, INDEX_PATH } from './indexgen.ts';
@@ -85,7 +85,7 @@ function spec(ctx: Ctx): SpecInfo | null {
 
 function plan(ctx: Ctx): PlanInfo | null {
   if (ctx.plan === undefined) {
-    const t = readTextIfExists(join(ctx.change.dir, '04-plan.md'));
+    const t = readTextIfExists(join(ctx.change.dir, ctx.state.fm.level === 'light' ? '03-spec.md' : '04-plan.md'));
     ctx.plan = t === null ? null : parsePlan(t);
   }
   return ctx.plan;
@@ -109,6 +109,26 @@ function added(ctx: Ctx): Map<string, string[]> {
 
 // ---------------------------------------------------------------- HC-01
 
+/** Errores del historial de fases (HC-01). Un cambio con `level` puede empezar en `specification` (§3.2). */
+export function historyErrors(h: readonly HistoryRow[], level: string | undefined, phase: string): string[] {
+  if (h.length === 0) return ['state.md no tiene historial de fases.'];
+  const out: string[] = [];
+  const starts = level === undefined ? ['discovery'] : ['discovery', 'specification'];
+  if (!starts.includes(h[0]?.to ?? '')) out.push(level === undefined ? 'El historial debe empezar en discovery.' : 'El historial debe empezar en discovery o, en un cambio con `level`, en specification.');
+  for (let i = 1; i < h.length; i++) {
+    const prev = h[i - 1];
+    const row = h[i];
+    if (!prev || !row) continue;
+    if (row.from !== prev.to) out.push(`Historial fila ${i + 1}: sale de «${row.from}» pero la fase anterior era «${prev.to}».`);
+    if (!isPhase(row.from) || !isPhase(row.to) || !isValidTransition(row.from, row.to)) out.push(`Historial fila ${i + 1}: «${row.from} → ${row.to}» no es una transición válida (§3.2).`);
+    // Sin `level`, el recorrido ligero no existe: no se puede saltar de specification a awaiting-approval.
+    else if (level === undefined && row.from === 'specification' && row.to === 'awaiting-approval') out.push(`Historial fila ${i + 1}: «specification → awaiting-approval» solo existe en el nivel ligero (§3.6).`);
+  }
+  const last = h[h.length - 1];
+  if (last && last.to !== phase) out.push(`La fase es «${phase}» pero el historial termina en «${last.to}». La fase solo la cambia el CLI (HR-03).`);
+  return out;
+}
+
 function hc01(ctx: Ctx): void {
   const { state, change, repo } = ctx;
   const f = ctx.findings;
@@ -118,21 +138,8 @@ function hc01(ctx: Ctx): void {
     f.push(err('HC-01', `state.md dice rama «${state.fm.branch}» pero la rama actual es «${branch}».`));
   }
   if (!state.fm.branch?.endsWith(`-${change.slug}`)) f.push(err('HC-01', `La rama «${state.fm.branch}» no termina en el slug de la carpeta («${change.slug}»).`));
-  const h = state.history;
-  if (h.length === 0) {
-    f.push(err('HC-01', 'state.md no tiene historial de fases.'));
-    return;
-  }
-  if (h[0]?.to !== 'discovery') f.push(err('HC-01', 'El historial debe empezar en discovery.'));
-  for (let i = 1; i < h.length; i++) {
-    const prev = h[i - 1];
-    const row = h[i];
-    if (!prev || !row) continue;
-    if (row.from !== prev.to) f.push(err('HC-01', `Historial fila ${i + 1}: sale de «${row.from}» pero la fase anterior era «${prev.to}».`));
-    if (!isPhase(row.from) || !isPhase(row.to) || !isValidTransition(row.from, row.to)) f.push(err('HC-01', `Historial fila ${i + 1}: «${row.from} → ${row.to}» no es una transición válida (§3.2).`));
-  }
-  const last = h[h.length - 1];
-  if (last && last.to !== state.fm.phase) f.push(err('HC-01', `La fase es «${state.fm.phase}» pero el historial termina en «${last.to}». La fase solo la cambia el CLI (HR-03).`));
+  for (const m of historyErrors(state.history, state.fm.level, state.fm.phase ?? '')) f.push(err('HC-01', m));
+  if (state.history.length === 0) return;
   if (state.fm.blocked === 'true' && !(state.fm.blocked_reason ?? '').trim()) f.push(err('HC-01', 'blocked: true sin blocked_reason.'));
 }
 
@@ -144,13 +151,15 @@ function hc02(ctx: Ctx, file: string): void {
     ctx.findings.push(err('HC-02', `Falta ${file}.`, 'Créalo desde la plantilla de la fase.'));
     return;
   }
+  // En un cambio ligero, 03-spec.md tiene las seis secciones de la plantilla ligera (§3.3.2).
+  const key = file === '03-spec.md' && ctx.state.fm.level === 'light' ? '03-spec-light.md' : file;
   let template: string | null = null;
   try {
-    template = readTemplate(ctx.repo, file);
+    template = readTemplate(ctx.repo, key);
   } catch {
     template = null;
   }
-  ctx.findings.push(...checkSections(file, text, template));
+  ctx.findings.push(...checkSections(key, text, template).map((f) => (key === file ? f : { ...f, message: f.message.replace(key, file) })));
 }
 
 function hc03(ctx: Ctx, files: readonly string[]): void {
@@ -184,7 +193,7 @@ function hc04(ctx: Ctx): void {
   const s = spec(ctx);
   const p = plan(ctx);
   if (!s || !p) {
-    ctx.findings.push(err('HC-04', 'Faltan 03-spec.md o 04-plan.md.'));
+    ctx.findings.push(err('HC-04', ctx.state.fm.level === 'light' ? 'Falta 03-spec.md.' : 'Faltan 03-spec.md o 04-plan.md.'));
     return;
   }
   ctx.findings.push(...s.errors.filter((e) => e.hc === 'HC-04'));
@@ -208,7 +217,7 @@ function hc04(ctx: Ctx): void {
 function hc05(ctx: Ctx): void {
   const p = plan(ctx);
   if (!p) {
-    ctx.findings.push(err('HC-05', 'Falta 04-plan.md.'));
+    ctx.findings.push(err('HC-05', ctx.state.fm.level === 'light' ? 'Falta 03-spec.md.' : 'Falta 04-plan.md.'));
     return;
   }
   ctx.findings.push(...p.errors);
@@ -218,6 +227,37 @@ function hc05(ctx: Ctx): void {
     return;
   }
   for (const t of p.tasks) for (const d of t.dod) if (!dod.has(d)) ctx.findings.push(err('HC-05', `04-plan.md ${t.id}: DoD §${d} no existe en DEFINITION_OF_DONE.`));
+}
+
+// ---------------------------------------------------------------- HC-21
+
+/** Identificadores SEC marcados como críticos en SECURITY_SPEC. */
+export function criticalSecIds(repo: Repo): Set<string> {
+  const text = readTextIfExists(repo.abs('docs/SECURITY_SPEC.md')) ?? '';
+  const out = new Set<string>();
+  for (const line of text.split('\n')) {
+    if (!line.trim().startsWith('|')) continue;
+    const cells = splitRow(line);
+    if (/^SEC-\d+$/.test(cells[0] ?? '') && cells.some((c) => /^cr[ií]tico$/i.test(c))) out.add(cells[0] as string);
+  }
+  return out;
+}
+
+export { sensitiveTaskFiles };
+
+function hc21(ctx: Ctx): void {
+  const { state, change, repo } = ctx;
+  if (state.fm.level !== 'light') return;
+  const f = ctx.findings;
+  const fix = 'Pasa el cambio a nivel completo con `promote` (antes de pedir la aprobación) o abre un cambio nuevo de nivel completo.';
+  if (state.fm.type === 'harness') f.push(err('HC-21', `${change.id} es de tipo harness y no puede ser de nivel ligero.`, fix));
+  const p = plan(ctx);
+  const sensitive = p ? sensitiveTaskFiles(p.tasks) : [];
+  if (sensitive.length) f.push(err('HC-21', `El plan de ${change.id} toca rutas sensibles (${sensitive.join(', ')}); un cambio ligero no puede.`, fix));
+  const text = readTextIfExists(join(change.dir, '03-spec.md')) ?? '';
+  const critical = criticalSecIds(repo);
+  const cited = citedIds(text).filter((id) => critical.has(id));
+  if (cited.length) f.push(err('HC-21', `La especificación cita controles críticos (${cited.join(', ')}); un cambio ligero no puede.`, fix));
 }
 
 // ---------------------------------------------------------------- HC-06 y HC-07
@@ -601,7 +641,14 @@ function hc16(ctx: Ctx): void {
     }
     const before = docVersion(ctx.repo.show(mb, l));
     const after = docVersion(readTextIfExists(ctx.repo.abs(l)));
-    if (before && (!after || !greater(after, before))) ctx.findings.push(err('HC-16', `${l}: la versión de la línea Estado no sube (${before.join('.')} → ${after?.join('.') ?? '?'}) (DEFINITION_OF_DONE §2.1).`));
+    const bumped = before !== null && after !== null && greater(after, before);
+    const type = ctx.state.fm.type ?? '';
+    if (type === 'docs' || type === 'harness') {
+      if (before && !bumped) ctx.findings.push(err('HC-16', `${l}: la versión de la línea Estado no sube (${before.join('.')} → ${after?.join('.') ?? '?'}) (DEFINITION_OF_DONE §2.1).`));
+    } else if (ctx.state.fm.level !== undefined && bumped) {
+      // Desde la v1.5 solo `docs` y `harness` suben versión; los carriles en paralelo chocaban en la línea Estado (§3.6).
+      ctx.findings.push(err('HC-16', `${l}: un cambio de tipo ${type} no sube la versión; la sube la consolidación (cambio docs) y la §7 pone «pendiente» como versión nueva.`, `Deja la línea Estado de ${l} como estaba en main.`));
+    }
   }
 }
 
@@ -632,8 +679,9 @@ function hc19(ctx: Ctx, checkIndex: boolean): void {
     f.push(err('HC-19', (e as Error).message));
   }
   if (atLeast(phase, 'implementation') && (!approval || approval.data.decision !== 'approved')) f.push(err('HC-19', `${change.id} está en ${phase} sin 05-approval.md aprobado.`));
-  if (phase === 'awaiting-approval' && !(state.fm.request_spec_sha256 && state.fm.request_plan_sha256 && state.fm.request_docs_sha256 && state.fm.requested_at)) {
-    f.push(err('HC-19', 'awaiting-approval sin la solicitud (hashes y requested_at) en state.md.'));
+  const legacyRequest = (state.fm.request_plan_sha256 ?? '') !== '';
+  if (phase === 'awaiting-approval' && !(state.fm.request_spec_sha256 && state.fm.requested_at && (!legacyRequest || state.fm.request_docs_sha256))) {
+    f.push(err('HC-19', 'awaiting-approval sin la solicitud (hash de criterios y requested_at; los tres hashes si es antigua) en state.md.'));
   }
   let log: TddRow[] = [];
   try {
@@ -655,9 +703,17 @@ function hc19(ctx: Ctx, checkIndex: boolean): void {
   if (atLeast(phase, 'awaiting-approval')) {
     const p = plan(ctx);
     if (p && p.errors.length === 0) {
-      const planIds = p.tasks.map((t) => t.id).join(',');
-      const stateIds = state.tasks.map((t) => t.id).join(',');
-      if (planIds !== stateIds) f.push(err('HC-19', `Las tareas de state.md (${stateIds || 'ninguna'}) no coinciden con las del plan (${planIds}).`));
+      const planIds = p.tasks.map((t) => t.id);
+      const stateIds = state.tasks.map((t) => t.id);
+      if (!atLeast(phase, 'implementation')) {
+        if (planIds.join(',') !== stateIds.join(',')) f.push(err('HC-19', `Las tareas de state.md (${stateIds.join(',') || 'ninguna'}) no coinciden con las del plan (${planIds.join(',')}).`));
+      } else {
+        // El plan se ajusta tras la aprobación (§3.3.4): puede tener más tareas que el estado hasta `task start`.
+        const extra = stateIds.filter((id) => !planIds.includes(id));
+        if (extra.length) f.push(err('HC-19', `state.md tiene tareas que no están en el plan: ${extra.join(', ')}.`, 'Restaura la tarea en el plan o, si estaba pendiente, ejecuta `task start` para sincronizar.'));
+        const absent = planIds.filter((id) => !stateIds.includes(id));
+        if (absent.length && atLeast(phase, 'verification')) f.push(err('HC-19', `Desde verification, todas las tareas del plan deben estar en state.md; faltan ${absent.join(', ')}.`));
+      }
     }
   }
   const ver = readTextIfExists(join(change.dir, '07-verification.md'));
@@ -673,12 +729,13 @@ function hc19(ctx: Ctx, checkIndex: boolean): void {
 
 // ---------------------------------------------------------------- orquestación
 
-function exitArtifactsBefore(phase: Phase): string[] {
+function exitArtifactsBefore(phase: Phase, level?: string): string[] {
   const out: string[] = [];
   for (const p of PHASES) {
     if (p === 'cancelled' || phaseIndex(p) >= phaseIndex(phase)) break;
     const a = EXIT_ARTIFACT[p];
-    if (a) out.push(a);
+    // En el nivel ligero la única definición es 03-spec.md (§3.6).
+    if (a && (level !== 'light' || a === '03-spec.md' || phaseIndex(p) > phaseIndex('planning'))) out.push(a);
   }
   return out;
 }
@@ -712,6 +769,11 @@ export function runChecks(repo: Repo, change: ChangeRef, opts: CheckOptions): Fi
         break;
       case 'specification':
         hc03(ctx, ['03-spec.md']);
+        if (state.fm.level === 'light') {
+          hc04(ctx);
+          hc05(ctx);
+          hc21(ctx);
+        }
         hc16(ctx);
         break;
       case 'planning':
@@ -720,10 +782,17 @@ export function runChecks(repo: Repo, change: ChangeRef, opts: CheckOptions): Fi
         hc05(ctx);
         hc16(ctx);
         break;
-      case 'implementation':
+      case 'implementation': {
         hc06(ctx);
         hc08(ctx);
+        // Todas las tareas del plan vigente, también las aún no sincronizadas, deben estar hechas (§3.3.4).
+        const p = plan(ctx);
+        if (p) {
+          const notDone = p.tasks.filter((t) => state.tasks.find((x) => x.id === t.id)?.status !== 'done').map((t) => t.id);
+          if (notDone.length) f.push(err('HC-19', `No se pasa a verification: faltan por terminar las tareas ${notDone.join(', ')}.`, 'Ciérralas con `task done` (las nuevas del plan se sincronizan con `task start`).'));
+        }
         break;
+      }
       case 'verification':
         hc06(ctx);
         hc09(ctx);
@@ -778,13 +847,14 @@ export function runChecks(repo: Repo, change: ChangeRef, opts: CheckOptions): Fi
     if (opts.ready) f.push(err('HC-20', `${change.id} está cancelado; no se fusiona.`));
     return f;
   }
-  const done = exitArtifactsBefore(phase);
+  const done = exitArtifactsBefore(phase, state.fm.level);
   for (const a of done) hc02(ctx, a);
   hc03(ctx, done.filter((a) => a.startsWith('0') && Number(a[1]) <= 4));
   if (atLeast(phase, 'awaiting-approval')) {
     hc04(ctx);
     hc05(ctx);
     hc16(ctx);
+    hc21(ctx);
   }
   if (atLeast(phase, 'implementation')) hc06(ctx);
   if (opts.mode === 'ci') hc07(ctx);

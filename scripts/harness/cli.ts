@@ -4,34 +4,37 @@ import { existsSync, readFileSync, chmodSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
-import { HarnessError, nowIso, readText, readTextIfExists, writeText, matchesAny, run } from './lib/util.ts';
+import { HarnessError, nowIso, readText, readTextIfExists, writeText, run } from './lib/util.ts';
 import { Repo, type ChangeRef } from './lib/repo.ts';
 import {
-  ADVANCE_NEXT,
   APPROVED_PHASES,
   CHANGE_TYPES,
   ID_RE,
   NEXT_ACTION,
   PHASE_ARTIFACT,
-  SENSITIVE_GLOBS,
   SLUG_MAX,
   SLUG_RE,
   branchName,
   branchToId,
   isValidTransition,
+  LEVELS,
+  defaultLevel,
+  levelOf,
+  nextPhase,
+  startPhase,
+  type Level,
   type Phase,
 } from './lib/model.ts';
 import { loadState, saveState, addHistory, serializeState, statePath, type State } from './lib/state.ts';
 import { readTemplate, instantiate, loadPlan, parseSpec, citedIds } from './lib/artifacts.ts';
-import { computeHashes, approve, reject, approvalValidity } from './lib/approval.ts';
-import { runChecks, formatFindings, hasErrors, checkCommitTitle, type Finding } from './lib/checks.ts';
+import { computeHashes, approve, reject, approvalValidity, isLegacyHash } from './lib/approval.ts';
+import { runChecks, formatFindings, hasErrors, checkCommitTitle, criticalSecIds, sensitiveTaskFiles, type Finding } from './lib/checks.ts';
 import { taskStart, taskDone, tddStep } from './lib/tdd.ts';
 import { verify } from './lib/verify.ts';
 import { writeIndex } from './lib/indexgen.ts';
 import { collectStatus, renderStatus } from './lib/status.ts';
 import { dispatch, type HookInput } from './lib/hooks.ts';
 import { nextChgId } from './lib/catalog.ts';
-import { splitRow } from './lib/md.ts';
 
 const USAGE = `Uso: node scripts/harness/cli.ts <comando> [opciones]
 
@@ -39,6 +42,7 @@ const USAGE = `Uso: node scripts/harness/cli.ts <comando> [opciones]
   status [<id>] [--brief] [--json]
   advance <id>                      back <id>
   reopen <id> --to specification|planning --reason "…"
+  promote <id>
   block <id> --reason "…"           unblock <id>
   cancel <id> --reason "…"          note <id> "…"
   task start|done <id> <P>          tdd red|green|refactor <id> <P>
@@ -60,7 +64,7 @@ interface Parsed {
 function parseArgs(argv: readonly string[]): Parsed {
   const positional: string[] = [];
   const flags = new Map<string, string | true>();
-  const valued = new Set(['type', 'title', 'worktree', 'to', 'reason', 'change', 'base', 'actor']);
+  const valued = new Set(['type', 'title', 'worktree', 'to', 'reason', 'change', 'base', 'actor', 'level']);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i] as string;
     if (a.startsWith('--')) {
@@ -127,6 +131,10 @@ function cmdNew(repo: Repo, p: Parsed): number {
   if (!ID_RE.test(id)) throw new HarnessError(`«${id}» no es T<f>-<nn> ni CHG.`);
   if (!SLUG_RE.test(slug) || slug.length > SLUG_MAX) throw new HarnessError(`El slug «${slug}» debe ser kebab-case en minúsculas y de ${SLUG_MAX} caracteres como mucho.`);
   if (!(CHANGE_TYPES as readonly string[]).includes(type)) throw new HarnessError(`--type debe ser ${CHANGE_TYPES.join(', ')}.`);
+  const levelFlag = flag(p, 'level');
+  if (levelFlag !== undefined && !(LEVELS as readonly string[]).includes(levelFlag)) throw new HarnessError(`--level debe ser ${LEVELS.join(' o ')}.`);
+  const level: Level = (levelFlag as Level | undefined) ?? defaultLevel(id, type);
+  if (level === 'light' && type === 'harness') throw new HarnessError('Un cambio de tipo harness siempre es de nivel completo (§3.6); quita --level light.', 'HC-21');
   if (repo.listChanges().some((c) => c.id === id)) throw new HarnessError(`${id} ya tiene carpeta en changes/.`, 'HC-01');
   const branch = branchName(id, slug);
   const existing = (repo.tryGit(['branch', '--list', '--all', '--format=%(refname:short)']) ?? '').split('\n').map((b) => b.trim().replace(/^origin\//, ''));
@@ -161,8 +169,9 @@ function cmdNew(repo: Repo, p: Parsed): number {
       id,
       title,
       type,
+      level,
       source,
-      phase: 'discovery',
+      phase: startPhase(level),
       blocked: 'false',
       blocked_reason: '',
       branch,
@@ -176,26 +185,16 @@ function cmdNew(repo: Repo, p: Parsed): number {
       updated_at: now,
     },
     tasks: [],
-    history: [{ at: now, from: '—', to: 'discovery', actor: actor(repo), note: 'Cambio creado' }],
+    history: [{ at: now, from: '—', to: startPhase(level), actor: actor(repo), note: 'Cambio creado' }],
     log: [],
   };
   writeText(statePath(dir), serializeState(state));
-  writeText(join(dir, '01-discovery.md'), instantiate(readTemplate(target, '01-discovery.md'), id, title));
+  if (level === 'light') writeText(join(dir, '03-spec.md'), instantiate(readTemplate(target, '03-spec-light.md'), id, title));
+  else writeText(join(dir, '01-discovery.md'), instantiate(readTemplate(target, '01-discovery.md'), id, title));
   writeIndex(target);
   console.log(`${id} creado en la rama ${branch} desde ${base}${wt ? ` (worktree ${resolve(process.cwd(), wt)})` : ''}.`);
-  console.log(`Carpeta: changes/${dirName}/. Siguiente: ${NEXT_ACTION.discovery}`);
+  console.log(`Carpeta: changes/${dirName}/ (nivel ${level === 'light' ? 'ligero' : 'completo'}). Siguiente: ${NEXT_ACTION[startPhase(level)]}`);
   return 0;
-}
-
-function criticalSecIds(repo: Repo): Set<string> {
-  const text = readTextIfExists(repo.abs('docs/SECURITY_SPEC.md')) ?? '';
-  const out = new Set<string>();
-  for (const line of text.split('\n')) {
-    if (!line.trim().startsWith('|')) continue;
-    const cells = splitRow(line);
-    if (/^SEC-\d+$/.test(cells[0] ?? '') && cells.some((c) => /^cr[ií]tico$/i.test(c))) out.add(cells[0] as string);
-  }
-  return out;
 }
 
 function cmdAdvance(repo: Repo, p: Parsed): number {
@@ -205,14 +204,17 @@ function cmdAdvance(repo: Repo, p: Parsed): number {
   if (from === 'awaiting-approval') {
     throw new HarnessError(`${change.id} espera la decisión de Dani. Solo Dani lo saca de awaiting-approval (\`APRUEBO ${change.id}\` o \`RECHAZO ${change.id}: …\`). Termina el turno.`, 'HR-04');
   }
-  const to = ADVANCE_NEXT[from];
+  const light = state.fm.level === 'light';
+  const to = nextPhase(levelOf(state.fm), from);
   if (!to) throw new HarnessError(`No se avanza desde ${from}.`, 'HC-01');
+  // La solicitud se hace al salir de planning (completo) o de specification (ligero).
+  const requesting = from === 'planning' || (light && from === 'specification');
   const findings = runChecks(repo, change, { mode: 'advance', from });
-  if (from === 'planning') {
+  if (requesting) {
     const spec = parseSpec(readText(join(change.dir, '03-spec.md')));
-    const paths = [`${change.rel}/03-spec.md`, `${change.rel}/04-plan.md`, ...spec.docs];
+    const paths = [`${change.rel}/03-spec.md`, ...(light ? [] : [`${change.rel}/04-plan.md`]), ...spec.docs];
     const dirty = repo.status(paths);
-    if (dirty.length) findings.push({ hc: 'HC-06', level: 'error', message: `La solicitud exige la especificación, el plan y los documentos de §7 confirmados en git; hay cambios sin confirmar: ${dirty.map((l) => l.slice(3)).join(', ')}.`, fix: `git add … && git commit -m "docs(<ámbito>): especificación y plan [${change.id}]"` });
+    if (dirty.length) findings.push({ hc: 'HC-06', level: 'error', message: `La solicitud exige ${light ? 'la especificación' : 'la especificación, el plan'} y los documentos de §7 confirmados en git; hay cambios sin confirmar: ${dirty.map((l) => l.slice(3)).join(', ')}.`, fix: `git add … && git commit -m "docs(<ámbito>): especificación [${change.id}]"` });
   }
   printFindings(findings);
   if (hasErrors(findings)) {
@@ -220,32 +222,33 @@ function cmdAdvance(repo: Repo, p: Parsed): number {
     return 1;
   }
   const who = actor(repo);
-  if (from === 'impact' || from === 'planning') {
+  if (from === 'impact' || requesting) {
     let required = state.fm.security_review === 'required';
     if (from === 'impact') {
       const critical = criticalSecIds(repo);
       const impact = readTextIfExists(join(change.dir, '02-impact.md')) ?? '';
       if (citedIds(impact).some((id) => critical.has(id))) required = true;
     } else {
-      const plan = loadPlan(change.dir);
-      if (plan.tasks.some((t) => t.files.some((f) => matchesAny(f, SENSITIVE_GLOBS) || SENSITIVE_GLOBS.some((g) => f.startsWith(g.replace('/**', '/')))))) required = true;
+      const plan = loadPlan(change.dir, state.fm.level);
+      if (sensitiveTaskFiles(plan.tasks).length) required = true;
     }
     if (required) state.fm.security_review = 'required';
   }
   let note = 'Criterios de salida comprobados';
-  if (from === 'planning') {
-    const plan = loadPlan(change.dir);
+  if (requesting) {
+    const plan = loadPlan(change.dir, state.fm.level);
     const prev = new Map(state.tasks.map((t) => [t.id, t]));
     state.tasks = plan.tasks.map((t) => {
       const old = prev.get(t.id);
       return { id: t.id, title: t.title, status: old?.status ?? 'pending', last: old?.last ?? '' };
     });
     const h = computeHashes(repo, change);
-    state.fm.request_spec_sha256 = h.spec;
-    state.fm.request_plan_sha256 = h.plan;
-    state.fm.request_docs_sha256 = h.docs;
+    // Desde la v1.5 la solicitud solo guarda el hash de los criterios de aceptación (§3.3.8).
+    state.fm.request_spec_sha256 = h.criteria;
+    state.fm.request_plan_sha256 = '';
+    state.fm.request_docs_sha256 = '';
     state.fm.requested_at = nowIso();
-    note = `Solicitud de aprobación (spec ${h.spec.slice(0, 8)}, plan ${h.plan.slice(0, 8)}, docs ${h.docs.slice(0, 8)})`;
+    note = `Solicitud de aprobación (criterios de aceptación ${h.criteria.slice(0, 8)})`;
   }
   transition(repo, change, state, to, who, note);
   console.log(`${change.id}: ${from} → ${to}.`);
@@ -255,12 +258,37 @@ function cmdAdvance(repo: Repo, p: Parsed): number {
   return 0;
 }
 
+/** `promote`: pasa un cambio ligero a completo antes de pedir la aprobación (§3.6). */
+function cmdPromote(repo: Repo, p: Parsed): number {
+  const change = changeOrThrow(repo, need(p.positional[1], 'el id'));
+  const state = loadState(change.dir);
+  const fail = (m: string): never => {
+    throw new HarnessError(m, 'HC-21');
+  };
+  if (state.fm.level !== 'light') fail(`${change.id} no es un cambio ligero: \`promote\` solo pasa de ligero a completo.`);
+  if (state.fm.phase !== 'specification') fail(`${change.id} está en ${state.fm.phase}: \`promote\` solo se usa en specification.`);
+  if (existsSync(join(change.dir, '05-approval.md')) || state.history.some((h) => h.to === 'awaiting-approval')) {
+    fail(`${change.id} ya pidió la aprobación (awaiting-approval): el alcance ha cambiado. Cancela el cambio con \`cancel\` y abre uno nuevo de nivel completo.`);
+  }
+  if (state.tasks.some((t) => t.status !== 'pending') || state.fm.current_task) fail(`${change.id} tiene tareas iniciadas: cancela el cambio y abre uno nuevo de nivel completo.`);
+  const light = readText(join(change.dir, '03-spec.md'));
+  writeText(join(change.dir, '03-spec-light.md'), light);
+  const title = state.fm.title ?? '';
+  for (const f of ['01-discovery.md', '02-impact.md', '03-spec.md', '04-plan.md']) writeText(join(change.dir, f), instantiate(readTemplate(repo, f), change.id, title));
+  state.fm.level = 'full';
+  state.tasks = [];
+  transition(repo, change, state, 'discovery', actor(repo), 'Promovido a nivel completo (promote); el contenido ligero queda en 03-spec-light.md');
+  console.log(`${change.id}: nivel ligero → completo, specification → discovery. Se crearon 01, 02, 03 y 04 desde las plantillas; tu especificación ligera sigue en 03-spec-light.md para reaprovecharla.`);
+  console.log(`Siguiente: ${NEXT_ACTION.discovery}`);
+  return 0;
+}
+
 function cmdBack(repo: Repo, p: Parsed): number {
   const change = changeOrThrow(repo, need(p.positional[1], 'el id'));
   const state = loadState(change.dir);
   if (state.fm.phase !== 'verification') throw new HarnessError('`back` solo vuelve de verification a implementation.', 'HC-01');
   transition(repo, change, state, 'implementation', actor(repo), flag(p, 'reason') ?? 'Vuelta a implementación tras la verificación');
-  console.log(`${change.id}: verification → implementation. La aprobación sigue valiendo si no cambian spec, plan ni docs.`);
+  console.log(`${change.id}: verification → implementation. La aprobación sigue valiendo mientras no cambien los criterios de aceptación.`);
   return 0;
 }
 
@@ -270,11 +298,15 @@ function cmdReopen(repo: Repo, p: Parsed): number {
   const reason = need(flag(p, 'reason'), '--reason "…"');
   if (to !== 'specification' && to !== 'planning') throw new HarnessError('--to debe ser specification o planning.');
   const state = loadState(change.dir);
+  if (state.fm.level === 'light' && to !== 'specification') throw new HarnessError('Un cambio ligero solo se reabre a specification: su plan es la sección «Tareas» de la especificación (§3.6).', 'HC-01');
   const from = state.fm.phase as Phase;
   if (!['awaiting-approval', 'implementation', 'verification', 'completion'].includes(from)) throw new HarnessError(`reopen se usa desde awaiting-approval, implementation, verification o completion; ${change.id} está en ${from}.`, 'HC-01');
   if (state.fm.current_task) {
     const cur = state.tasks.find((t) => t.id === state.fm.current_task);
-    if (cur && cur.status === 'in-progress') cur.status = 'pending';
+    if (cur && cur.status === 'in-progress') {
+      cur.status = 'pending';
+      state.fm.current_task = '';
+    }
   }
   for (const k of ['request_spec_sha256', 'request_plan_sha256', 'request_docs_sha256', 'requested_at']) state.fm[k] = '';
   const now = nowIso();
@@ -286,7 +318,7 @@ function cmdReopen(repo: Repo, p: Parsed): number {
   state.fm.phase = to;
   saveState(change.dir, state, now);
   writeIndex(repo);
-  console.log(`${change.id}: ${from} → ${to}. La aprobación anterior deja de valer en cuanto cambien la especificación, el plan o los documentos; para implementar hará falta una nueva.`);
+  console.log(`${change.id}: ${from} → ${to}. La solicitud anterior se borra; para implementar hará falta una nueva aprobación de Dani. Una aprobación solo deja de valer si cambian los criterios de aceptación (§4.3).`);
   return 0;
 }
 
@@ -306,10 +338,12 @@ function cmdHash(repo: Repo, p: Parsed): number {
   const state = loadState(change.dir);
   const h = computeHashes(repo, change);
   const req = (k: string, v: string): string => (state.fm[k] ? (state.fm[k] === v ? '= solicitud' : '≠ solicitud') : 'sin solicitud');
-  console.log(`spec_sha256: ${h.spec} (${req('request_spec_sha256', h.spec)})`);
-  console.log(`plan_sha256: ${h.plan} (${req('request_plan_sha256', h.plan)})`);
-  console.log(`docs_sha256: ${h.docs} (${req('request_docs_sha256', h.docs)})`);
-  console.log(`Documentos normativos en el hash: ${h.docList.length ? h.docList.join(', ') : 'ninguno'}`);
+  const legacy = isLegacyHash(state.fm.request_plan_sha256);
+  console.log(`criterios_sha256: ${h.criteria} (${legacy ? 'la solicitud es antigua' : req('request_spec_sha256', h.criteria)})`);
+  if (legacy) {
+    console.log(`spec_sha256 (antiguo): ${h.spec} (${req('request_spec_sha256', h.spec)})`);
+    console.log(`plan_sha256 (antiguo): ${h.plan} (${req('request_plan_sha256', h.plan)})`);
+  }
   const v = approvalValidity(repo, change);
   console.log(`Aprobación: ${v.valid ? 'válida' : `no válida (${v.reasons.join('; ')})`}`);
   return 0;
@@ -324,9 +358,8 @@ async function cmdDecision(repo: Repo, p: Parsed, kind: 'approve' | 'reject'): P
   const state = loadState(change.dir);
   const h = computeHashes(repo, change);
   console.log(`${change.id} «${state.fm.title}» (${state.fm.type}), fase ${state.fm.phase}`);
-  console.log(`Especificación: ${change.rel}/03-spec.md  sha256 ${h.spec.slice(0, 16)}…`);
-  console.log(`Plan:           ${change.rel}/04-plan.md  sha256 ${h.plan.slice(0, 16)}…`);
-  console.log(`Documentos:     ${h.docList.join(', ') || 'ninguno'}  sha256 ${h.docs.slice(0, 16)}…`);
+  console.log(`Criterios de aceptación: ${change.rel}/03-spec.md  sha256 ${h.criteria.slice(0, 16)}…`);
+  console.log(`Plan:                   ${change.rel}/04-plan.md (se puede ajustar sin reaprobar; solo ligan los criterios)`);
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   try {
     let reason = flag(p, 'reason') ?? '';
@@ -502,6 +535,8 @@ export async function main(argv: readonly string[]): Promise<number> {
     }
     case 'advance':
       return cmdAdvance(repo, p);
+    case 'promote':
+      return cmdPromote(repo, p);
     case 'back':
       return cmdBack(repo, p);
     case 'reopen':

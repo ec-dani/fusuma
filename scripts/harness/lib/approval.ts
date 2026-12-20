@@ -2,13 +2,16 @@
 import { join } from 'node:path';
 import { existsSync } from 'node:fs';
 import { HarnessError, normalizeText, sha256, readText, readTextIfExists, writeText, cell } from './util.ts';
-import { parseFrontmatter, serializeFrontmatter, findSection, firstTable } from './md.ts';
+import { parseFrontmatter, serializeFrontmatter, findSection, firstTable, splitSections, stripComments } from './md.ts';
 import { parseSpec } from './artifacts.ts';
 import { BOOTSTRAP_IDS, NORMATIVE_DOCS } from './model.ts';
 import type { Repo, ChangeRef } from './repo.ts';
 import { loadState, saveState, addHistory, type State } from './state.ts';
 
 export interface Hashes {
+  /** Hash de los criterios de aceptación (§3.3.8): lo que aprueba Dani desde la v1.5. */
+  criteria: string;
+  /** Hashes completos de especificación y plan, solo para solicitudes y aprobaciones antiguas. */
   spec: string;
   plan: string;
   docs: string;
@@ -17,19 +20,38 @@ export interface Hashes {
 
 export const APPROVAL_KEYS = ['change', 'decision', 'approver', 'channel', 'at', 'spec_sha256', 'plan_sha256', 'docs_sha256', 'reason'] as const;
 
+/**
+ * Hash de la sección «Criterios de aceptación» (HARNESS_SPEC §3.3.8): desde el encabezado hasta el siguiente `##`,
+ * sin comentarios HTML y normalizado. Falla en cerrado si la sección falta, está repetida o queda vacía (HR-08).
+ */
+export function criteriaHash(specText: string): string {
+  const sections = splitSections(stripComments(specText), 2).filter((s) => s.key === 'criterios de aceptación');
+  if (sections.length === 0) throw new HarnessError('03-spec.md no tiene la sección «Criterios de aceptación»: no se puede calcular el hash de aprobación.', 'HC-06');
+  if (sections.length > 1) throw new HarnessError('03-spec.md tiene la sección «Criterios de aceptación» repetida: no se puede calcular el hash de aprobación.', 'HC-06');
+  const content = (sections[0] as { content: string }).content;
+  if (content.trim() === '') throw new HarnessError('La sección «Criterios de aceptación» de 03-spec.md está vacía: no se puede calcular el hash de aprobación.', 'HC-06');
+  return sha256(normalizeText(content));
+}
+
+/** Una solicitud o aprobación con `plan_sha256` no vacío es anterior a la v1.5 (§4.3). */
+export function isLegacyHash(planSha: string | undefined): boolean {
+  return (planSha ?? '') !== '';
+}
+
 export function computeHashes(repo: Repo, change: ChangeRef): Hashes {
   const specText = readTextIfExists(join(change.dir, '03-spec.md'));
   const planText = readTextIfExists(join(change.dir, '04-plan.md'));
-  if (specText === null || planText === null) throw new HarnessError('Faltan 03-spec.md o 04-plan.md para calcular los hashes.', 'HC-06');
+  if (specText === null) throw new HarnessError('Falta 03-spec.md para calcular los hashes.', 'HC-06');
   const spec = parseSpec(specText);
   const docList = spec.docs.filter((d) => (NORMATIVE_DOCS as readonly string[]).includes(d)).sort();
   let concat = '';
   for (const d of docList) {
+    // docs_sha256 es solo informativo desde la v1.5 (HR-05): un documento ausente no impide calcular ni validar.
     const content = readTextIfExists(repo.abs(d));
-    if (content === null) throw new HarnessError(`03-spec.md §7 lista ${d}, que no existe.`, 'HC-16');
+    if (content === null) continue;
     concat += `${d}\n${content}\n`;
   }
-  return { spec: sha256(normalizeText(specText)), plan: sha256(normalizeText(planText)), docs: sha256(concat), docList };
+  return { criteria: criteriaHash(specText), spec: sha256(normalizeText(specText)), plan: planText === null ? '' : sha256(normalizeText(planText)), docs: sha256(concat), docList };
 }
 
 export interface Approval {
@@ -80,9 +102,11 @@ export function approvalValidity(repo: Repo, change: ChangeRef, approval?: Appro
   if (!(d.approver ?? '').trim()) reasons.push('approver está vacío');
   try {
     const h = computeHashes(repo, change);
-    if (d.spec_sha256 !== h.spec) reasons.push('03-spec.md ha cambiado desde la aprobación');
-    if (d.plan_sha256 !== h.plan) reasons.push('04-plan.md ha cambiado desde la aprobación');
-    if (d.docs_sha256 !== h.docs) reasons.push('los documentos de docs/ listados en §7 han cambiado desde la aprobación');
+    if (isLegacyHash(d.plan_sha256)) {
+      // Aprobación anterior a la v1.5: especificación y plan completos, sin docs/ (§4.3).
+      if (d.spec_sha256 !== h.spec) reasons.push('03-spec.md ha cambiado desde la aprobación');
+      if (d.plan_sha256 !== h.plan) reasons.push('04-plan.md ha cambiado desde la aprobación');
+    } else if (d.spec_sha256 !== h.criteria) reasons.push('los criterios de aceptación han cambiado desde la aprobación');
   } catch (e) {
     reasons.push((e as Error).message);
   }
@@ -121,11 +145,12 @@ function preconditions(repo: Repo, change: ChangeRef): { state: State; hashes: H
   }
   const hashes = computeHashes(repo, change);
   const changed: string[] = [];
-  if (hashes.spec !== state.fm.request_spec_sha256) changed.push('03-spec.md');
-  if (hashes.plan !== state.fm.request_plan_sha256) changed.push('04-plan.md');
-  if (hashes.docs !== state.fm.request_docs_sha256) changed.push('documentos de §7');
+  if (isLegacyHash(state.fm.request_plan_sha256)) {
+    if (hashes.spec !== state.fm.request_spec_sha256) changed.push('03-spec.md');
+    if (hashes.plan !== state.fm.request_plan_sha256) changed.push('04-plan.md');
+  } else if (hashes.criteria !== state.fm.request_spec_sha256) changed.push('los criterios de aceptación');
   if (changed.length) {
-    throw new HarnessError(`El contenido ha cambiado desde la solicitud (${changed.join(', ')}). No se puede aprobar: Claude debe volver a solicitar con \`reopen\` y \`advance\`.`, 'HC-06');
+    throw new HarnessError(`Ha cambiado desde la solicitud: ${changed.join(', ')}. No se puede aprobar: Claude debe volver a solicitar con \`reopen\` y \`advance\`.`, 'HC-06');
   }
   const approver = repo.userName();
   if (!approver) throw new HarnessError('git config user.name está vacío; configúralo para firmar la decisión.', 'HC-06');
@@ -148,9 +173,9 @@ export function approve(repo: Repo, change: ChangeRef, input: DecisionInput): St
       approver,
       channel: input.channel,
       at: input.now,
-      spec_sha256: hashes.spec,
-      plan_sha256: hashes.plan,
-      docs_sha256: hashes.docs,
+      ...(isLegacyHash(state.fm.request_plan_sha256)
+        ? { spec_sha256: hashes.spec, plan_sha256: hashes.plan, docs_sha256: hashes.docs }
+        : { spec_sha256: hashes.criteria, plan_sha256: '', docs_sha256: '' }),
       reason: '',
     },
     previous,
@@ -188,14 +213,15 @@ export function reject(repo: Repo, change: ChangeRef, input: DecisionInput): Sta
       approver,
       channel: input.channel,
       at: input.now,
-      spec_sha256: hashes?.spec ?? '',
-      plan_sha256: hashes?.plan ?? '',
-      docs_sha256: hashes?.docs ?? '',
+      ...(isLegacyHash(state.fm.request_plan_sha256)
+        ? { spec_sha256: hashes?.spec ?? '', plan_sha256: hashes?.plan ?? '', docs_sha256: hashes?.docs ?? '' }
+        : { spec_sha256: hashes?.criteria ?? '', plan_sha256: '', docs_sha256: '' }),
       reason,
     },
     previous,
   );
-  const to = /^plan:/i.test(reason) ? 'planning' : 'specification';
+  // En el nivel ligero no hay fase de planning: el plan es la sección «Tareas» de la especificación (§3.6).
+  const to = /^plan:/i.test(reason) && state.fm.level !== 'light' ? 'planning' : 'specification';
   addHistory(state, input.now, 'awaiting-approval', to, `${approver} (${input.channel})`, `Rechazado: ${reason}`);
   state.fm.phase = to;
   for (const k of ['request_spec_sha256', 'request_plan_sha256', 'request_docs_sha256', 'requested_at']) state.fm[k] = '';

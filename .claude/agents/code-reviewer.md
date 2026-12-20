@@ -28,7 +28,9 @@ Usa Bash solo para leer: `git diff`, `git log`, `git show`, `ls`, `grep` y ejecu
 - **Diseño:** límites de ARCHITECTURE §4 y de `coding-standards`; dependencias inyectadas; sin complejidad innecesaria; sin código muerto.
 - **Seguridad básica:** validación en el borde, errores genéricos, sin secretos ni contenido de correos en logs. Si ves algo de RLS, funciones o clave secreta, señálalo para `security-reviewer`.
 - **Contratos y alcance:** ningún C-xx cambiado sin su especificación; ficheros fuera del plan justificados en `07-verification.md` §6; nada de otra tarea.
-- **Documentación:** `docs/` con versión subida si cambió; README si cambian scripts, variables o arranque.
+- **Documentación:** `docs/` al día (versión subida solo en cambios `docs` y `harness`; en los demás, `pendiente` en la §7); README si cambian scripts, variables o arranque.
+- **Plan tras la aprobación:** el plan puede haber ganado tareas sin reabrir (HR-47); comprueba que ninguna amplía lo que prometían los criterios de `05-approval.md` y que cada una tiene su RED y su GREEN en `06-tdd-log.md`.
+- **Cambios `harness`:** HR-04, HR-25, HARNESS_SPEC §4.2 y §8.2 intactos; HC-06 sigue fallando en cerrado; la compatibilidad con cambios anteriores a la v1.5 no abre ningún hueco.
 
 ## Cómo respondes
 

@@ -7,7 +7,7 @@ Fusión: squash. La fusiona Dani.
 
 Tarea: T?-??
 Carpeta del cambio: `changes/<id>-<slug>/`
-Aprobación: `05-approval.md` · decisión `approved` · canal `prompt | cli | manual` · fecha
+Aprobación: `05-approval.md` · decisión `approved` · canal `prompt | cli` · fecha
 
 ## Resumen
 
@@ -35,7 +35,7 @@ Aprobación: `05-approval.md` · decisión `approved` · canal `prompt | cli | m
 
 ## Definition of Done (§2)
 
-- [ ] Criterios de aceptación de la tarea cumplidos; nada de otra tarea; contrato cambiado con su especificación actualizada y versionada (§2.1)
+- [ ] Criterios de aceptación de la tarea cumplidos; nada de otra tarea; contrato cambiado con su especificación actualizada (versión nueva solo en cambios `docs` y `harness`; en los demás, `pendiente` en la §7, §2.1)
 - [ ] TypeScript estricto sin errores ni `any`; lint y formato en verde; sin código muerto ni `console.log`; sin dependencias nuevas; identificadores en inglés y UI en español (§2.2)
 - [ ] Pruebas de la tarea escritas con su id y en verde, incluido el camino de error; ninguna prueba desactivada ni relajada; ninguna prueba de CI con el modelo real ni secretos (§2.3)
 - [ ] Sin secretos; entrada validada con Zod y en la base de datos; logs sin contenido de correos; errores genéricos al usuario (§2.4)

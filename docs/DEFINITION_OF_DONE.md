@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.2, 19/12/2026 (CHG-001, alcance del MVP: la condición de inicio es de la implementación, DM-08; excepción de los cambios agrupados, DM-10; T3-12 y T6-13; axe fuera del MVP, DM-03; entrega del MVP). v1.1: decisiones de planificación cerradas |
+| Estado | Borrador v1.3, 20/12/2026 (CHG-004: §1, el rebase no reabre; §2.1, la versión de un documento compartido la sube la consolidación, no cada tarea). v1.2, 19/12/2026 (CHG-001, alcance del MVP: la condición de inicio es de la implementación, DM-08; excepción de los cambios agrupados, DM-10; T3-12 y T6-13; axe fuera del MVP, DM-03; entrega del MVP). v1.1: decisiones de planificación cerradas |
 | Fuentes | [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) (RNF) · [ARCHITECTURE](ARCHITECTURE.md) · [DATA_MODEL](DATA_MODEL.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [MVP_SCOPE](MVP_SCOPE.md) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [TEST_PLAN](TEST_PLAN.md) |
 
@@ -13,7 +13,7 @@ Una tarea está terminada cuando cumple sus criterios de aceptación de [TASK_BR
 Antes de empezar la implementación de una tarea (fase `implementation` del harness). Las fases 1 a 4, de discovery a planning, y la solicitud de aprobación se pueden preparar con las dependencias aún en verificación o en PR, leyendo su especificación ([MVP_SCOPE](MVP_SCOPE.md) DM-08):
 
 - [ ] Todas sus dependencias están fusionadas en `main`.
-- [ ] Si la rama se creó antes de fusionarse alguna dependencia, está rebasada sobre `main`. Si el rebase cambia un documento de la §7 de su especificación, la aprobación deja de valer (HC-06): `reopen` y nueva aprobación. Si cambia otra cosa en la que se apoyaban la especificación o el plan, también `reopen`.
+- [ ] Si la rama se creó antes de fusionarse alguna dependencia, está rebasada sobre `main`. El rebase no reabre el cambio ni invalida la aprobación (HARNESS_SPEC §4.3): solo hace falta una nueva si cambian los criterios de aceptación. Si el rebase cambia algo en lo que se apoyaban el plan o la especificación, se ajustan sin `reopen`.
 - [ ] Los contratos que usa están congelados ([IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §5).
 - [ ] Las referencias de la tarea están leídas; si alguna contradice a otra, se resuelve primero (corrigiendo la especificación o pidiendo decisión a Dani), no durante la implementación.
 - [ ] Si la afecta una decisión `DP-xx` aún abierta (a 19/12/2026, solo DP-11, la región), se sigue la propuesta de [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §9.
@@ -27,7 +27,7 @@ Aplica a todas las tareas que cambian el repositorio.
 
 - [ ] Se cumplen todos los criterios de aceptación de la tarea en [TASK_BREAKDOWN](TASK_BREAKDOWN.md).
 - [ ] No incluye trabajo de otra tarea. Lo que se descubre fuera de alcance se anota como tarea nueva, no se hace de paso. Única excepción: los dos cambios agrupados de la cadena de base de datos, `T2-01` (T2-01 a T2-03) y `T2-04` (T2-04 a T2-06), que incluyen el trabajo de sus tareas con una tarea del plan por cada una (DM-10, TASK_BREAKDOWN §1).
-- [ ] Si la tarea cambia un contrato, la especificación que lo define se actualiza en el mismo PR y sube de versión.
+- [ ] Si la tarea cambia un contrato, la especificación que lo define se actualiza en el mismo PR y se lista en la §7 de la especificación del cambio. La versión de su línea `Estado` la sube la consolidación (HARNESS_SPEC §3.6) salvo en un cambio de tipo `docs` o `harness`, que la sube él.
 
 ### 2.2 Calidad del código
 

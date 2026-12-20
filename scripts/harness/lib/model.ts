@@ -27,6 +27,24 @@ export function atLeast(p: Phase, min: Phase): boolean {
   return p !== 'cancelled' && phaseIndex(p) >= phaseIndex(min);
 }
 
+/** Niveles de tarea (HARNESS_SPEC §3.6). Un `state.md` sin `level` es de nivel completo. */
+export const LEVELS = ['light', 'full'] as const;
+export type Level = (typeof LEVELS)[number];
+
+export function levelOf(fm: Record<string, string>): Level {
+  return fm.level === 'light' ? 'light' : 'full';
+}
+
+/** Nivel por defecto de un cambio nuevo (§3.6): completo para `harness` y las tareas de F2 y F4. */
+export function defaultLevel(id: string, type: string): Level {
+  return type === 'harness' || /^T[24]-/.test(id) ? 'full' : 'light';
+}
+
+/** Fase en la que empieza un cambio de cada nivel. */
+export function startPhase(level: Level): Phase {
+  return level === 'light' ? 'specification' : 'discovery';
+}
+
 export const CHANGE_TYPES = ['feature', 'fix', 'refactor', 'docs', 'harness', 'deps', 'chore'] as const;
 export type ChangeType = (typeof CHANGE_TYPES)[number];
 
@@ -99,6 +117,7 @@ export const REQUIRED_SECTIONS: Record<string, readonly string[]> = {
     'Documentos de especificación afectados',
     'Decisiones abiertas',
   ],
+  '03-spec-light.md': ['Objetivo', 'Criterios de aceptación', 'Tareas', 'Fuera de alcance', 'Documentos de especificación afectados', 'Decisiones abiertas'],
   '04-plan.md': ['Estrategia', 'Tareas', 'Orden y paralelismo', 'Riesgos del plan', 'Definition of Done aplicable', 'Revisión previa'],
   '07-verification.md': [
     'Quality gates',
@@ -159,6 +178,9 @@ export const TRANSITIONS: readonly Transition[] = [
   { from: 'impact', to: 'specification', command: 'advance' },
   { from: 'specification', to: 'planning', command: 'advance' },
   { from: 'planning', to: 'awaiting-approval', command: 'advance' },
+  // Nivel ligero (§3.2): la especificación lleva el plan y pide la aprobación; `promote` pasa a nivel completo.
+  { from: 'specification', to: 'awaiting-approval', command: 'advance' },
+  { from: 'specification', to: 'discovery', command: 'promote' },
   { from: 'awaiting-approval', to: 'implementation', command: 'approve' },
   { from: 'awaiting-approval', to: 'specification', command: 'reject' },
   { from: 'awaiting-approval', to: 'planning', command: 'reject' },
@@ -190,13 +212,19 @@ export const ADVANCE_NEXT: Partial<Record<Phase, Phase>> = {
   completion: 'done',
 };
 
+/** Siguiente fase de `advance` según el nivel. */
+export function nextPhase(level: Level, from: Phase): Phase | undefined {
+  if (level === 'light' && from === 'specification') return 'awaiting-approval';
+  return ADVANCE_NEXT[from];
+}
+
 /** Fases en las que la aprobación debe ser válida para escribir código o empujar la rama. */
 export const APPROVED_PHASES: readonly Phase[] = ['implementation', 'verification', 'completion', 'done'];
 
 export const NEXT_ACTION: Record<Phase, string> = {
   discovery: 'Completar 01-discovery.md (skill dev-flow, fase 1), confirmarlo en git y `advance`.',
   impact: 'Completar 02-impact.md con las nueve dimensiones, confirmarlo y `advance`.',
-  specification: 'Completar 03-spec.md y los documentos de docs/ que cambian (con versión subida), confirmarlo y `advance`.',
+  specification: 'Completar 03-spec.md y los documentos de docs/ que cambian (en el nivel ligero, con la sección Tareas y sin 01, 02 ni 04), confirmarlo y `advance`; el ligero pide la aprobación aquí.',
   planning: 'Completar 04-plan.md, pasar spec-reviewer, confirmar en git y `advance` para solicitar la aprobación.',
   'awaiting-approval': 'Esperar a Dani: `APRUEBO <id>` o `RECHAZO <id>: <motivo>`. No escribir nada del cambio.',
   implementation: 'Confirmar la aprobación en git si no lo está; después, por cada tarea: `task start`, `tdd red`, `tdd green`, `tdd refactor`, `task done`.',

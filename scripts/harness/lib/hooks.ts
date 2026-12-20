@@ -57,6 +57,7 @@ export function buildWriteContext(repo: Repo): WriteContext {
     const state = loadState(change.dir);
     ctx.phase = state.fm.phase as Phase;
     ctx.type = state.fm.type ?? null;
+    ctx.level = state.fm.level ?? null;
     if (atLeast(ctx.phase, 'implementation')) {
       const v = approvalValidity(repo, change);
       ctx.approvalValid = v.valid;
@@ -66,7 +67,7 @@ export function buildWriteContext(repo: Repo): WriteContext {
     if (cur) {
       ctx.taskId = cur.id;
       ctx.taskStatus = cur.status;
-      const t = loadPlan(change.dir).tasks.find((x) => x.id === cur.id);
+      const t = loadPlan(change.dir, state.fm.level).tasks.find((x) => x.id === cur.id);
       ctx.taskTdd = t ? t.tdd : true;
     }
   } catch (e) {
@@ -302,7 +303,7 @@ export function stop(input: HookInput): HookOutput {
     const dirty = repo.status().map((l) => l.slice(3).replace(/^"|"$/g, ''));
     if (phase === 'implementation') {
       const cur = currentTask(state);
-      const tdd = cur ? (loadPlan(change.dir).tasks.find((t) => t.id === cur.id)?.tdd ?? true) : true;
+      const tdd = cur ? (loadPlan(change.dir, state.fm.level).tasks.find((t) => t.id === cur.id)?.tdd ?? true) : true;
       const prod = dirty.filter((p) => classify(p, change.id).zone === 'production');
       if (prod.length && (!cur || (tdd && cur.status === 'in-progress'))) {
         problems.push(`Hay código de producción modificado (${prod.slice(0, 3).join(', ')}) sin tarea en curso con RED registrado (HR-06). Registra el RED o deshaz el cambio.`);

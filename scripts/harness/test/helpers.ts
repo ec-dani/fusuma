@@ -4,6 +4,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, existsSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { normalizeText, sha256 } from '../lib/util.ts';
 
 /** Raíz del kit (el repositorio que contiene scripts/harness). */
 export const KIT_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -345,19 +346,21 @@ export function setOutcome(repo: TestRepo, outcome: unknown): void {
 export const CMD = 'node tools/fake-vitest.mjs run tests/unit/assign.test.ts';
 
 /** Lleva T3-04 hasta implementation con la aprobación confirmada. */
-export function toImplementation(r: TestRepo, opts: { docs?: string[] } = {}): void {
+export function toImplementation(r: TestRepo, opts: { docs?: string[]; type?: string; bump?: boolean } = {}): void {
   const dir = 'changes/T3-04-assign-confirm';
   const run = (args: string[]): void => {
     const o = r.cli(args);
     if (o.status !== 0) throw new Error(`${args.join(' ')}: ${o.stdout}${o.stderr}`);
   };
-  run(['new', 'T3-04', 'assign-confirm', '--type', 'feature']);
+  run(['new', 'T3-04', 'assign-confirm', '--type', opts.type ?? 'feature', '--level', 'full']);
   r.write(`${dir}/01-discovery.md`, discovery('T3-04'));
   run(['advance', 'T3-04']);
   r.write(`${dir}/02-impact.md`, impact());
   run(['advance', 'T3-04']);
   r.write(`${dir}/03-spec.md`, spec({ docs: opts.docs }));
-  for (const d of opts.docs ?? []) r.write(d, r.read(d).replace(/v(\d+)\.(\d+)/, (_m, a: string, b: string) => `v${a}.${Number(b) + 1}`));
+  const bump = opts.bump ?? (opts.type === 'docs' || opts.type === 'harness');
+  // Sin subir la versión (cambios que no son docs ni harness), el documento cambia solo en su contenido.
+  for (const d of opts.docs ?? []) r.write(d, bump ? r.read(d).replace(/v(\d+)\.(\d+)/, (_m, a: string, b: string) => `v${a}.${Number(b) + 1}`) : `${r.read(d)}\nCambio de contenido.\n`);
   run(['advance', 'T3-04']);
   r.write(`${dir}/04-plan.md`, plan([{ id: 'P1', files: ['src/assign.ts', 'tests/unit/assign.test.ts'], tests: ['AT-01'], command: CMD }]));
   r.commitAll('docs(tickets): especificación y plan [T3-04]');
@@ -365,4 +368,59 @@ export function toImplementation(r: TestRepo, opts: { docs?: string[] } = {}): v
   const h = r.hook('user-prompt-submit', { prompt: 'APRUEBO T3-04' });
   if (!/aprobado/.test(String(h?.systemMessage))) throw new Error(`no aprobó: ${JSON.stringify(h)}`);
   r.commitAll('chore(tickets): aprobación registrada [T3-04]');
+}
+
+/**
+ * Convierte la solicitud y la aprobación de un cambio al formato de la v1.4 (hashes completos de
+ * especificación y plan, `plan_sha256` y `docs_sha256` no vacíos, sin `level`), como los de los carriles
+ * creados antes de la v1.5 (HT-26).
+ */
+export function toLegacyFormat(r: TestRepo, dir: string): void {
+  const specHash = sha256(normalizeText(r.read(`${dir}/03-spec.md`)));
+  const planHash = sha256(normalizeText(r.read(`${dir}/04-plan.md`)));
+  const docsHash = sha256('docs');
+  const state = r.read(`${dir}/state.md`).replace(/^level: .*\n/m, '');
+  r.write(`${dir}/state.md`, state);
+  if (/^request_spec_sha256: [0-9a-f]{64}$/m.test(state)) {
+    r.write(`${dir}/state.md`, state.replace(/^request_spec_sha256: .*$/m, `request_spec_sha256: ${specHash}`).replace(/^request_plan_sha256: .*$/m, `request_plan_sha256: ${planHash}`).replace(/^request_docs_sha256: .*$/m, `request_docs_sha256: ${docsHash}`));
+  }
+  if (r.exists(`${dir}/05-approval.md`)) {
+    const a = r.read(`${dir}/05-approval.md`);
+    r.write(`${dir}/05-approval.md`, a.replace(/^spec_sha256: .*$/m, `spec_sha256: ${specHash}`).replace(/^plan_sha256: .*$/m, `plan_sha256: ${planHash}`).replace(/^docs_sha256: .*$/m, `docs_sha256: ${docsHash}`));
+  }
+}
+
+/** Especificación ligera (§3.3.2): criterios, tareas con la gramática del plan y documentos en un solo fichero. */
+export function lightSpec(opts: { tests?: string[]; docs?: string[]; tasks?: PlanTaskOpts[] } = {}): string {
+  const tests = opts.tests ?? ['AT-01'];
+  const docs = opts.docs ?? [];
+  const tasks = opts.tasks ?? [{ id: 'P1', files: ['src/assign.ts', 'tests/unit/assign.test.ts'], tests, command: 'node --test' }];
+  const taskBody = plan(tasks).split('## 2. Tareas')[1]?.split('## 3. Orden')[0] ?? '';
+  const docsBody = docs.length ? ['| Documento | Versión anterior | Versión nueva | Cambio |', '| --- | --- | --- | --- |', ...docs.map((d) => `| \`${d}\` | v1.1 | pendiente | Ajuste |`)].join('\n') : 'Ninguno.';
+  return `# Especificación ligera
+
+## 1. Objetivo
+
+Confirmar asignaciones.
+
+## 2. Criterios de aceptación
+
+| Id | Criterio | Prueba | Nivel |
+| --- | --- | --- | --- |
+${tests.map((t, i) => `| CA-${i + 1} | Dado un ticket, cuando se confirma, entonces queda confirmado | ${t} | U |`).join('\n')}
+
+## 3. Tareas
+${taskBody}
+## 4. Fuera de alcance
+
+Nada más que la confirmación.
+
+## 5. Documentos de especificación afectados
+
+${docsBody}
+
+## 6. Decisiones abiertas
+
+Ninguna.
+`;
 }

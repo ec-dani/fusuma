@@ -11,9 +11,9 @@ changes/
     ├── state.md                 Fase, tareas, historial y bitácora (solo CLI)
     ├── 01-discovery.md          Qué, por qué y qué problema resuelve
     ├── 02-impact.md             Requisitos, arquitectura, datos, seguridad, IA, funcionalidades, dependencias
-    ├── 03-spec.md               Requisitos, criterios de aceptación y decisiones de diseño
-    ├── 04-plan.md               Tareas P1…Pn con pruebas, comando, TDD y DoD
-    ├── 05-approval.md           Decisión de Dani ligada a los hashes (solo canales humanos)
+    ├── 03-spec.md               Requisitos, criterios de aceptación y decisiones de diseño (nivel ligero: también las tareas)
+    ├── 04-plan.md               Tareas P1…Pn con pruebas, comando, TDD y DoD (solo nivel completo)
+    ├── 05-approval.md           Decisión de Dani ligada al hash de los criterios de aceptación (solo canales humanos)
     ├── 06-tdd-log.md            Registro RED → GREEN → REFACTOR (solo CLI)
     ├── 07-verification.md       Gates, criterios, DoD y revisiones
     └── 08-completion.md         Documentación, trazabilidad y PR
@@ -28,5 +28,7 @@ changes/
 | Rama | `<id en minúsculas>-<slug>`, una por cambio |
 | Plantillas | `.claude/skills/dev-flow/templates/` |
 | Quién escribe | Claude, los artefactos 01 a 04, 07 y 08, cada uno en su fase; el CLI, `state.md`, `06-tdd-log.md`, `INDEX.md` y el bloque de gates; los canales de Dani, `05-approval.md` |
+
+Un cambio ligero (`level: light` en `state.md`) tiene solo `03-spec.md` con las tareas dentro, sin `01`, `02` ni `04`; se promueve a completo con `promote` antes de pedir la aprobación (HARNESS_SPEC §3.6).
 
 Las carpetas no se borran al cerrar un cambio: son el historial del proyecto. Un cambio cancelado conserva su carpeta con la fase `cancelled` y el motivo.

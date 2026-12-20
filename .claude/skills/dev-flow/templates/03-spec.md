@@ -38,7 +38,7 @@
 
 ## 7. Documentos de especificación afectados
 
-<!-- RELLENAR: documentos de docs/ que este cambio modifica, con la versión de su línea Estado antes y después. Si ninguno, escribe «Ninguno.» -->
+<!-- RELLENAR: documentos de docs/ que este cambio modifica. En un cambio docs o harness, con la versión de su línea Estado antes y después; en los demás, «pendiente» como versión nueva (la sube la consolidación). Si ninguno, escribe «Ninguno.» -->
 
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
