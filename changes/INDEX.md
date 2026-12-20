@@ -7,7 +7,6 @@
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
-| [CHG-005](CHG-005-reverificar-tras-main/state.md) | Reverificar un cambio en completion tras integrar main | harness | completion | — | — | `chg-005-reverificar-tras-main` |
 
 ## Cambios cerrados
 
@@ -15,6 +14,7 @@
 | --- | --- | --- | --- |
 | [CHG-001](CHG-001-mvp-scope/state.md) | Alcance del MVP y ajustes del backlog | done | #3 |
 | [CHG-002](CHG-002-worktree-mvp-alignment/state.md) | Alinear CLAUDE.md y skills con DM-08 y una sola convención de worktrees | done | #4 |
+| [CHG-005](CHG-005-reverificar-tras-main/state.md) | Reverificar un cambio en completion tras integrar main | done | https://github.com/ec-dani/fusuma/pull/9 |
 | [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | done | #2 |
 | [T1-04](T1-04-test-infra/state.md) | Infraestructura de pruebas | done | #5 |
 | [T1-05](T1-05-config-validada/state.md) | Configuración validada y `.env.example` | done | https://github.com/ec-dani/fusuma/pull/8 |
