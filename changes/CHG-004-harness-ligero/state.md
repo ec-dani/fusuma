@@ -3,18 +3,18 @@ id: CHG-004
 title: "Harness ligero: dos niveles de tarea y una sola aprobación"
 type: harness
 source: ad-hoc
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: chg-004-harness-ligero
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
-request_plan_sha256: ""
-request_docs_sha256: ""
-requested_at: ""
+request_spec_sha256: a9c40f70e5dfe42b4571ef21d0e2fc870bbf47ca989ab2e5f1c17f9f5e10545d
+request_plan_sha256: d74215cb5ca497950079236670c7d313e1d14dc64d06b6f371a5f0ccf1749dfe
+request_docs_sha256: bb744ce66f4e6ae82258cc9bacd5c81515549cb7a3a36b20f0755a37bf2161e4
+requested_at: 2026-12-20T17:44:42Z
 created_at: 2026-12-20T17:23:30Z
-updated_at: 2026-12-20T17:35:52Z
+updated_at: 2026-12-20T17:44:42Z
 ---
 # Estado del cambio
 
@@ -24,6 +24,16 @@ updated_at: 2026-12-20T17:35:52Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Aprobaciones antiguas: validación sin docs/ | pending | — |
+| P2 | Nivel en el modelo de estado y en las fases | pending | — |
+| P3 | Hash de criterios de aceptación para solicitudes y aprobaciones nuevas | pending | — |
+| P4 | Especificación ligera con plan embebido | pending | — |
+| P5 | `new --level` y avance del nivel ligero | pending | — |
+| P6 | HC-21 y `promote` | pending | — |
+| P7 | Sincronización de tareas, HC-19 relajada y `security_review` vigente | pending | — |
+| P8 | Edición del plan y la especificación tras la aprobación, y mensajes por nivel | pending | — |
+| P9 | HC-16 por tipo de cambio y por presencia de `level` | pending | — |
+| P10 | Instrucciones para agentes coherentes con los dos niveles | pending | — |
 
 ## Historial
 
@@ -33,6 +43,7 @@ updated_at: 2026-12-20T17:35:52Z
 | 2026-12-20T17:29:47Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-20T17:31:22Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-20T17:35:52Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-20T17:44:42Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec a9c40f70, plan d74215cb, docs bb744ce6) |
 
 ## Bitácora
 
