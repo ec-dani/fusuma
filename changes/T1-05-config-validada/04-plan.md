@@ -114,9 +114,19 @@ No se pudo comprobar antes de la aprobación que un `register()` que lanza impid
 - **DoD:** §2
 - **Hecho cuando:** `register()` solo comprueba `NEXT_RUNTIME`, importa dinámicamente `instrumentation-node.ts` (que contiene la validación, `process.stderr` y `process.exit`) y `npm run build` termina sin avisos de `instrumentation.ts`. Los casos de `instrumentation.test.ts` pasan sin cambios.
 
+### P11 · Fallar cerrado ante cualquier error de arranque fuera de Vercel
+
+- **Depende de:** P10
+- **Ficheros:** `src/instrumentation-node.ts`, `tests/unit/config/instrumentation.test.ts`
+- **Pruebas:** AT-43, TP-21
+- **Comando:** `npm run test:unit -- tests/unit/config/instrumentation.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** fuera de un despliegue de Vercel, un error que no es `ConfigError` al validar (por ejemplo, un fallo inesperado de Zod) escribe en stderr solo el nombre del error, nunca su mensaje, y llama a `process.exit(1)`; en un despliegue sigue lanzando. Hallazgo S1 de `security-reviewer`: el camino de seguridad debe ser el mismo para cualquier error, no solo para `ConfigError`. Los casos existentes de P5, P8 y P9 no se tocan.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9 → P10, una tarea en curso cada vez. P9 y P10 se añaden en verificación. P1 a P7 ya están hechas; P8 se añade al reabrir por DA-6. P6 y P7 no dependen de las demás, pero no compensa adelantarlas.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9 → P10 → P11, una tarea en curso cada vez. P9, P10 y P11 se añaden en verificación. P1 a P7 ya están hechas; P8 se añade al reabrir por DA-6. P6 y P7 no dependen de las demás, pero no compensa adelantarlas.
 
 ## 4. Riesgos del plan
 
