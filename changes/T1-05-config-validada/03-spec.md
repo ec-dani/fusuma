@@ -23,15 +23,13 @@ Que la aplicación valide toda su configuración al arrancar y no arranque si al
 
 Incorporan los cinco criterios de la ficha de T1-05:
 
-| Criterio de la ficha | CA |
-| --- | --- |
-| 1 | CA-1 y CA-2 |
-| 2 | CA-3 y CA-4 |
-| 3 | CA-5 |
-| 4 | CA-7, CA-8 y CA-9 |
-| 5 | CA-14 |
+- Criterio 1: CA-1 y CA-2.
+- Criterio 2: CA-3 y CA-4.
+- Criterio 3: CA-5.
+- Criterio 4: CA-7, CA-8 y CA-9.
+- Criterio 5: CA-14.
 
-En todas las pruebas los valores son inventados, con la forma correcta (`sb_secret_test…`), y se pasa un objeto de entorno explícito, no `process.env`.
+Nivel REV: verificación manual con la salida literal en `07-verification.md` (gate `build` sin `.env.local`, `next start` con `fake` en producción y `npm run test:e2e`). En todas las pruebas los valores son inventados, con la forma correcta (`sb_secret_test…`), y se pasa un objeto de entorno explícito, no `process.env`.
 
 | Id | Criterio | Prueba | Nivel |
 | --- | --- | --- | --- |
@@ -40,16 +38,16 @@ En todas las pruebas los valores son inventados, con la forma correcta (`sb_secr
 | CA-3 | Dado un entorno válido en modo `live` sin `CLASSIFIER_MODEL`, cuando se llama a `parseClassifierConfig` (y, desde P3, a `parseAppConfig`), entonces lanza `ConfigError` con `CLASSIFIER_MODEL` en `variables` y en el mensaje. | AT-43 | U |
 | CA-4 | Dado el modo `live` con `CLASSIFIER_MODEL` igual a `gpt-5`, `anthropic/`, `/modelo` o `Anthropic/claude`, cuando se valida, entonces lanza `ConfigError` que nombra `CLASSIFIER_MODEL`. Con `anthropic/claude-x.1` o `openai/gpt-5-mini`, lo acepta y lo devuelve en `classifier.model`. | AT-43 | U |
 | CA-5 | Dado `CLASSIFIER_MODE=fake` con `VERCEL_ENV=production`, cuando se valida, entonces lanza `ConfigError` que nombra `CLASSIFIER_MODE`. Con `fake` y `NODE_ENV=production` sin `VERCEL_ENV`, o con `VERCEL_ENV=preview`, lo acepta (DP-04). | AT-43 | U |
-| CA-6 | Dado `register()` de `src/instrumentation.ts` con `NEXT_RUNTIME=nodejs`, cuando el entorno no es válido, entonces lanza `ConfigError`; con un entorno válido, termina sin error; con `NEXT_PHASE=phase-production-build` o `NEXT_RUNTIME=edge`, no valida aunque el entorno esté vacío. Además, `next start` con `CLASSIFIER_MODE=fake` y `VERCEL_ENV=production` no llega a servir peticiones y su salida nombra `CLASSIFIER_MODE`; la salida literal queda en `07-verification.md`. | AT-43, TP-21 | U; la parte de `next start`, verificación manual con evidencia en `07-verification.md` |
+| CA-6 | Dado `register()` de `src/instrumentation.ts` con `NEXT_RUNTIME=nodejs`, cuando el entorno no es válido, entonces lanza `ConfigError`; con un entorno válido, termina sin error; con `NEXT_PHASE=phase-production-build` o `NEXT_RUNTIME=edge`, no valida aunque el entorno esté vacío. Además, `next start` con `CLASSIFIER_MODE=fake` y `VERCEL_ENV=production` no llega a servir peticiones y su salida nombra `CLASSIFIER_MODE`; la salida literal queda en `07-verification.md`. | AT-43, TP-21 | U, REV |
 | CA-7 | Dado el modo `live` sin `AI_GATEWAY_API_KEY` y con `VERCEL_ENV` igual a `production` o `preview`, cuando se valida, entonces lo acepta (OIDC). | TP-15 | U |
 | CA-8 | Dado el modo `live` sin `AI_GATEWAY_API_KEY`, con `VERCEL_ENV` ausente o igual a `development` y sin `VERCEL_OIDC_TOKEN`, cuando se valida, entonces lanza `ConfigError` que nombra `AI_GATEWAY_API_KEY`. Con `VERCEL_OIDC_TOKEN`, lo acepta (DA-1). En modo `fake` la clave nunca es obligatoria. | TP-15 | U |
-| CA-9 | Dado el worktree sin `.env.local` ni otro `.env*` que cargue Next (solo `.env.example`, que Next no carga) y sin variables de la aplicación en el proceso, cuando se ejecuta `npm run build`, entonces termina con 0. | TP-15 | Verificación manual: gate `build` de `verify` y evidencia del entorno vacío en `07-verification.md` |
+| CA-9 | Dado el worktree sin `.env.local` ni otro `.env*` que cargue Next (solo `.env.example`, que Next no carga) y sin variables de la aplicación en el proceso, cuando se ejecuta `npm run build`, entonces termina con 0. | TP-15 | REV |
 | CA-10 | Dado un entorno con solo las variables obligatorias, cuando se valida, entonces `classifier` vale `mode: "live"`, `reasoning: "low"`, `concurrency: 5` y `lowConfidenceThreshold: 0.7`. Se rechazan, nombrando su variable: `CLASSIFIER_MODE=mock`; `CLASSIFIER_REASONING=extreme`; `CLASSIFIER_CONCURRENCY` igual a `0`, `21`, `2.5` o `cinco`; y `LOW_CONFIDENCE_THRESHOLD` igual a `0`, `1` o `alto`. Se aceptan `1`, `20` y `0.5`, y todos los valores de razonamiento de ARCHITECTURE §7. Con las cinco variables del clasificador presentes pero vacías (`""`, como al copiar `.env.example`), se aplican los valores por defecto, y en `live` falta `CLASSIFIER_MODEL`. | TP-21 | U |
 | CA-11 | Dada una de las tres variables de Supabase ausente, vacía o con forma inválida (URL que no es `http(s)`, prefijo distinto de `sb_publishable_` o `sb_secret_`), cuando se llama a `parseAppConfig` o a `parseSupabaseConfig`, entonces lanza `ConfigError` que nombra esa variable. | TP-21 | U |
 | CA-12 | Dado un entorno con varias variables inválidas a la vez (por ejemplo, URL de Supabase ausente, `SUPABASE_SECRET_KEY` con un valor centinela sin prefijo y `CLASSIFIER_MODEL` ausente en `live`), cuando se valida, entonces un único `ConfigError` las nombra todas, y su mensaje no contiene el valor centinela ni ningún otro valor del entorno. | TP-21 | U |
 | CA-13 | Dado `parseSeedConfig` sin `DEMO_PASSWORD`, cuando se llama, entonces lanza `ConfigError` que la nombra; con ella, devuelve `demoPassword`. `parseAppConfig` no exige `DEMO_PASSWORD`. | TP-21 | U |
 | CA-14 | Dado `.env.example`, cuando se lee, entonces declara exactamente las diez variables de ARCHITECTURE §7, una por línea, con la forma `NOMBRE=` y sin valor, y ninguna variable con prefijo `NEXT_PUBLIC_` salvo las dos públicas de Supabase. | TP-21 | U |
-| CA-15 | Dado `playwright.config.ts`, cuando se carga, entonces el `webServer` arranca la app con `CLASSIFIER_MODE=fake` y conserva el resto del entorno del proceso (DA-2). Además, en verificación, `npm run test:e2e` con las variables de Supabase inventadas (con forma válida) en el entorno del proceso pasa; la salida literal queda en `07-verification.md`. | TP-21 | U; la ejecución E2E, verificación manual |
+| CA-15 | Dado `playwright.config.ts`, cuando se carga, entonces el `webServer` arranca la app con `CLASSIFIER_MODE=fake` y conserva el resto del entorno del proceso (DA-2). Además, en verificación, `npm run test:e2e` con las variables de Supabase inventadas (con forma válida) en el entorno del proceso pasa; la salida literal queda en `07-verification.md`. | TP-21 | U, REV |
 
 ## 4. Decisiones de diseño
 
