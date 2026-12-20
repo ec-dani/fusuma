@@ -40,7 +40,7 @@ const USAGE = `Uso: node scripts/harness/cli.ts <comando> [opciones]
 
   new <id|CHG> <slug> --type <tipo> [--title "…"] [--worktree <ruta>]
   status [<id>] [--brief] [--json]
-  advance <id>                      back <id>
+  advance <id>                      back <id>   (verification → implementation; completion → verification)
   reopen <id> --to specification|planning --reason "…"
   promote <id>
   block <id> --reason "…"           unblock <id>
@@ -286,7 +286,13 @@ function cmdPromote(repo: Repo, p: Parsed): number {
 function cmdBack(repo: Repo, p: Parsed): number {
   const change = changeOrThrow(repo, need(p.positional[1], 'el id'));
   const state = loadState(change.dir);
-  if (state.fm.phase !== 'verification') throw new HarnessError('`back` solo vuelve de verification a implementation.', 'HC-01');
+  const from = state.fm.phase;
+  if (from !== 'verification' && from !== 'completion') throw new HarnessError('`back` solo vuelve de verification a implementation o de completion a verification (§3.2).', 'HC-01');
+  if (from === 'completion') {
+    transition(repo, change, state, 'verification', actor(repo), flag(p, 'reason') ?? 'Vuelta a verificación para reverificar tras integrar main');
+    console.log(`${change.id}: completion → verification. La aprobación y 08-completion.md se conservan. Ejecuta \`verify ${change.id}\` sobre el código integrado y \`advance\`.`);
+    return 0;
+  }
   transition(repo, change, state, 'implementation', actor(repo), flag(p, 'reason') ?? 'Vuelta a implementación tras la verificación');
   console.log(`${change.id}: verification → implementation. La aprobación sigue valiendo mientras no cambien los criterios de aceptación.`);
   return 0;
