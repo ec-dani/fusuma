@@ -39,7 +39,7 @@ Para cada dimensión de `02-impact.md`, busca de forma sistemática, no de memor
 
 - **Requisitos:** los RF y RNF que la tarea dice cubrir y los que comparten pantalla, tabla o función con ella (TRACEABILITY_MATRIX §2 y §3).
 - **Pruebas que pueden romperse:** las AT y TP de esos requisitos (TEST_PLAN §3.1, §5). Deben seguir en verde.
-- **Contratos:** ¿la tarea crea, usa o cambia un C-xx? Usar uno no fusionado bloquea el inicio (DEFINITION_OF_DONE §1). Cambiar uno congelado exige cambiar antes su especificación.
+- **Contratos:** ¿la tarea crea, usa o cambia un C-xx? Usar uno no fusionado bloquea la implementación, no la preparación: las fases 1 a 4 se pueden hacer leyendo su especificación (DEFINITION_OF_DONE §1, MVP_SCOPE DM-08). Cambiar uno congelado exige cambiar antes su especificación.
 - **Choques:** ¿otra tarea en curso (`changes/INDEX.md`) toca los mismos ficheros? IMPLEMENTATION_PLAN §6.4.
 - **Seguridad y datos:** si aparece un SEC crítico, una tabla, una función, la sesión o la clave secreta, aplica `supabase-security`.
 - **Clasificador:** si aparece AI_SPECIFICATION, el prompt, el esquema, el modelo o la evaluación, aplica `ai-classification`.
