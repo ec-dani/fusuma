@@ -1,0 +1,7 @@
+# Registro TDD
+
+> Solo lo escribe el CLI (`tdd red|green|refactor`, `task done`). Nadie edita las filas anteriores.
+
+| # | Fecha (UTC) | Tarea | Paso | Comando | Salida | Pruebas | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-20T01:43:21Z | P1 | CHECK | `git grep -n -E "fusuma-|\.worktrees/<id>|pull --ff-only|npm ci|T3-11, T3-12|empezar la implementación" -- CLAUDE.md` | exit 0 | — | 68b55e5+ |
