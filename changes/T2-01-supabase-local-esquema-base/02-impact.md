@@ -36,7 +36,7 @@ Dos migraciones nuevas en `supabase/migrations/`, creadas con `supabase migratio
 
 ## Seguridad
 
-- **SEC-05 (crítico, SECURITY_SPEC §10):** registro público desactivado en `supabase/config.toml` (`[auth] enable_signup = false` y el registro por email también desactivado). Se comprueba en local; la prueba de comportamiento es AT-34 (T2-10) y VER-08 en producción (T8).
+- **SEC-05 (crítico, SECURITY_SPEC §10):** registro público desactivado en `supabase/config.toml` (`[auth] enable_signup = false`, que en el CLI 3.7.0 bloquea todo registro nuevo, también por email; `[auth.email]` ya no tiene clave propia de registro). Se comprueba en local; la prueba de comportamiento es AT-34 (T2-10) y VER-08 en producción (T8).
 - **SEC-01 / SEC-02 (R-03):** entre la fusión de este cambio y la de `T2-04`, `profiles` y `categories` existirían en `public` sin RLS y con los privilegios por defecto que Supabase concede a `anon` y `authenticated`. Solo en local: no hay proyecto de producción hasta T8-01, y `supabase db push` lo ejecuta Dani (DP-16). Aun así, `supabase db advisors` las marcaría y cualquier migración aplicada a un entorno remoto antes de T2-06 quedaría abierta. Ver decisión abierta en la especificación.
 - Clave secreta, entrada externa, sesión, Server Actions, funciones de Postgres: no aplica, este cambio no los toca.
 - Secretos: `supabase start` imprime claves locales de desarrollo; no se copian a ningún fichero versionado (skill `supabase-security` §6). `config.toml` no contiene secretos (las variables sensibles, si las hubiera, van con `env(...)`).
