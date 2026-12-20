@@ -7,7 +7,7 @@
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
-| [T3-01](T3-01-domain-types/state.md) | Tipos y reglas puras del dominio | feature | implementation | P1 | — | `t3-01-domain-types` |
+| [T3-01](T3-01-domain-types/state.md) | Tipos y reglas puras del dominio | feature | implementation | P2 | — | `t3-01-domain-types` |
 
 ## Cambios cerrados
 
