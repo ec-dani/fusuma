@@ -94,7 +94,7 @@ stateDiagram-v2
 | specification | planning | Claude | `advance` | HC-02 (03), HC-03, HC-16 (los documentos listados existen y tienen la versión subida) |
 | planning | awaiting-approval | Claude | `advance` | HC-02 (04), HC-03, HC-04, HC-05, HC-21. Guarda la solicitud con el hash de criterios (§3.3.8) |
 | awaiting-approval | implementation | **Dani** | `APRUEBO <id>` o `approve` | HC-06 contra la solicitud |
-| awaiting-approval | specification o planning | **Dani** | `RECHAZO <id>: <motivo>` | Ninguna; el motivo queda en `05-approval.md` |
+| awaiting-approval | specification o planning (en el nivel ligero, siempre `specification`) | **Dani** | `RECHAZO <id>: <motivo>` | Ninguna; el motivo queda en `05-approval.md` |
 | implementation | verification | Claude | `advance` | Todas las tareas `done`; HC-08 |
 | verification | implementation | Claude | `back` | Ninguna. La aprobación sigue valiendo |
 | verification | completion | Claude | `advance` | HC-09, HC-10, todos los criterios de aceptación con evidencia |
@@ -129,7 +129,7 @@ Frontmatter YAML plano (`clave: valor`, sin anidar, sin listas) con estos campos
 | `source` | `backlog` o `ad-hoc` |
 | `phase` | `discovery`, `impact`, `specification`, `planning`, `awaiting-approval`, `implementation`, `verification`, `completion`, `done`, `cancelled` |
 | `blocked`, `blocked_reason` | `true`/`false` y texto |
-| `security_review` | `required` o `not-required`. Lo fija `advance` desde impact: `required` si el impacto cita un SEC crítico o el plan toca `supabase/**`, `src/server/supabase/**`, `src/server/actions/**`, `src/proxy.ts` o `src/server/classifier/**` |
+| `security_review` | `required` o `not-required`. Lo fija `advance` desde impact (y, en el nivel ligero, desde `specification`); `task start` y `advance` a `verification` lo vuelven a deducir del plan vigente y solo lo suben a `required`, nunca lo bajan: `required` si el impacto cita un SEC crítico o el plan toca `supabase/**`, `src/server/supabase/**`, `src/server/actions/**`, `src/proxy.ts` o `src/server/classifier/**` |
 | `current_task` | Id de tarea del plan en curso (`P3`) o vacío |
 | `request_spec_sha256`, `request_plan_sha256`, `request_docs_sha256`, `requested_at` | Solicitud de aprobación (§4.1). Desde la v1.5, `request_spec_sha256` es el hash de los criterios de aceptación (§3.3.8) y los otros dos hashes quedan vacíos; una solicitud con `request_plan_sha256` no vacío es **antigua** (§4.3) |
 | `created_at`, `updated_at` | ISO 8601 UTC |
@@ -203,7 +203,7 @@ El CLI escribe los resultados de `verify` en `07-verification.md` entre `<!-- ha
 
 Antes de calcular un SHA-256 se normaliza el texto: UTF-8 sin BOM, fines de línea LF y un único salto final. La normalización evita que `core.autocrlf` en Windows invalide aprobaciones.
 
-**Hash de aprobación (desde la v1.5).** Es el SHA-256 del texto normalizado de la sección «Criterios de aceptación» de `03-spec.md` (la «3.» en el nivel completo, la «2.» en el ligero): desde la línea siguiente al encabezado hasta el siguiente encabezado `##`, sin comentarios HTML. Cubre cada criterio con su texto, su prueba y su nivel: cambiar, añadir o quitar un criterio lo cambia; nada más del cambio lo afecta. No hay hash del plan ni de `docs/` (HR-05).
+**Hash de aprobación (desde la v1.5).** Es el SHA-256 del texto normalizado de la sección «Criterios de aceptación» de `03-spec.md` (la «3.» en el nivel completo, la «2.» en el ligero): desde la línea siguiente al encabezado hasta el siguiente encabezado de nivel `##` (los `###` interiores forman parte de ella), sin comentarios HTML. Si la sección falta, está repetida o queda vacía, el hash no se calcula y la aprobación no es válida (HR-08). Cubre cada criterio con su texto, su prueba y su nivel: cambiar, añadir o quitar un criterio lo cambia; nada más del cambio lo afecta. No hay hash del plan ni de `docs/` (HR-05).
 
 **Hash antiguo (anterior a la v1.5).** Una solicitud o aprobación con `plan_sha256` no vacío guarda el SHA-256 normalizado de `03-spec.md` completo en `spec_sha256`, el de `04-plan.md` completo en `plan_sha256` y uno de los documentos de la §7 en `docs_sha256`. Se sigue validando por los dos primeros, exactamente como en la v1.4, y **`docs_sha256` ya no se comprueba**. Una solicitud antigua pendiente se aprueba con el formato antiguo, para que su aprobación sea coherente con ella; toda solicitud o aprobación nueva usa el hash de criterios.
 
@@ -249,7 +249,7 @@ Cada cambio tiene un nivel (`level` en `state.md`, §3.3.1) que decide cuánto p
 
 **Cómo se decide.** `new` fija el nivel: completo si el tipo es `harness` o el id es de una tarea de F2 o F4 (`T2-xx`, `T4-xx`), ligero en el resto; `--level light|full` lo elige explícitamente, salvo que un tipo `harness` no puede ser ligero. HC-21 impide después, mecánicamente, que sea ligero un cambio cuyas tareas listen rutas de `SENSITIVE_GLOBS` (`supabase/**`, `src/server/supabase/**`, `src/server/actions/**`, `src/proxy.ts`, `src/server/classifier/**`) o cuya especificación cite un SEC crítico (§3.3.1); en ese caso `advance` se niega y propone `promote`. La duda se resuelve hacia el nivel completo.
 
-**`promote <id>`** pasa un cambio ligero a completo, solo antes de pedir la aprobación: pone `level: full`, devuelve la fase a `discovery`, crea `01`, `02` y `04` desde las plantillas y conserva el fichero ligero como `03-spec-light.md` (que ninguna comprobación lee) para reaprovechar su contenido. Si la aprobación ya se pidió, el alcance ha cambiado: se cancela y se abre un cambio nuevo.
+**`promote <id>`** pasa un cambio ligero a completo, solo si está en `specification`, no ha pasado nunca por `awaiting-approval` (sin `05-approval.md` ni solicitud en el historial) y no tiene tareas iniciadas: pone `level: full`, devuelve la fase a `discovery`, crea `01`, `02` y `04` desde las plantillas y conserva el fichero ligero como `03-spec-light.md` (que ninguna comprobación lee) para reaprovechar su contenido. Si la aprobación ya se pidió o hay tareas iniciadas, el alcance ha cambiado: se cancela y se abre un cambio nuevo. HC-01 admite que un historial con `level` empiece en `specification`, y que un cambio promovido siga con `specification → discovery`.
 
 **Cambios anteriores a la v1.5.** Un `state.md` sin `level` es de nivel completo y sigue el recorrido de siempre; no se edita.
 
@@ -268,7 +268,7 @@ Cada cambio tiene un nivel (`level` en `state.md`, §3.3.1) que decide cuánto p
 | `prompt` | Dani escribe en Claude Code un mensaje que es exactamente `APRUEBO <id>` o `RECHAZO <id>: <motivo>`. El hook `UserPromptSubmit` lo detecta y llama al CLI. | `UserPromptSubmit` solo se dispara con un prompt de la persona. El hook rechaza la aprobación en sesiones no interactivas (`CLAUDE_CODE_ENTRYPOINT` que empieza por `sdk`, como `claude -p`); los permisos y HR-23 deniegan lanzar `claude` desde Bash e invocar `cli.ts hook`, `approve` o `reject` desde el modelo. |
 | `cli` | Dani ejecuta en su terminal `node scripts/harness/cli.ts approve <id>` (o `reject`). Muestra el resumen y los hashes y pide teclear el id para confirmar. | Exige `stdin` y `stdout` interactivos (TTY); la herramienta Bash de Claude Code no lo es. Además, los permisos deniegan el comando. |
 
-Ambos canales comprueban que la fase es `awaiting-approval` y que el hash actual coincide con la solicitud (o, en una solicitud antigua, que coinciden sus dos hashes). Si no coinciden, no aprueban y explican que Claude debe volver a solicitar. Al aprobar: escriben `05-approval.md`, pasan la fase a `implementation` y, en el canal `prompt`, devuelven a Claude el contexto «Dani aprobó `<id>`». Al rechazar: guardan el motivo y devuelven la fase a `specification` (o a `planning` si el motivo empieza por `plan:`).
+Ambos canales comprueban que la fase es `awaiting-approval` y que el hash actual coincide con la solicitud (o, en una solicitud antigua, que coinciden sus dos hashes). Si no coinciden, no aprueban y explican que Claude debe volver a solicitar. Al aprobar: escriben `05-approval.md`, pasan la fase a `implementation` y, en el canal `prompt`, devuelven a Claude el contexto «Dani aprobó `<id>`». Al rechazar: guardan el motivo y devuelven la fase a `specification` (o a `planning` si el motivo empieza por `plan:`; en el nivel ligero no existe `planning`, así que vuelve siempre a `specification`).
 
 Mensajes que **no** aprueban: cualquier otro texto, aunque diga «ok», «adelante», «aprobado» o «apruebo» sin el id. La skill `dev-flow` lo recuerda en cada solicitud.
 
@@ -334,7 +334,7 @@ Un único punto de entrada, `node scripts/harness/cli.ts <comando>`, escrito en 
 | `tdd red\|green\|refactor <id> <P>` | Ejecuta el `Comando` de la tarea y registra el paso (§6.1). |
 | `verify <id>` | Ejecuta los gates aplicables (§6.2) y escribe el bloque generado. |
 | `approve <id>` / `reject <id> --reason "…"` | Canal `cli` (§4.2). Exige TTY. |
-| `hash <id>` | Muestra los hashes actuales de especificación, plan y documentos. |
+| `hash <id>` | Muestra el hash actual de los criterios de aceptación y, en un cambio con aprobación o solicitud antigua, los hashes completos de especificación y plan. |
 | `check [--change <id>] [--staged] [--ci --base <ref>] [--ready]` | Ejecuta las HC aplicables y lista los fallos con su id y cómo corregirlos. Código de salida 1 si alguna falla. |
 | `index` | Regenera `changes/INDEX.md`. |
 | `hook <evento>` | Punto de entrada de los hooks de Claude Code (§7): lee JSON por `stdin` y responde según el contrato de hooks. |
@@ -491,7 +491,7 @@ Pruebas con `node:test` en `scripts/harness/test/*.test.ts`, sobre repositorios 
 | HR-42 | `code-reviewer` es el mismo modelo que implementa, aunque con contexto limpio. | La revisión del PR por Dani sigue siendo obligatoria (DEFINITION_OF_DONE §2.5). |
 | HR-43 | Si el harness falla y bloquea todo, Claude no puede arreglarlo (HR-09). | Modo de emergencia solo para Dani: `"disableAllHooks": true` en `.claude/settings.local.json`, arreglo en un cambio `harness` y anotación en la bitácora. CI sigue comprobando. |
 | HR-44 | Las reglas de §5 añaden trabajo a tareas pequeñas. | Plantillas cortas, `No aplica: <motivo>` admitido y CLI que genera lo repetitivo. Si una regla resulta costosa sin aportar, se cambia en un cambio `harness`: es lo que hizo la v1.5 con el nivel ligero (§3.6) y la aprobación única (§4.3). |
-| HR-47 | Tras la aprobación el plan y la especificación (salvo los criterios) pueden cambiar sin que Dani lo vea, así que un ajuste del plan puede ampliar el alcance en la práctica. | HC-17 (ficheros fuera del plan, justificados uno a uno), `code-reviewer`, que compara el diff con los criterios aprobados, y la revisión de Dani en el PR. Lo que Dani aprobó, los criterios, sigue ligado por hash. |
+| HR-47 | El plan y la especificación (salvo los criterios) pueden cambiar entre la presentación del resumen y el `APRUEBO`, y después de él, sin que Dani lo vea, así que un ajuste del plan puede ampliar el alcance en la práctica. HC-17 compara el diff con el plan vigente, por lo que añadir un fichero al plan lo silencia. | `code-reviewer` compara el diff con los criterios aprobados y revisa los ficheros añadidos al plan tras la aprobación; la revisión de Dani en el PR; el `git status` limpio al solicitar. Lo que Dani aprobó, los criterios, sigue ligado por hash. DA-9 de CHG-004 propone aceptarlo como riesgo residual. |
 | HR-45 | HR-23 es conservadora: deniega cualquier comando que mencione `cli.ts … approve`, aunque sea dentro de un texto, y puede no reconocer una variante de shell poco habitual. | Los falsos positivos se resuelven con las herramientas de edición (Write/Edit), que no tienen esa regla. Los falsos negativos los cubren las reglas `deny`/`ask`, los git hooks y CI. |
 | HR-46 | La detección de sesión no interactiva del canal `prompt` depende de `CLAUDE_CODE_ENTRYPOINT`, que fija Claude Code. | Lanzar `claude` desde el modelo está denegado (§8.2, HR-23); HV-01 lo valida en la máquina de Dani. |
 
@@ -518,7 +518,7 @@ Pruebas con `node:test` en `scripts/harness/test/*.test.ts`, sobre repositorios 
 | `scripts/harness/cli.ts` | Punto de entrada y comandos (§6) |
 | `scripts/harness/lib/model.ts`, `state.ts`, `artifacts.ts`, `md.ts`, `catalog.ts` | Modelo de estado, formatos y catálogo de ids (§3) |
 | `scripts/harness/lib/approval.ts` | Hashes, validez y canales humanos (§4) |
-| `scripts/harness/lib/checks.ts` | HC-01 a HC-20 (§5) |
+| `scripts/harness/lib/checks.ts` | HC-01 a HC-21 (§5) |
 | `scripts/harness/lib/tdd.ts`, `verify.ts`, `indexgen.ts`, `status.ts` | TDD, gates, índice y estado (§6) |
 | `scripts/harness/lib/hooks.ts`, `zones.ts`, `bashguard.ts` | Hooks de Claude Code, zonas y guardas de shell y MCP (§7, §11) |
 | `scripts/harness/lib/repo.ts`, `util.ts` | git, rutas, globs y escritura atómica |
