@@ -8,13 +8,13 @@ blocked: false
 blocked_reason: ""
 branch: chg-002-worktree-mvp-alignment
 security_review: not-required
-current_task: P4
+current_task: ""
 request_spec_sha256: 19c307d309ca51a84b86dc477c79dfe2f81e7b5e359875a7cc1a7dd35c8a5b64
 request_plan_sha256: 0cb482b3e0a4b3d7d3882efd888da7ec9f0256bf12dd4516b00c3d5da3feddc5
 request_docs_sha256: 5ca794c22c79f675b4194406245296847c001d441256702bfec828be1c5e12f6
 requested_at: 2026-12-20T01:37:30Z
 created_at: 2026-12-20T01:31:40Z
-updated_at: 2026-12-20T01:43:56Z
+updated_at: 2026-12-20T01:45:00Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-20T01:43:56Z
 | P1 | CLAUDE.md alineado con DM-08, C-09 y la ruta única | done | #1 CHECK |
 | P2 | Skill dev-flow: paso 0, `next` y worktrees | done | #2 CHECK |
 | P3 | Skill sdd-workflow: contratos bloquean la implementación | done | #3 CHECK |
-| P4 | Suite del harness y huella de MVP_SCOPE | in-progress | — |
+| P4 | Suite del harness y huella de MVP_SCOPE | done | #4 CHECK |
 
 ## Historial
 
