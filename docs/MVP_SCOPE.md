@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | v1.1, 19/12/2026 (CHG-001: entra al repositorio; DM-10 aceptada con la opción B; los ajustes de §4 quedan aplicados en [TASK_BREAKDOWN](TASK_BREAKDOWN.md) v1.5 y en los documentos que lista la especificación de CHG-001, que además añade T3-12 y T6-13 para lo recortado de T3-11 y T6-07, deja a T7-02 sin dependencia de T8-05, admite worktrees en `.worktrees/` y pide un cambio `harness` antes de abrir los carriles, §6.2). v1.0, 19/12/2026: **aceptado por Dani el 19/12/2026**, DM-01 a DM-09 con la propuesta de cada una |
+| Estado | v1.2, 20/12/2026 (CHG-002: una sola ruta de worktree, `.worktrees/<id>`, y motivo completo de `npm ci` en §6.1; el paso 4 de §6.2 es CHG-002). v1.1, 19/12/2026 (CHG-001: entra al repositorio; DM-10 aceptada con la opción B; los ajustes de §4 quedan aplicados en [TASK_BREAKDOWN](TASK_BREAKDOWN.md) v1.5 y en los documentos que lista la especificación de CHG-001, que además añade T3-12 y T6-13 para lo recortado de T3-11 y T6-07, deja a T7-02 sin dependencia de T8-05, admite worktrees en `.worktrees/` y pide un cambio `harness` antes de abrir los carriles, §6.2). v1.0, 19/12/2026: **aceptado por Dani el 19/12/2026**, DM-01 a DM-09 con la propuesta de cada una |
 | Fuentes | De la v1.0: enunciado `Prueba técnica Fusuma.pdf` (§4, §5, §8, §9) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) v1.3 · [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) v1.2 · [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) v1.4 · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) v1.2 · [HARNESS_SPEC](HARNESS_SPEC.md) v1.2 |
 | Documentos relacionados | [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [TEST_PLAN](TEST_PLAN.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) |
 | Dónde vive | `docs/` del repositorio desde CHG-001 (`changes/CHG-001-mvp-scope/`). La v1.0 se escribió en la carpeta del proyecto |
@@ -197,7 +197,7 @@ Lo que dice la ruta:
 
 ### 6.1 Reglas
 
-1. Un cambio por worktree y una sesión de Claude Code por worktree: `node scripts/harness/cli.ts new <id> <slug> --type <tipo> --worktree ../fusuma-<id>`, o `--worktree .worktrees/<id>` cuando la sesión solo puede trabajar dentro de la carpeta del repositorio, como las de los hilos del proyecto (DEV_FLOW §8, HARNESS_SPEC §3.5). `.worktrees/` está ignorada en git y en ESLint, y TypeScript no recorre carpetas que empiezan por punto. Cada worktree instala sus dependencias con `npm ci`; sin `node_modules` propio, Node usa el del checkout principal.
+1. Un cambio por worktree y una sesión de Claude Code por worktree: `node scripts/harness/cli.ts new <id> <slug> --type <tipo> --worktree .worktrees/<id>`, siempre en esa carpeta y con `main` actualizado antes (DEV_FLOW §8, HARNESS_SPEC §3.5). `.worktrees/` está ignorada en git y en ESLint, y TypeScript no recorre carpetas que empiezan por punto. Cada worktree instala sus dependencias con `npm ci`: sin `node_modules` propio, `npm run build` falla porque Turbopack no resuelve paquetes fuera de la raíz del worktree.
 2. Un carril es una secuencia de tareas que hace la misma sesión, una detrás de otra. Cada tarea empieza a implementarse cuando sus dependencias están fusionadas en `main` (DEFINITION_OF_DONE §1), salvo la preparación que permite DM-08.
 3. Dos carriles activos a la vez nunca editan el mismo fichero. Crear ficheros nuevos en la misma carpeta sí está permitido. Las excepciones conocidas y su regla están en §6.4.
 4. Antes de fusionar, rebase sobre `main` y, si el cambio trae migraciones, `supabase db reset` (IMPLEMENTATION_PLAN §6.4).
@@ -209,7 +209,7 @@ Todo de Dani:
 1. ~~Fusionar el PR #1 (T1-09)~~. **Hecho el 19/12/2026.**
 2. ~~Terminar T1-01: secret scanning, push protection, Dependabot y protección de `main`~~. **Hecho y fusionado el 19/12/2026.**
 3. Fusionar CHG-001, el cambio `docs` que aplica las decisiones aceptadas (§9). Va primero porque toca TASK_BREAKDOWN, que todas las tareas actualizan al cerrarse.
-4. Fusionar un cambio `harness` pequeño que alinee `CLAUDE.md` y las skills `dev-flow` y `sdd-workflow` con este documento: «empezar» una tarea es empezar su implementación (DM-08), los worktrees pueden ir en `.worktrees/<id>`, C-09 incluye T3-12 y `next` no propone tareas de fuera del MVP. Sin él, las sesiones siguen las skills y no preparan una tarea con dependencias en PR, que es lo que DM-08 ahorra (DA-7 de CHG-001).
+4. Fusionar CHG-002, el cambio `harness` pequeño que alinea `CLAUDE.md` y las skills `dev-flow` y `sdd-workflow` con este documento: «empezar» una tarea es empezar su implementación (DM-08), los worktrees van en `.worktrees/<id>`, C-09 incluye T3-12 y `next` no propone tareas de fuera del MVP. Sin él, las sesiones siguen las skills y no preparan una tarea con dependencias en PR, que es lo que DM-08 ahorra (DA-7 de CHG-001).
 5. Puede arrancar ya, sin bloquear a nadie: T4-12 (modelo, acceso a AI Gateway y límite de gasto) y T1-08 (proyecto Vercel con el esqueleto).
 
 ### 6.3 Carriles

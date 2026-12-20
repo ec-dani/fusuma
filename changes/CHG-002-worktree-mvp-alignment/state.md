@@ -3,7 +3,7 @@ id: CHG-002
 title: "Alinear CLAUDE.md y skills con DM-08 y una sola convención de worktrees"
 type: harness
 source: ad-hoc
-phase: impact
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: chg-002-worktree-mvp-alignment
@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-20T01:31:40Z
-updated_at: 2026-12-20T01:32:30Z
+updated_at: 2026-12-20T01:33:10Z
 ---
 # Estado del cambio
 
@@ -31,6 +31,7 @@ updated_at: 2026-12-20T01:32:30Z
 | --- | --- | --- | --- | --- |
 | 2026-12-20T01:31:40Z | — | discovery | Claude | Cambio creado |
 | 2026-12-20T01:32:30Z | discovery | impact | Claude | Criterios de salida comprobados |
+| 2026-12-20T01:33:10Z | impact | specification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
