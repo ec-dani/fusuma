@@ -61,7 +61,11 @@ Cambio de tipo `harness`, DoD §2 completo.
 
 ## 4. Revisión de código
 
-Veredicto del subagente `code-reviewer`: cambios necesarios (1 bloqueante, 2 importantes, 3 menores). Verificó sin hallazgos HR-04, HR-25, §4.2, §8.2, HC-06 en cerrado, compatibilidad con cambios anteriores a la v1.5, HC-21, `promote`, HR-47 y conformidad con el plan.
+Veredicto: aprobado
+
+Segunda revisión del subagente `code-reviewer`, hecha tras la decisión de Dani sobre B1 (sin bloqueantes; importantes I1 e I2 registrados abajo como trabajo nuevo; antes de fusionar, anotar el riesgo residual de B1 en HR-47 en el cambio `docs` de consolidación).
+
+Primera revisión del mismo subagente: cambios necesarios (1 bloqueante, 2 importantes, 3 menores). Verificó sin hallazgos HR-04, HR-25, §4.2, §8.2, HC-06 en cerrado, compatibilidad con cambios anteriores a la v1.5, HC-21, `promote`, HR-47 y conformidad con el plan.
 
 - **B1 (bloqueante): el plan editable permite pasar una tarea a «TDD: no aplica» sin RED.** Dani lo evaluó en el hilo y respondió que no lo ve como un riesgo. Queda aceptado por Dani como riesgo residual, sin reabrir, igual que HR-47 y DA-9. Se propone dejarlo escrito en HR-47 en el cambio `docs` de consolidación.
 - **I1 (importante): `historyErrors` admite `specification → awaiting-approval` con `level: full`.** Trabajo nuevo propuesto: pasar el nivel a `historyErrors` y exigir el salto solo con `light`, con su prueba. Motivo para no hacerlo aquí: el harness en vigor no permite editar código sin tarea en curso y ampliar el plan obligaría a reabrir y volver a pedir la aprobación.
