@@ -30,3 +30,4 @@
 | 24 | 2026-12-20T21:30:36Z | P8 | GREEN | `npm run test:unit -- tests/unit/config/instrumentation.test.ts` | exit 0 · 0 fallan, 9 pasan (vitest) | register() valida la configuración al arrancar AT-43 en nodejs con un entorno inválido en Vercel lanza ConfigError; register() valida la configuración al arran… | 812abf5+ |
 | 25 | 2026-12-20T21:31:17Z | P8 | CHECK | `npm run test:unit -- tests/unit/config/instrumentation.test.ts` | exit 0 · 0 fallan, 9 pasan (vitest) | register() valida la configuración al arrancar AT-43 en nodejs con un entorno inválido en Vercel lanza ConfigError; register() valida la configuración al arran… | 7aebc96 |
 | 26 | 2026-12-20T21:55:12Z | P9 | CHECK | `npm run test:unit -- tests/unit/config/instrumentation.test.ts` | exit 0 | — | 7266977+ |
+| 27 | 2026-12-20T22:00:42Z | P10 | CHECK | `npm run test:unit -- tests/unit/config/instrumentation.test.ts` | exit 0 | — | bf4bb1e+ |

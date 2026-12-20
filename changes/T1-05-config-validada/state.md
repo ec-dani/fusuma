@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-20T21:33:43Z
 created_at: 2026-12-20T12:29:03Z
-updated_at: 2026-12-20T22:00:16Z
+updated_at: 2026-12-20T22:00:42Z
 ---
 # Estado del cambio
 
@@ -33,6 +33,7 @@ updated_at: 2026-12-20T22:00:16Z
 | P7 | Clasificador falso en E2E | done | #22 CHECK |
 | P8 | Terminar el proceso si la configuración no es válida | done | #25 CHECK |
 | P9 | Tipos de la prueba de P8 | done | #26 CHECK |
+| P10 | Código solo de Node fuera del módulo común de instrumentation | done | #27 CHECK |
 
 ## Historial
 
