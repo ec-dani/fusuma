@@ -4,9 +4,7 @@
 
 ## Cambios abiertos
 
-| Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
-| --- | --- | --- | --- | --- | --- | --- |
-| [T1-04](T1-04-test-infra/state.md) | Infraestructura de pruebas | chore | completion | — | — | `t1-04-test-infra` |
+Ninguno.
 
 ## Cambios cerrados
 
@@ -15,6 +13,7 @@
 | [CHG-001](CHG-001-mvp-scope/state.md) | Alcance del MVP y ajustes del backlog | done | #3 |
 | [CHG-002](CHG-002-worktree-mvp-alignment/state.md) | Alinear CLAUDE.md y skills con DM-08 y una sola convención de worktrees | done | #4 |
 | [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | done | #2 |
+| [T1-04](T1-04-test-infra/state.md) | Infraestructura de pruebas | done | #5 |
 | [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | done | #1 |
 
 ## Progreso del backlog
