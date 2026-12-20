@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-20T23:18:35Z
 created_at: 2026-12-20T23:10:44Z
-updated_at: 2026-12-20T23:37:28Z
+updated_at: 2026-12-20T23:39:02Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-20T23:37:28Z
 | --- | --- | --- | --- |
 | P1 | Entrada del clasificador y pureza del contrato | done | #4 CHECK |
 | P2 | Códigos de error, política de reintento y lote | done | #8 CHECK |
-| P3 | Tipos de resultado, contexto e interfaz | pending | — |
+| P3 | Tipos de resultado, contexto e interfaz | done | #12 CHECK |
 | P4 | Mensajes breves de error | pending | — |
 
 ## Historial
