@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { parseState, serializeState, type State } from '../lib/state.ts';
+import { criteriaHash } from '../lib/approval.ts';
 import { parseSpec, parsePlan, checkSections } from '../lib/artifacts.ts';
 import { parseFrontmatter, serializeFrontmatter, splitSections, parseTables } from '../lib/md.ts';
 import { classify, decideWrite, type WriteContext } from '../lib/zones.ts';
@@ -430,4 +431,18 @@ test('TP-19 HT-22 HC-01 historial: el ligero empieza en specification y el promo
   assert.deepEqual(historyErrors(promoted, 'full', 'impact'), []);
   const jump = [row('—', 'discovery'), row('discovery', 'awaiting-approval')];
   assert.match(historyErrors(jump, 'full', 'awaiting-approval').join('\n'), /no es una transición válida/);
+});
+
+test('TP-19 HT-23 criteriaHash: solo depende de la sección de criterios, ignora comentarios y exige una sección', () => {
+  const base = spec();
+  const h = criteriaHash(base);
+  assert.match(h, /^[0-9a-f]{64}$/);
+  assert.equal(criteriaHash(base.replace(/\n/g, '\r\n')), h, 'LF y CRLF');
+  assert.equal(criteriaHash(base.replace('Confirmar asignaciones.', 'Otro objetivo.')), h, 'otra sección');
+  assert.equal(criteriaHash(base.replace('| U |', '| U |<!-- nota -->')), h, 'comentarios HTML');
+  assert.notEqual(criteriaHash(base.replace('entonces queda confirmado', 'entonces queda confirmada')), h);
+  assert.notEqual(criteriaHash(base.replace('| AT-01 | U |', '| AT-01 | DB |')), h);
+  assert.throws(() => criteriaHash(base.replace('## 3. Criterios de aceptación', '## 3. Otra')), /Criterios de aceptación/);
+  assert.throws(() => criteriaHash(`${base}\n## 9. Criterios de aceptación\n\nOtra.\n`), /repetida/);
+  assert.throws(() => criteriaHash(base.replace(/## 3\. Criterios de aceptación[\s\S]*?## 4\./, '## 3. Criterios de aceptación\n\n## 4.')), /vacía/);
 });

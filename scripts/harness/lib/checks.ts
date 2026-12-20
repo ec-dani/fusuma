@@ -639,8 +639,9 @@ function hc19(ctx: Ctx, checkIndex: boolean): void {
     f.push(err('HC-19', (e as Error).message));
   }
   if (atLeast(phase, 'implementation') && (!approval || approval.data.decision !== 'approved')) f.push(err('HC-19', `${change.id} está en ${phase} sin 05-approval.md aprobado.`));
-  if (phase === 'awaiting-approval' && !(state.fm.request_spec_sha256 && state.fm.request_plan_sha256 && state.fm.request_docs_sha256 && state.fm.requested_at)) {
-    f.push(err('HC-19', 'awaiting-approval sin la solicitud (hashes y requested_at) en state.md.'));
+  const legacyRequest = (state.fm.request_plan_sha256 ?? '') !== '';
+  if (phase === 'awaiting-approval' && !(state.fm.request_spec_sha256 && state.fm.requested_at && (!legacyRequest || state.fm.request_docs_sha256))) {
+    f.push(err('HC-19', 'awaiting-approval sin la solicitud (hash de criterios y requested_at; los tres hashes si es antigua) en state.md.'));
   }
   let log: TddRow[] = [];
   try {

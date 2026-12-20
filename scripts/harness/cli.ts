@@ -23,7 +23,7 @@ import {
 } from './lib/model.ts';
 import { loadState, saveState, addHistory, serializeState, statePath, type State } from './lib/state.ts';
 import { readTemplate, instantiate, loadPlan, parseSpec, citedIds } from './lib/artifacts.ts';
-import { computeHashes, approve, reject, approvalValidity } from './lib/approval.ts';
+import { computeHashes, approve, reject, approvalValidity, isLegacyHash } from './lib/approval.ts';
 import { runChecks, formatFindings, hasErrors, checkCommitTitle, type Finding } from './lib/checks.ts';
 import { taskStart, taskDone, tddStep } from './lib/tdd.ts';
 import { verify } from './lib/verify.ts';
@@ -241,11 +241,12 @@ function cmdAdvance(repo: Repo, p: Parsed): number {
       return { id: t.id, title: t.title, status: old?.status ?? 'pending', last: old?.last ?? '' };
     });
     const h = computeHashes(repo, change);
-    state.fm.request_spec_sha256 = h.spec;
-    state.fm.request_plan_sha256 = h.plan;
-    state.fm.request_docs_sha256 = h.docs;
+    // Desde la v1.5 la solicitud solo guarda el hash de los criterios de aceptación (§3.3.8).
+    state.fm.request_spec_sha256 = h.criteria;
+    state.fm.request_plan_sha256 = '';
+    state.fm.request_docs_sha256 = '';
     state.fm.requested_at = nowIso();
-    note = `Solicitud de aprobación (spec ${h.spec.slice(0, 8)}, plan ${h.plan.slice(0, 8)}, docs ${h.docs.slice(0, 8)})`;
+    note = `Solicitud de aprobación (criterios de aceptación ${h.criteria.slice(0, 8)})`;
   }
   transition(repo, change, state, to, who, note);
   console.log(`${change.id}: ${from} → ${to}.`);
@@ -260,7 +261,7 @@ function cmdBack(repo: Repo, p: Parsed): number {
   const state = loadState(change.dir);
   if (state.fm.phase !== 'verification') throw new HarnessError('`back` solo vuelve de verification a implementation.', 'HC-01');
   transition(repo, change, state, 'implementation', actor(repo), flag(p, 'reason') ?? 'Vuelta a implementación tras la verificación');
-  console.log(`${change.id}: verification → implementation. La aprobación sigue valiendo si no cambian spec, plan ni docs.`);
+  console.log(`${change.id}: verification → implementation. La aprobación sigue valiendo mientras no cambien los criterios de aceptación.`);
   return 0;
 }
 
@@ -274,7 +275,10 @@ function cmdReopen(repo: Repo, p: Parsed): number {
   if (!['awaiting-approval', 'implementation', 'verification', 'completion'].includes(from)) throw new HarnessError(`reopen se usa desde awaiting-approval, implementation, verification o completion; ${change.id} está en ${from}.`, 'HC-01');
   if (state.fm.current_task) {
     const cur = state.tasks.find((t) => t.id === state.fm.current_task);
-    if (cur && cur.status === 'in-progress') cur.status = 'pending';
+    if (cur && cur.status === 'in-progress') {
+      cur.status = 'pending';
+      state.fm.current_task = '';
+    }
   }
   for (const k of ['request_spec_sha256', 'request_plan_sha256', 'request_docs_sha256', 'requested_at']) state.fm[k] = '';
   const now = nowIso();
@@ -286,7 +290,7 @@ function cmdReopen(repo: Repo, p: Parsed): number {
   state.fm.phase = to;
   saveState(change.dir, state, now);
   writeIndex(repo);
-  console.log(`${change.id}: ${from} → ${to}. La aprobación anterior deja de valer en cuanto cambien la especificación, el plan o los documentos; para implementar hará falta una nueva.`);
+  console.log(`${change.id}: ${from} → ${to}. La solicitud anterior se borra; para implementar hará falta una nueva aprobación de Dani. Una aprobación solo deja de valer si cambian los criterios de aceptación (§4.3).`);
   return 0;
 }
 
@@ -306,10 +310,12 @@ function cmdHash(repo: Repo, p: Parsed): number {
   const state = loadState(change.dir);
   const h = computeHashes(repo, change);
   const req = (k: string, v: string): string => (state.fm[k] ? (state.fm[k] === v ? '= solicitud' : '≠ solicitud') : 'sin solicitud');
-  console.log(`spec_sha256: ${h.spec} (${req('request_spec_sha256', h.spec)})`);
-  console.log(`plan_sha256: ${h.plan} (${req('request_plan_sha256', h.plan)})`);
-  console.log(`docs_sha256: ${h.docs} (${req('request_docs_sha256', h.docs)})`);
-  console.log(`Documentos normativos en el hash: ${h.docList.length ? h.docList.join(', ') : 'ninguno'}`);
+  const legacy = isLegacyHash(state.fm.request_plan_sha256);
+  console.log(`criterios_sha256: ${h.criteria} (${legacy ? 'la solicitud es antigua' : req('request_spec_sha256', h.criteria)})`);
+  if (legacy) {
+    console.log(`spec_sha256 (antiguo): ${h.spec} (${req('request_spec_sha256', h.spec)})`);
+    console.log(`plan_sha256 (antiguo): ${h.plan} (${req('request_plan_sha256', h.plan)})`);
+  }
   const v = approvalValidity(repo, change);
   console.log(`Aprobación: ${v.valid ? 'válida' : `no válida (${v.reasons.join('; ')})`}`);
   return 0;
@@ -324,9 +330,8 @@ async function cmdDecision(repo: Repo, p: Parsed, kind: 'approve' | 'reject'): P
   const state = loadState(change.dir);
   const h = computeHashes(repo, change);
   console.log(`${change.id} «${state.fm.title}» (${state.fm.type}), fase ${state.fm.phase}`);
-  console.log(`Especificación: ${change.rel}/03-spec.md  sha256 ${h.spec.slice(0, 16)}…`);
-  console.log(`Plan:           ${change.rel}/04-plan.md  sha256 ${h.plan.slice(0, 16)}…`);
-  console.log(`Documentos:     ${h.docList.join(', ') || 'ninguno'}  sha256 ${h.docs.slice(0, 16)}…`);
+  console.log(`Criterios de aceptación: ${change.rel}/03-spec.md  sha256 ${h.criteria.slice(0, 16)}…`);
+  console.log(`Plan:                   ${change.rel}/04-plan.md (se puede ajustar sin reaprobar; solo ligan los criterios)`);
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   try {
     let reason = flag(p, 'reason') ?? '';

@@ -4,6 +4,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, existsSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { normalizeText, sha256 } from '../lib/util.ts';
 
 /** Raíz del kit (el repositorio que contiene scripts/harness). */
 export const KIT_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -365,4 +366,23 @@ export function toImplementation(r: TestRepo, opts: { docs?: string[] } = {}): v
   const h = r.hook('user-prompt-submit', { prompt: 'APRUEBO T3-04' });
   if (!/aprobado/.test(String(h?.systemMessage))) throw new Error(`no aprobó: ${JSON.stringify(h)}`);
   r.commitAll('chore(tickets): aprobación registrada [T3-04]');
+}
+
+/**
+ * Convierte la solicitud y la aprobación de un cambio al formato de la v1.4 (hashes completos de
+ * especificación y plan, `plan_sha256` y `docs_sha256` no vacíos, sin `level`), como los de los carriles
+ * creados antes de la v1.5 (HT-26).
+ */
+export function toLegacyFormat(r: TestRepo, dir: string): void {
+  const specHash = sha256(normalizeText(r.read(`${dir}/03-spec.md`)));
+  const planHash = sha256(normalizeText(r.read(`${dir}/04-plan.md`)));
+  const docsHash = sha256('docs');
+  const state = r.read(`${dir}/state.md`);
+  if (/^request_spec_sha256: [0-9a-f]{64}$/m.test(state)) {
+    r.write(`${dir}/state.md`, state.replace(/^request_spec_sha256: .*$/m, `request_spec_sha256: ${specHash}`).replace(/^request_plan_sha256: .*$/m, `request_plan_sha256: ${planHash}`).replace(/^request_docs_sha256: .*$/m, `request_docs_sha256: ${docsHash}`));
+  }
+  if (r.exists(`${dir}/05-approval.md`)) {
+    const a = r.read(`${dir}/05-approval.md`);
+    r.write(`${dir}/05-approval.md`, a.replace(/^spec_sha256: .*$/m, `spec_sha256: ${specHash}`).replace(/^plan_sha256: .*$/m, `plan_sha256: ${planHash}`).replace(/^docs_sha256: .*$/m, `docs_sha256: ${docsHash}`));
+  }
 }

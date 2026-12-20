@@ -1,7 +1,7 @@
 // Recorrido completo de un cambio por las ocho fases, con hooks y git hooks reales.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, CMD } from './helpers.ts';
+import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, toLegacyFormat, CMD } from './helpers.ts';
 
 const failing = { exit: 1, files: [{ name: 'tests/unit/assign.test.ts', status: 'failed', cases: [{ title: 'AT-01 confirma la asignación', status: 'failed' }] }] };
 const passing = { exit: 0, files: [{ name: 'tests/unit/assign.test.ts', status: 'passed', cases: [{ title: 'AT-01 confirma la asignación', status: 'passed' }] }] };
@@ -222,8 +222,8 @@ test('HT-06 editar la especificación aprobada invalida la aprobación y vuelve 
     const dir = 'changes/T3-04-assign-confirm';
     assert.equal(r.cli(['task', 'start', 'T3-04', 'P1']).status, 0);
     assert.equal(r.writeDenied('tests/unit/assign.test.ts'), null);
-    r.write(`${dir}/03-spec.md`, `${r.read(`${dir}/03-spec.md`)}\nCambio posterior.\n`);
-    assert.match(r.writeDenied('tests/unit/assign.test.ts') ?? '', /03-spec\.md ha cambiado/);
+    r.write(`${dir}/03-spec.md`, r.read(`${dir}/03-spec.md`).replace('entonces queda confirmado', 'entonces queda confirmado y notificado'));
+    assert.match(r.writeDenied('tests/unit/assign.test.ts') ?? '', /criterios de aceptación han cambiado/);
     const chk = r.cli(['check']);
     assert.equal(chk.status, 1);
     assert.match(chk.stdout, /HC-06/);
@@ -243,6 +243,7 @@ test('TP-19 HT-26 una aprobación con el formato de la v1.4 no mira docs/ y sigu
     toImplementation(r, { docs: ['docs/DATA_MODEL.md'] });
     const dir = 'changes/T3-04-assign-confirm';
     assert.equal(r.cli(['task', 'start', 'T3-04', 'P1']).status, 0);
+    toLegacyFormat(r, dir);
     // Formato antiguo: sin `level` y con plan_sha256 y docs_sha256 no vacíos.
     assert.doesNotMatch(r.read(`${dir}/state.md`), /^level:/m);
     assert.match(r.read(`${dir}/05-approval.md`), /^plan_sha256: [0-9a-f]{64}$/m);
@@ -279,11 +280,104 @@ test('TP-19 HT-26 una solicitud antigua pendiente se aprueba y se rechaza con el
     r.write(`${dir}/04-plan.md`, plan([{ id: 'P1', files: ['src/assign.ts', 'tests/unit/assign.test.ts'], tests: ['AT-01'], command: CMD }]));
     r.commitAll('docs(tickets): especificación y plan [T3-04]');
     run(['advance', 'T3-04']);
+    toLegacyFormat(r, dir);
     assert.match(r.read(`${dir}/state.md`), /^request_plan_sha256: [0-9a-f]{64}$/m);
     const rej = r.hook('user-prompt-submit', { prompt: 'RECHAZO T3-04: plan: falta una tarea' });
     assert.match(String(rej?.systemMessage), /rechaz/i);
     assert.match(r.read(`${dir}/05-approval.md`), /^decision: rejected$/m);
     assert.match(r.read(`${dir}/state.md`), /phase: planning/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-26 aprobar una solicitud antigua pendiente escribe la aprobación con el formato antiguo', () => {
+  const r = TestRepo.create();
+  try {
+    const dir = 'changes/T3-04-assign-confirm';
+    const run = (args: string[]): void => {
+      const o = r.cli(args);
+      assert.equal(o.status, 0, `${args.join(' ')}: ${o.stdout}${o.stderr}`);
+    };
+    run(['new', 'T3-04', 'assign-confirm', '--type', 'feature']);
+    r.write(`${dir}/01-discovery.md`, discovery('T3-04'));
+    run(['advance', 'T3-04']);
+    r.write(`${dir}/02-impact.md`, impact());
+    run(['advance', 'T3-04']);
+    r.write(`${dir}/03-spec.md`, spec());
+    run(['advance', 'T3-04']);
+    r.write(`${dir}/04-plan.md`, plan([{ id: 'P1', files: ['src/assign.ts', 'tests/unit/assign.test.ts'], tests: ['AT-01'], command: CMD }]));
+    r.commitAll('docs(tickets): especificación y plan [T3-04]');
+    run(['advance', 'T3-04']);
+    toLegacyFormat(r, dir);
+    const h = r.hook('user-prompt-submit', { prompt: 'APRUEBO T3-04' });
+    assert.match(String(h?.systemMessage), /aprobado/);
+    assert.match(r.read(`${dir}/05-approval.md`), /^plan_sha256: [0-9a-f]{64}$/m);
+    assert.match(r.read(`${dir}/05-approval.md`), /^docs_sha256: [0-9a-f]{64}$/m);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-23 solicitud y aprobación nuevas: el hash cubre solo los criterios de aceptación', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r, { docs: ['docs/DATA_MODEL.md'] });
+    const dir = 'changes/T3-04-assign-confirm';
+    assert.match(r.read(`${dir}/state.md`), /^request_plan_sha256: ""$/m);
+    assert.match(r.read(`${dir}/state.md`), /^request_docs_sha256: ""$/m);
+    assert.match(r.read(`${dir}/05-approval.md`), /^plan_sha256: ""$/m);
+    assert.match(r.read(`${dir}/05-approval.md`), /^spec_sha256: [0-9a-f]{64}$/m);
+    assert.equal(r.cli(['task', 'start', 'T3-04', 'P1']).status, 0);
+    const ok = (): string | null => r.writeDenied('tests/unit/assign.test.ts');
+    assert.equal(ok(), null);
+    // No invalidan: el plan, otra sección de la especificación, un documento de docs/ ni un merge de main.
+    r.write(`${dir}/04-plan.md`, `${r.read(`${dir}/04-plan.md`)}\nAjuste del plan.\n`);
+    assert.equal(ok(), null);
+    r.write(`${dir}/03-spec.md`, r.read(`${dir}/03-spec.md`).replace('Ninguna nueva; se sigue AD-01.', 'Ninguna nueva; se sigue AD-01 y AD-02.'));
+    assert.equal(ok(), null);
+    r.write('docs/DATA_MODEL.md', `${r.read('docs/DATA_MODEL.md')}\nLíneas de otro cambio.\n`);
+    assert.equal(ok(), null);
+    assert.doesNotMatch(r.cli(['check']).stdout, /HC-06/);
+    // Con CRLF el hash es el mismo.
+    r.write(`${dir}/03-spec.md`, r.read(`${dir}/03-spec.md`).replace(/\n/g, '\r\n'));
+    assert.equal(ok(), null);
+    r.write(`${dir}/03-spec.md`, r.read(`${dir}/03-spec.md`).replace(/\r\n/g, '\n'));
+    // Cambiar, añadir o quitar un criterio sí invalida.
+    const original = r.read(`${dir}/03-spec.md`);
+    r.write(`${dir}/03-spec.md`, original.replace('| U |\n\n## 4.', '| U |\n| CA-2 | Dado otro, cuando sea, entonces será | AT-01 | U |\n\n## 4.'));
+    assert.match(ok() ?? '', /criterios de aceptación han cambiado/);
+    r.write(`${dir}/03-spec.md`, original.replace('| AT-01 | U |', '| AT-01 | DB |'));
+    assert.match(ok() ?? '', /criterios de aceptación han cambiado/);
+    // Sin la sección, la aprobación no es válida (falla en cerrado).
+    r.write(`${dir}/03-spec.md`, original.replace('## 3. Criterios de aceptación', '## 3. Otra cosa'));
+    assert.match(ok() ?? '', /Criterios de aceptación/);
+    r.write(`${dir}/03-spec.md`, original);
+    assert.equal(ok(), null);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-23 tras cambiar los criterios, reopen, advance y una nueva aprobación devuelven la validez', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    assert.equal(r.cli(['task', 'start', 'T3-04', 'P1']).status, 0);
+    r.write(`${dir}/03-spec.md`, r.read(`${dir}/03-spec.md`).replace('entonces queda confirmado', 'entonces queda confirmado y notificado'));
+    assert.match(r.writeDenied('tests/unit/assign.test.ts') ?? '', /criterios de aceptación han cambiado/);
+    assert.equal(r.cli(['reopen', 'T3-04', '--to', 'specification', '--reason', 'cambian los criterios']).status, 0);
+    r.commitAll('docs(tickets): criterios nuevos [T3-04]');
+    let out = r.cli(['advance', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout);
+    out = r.cli(['advance', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout);
+    assert.match(r.read(`${dir}/state.md`), /phase: awaiting-approval/);
+    const h = r.hook('user-prompt-submit', { prompt: 'APRUEBO T3-04' });
+    assert.match(String(h?.systemMessage), /aprobado/);
+    assert.match(r.read(`${dir}/state.md`), /phase: implementation/);
+    assert.doesNotMatch(r.cli(['check']).stdout, /HC-06/);
   } finally {
     r.cleanup();
   }
