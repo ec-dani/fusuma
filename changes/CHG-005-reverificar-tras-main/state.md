@@ -4,7 +4,7 @@ title: "Reverificar un cambio en completion tras integrar main"
 type: harness
 level: full
 source: ad-hoc
-phase: verification
+phase: completion
 blocked: false
 blocked_reason: ""
 branch: chg-005-reverificar-tras-main
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-20T21:37:30Z
 created_at: 2026-12-20T21:31:51Z
-updated_at: 2026-12-20T22:40:15Z
+updated_at: 2026-12-20T22:42:28Z
 ---
 # Estado del cambio
 
@@ -40,6 +40,7 @@ updated_at: 2026-12-20T22:40:15Z
 | 2026-12-20T21:37:30Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación aa746fb0) |
 | 2026-12-20T21:40:32Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-20T22:40:15Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-20T22:42:28Z | verification | completion | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
