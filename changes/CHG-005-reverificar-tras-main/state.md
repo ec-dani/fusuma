@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: chg-005-reverificar-tras-main
 security_review: not-required
-current_task: P1
+current_task: ""
 request_spec_sha256: aa746fb020614b768b993ec1a42af55d7f6d764e77af213bbe1d610d765e2756
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-20T21:37:30Z
 created_at: 2026-12-20T21:31:51Z
-updated_at: 2026-12-20T21:51:33Z
+updated_at: 2026-12-20T21:56:35Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-20T21:51:33Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | `back` desde completion a verification | green | #2 GREEN |
+| P1 | `back` desde completion a verification | done | #3 CHECK |
 | P2 | HC-09 en completion propone `back` y el recorrido tras integrar main | pending | — |
 | P3 | Instrucciones alineadas y suite completa | pending | — |
 
