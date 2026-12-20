@@ -25,8 +25,16 @@ const config: ViteUserConfig = {
         test: {
           name: "db",
           include: ["tests/db/**/*.test.ts"],
+          exclude: [
+            "**/node_modules/**",
+            "**/.worktrees/**",
+            // Pruebas node:test de T2-01; se migran a este proyecto en T2-08 o T2-10 (DA-5 de T1-04).
+            "tests/db/schema/**",
+          ],
           // Todas las pruebas DB comparten una única base de datos local.
           fileParallelism: false,
+          allowOnly: false,
+          retry: 0,
         },
       },
     ],
