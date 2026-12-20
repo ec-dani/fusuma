@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.3, 20/12/2026 (CHG-002: una sola ruta de worktree, `.worktrees/<id>`; `git pull` de `main` antes de crear un worktree y tras cada fusión; motivo completo de `npm ci`). v1.2, 19/12/2026 (CHG-001: worktrees dentro del repositorio en `.worktrees/<id>`; los carriles están en MVP_SCOPE §6). v1.1: ramas, push y PR con puerta; trabajo en paralelo; instalación del kit |
+| Estado | Borrador v1.4, 20/12/2026 (CHG-004, harness ligero: dos niveles de tarea, una sola aprobación ligada a los criterios de aceptación y qué reabre y qué no). v1.3, 20/12/2026 (CHG-002: una sola ruta de worktree, `.worktrees/<id>`; `git pull` de `main` antes de crear un worktree y tras cada fusión; motivo completo de `npm ci`). v1.2, 19/12/2026 (CHG-001: worktrees dentro del repositorio en `.worktrees/<id>`; los carriles están en MVP_SCOPE §6). v1.1: ramas, push y PR con puerta; trabajo en paralelo; instalación del kit |
 | Fuentes | [HARNESS_SPEC](../HARNESS_SPEC.md) · [DEFINITION_OF_DONE](../DEFINITION_OF_DONE.md) · [TASK_BREAKDOWN](../TASK_BREAKDOWN.md) · [IMPLEMENTATION_PLAN](../IMPLEMENTATION_PLAN.md) |
 | Documentos relacionados | `CLAUDE.md` · `.claude/skills/dev-flow/SKILL.md` · `changes/README.md` |
 
-Todo cambio en el repositorio pasa por ocho fases. Las cuatro primeras producen una especificación y un plan; la quinta es la aprobación de Dani, que ninguna herramienta puede sustituir; las tres últimas implementan con TDD, verifican y cierran. El estado de cada cambio vive en su carpeta de `changes/`, no en la conversación, y CI comprueba en cada PR todo lo que se puede comprobar sin criterio humano.
+Todo cambio en el repositorio pasa por ocho fases, o por cinco si es de nivel ligero (§1.1). Las cuatro primeras producen una especificación y un plan; la quinta es la aprobación de Dani, que ninguna herramienta puede sustituir; las tres últimas implementan con TDD, verifican y cierran. El estado de cada cambio vive en su carpeta de `changes/`, no en la conversación, y CI comprueba en cada PR todo lo que se puede comprobar sin criterio humano.
 
 Este documento es para personas. Claude Code sigue el mismo proceso a través de la skill `dev-flow`; los detalles mecánicos están en [HARNESS_SPEC](../HARNESS_SPEC.md).
 
@@ -34,13 +34,26 @@ flowchart LR
 | 7. Verification & review | Quality gates, revisión del diff y comprobación de los criterios de aceptación | `verification`, `code-review` | `07-verification.md` | Gates en verde sobre el último commit, criterios con evidencia, revisión sin bloqueantes |
 | 8. Completion | Documentación, trazabilidad y estado del proyecto | `dev-flow`, `sdd-workflow` | `08-completion.md`, TASK_BREAKDOWN, TRACEABILITY_MATRIX, `changes/INDEX.md`, PR | Todo actualizado y PR listo para que Dani lo revise y fusione |
 
+### 1.1 Dos niveles de tarea
+
+El coste del flujo depende del riesgo de la tarea (HARNESS_SPEC §3.6). Lo que protege es igual en los dos: TDD con RED y GREEN registrados, gates de `verify` y de CI, `code-reviewer`, `security-reviewer` cuando el cambio lo exige, y ningún push ni PR sin tu permiso.
+
+| | Ligero | Completo |
+| --- | --- | --- |
+| Para | Interfaz, utilidades, configuración, documentación, pruebas, scripts | Base de datos, RLS, seguridad, autenticación, Server Actions, clasificador de IA y el propio harness |
+| Fases | Especificación (con el plan dentro) → aprobación → implementación → verificación → cierre | Las ocho |
+| Definición | `03-spec.md`, un solo fichero | `01` a `04`, revisados por `spec-reviewer` |
+| Cómo se elige | Por defecto, salvo tipo `harness` y tareas de F2 y F4 (`--level full`); HC-21 impide que sea ligera una tarea que toque rutas sensibles o un SEC crítico, y `promote` la pasa a completa antes de pedir la aprobación | |
+
+Un cambio anterior a la v1.5 no tiene nivel y sigue el recorrido completo.
+
 ## 2. Quién hace qué
 
 | Actor | Responsabilidad |
 | --- | --- |
 | **Dani** | Aprueba o rechaza cada especificación y plan. Decide las decisiones abiertas. Confirma cada `git push` y cada PR que Claude propone. Revisa y fusiona cada PR. Ejecuta lo que requiere sus cuentas (DEFINITION_OF_DONE §4.2). |
 | **Claude Code** (sesión principal) | Ejecuta las fases 1 a 4 y 6 a 8. Nunca se aprueba a sí mismo ni interpreta como aprobación nada que no sea el canal previsto. |
-| **Subagentes** | `spec-reviewer` revisa especificación y plan antes de la puerta; `code-reviewer` y `security-reviewer` revisan el diff en la fase 7. Tienen contexto limpio y no pueden editar. |
+| **Subagentes** | `spec-reviewer` revisa especificación y plan antes de la puerta, solo en el nivel completo; `code-reviewer` y `security-reviewer` revisan el diff en la fase 7. Tienen contexto limpio y no pueden editar. |
 | **CLI y hooks del harness** | Avanzan las fases tras comprobar sus criterios, registran el ciclo TDD y los gates, bloquean escrituras fuera de fase y recuperan el estado al empezar cada sesión. |
 | **CI** | Repite todas las comprobaciones en cada PR. Es la fuente de verdad: lo que pasa en local y no en CI no cuenta. |
 
@@ -65,13 +78,15 @@ flowchart LR
 
 ## 4. Cómo aprobar o rechazar
 
-Cuando Claude llega a la puerta, presenta un resumen con enlaces a `03-spec.md` y `04-plan.md`, las decisiones abiertas con su propuesta y los riesgos, y se detiene. Antes de aprobar, conviene revisar:
+Cuando Claude llega a la puerta, presenta un resumen con enlaces a `03-spec.md` (y a `04-plan.md` en el nivel completo), las decisiones abiertas con su propuesta y los riesgos, y se detiene. Antes de aprobar, conviene revisar:
 
 1. Que el problema y el alcance de `01-discovery.md` son los que querías.
 2. Que los criterios de aceptación de `03-spec.md` dicen lo que debe pasar, cada uno con una prueba.
 3. Que las decisiones abiertas tienen la propuesta que aceptas.
 4. Que las tareas de `04-plan.md` son pequeñas, ordenadas y con pruebas que fallarán antes del código.
 5. Que los cambios en `docs/` (diff de la rama) son los que la especificación dice.
+
+Lo que aprueba tu `APRUEBO` son los **criterios de aceptación**: son lo único que queda ligado por hash.
 
 Para decidir, escribe en Claude Code un mensaje que sea exactamente una de estas dos líneas:
 
@@ -82,7 +97,14 @@ RECHAZO T3-04: el criterio CA-3 debe cubrir también el ticket resuelto
 
 Si el rechazo trata solo del plan, empieza el motivo por `plan:`. También puedes aprobar desde tu terminal con `node scripts/harness/cli.ts approve T3-04`. «Ok», «adelante» o «apruebo» sin el id no aprueban nada.
 
-La aprobación queda ligada al contenido. Si después Claude necesita cambiar la especificación o el plan, el cambio vuelve a la fase correspondiente y pide una nueva aprobación.
+Apruebas una sola vez por tarea. Solo hace falta otra aprobación si después cambian los **criterios de aceptación** (HARNESS_SPEC §4.3): Claude hace `reopen`, vuelve a solicitar y te lo pide. No la reabren, y Claude sigue sin preguntarte:
+
+- un rebase o un merge de `main`;
+- un cambio de versión o de contenido en un documento de `docs/`;
+- un ajuste del plan, incluida una tarea nueva para corregir un hallazgo del revisor;
+- cualquier otra sección de la especificación.
+
+Lo que sí ve el PR es el diff completo: si un ajuste del plan amplía el alcance, `code-reviewer` y tú lo veis ahí (HR-47).
 
 ## 5. Cómo seguir el estado
 
@@ -98,7 +120,9 @@ Una sesión nueva de Claude Code, o una compactación de la conversación, recup
 | --- | --- |
 | Cambio que no está en el backlog (bug, mejora) | Cambio `CHG-<nnn>` con el mismo flujo. Si es un error en una tarea ya fusionada, se enlaza en `01-discovery.md`. |
 | Durante la implementación aparece trabajo fuera de alcance | Se anota en la bitácora y en `08-completion.md` §6 como trabajo nuevo; no se hace de paso. |
-| La especificación resulta incorrecta durante la implementación | `reopen` a `specification`, se corrige y se vuelve a pedir aprobación. Lo ya hecho se conserva si sigue valiendo. |
+| La especificación resulta incorrecta durante la implementación | Si cambian los criterios de aceptación: `reopen` a `specification`, se corrige y se vuelve a pedir aprobación; lo ya hecho se conserva si sigue valiendo. Si cambia otra sección o el plan: se edita y se sigue, sin reabrir. |
+| El revisor encuentra un problema que pide más trabajo | `back` a implementación, una tarea nueva en el plan, ciclo TDD y a verificar otra vez. Sin `reopen` mientras los criterios no cambien. |
+| Versión de un documento de `docs/` | Solo los cambios `docs` y `harness` la suben. Los demás ponen `pendiente` en su §7 y un cambio `docs` de consolidación, al cerrar cada oleada, sube una versión por documento (HC-16). |
 | Un contrato congelado (IMPLEMENTATION_PLAN §5) necesita cambiar | Primero un cambio de especificación aprobado; después las tareas que lo usan. |
 | Tareas sin cambios en el repositorio (DEFINITION_OF_DONE §4.2) | No usan este flujo: se cierran con su evidencia. |
 | Cambio solo de documentación | Mismo flujo, tipo `docs`. Las fases 6 y 7 se reducen a comprobar enlaces e ids (`TDD: no aplica`). |
