@@ -14,7 +14,7 @@ request_plan_sha256: 365013a26f7d7092985828f0c723fa98415cfedc09ed0c6f584edfdaee2
 request_docs_sha256: 9a18a75c52c3bfa5f0da9e07ffb3b37713823ab1fb55d80779d7d3783ffa9651
 requested_at: 2026-12-20T11:47:11Z
 created_at: 2026-12-20T02:10:32Z
-updated_at: 2026-12-20T11:48:57Z
+updated_at: 2026-12-20T11:49:01Z
 ---
 # Estado del cambio
 
@@ -24,7 +24,7 @@ updated_at: 2026-12-20T11:48:57Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Proyecto unit de Vitest | red | #1 RED |
+| P1 | Proyecto unit de Vitest | green | #2 GREEN |
 | P2 | Script test:db y prueba DB trivial | pending | — |
 | P3 | Configuración del proyecto db | pending | — |
 | P4 | Configuración de Playwright e2e | pending | — |

@@ -5,3 +5,4 @@
 | # | Fecha (UTC) | Tarea | Paso | Comando | Salida | Pruebas | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-20T11:48:47Z | P1 | RED | `npm run test:unit -- tests/unit/test-infra.test.ts tests/unit/vitest-config.test.ts` | exit 1 · 3 fallan, 2 pasan (vitest) | Configuración de Vitest, proyecto unit TP-20 unit excluye los worktrees de .worktrees/; Configuración de Vitest, proyecto unit TP-20 unit rechaza .only y no re… | 3f1b3c2+ |
+| 2 | 2026-12-20T11:49:01Z | P1 | GREEN | `npm run test:unit -- tests/unit/test-infra.test.ts tests/unit/vitest-config.test.ts` | exit 0 · 0 fallan, 5 pasan (vitest) | Infraestructura de pruebas, nivel U TP-20 el proyecto unit de Vitest ejecuta pruebas; Configuración de Vitest, proyecto unit TP-20 unit solo recoge *.test.ts d… | a8e543e+ |
