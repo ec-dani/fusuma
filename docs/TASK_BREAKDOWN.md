@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.7, 20/12/2026 (T1-05: TP-21 en su ficha). v1.6, 20/12/2026 (T1-04: TP-20 y REV-08 como pruebas propias; T1-04 hecha). v1.5, 19/12/2026 (CHG-001, alcance del MVP: ajustes de [MVP_SCOPE](MVP_SCOPE.md) §4 por DM-02 a DM-06, DM-08 y DM-10; T3-12 y T6-13 nuevas con lo recortado de T3-11 y T6-07; marca «Fuera del MVP»; oleadas recalculadas. v1.4: T1-01 hecha: casillas, VER-09 y REV-04. v1.3: T1-02 hecha en la base inicial; T1-09 valida el kit del harness. v1.2: decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
+| Estado | Borrador v1.7, 20/12/2026 (T1-05: TP-21 en su ficha; T1-05 hecha). v1.6, 20/12/2026 (T1-04: TP-20 y REV-08 como pruebas propias; T1-04 hecha). v1.5, 19/12/2026 (CHG-001, alcance del MVP: ajustes de [MVP_SCOPE](MVP_SCOPE.md) §4 por DM-02 a DM-06, DM-08 y DM-10; T3-12 y T6-13 nuevas con lo recortado de T3-11 y T6-07; marca «Fuera del MVP»; oleadas recalculadas. v1.4: T1-01 hecha: casillas, VER-09 y REV-04. v1.3: T1-02 hecha en la base inicial; T1-09 valida el kit del harness. v1.2: decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
 | Fuentes | Las 8 especificaciones de `docs/`; decisiones D-01 a D-07 y riesgos R-01 a R-16 de `analisis/` |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [TEST_PLAN](TEST_PLAN.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
@@ -209,17 +209,19 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-02**
 
 Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04, T1-11**
 
+**Estado:** hecha el 20/12/2026 (cambio `changes/T1-05-config-validada/`).
+
 **Referencias:** ARCHITECTURE §7 · AI_SPECIFICATION §2.1 · SECURITY_SPEC §4 · AT-43 · DP-04
 
 **Alcance:** Validar con Zod todas las variables de ARCHITECTURE §7 al arrancar, con un módulo puro reutilizable desde los scripts y un envoltorio `server-only` para Next.
 
 **Criterios de aceptación:**
 
-- [ ] Módulo de esquema sin `server-only` (importable por `scripts/`) y envoltorio con `server-only` para la aplicación.
-- [ ] Modo `live` sin `CLASSIFIER_MODEL` o con formato distinto de `creador/modelo`: la aplicación no arranca y el mensaje nombra la variable (AT-43).
-- [ ] `CLASSIFIER_MODE=fake` en producción no arranca, con el criterio de producción de DP-04.
-- [ ] `AI_GATEWAY_API_KEY` no es obligatoria en Vercel (OIDC) y sí en local en modo `live`; el build no necesita ninguna variable (TP-15).
-- [ ] `.env.example` con todos los nombres y sin valores.
+- [x] Módulo de esquema sin `server-only` (importable por `scripts/`) y envoltorio con `server-only` para la aplicación.
+- [x] Modo `live` sin `CLASSIFIER_MODEL` o con formato distinto de `creador/modelo`: la aplicación no arranca y el mensaje nombra la variable (AT-43).
+- [x] `CLASSIFIER_MODE=fake` en producción no arranca, con el criterio de producción de DP-04.
+- [x] `AI_GATEWAY_API_KEY` no es obligatoria en Vercel (OIDC) y sí en local en modo `live`; el build no necesita ninguna variable (TP-15).
+- [x] `.env.example` con todos los nombres y sin valores.
 
 **Pruebas:** AT-43 (parte: config), TP-15, TP-21 (validación completa y `.env.example`, TEST_PLAN §3.2)
 
