@@ -6,7 +6,7 @@
 
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
-| [T1-04](T1-04-test-infra/state.md) | Infraestructura de pruebas | chore | verification | — | — | `t1-04-test-infra` |
+| [T1-04](T1-04-test-infra/state.md) | Infraestructura de pruebas | chore | completion | — | — | `t1-04-test-infra` |
 
 ## Cambios cerrados
 
