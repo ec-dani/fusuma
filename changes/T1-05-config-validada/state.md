@@ -3,18 +3,18 @@ id: T1-05
 title: "Configuración validada y `.env.example`"
 type: feature
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t1-05-config-validada
 security_review: required
 current_task: ""
-request_spec_sha256: ""
-request_plan_sha256: ""
-request_docs_sha256: ""
-requested_at: ""
+request_spec_sha256: a4b12994661ea9963553d880921d7accc0fd5c903cea2766d47dff2d8f87ab44
+request_plan_sha256: ebc8e719c63b43ea16e3cf6c31091cc0b5de5434c1350a71b2e411f8219c0032
+request_docs_sha256: 9f72cabb53144b3605883dba34490cde7f3727594ebfb849a7b944c26fab8a6a
+requested_at: 2026-12-20T13:27:01Z
 created_at: 2026-12-20T12:29:03Z
-updated_at: 2026-12-20T13:24:39Z
+updated_at: 2026-12-20T13:27:01Z
 ---
 # Estado del cambio
 
@@ -31,6 +31,7 @@ updated_at: 2026-12-20T13:24:39Z
 | P5 | Validación al arrancar | done | #18 CHECK |
 | P6 | .env.example | done | #19 CHECK |
 | P7 | Clasificador falso en E2E | done | #22 CHECK |
+| P8 | Terminar el proceso si la configuración no es válida | pending | — |
 
 ## Historial
 
@@ -45,6 +46,7 @@ updated_at: 2026-12-20T13:24:39Z
 | 2026-12-20T13:20:18Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-20T13:23:56Z | verification | specification | Claude | Reapertura: CA-6: register() que lanza no detiene next start en Next 16.5.3 (el proceso sigue vivo y responde 500). Hay que decidir el mecanismo (DA-6). |
 | 2026-12-20T13:24:39Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-20T13:27:01Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec a4b12994, plan ebc8e719, docs 9f72cabb) |
 
 ## Bitácora
 
