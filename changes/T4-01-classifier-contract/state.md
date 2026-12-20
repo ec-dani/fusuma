@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-20T23:18:35Z
 created_at: 2026-12-20T23:10:44Z
-updated_at: 2026-12-20T23:40:19Z
+updated_at: 2026-12-20T23:42:56Z
 ---
 # Estado del cambio
 
@@ -45,3 +45,5 @@ updated_at: 2026-12-20T23:40:19Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-20T23:42:56Z · Revisión de código I1: la prueba de estrechamiento de isClassificationSuccess no distingue una guarda boolean (success y failure ya están estrechadas por asignación). Una tarea hecha no se reabre (HC-19) y una prueba que pasa a la primera no es RED; queda como mejora para T5-01, primer consumidor, que usa la guarda sobre una unión sin estrechar y la comprueba con typecheck.
