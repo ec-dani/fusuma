@@ -22,7 +22,7 @@ Resultado de `node scripts/harness/cli.ts verify CHG-001`. El bloque lo escribe 
 Commit verificado: `d3714c58eee3` · Árbol limpio: sí · Fecha (UTC): 2026-12-20T01:15:04Z
 <!-- harness:gates:end -->
 
-Hubo tres ejecuciones de `verify`. La primera, sobre `facdfae`, dio el build en rojo: el worktree anidado no tenía `node_modules` propio y Turbopack no resuelve paquetes fuera de su raíz («Could not find the Next.js package»). Se instaló con `npm ci`, sin tocar `package.json` ni el lockfile, como piden DEV_FLOW §8 y MVP_SCOPE §6.1. La segunda, sobre `0c28ae4`, salió en verde. La tercera, la de arriba, es sobre el commit final tras la corrección de `rev06.mjs` (§5, S2). Los tres bloques están en el historial de este fichero.
+Hubo tres ejecuciones de `verify`. La primera, sobre `facdfae`, dio el build en rojo: el worktree anidado no tenía `node_modules` propio y Turbopack no resuelve paquetes fuera de su raíz («Could not find the Next.js package»). Se instaló con `npm ci`, sin tocar `package.json` ni el lockfile, como piden DEV_FLOW §8 y MVP_SCOPE §6.1. La segunda, sobre `0c28ae4`, salió en verde. La tercera, la de arriba, es sobre `d3714c5`, tras la corrección de `rev06.mjs` (§5, S2); después solo cambia este fichero, como admite HC-09. Los tres bloques están en el historial de este fichero.
 
 ### Salidas de REV-05 y REV-06 sobre `d3714c5`
 
@@ -59,7 +59,7 @@ docs/TRACEABILITY_MATRIX.md: igual que en la solicitud
 
 ## 2. Criterios de aceptación
 
-Los criterios que un script no puede comprobar (si cada ajuste está aplicado con el sentido correcto) los revisó `code-reviewer` uno a uno (§4); su evidencia es esa revisión, con fichero y línea.
+Los criterios que un script no puede comprobar (si cada ajuste está aplicado con el sentido correcto) los revisó `code-reviewer` uno a uno (§4); su evidencia es esa revisión, por documento y sección.
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
@@ -116,13 +116,24 @@ Bloqueantes: ninguno.
 
 Importantes:
 
-- [x] I1. La nota de 22:57:26Z decía que un worktree sin `node_modules` usa el del checkout principal y que con eso basta; el build demostró que no. Resuelto: nota nueva en `state.md` y explicación en §1. El motivo incompleto en DEV_FLOW §8, MVP_SCOPE §6.1 y DA-4 queda como trabajo nuevo (no se puede cambiar sin `reopen`; la instrucción `npm ci` es correcta).
+- [x] I1. La nota de 22:57:26Z decía que un worktree sin `node_modules` usa el del checkout principal y que con eso basta; el build demostró que no. Resuelto: nota nueva en `state.md` y explicación en §1. El motivo incompleto en DEV_FLOW §8 y MVP_SCOPE §6.1 queda como trabajo nuevo (no se puede cambiar sin `reopen`; la instrucción `npm ci` es correcta).
 - [x] I2. Faltaban en este fichero las salidas literales de REV-05 y REV-06, la revisión de seguridad y §6. Resuelto: §1, §5 y §6.
 
 Menores:
 
 - M1. «Una tarea del plan por cada tarea del backlog, con su TDD y su migración» no es exacto para T2-01 (sin migración) ni para T2-04 a T2-06 (exentas de pruebas propias, DEFINITION_OF_DONE §4.1). Trabajo nuevo: aclararlo en la especificación del cambio agrupado `T2-01` o en el siguiente cambio `docs`.
 - M2. La salida en rojo (`rev06-antes.md`) se confirmó en el mismo commit que la configuración; las horas cuadran (aprobación 01:00:32Z, cierre de P1 01:01:26Z). Para la próxima tarea sin TDD con sonda, confirmar antes el rojo.
+
+### Segunda revisión, sobre `c4f225e`, `d3714c5` y `08e9bd5`
+
+Subagente `code-reviewer`, contexto limpio, solo sobre lo posterior a `e586a1b`: la corrección de `rev06.mjs` (S2), las notas de `state.md` y este fichero.
+
+Veredicto: aprobado
+
+Bloqueantes e importantes: ninguno. Menores:
+
+- M1 y M2. En `rev06.mjs`, `realpathSync` no iguala mayúsculas en Windows (`realpathSync.native` sí) y el `catch` de `rmdirSync` no distingue `ENOTEMPTY` de otros errores. No se cambian: en el peor caso el script se niega a correr o deja una `.worktrees/` vacía, nunca borra de más, y es una herramienta de este cambio que no vuelve a usarse; tocarla obligaría a repetir `verify` y la revisión. Si se reutiliza, aplicar las dos mejoras.
+- [x] M3 a M6. Precisiones de este fichero: evidencia por documento y sección, salida literal de la prueba desde `docs/`, DA-4 fuera del trabajo nuevo, commit de la tercera ejecución y esta segunda revisión. Aplicadas.
 
 ## 5. Revisión de seguridad
 
@@ -135,7 +146,7 @@ Bloqueantes: ninguno. Los 19 controles de SECURITY_SPEC §10 conservan tarea y p
 Importantes:
 
 - S1. Con DM-04, T8-04 puede cargar en Vercel las variables de Production antes del hito H7, y la siguiente fusión en `main` publicaría la aplicación configurada antes de T8-05. Riesgo bajo (datos ficticios, CI obligatorio). No incumple nada aprobado: es una decisión de Dani para un cambio antes de T8-01. Opciones: (a) T8-04 deja las variables secretas para el paso 5; (b) T8-04 depende también de T7-01; (c) desactivar los despliegues automáticos de producción hasta T8-05; y una verificación manual nueva, VER-10.
-- [x] S2. `rev06.mjs` borraba `.worktrees/` entera si no existía al empezar, incluido un worktree que otra sesión creara durante la prueba. Resuelto en `c4f225e`: solo la quita si está vacía y se niega a correr fuera de la raíz del repositorio. Probado: desde `docs/` sale con 2 sin crear nada; desde la raíz, REV-06 en verde (§1).
+- [x] S2. `rev06.mjs` borraba `.worktrees/` entera si no existía al empezar, incluido un worktree que otra sesión creara durante la prueba. Resuelto en `c4f225e`: solo la quita si está vacía y se niega a correr fuera de la raíz del repositorio. Desde `docs/`, `node ../changes/CHG-001-mvp-scope/tools/rev06.mjs` imprime «Ejecútalo desde la raíz del repositorio.», sale con 2 y no crea `.worktrees/`; desde la raíz, REV-06 en verde (§1).
 
 Menores:
 
