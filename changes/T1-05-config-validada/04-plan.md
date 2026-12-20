@@ -94,9 +94,19 @@ No se pudo comprobar antes de la aprobación que un `register()` que lanza impid
 - **DoD:** §2, §3.3
 - **Hecho cuando:** con un entorno inválido y `VERCEL_ENV` ausente o igual a `development`, `register()` escribe en stderr el mensaje de `ConfigError`, que nombra la variable y no contiene ningún valor, llama a `process.exit(1)` (sustituido con `vi.spyOn`) y no lanza. Con `VERCEL_ENV=production` o `preview` sigue lanzando `ConfigError`. Con un entorno válido, durante el build o en edge, `process.exit` no se llama. `VERCEL_ENV` entra en la lista de variables que la prueba limpia. Los casos de P5 que esperan el lanzamiento fijan `VERCEL_ENV=production` y su título pasa a «… en Vercel lanza ConfigError»; no se quita ni relaja ninguna aserción (DA-6).
 
+### P9 · Tipos de la prueba de P8
+
+- **Depende de:** P8
+- **Ficheros:** `tests/unit/config/instrumentation.test.ts`
+- **Pruebas:** AT-43, TP-21
+- **Comando:** `npm run test:unit -- tests/unit/config/instrumentation.test.ts`
+- **TDD:** no aplica: corrige un tipo implícito (`any`, TS7031) en la prueba de P8 que rompió los gates `typecheck` y `build` de `verify`; no cambia ningún comportamiento ni aserción
+- **DoD:** §2
+- **Hecho cuando:** `npm run typecheck` pasa y las pruebas de `instrumentation.test.ts` siguen en verde sin cambiar sus aserciones.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8, una tarea en curso cada vez. P1 a P7 ya están hechas; P8 se añade al reabrir por DA-6. P6 y P7 no dependen de las demás, pero no compensa adelantarlas.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9, una tarea en curso cada vez. P9 se añade tras el primer `verify` después de P8. P1 a P7 ya están hechas; P8 se añade al reabrir por DA-6. P6 y P7 no dependen de las demás, pero no compensa adelantarlas.
 
 ## 4. Riesgos del plan
 
