@@ -4,7 +4,9 @@
 
 ## Cambios abiertos
 
-Ninguno.
+| Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
+| --- | --- | --- | --- | --- | --- | --- |
+| [T1-04](T1-04-test-infra/state.md) | Infraestructura de pruebas | chore | discovery | — | — | `t1-04-test-infra` |
 
 ## Cambios cerrados
 
@@ -19,7 +21,7 @@ Ninguno.
 
 | Fase | Tareas | Hechas | En curso |
 | --- | --- | --- | --- |
-| F1. Foundation & tooling | 11 | 4 (T1-01, T1-02, T1-09, T1-11) | 0 |
+| F1. Foundation & tooling | 11 | 4 (T1-01, T1-02, T1-09, T1-11) | 1 (T1-04) |
 | F2. Database & authentication | 14 | 0 | 0 |
 | F3. Ticket domain | 12 | 0 | 0 |
 | F4. AI classification | 13 | 0 | 0 |
