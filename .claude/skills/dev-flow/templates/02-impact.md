@@ -28,7 +28,7 @@
 
 ## Dependencias y contratos
 
-<!-- RELLENAR: tareas que deben estar fusionadas (y si lo están); contratos C-xx que usa (congelados) o cambia; tareas en curso con las que puede chocar (IMPLEMENTATION_PLAN §6.4). -->
+<!-- RELLENAR: tareas que deben estar fusionadas antes de implementar (y si lo están o siguen en PR, DM-08); contratos C-xx que usa (congelados) o cambia; tareas en curso con las que puede chocar (IMPLEMENTATION_PLAN §6.4). -->
 
 ## Riesgos
 

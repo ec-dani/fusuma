@@ -24,7 +24,7 @@ Mesa de soporte con clasificación automática de tickets por LLM (prueba técni
 - Cada cambio, sea feature, fix, docs o cualquier otro tipo, va en su rama `<id>-<slug>`, creada con `node scripts/harness/cli.ts new` desde `main`. En `main` no se escribe, no se confirma y no se empuja.
 - Antes de la aprobación solo se confirman `changes/` y los `docs/` de la §7. Tras `APRUEBO <id>`, el primer commit es la aprobación sola; después, el código por tareas.
 - `git push` solo con el cambio aprobado (fase `implementation` o posterior), de su rama y sin forzar. El PR se abre en `completion`. Dani confirma cada push y cada PR, y es el único que fusiona.
-- Varios cambios a la vez: uno por worktree (`new <id> <slug> --type <tipo> --worktree ../fusuma-<id>`), con su propia sesión. Dentro de un cambio, una tarea en curso; los subagentes revisan, no implementan en paralelo.
+- Cada cambio, uno por worktree, siempre en `.worktrees/<id>` con el id en minúsculas (`new <id> <slug> --type <tipo> --worktree .worktrees/<id>`), con su propia sesión y `npm ci` dentro. Antes de crearlo y después de cada fusión, `main` al día: `git -C <raíz> pull --ff-only origin main` si la raíz está en `main` y sin cambios; si no, no toques la raíz y avisa a Dani (DEV_FLOW §8). Dentro de un cambio, una tarea en curso; los subagentes revisan, no implementan en paralelo.
 
 ## Las ocho fases
 
@@ -46,7 +46,7 @@ Proceso completo para personas: `docs/process/DEV_FLOW.md`. Reglas mecánicas: `
 - Las especificaciones de `docs/` mandan sobre el código. Se citan por id (`RF-07`, `SEC-03`, `AT-15`, `DATA_MODEL §5.1`); no se copian.
 - Antes de tocar una tarea, lee su ficha en [TASK_BREAKDOWN](docs/TASK_BREAKDOWN.md) y todas sus referencias. Para localizarla, busca `#### <id> ·` (por ejemplo, `grep -n "#### T3-04 ·" docs/TASK_BREAKDOWN.md`). Cada referencia se abre por su id en el documento que la define (`grep -n "RF-07" docs/FUNCTIONAL_REQUIREMENTS.md`) y después en el resto de `docs/` para ver quién más la usa. El mapa de prefijos está en la skill `sdd-workflow` §1.
 - Si dos documentos se contradicen, o la especificación no basta para decidir, no elijas tú: escribe una decisión abierta con tu propuesta (`> **DA-<n>.** … **Propuesta:** …`) y deja que Dani decida en la puerta.
-- Contratos congelados ([IMPLEMENTATION_PLAN](docs/IMPLEMENTATION_PLAN.md) §5): no se cambian sin actualizar antes, en un cambio aprobado, la especificación que los define. Una tarea que usa un contrato aún no fusionado no puede empezar.
+- Contratos congelados ([IMPLEMENTATION_PLAN](docs/IMPLEMENTATION_PLAN.md) §5): no se cambian sin actualizar antes, en un cambio aprobado, la especificación que los define. Una tarea que usa un contrato aún no fusionado no puede empezar la implementación; discovery a planning sí se preparan con sus dependencias en PR ([MVP_SCOPE](docs/MVP_SCOPE.md) DM-08, [DEFINITION_OF_DONE](docs/DEFINITION_OF_DONE.md) §1).
 
   | Id | Contrato | Lo congela |
   | --- | --- | --- |
@@ -58,7 +58,7 @@ Proceso completo para personas: `docs/process/DEV_FLOW.md`. Reglas mecánicas: `
   | C-06 | Contrato del clasificador | T4-01 |
   | C-07 | Programación del clasificador falso | T4-04 |
   | C-08 | Forma de los datos de lectura | T3-09 |
-  | C-09 | Firmas de las Server Actions | T3-10, T3-11, T5-04, T5-05 |
+  | C-09 | Firmas de las Server Actions | T3-10, T3-11, T3-12, T5-04, T5-05 |
   | C-10 | Informe de importación | T5-02 |
 
 - Una tarea está terminada cuando cumple la [Definition of Done](docs/DEFINITION_OF_DONE.md): sus criterios, la lista común de §2 y la de su tipo en §3.

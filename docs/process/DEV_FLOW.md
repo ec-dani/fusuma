@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.2, 19/12/2026 (CHG-001: worktrees dentro del repositorio en `.worktrees/<id>`; los carriles están en MVP_SCOPE §6). v1.1: ramas, push y PR con puerta; trabajo en paralelo; instalación del kit |
+| Estado | Borrador v1.3, 20/12/2026 (CHG-002: una sola ruta de worktree, `.worktrees/<id>`; `git pull` de `main` antes de crear un worktree y tras cada fusión; motivo completo de `npm ci`). v1.2, 19/12/2026 (CHG-001: worktrees dentro del repositorio en `.worktrees/<id>`; los carriles están en MVP_SCOPE §6). v1.1: ramas, push y PR con puerta; trabajo en paralelo; instalación del kit |
 | Fuentes | [HARNESS_SPEC](../HARNESS_SPEC.md) · [DEFINITION_OF_DONE](../DEFINITION_OF_DONE.md) · [TASK_BREAKDOWN](../TASK_BREAKDOWN.md) · [IMPLEMENTATION_PLAN](../IMPLEMENTATION_PLAN.md) |
 | Documentos relacionados | `CLAUDE.md` · `.claude/skills/dev-flow/SKILL.md` · `changes/README.md` |
 
@@ -120,11 +120,14 @@ Una sesión nueva de Claude Code, o una compactación de la conversación, recup
 Se puede trabajar en varios cambios a la vez, cada uno en su propio worktree y su propia sesión de Claude Code:
 
 ```text
-node scripts/harness/cli.ts new T3-05 change-state --type feature --worktree ../fusuma-t3-05
-cd ../fusuma-t3-05 && claude
+git -C D:/Code/FUSUMA pull --ff-only origin main
+node scripts/harness/cli.ts new T3-05 change-state --type feature --worktree .worktrees/t3-05
+cd .worktrees/t3-05 && npm ci && claude
 ```
 
-Si la sesión solo puede trabajar dentro de la carpeta del repositorio, como las de los hilos del proyecto, el worktree va en `.worktrees/<id>`: `--worktree .worktrees/t3-05`. `.worktrees/` está ignorada en git y en ESLint, TypeScript no recorre carpetas que empiezan por punto y Vitest no recogerá sus pruebas desde T1-04, así que el checkout principal no ve lo que hay dentro. Cada worktree instala sus dependencias con `npm ci`: si no tiene `node_modules`, Node resuelve los paquetes desde el del checkout principal, que puede tener otras versiones.
+- **Una sola ruta:** el worktree de un cambio va siempre en `.worktrees/<id>`, con el id en minúsculas como la rama. Así todos los cambios en curso están en la misma carpeta y las sesiones de los hilos del proyecto, que solo pueden trabajar dentro del repositorio, siguen la misma regla que el resto. `.worktrees/` está ignorada en git y en ESLint, TypeScript no recorre carpetas que empiezan por punto y Vitest no recogerá sus pruebas desde T1-04, así que el checkout principal no ve lo que hay dentro.
+- **`main` al día:** antes de crear un worktree y después de cada fusión, la sesión ejecuta `git -C <raíz> pull --ff-only origin main` sobre el checkout principal, solo si está en `main` y sin cambios; si no, no toca nada y avisa a Dani. `new` ya parte de `origin/main`, pero sin el pull el checkout principal no muestra lo fusionado.
+- **`npm ci` en cada worktree:** sin `node_modules` propio, `typecheck` y `lint` resuelven los paquetes desde el del checkout principal, que puede tener otras versiones, y `npm run build` falla porque Turbopack no resuelve paquetes fuera de la raíz del worktree («Could not find the Next.js package»; CHG-001, `07-verification.md` §4, I1).
 
 - Cada sesión solo ve y escribe su cambio: los hooks calculan el cambio desde la rama del worktree, deniegan la carpeta de otros cambios y aplican la fase de su propio cambio.
 - `APRUEBO <id>` se escribe en la sesión del worktree de ese cambio.

@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.5, 19/12/2026 (CHG-001, alcance del MVP: AT-27 y la parte de confirmar de AT-28 pasan a T3-04 y T6-13, fuera del MVP; la parte de umbral de AT-28 en E2E pasa a T6-09; TP-08 y TP-09 fuera del MVP; T3-12 en TP-10, SEC-06 y SEC-15; excepción de DM-10 en REV-01; REV-05 y REV-06; §6 y §10 del MVP). v1.4, T1-01: VER-09 para la protección de `main` y REV-04 para la plantilla de PR, `docs/` y el README. v1.3, T1-09: TP-19 para la suite del harness y REV-03 para su validación manual. v1.2: §4 cita el índice de SECURITY_SPEC §10, DP-09) |
+| Estado | Borrador v1.6, 20/12/2026 (CHG-002: REV-07, instrucciones de las sesiones alineadas con DM-08 y ruta única de worktrees). v1.5, 19/12/2026 (CHG-001, alcance del MVP: AT-27 y la parte de confirmar de AT-28 pasan a T3-04 y T6-13, fuera del MVP; la parte de umbral de AT-28 en E2E pasa a T6-09; TP-08 y TP-09 fuera del MVP; T3-12 en TP-10, SEC-06 y SEC-15; excepción de DM-10 en REV-01; REV-05 y REV-06; §6 y §10 del MVP). v1.4, T1-01: VER-09 para la protección de `main` y REV-04 para la plantilla de PR, `docs/` y el README. v1.3, T1-09: TP-19 para la suite del harness y REV-03 para su validación manual. v1.2: §4 cita el índice de SECURITY_SPEC §10, DP-09) |
 | Fuentes | [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) · [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) §9 |
 | Documentos relacionados | [MVP_SCOPE](MVP_SCOPE.md) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
@@ -124,6 +124,7 @@ Cubren lo que las AT no cubren o lo cubren solo de forma indirecta. Los ids `TP`
 | REV-04 | Revisión | La plantilla de PR tiene «Tarea: T?-??» y una casilla por apartado de DEFINITION_OF_DONE §2; `docs/` contiene las 8 especificaciones y los 6 documentos de planificación, y el README una sección por cada punto del entregable 3 de PRODUCT_SPEC §10. | RNF-07 · PRODUCT_SPEC §10 | T1-01 |
 | REV-05 | Revisión | Los ajustes de [MVP_SCOPE](MVP_SCOPE.md) §4 están aplicados en TASK_BREAKDOWN, IMPLEMENTATION_PLAN, DEFINITION_OF_DONE, TEST_PLAN, DEPLOYMENT_PLAN y TRACEABILITY_MATRIX sin contradicciones entre ellos; DEV_FLOW §8, HARNESS_SPEC §3.5 y MVP_SCOPE §6.1 admiten los worktrees en `.worktrees/<id>`; MVP_SCOPE §6.2 y §9 exigen el cambio `harness` previo a los carriles; las cifras (tareas, dependencias, oleadas, ruta crítica y criterios) coinciden con las que un script calcula desde TASK_BREAKDOWN; y las huellas de los documentos que el hash de la aprobación no cubre coinciden con las del plan del cambio. | MVP_SCOPE §4, §5, §6 | CHG-001 |
 | REV-06 | Revisión | Un worktree en `.worktrees/` no ensucia el repositorio principal: `git status` no lo lista, y `npm run typecheck` y `npm run lint` no recorren sus ficheros. | MVP_SCOPE §6.1 | CHG-001 |
+| REV-07 | Revisión | Las instrucciones de las sesiones coinciden con la documentación: `CLAUDE.md` y las skills `dev-flow` y `sdd-workflow` exigen dependencias y contratos fusionados antes de implementar, no antes de preparar (DM-08); C-09 coincide con IMPLEMENTATION_PLAN §5; `next` solo propone tareas del MVP; y ningún fichero del repositorio, salvo el historial de `changes/`, propone otra ruta de worktree que `.worktrees/<id>`. | MVP_SCOPE DM-08 y §6.1 | CHG-002 |
 
 ### 3.3 Pruebas propuestas para los opcionales
 
@@ -228,7 +229,7 @@ El método y los criterios están en [AI_SPECIFICATION](AI_SPECIFICATION.md) §9
 La aplicación, es decir, el MVP de [MVP_SCOPE](MVP_SCOPE.md), está lista para entregar cuando:
 
 - [ ] Las AT automáticas del MVP, las 40 salvo AT-27 y la parte de confirmar de AT-28, pasan en CI en tres ejecuciones seguidas (T7-01).
-- [ ] TP-01 a TP-18 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-06 hechas.
+- [ ] TP-01 a TP-18 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-07 hechas.
 - [ ] AT-38 ≥ 90 % con 3 de 3 inyecciones, y AT-39 ≥ 45 de 50 con `MAIL-017` en `acceso`.
 - [ ] AT-40 en verde sobre la URL pública.
 - [ ] Los controles críticos SEC-01 a SEC-11 tienen su prueba en verde o su verificación con evidencia.
