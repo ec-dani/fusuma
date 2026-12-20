@@ -4,7 +4,7 @@ title: "Reverificar un cambio en completion tras integrar main"
 type: harness
 level: full
 source: ad-hoc
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: chg-005-reverificar-tras-main
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-20T21:31:51Z
-updated_at: 2026-12-20T21:33:39Z
+updated_at: 2026-12-20T21:37:26Z
 ---
 # Estado del cambio
 
@@ -33,7 +33,10 @@ updated_at: 2026-12-20T21:33:39Z
 | 2026-12-20T21:31:51Z | — | discovery | Claude | Cambio creado |
 | 2026-12-20T21:33:01Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-20T21:33:39Z | impact | specification | Claude | Criterios de salida comprobados |
+| 2026-12-20T21:34:43Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-20T21:37:26Z · Trabajo nuevo: TEST_PLAN TP-19 cita HT-01 a HT-21; actualizarlo en la consolidación (ya desfasado antes de CHG-005).
