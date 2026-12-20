@@ -785,9 +785,9 @@ Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-11, T3-01, T
 - [ ] Tablero por columnas ordenado por `received_at` descendente; lista de administración con filtros combinables por estado, categoría, responsable, «Sin clasificar» y «Baja confianza» con el umbral de la configuración; detalle con eventos en orden cronológico; resumen.
 - [ ] Ninguna consulta autoriza filtrando en código: la autorización es RLS (AD-03).
 - [ ] Pruebas DB: combinaciones de filtros, orden y umbral configurable (`LOW_CONFIDENCE_THRESHOLD=0.8`).
-- [ ] Un ticket con confianza menor que el umbral que ya se corrigió no aparece como «Baja confianza» (AT-28, parte de corregir; hasta CHG-001 la escribía T3-04, ahora fuera del MVP).
+- [ ] Un ticket con confianza menor que el umbral que ya se corrigió no aparece como «Baja confianza» (AT-28, parte de corregir; hasta CHG-001 la escribía T3-04, ahora fuera del MVP). La prueba crea con la factoría (C-02) un ticket de origen `llm` con `reviewed_at` no nulo, como lo deja `correct_ticket_category` (DATA_MODEL §5), sin llamar a esa función.
 
-**Pruebas:** AT-24 (DB), AT-19 (DB), AT-28 (DB, partes: umbral y corregir)
+**Pruebas:** AT-24 (DB), AT-19 (DB), AT-28 (DB, partes: umbral, umbral configurable y corregir)
 
 **Cubre:** RF-16, RF-17, RF-20, RF-21, RF-31, RF-40
 

@@ -6,7 +6,7 @@
 
 Casi todo el cambio es documentación, y ya está escrito: el harness solo deja tocar los documentos normativos en specification o planning, y los de registro también en completion, así que los nueve documentos de `docs/` se escribieron antes de pedir la aprobación y forman parte de lo que se aprueba (03-spec.md §7). Para la implementación quedan dos tareas:
 
-1. **P1**, la única que escribe: ignorar `.worktrees/` en git y en ESLint (DD-5). Es configuración, sin código de la aplicación. La prueba es `tools/rev06.mjs` (REV-06): crea una sonda `.worktrees/sonda-rev06/a.ts` con un error de tipos y otro de lint, comprueba `git status`, `git check-ignore`, `npm run typecheck` y `npm run lint`, y borra la sonda siempre al terminar. Se ejecuta antes de tocar la configuración, y su salida en rojo se anota en `07-verification.md`; después, `task done` lo vuelve a ejecutar y solo cierra P1 si pasa. En la planificación ya se ejecutó una vez: `git status` listaba la sonda, `git check-ignore` no la reconocía y `npm run lint` fallaba por ella, mientras que `npm run typecheck` pasaba, lo que confirma DD-5 (TypeScript no entra en carpetas que empiezan por punto, así que `tsconfig.json` no cambia).
+1. **P1**, la única que escribe: ignorar `.worktrees/` en git y en ESLint (DD-5). Es configuración, sin código de la aplicación. La prueba es `tools/rev06.mjs` (REV-06): crea una sonda `.worktrees/sonda-rev06/a.ts` con un error de tipos y otro de lint, comprueba `git status`, `git check-ignore`, `npm run typecheck` y `npm run lint`, y borra la sonda siempre al terminar. Se ejecuta antes de tocar la configuración y su salida en rojo se guarda, literal, en `changes/CHG-001-mvp-scope/rev06-antes.md` (en implementation no se puede escribir `07-verification.md`, HARNESS_SPEC §11); después, `task done` lo vuelve a ejecutar y solo cierra P1 si pasa. En la verificación, las dos salidas pasan a `07-verification.md`. En la planificación ya se ejecutó una vez: `git status` listaba la sonda, `git check-ignore` no la reconocía y `npm run lint` fallaba por ella, mientras que `npm run typecheck` pasaba, lo que confirma DD-5 (TypeScript no entra en carpetas que empiezan por punto, así que `tsconfig.json` no cambia).
 2. **P2**, que no escribe nada: comprobar con los scripts de `tools/` que el backlog, la planificación y la matriz son coherentes entre sí y con MVP_SCOPE (REV-05), y que los tres documentos que el hash de la aprobación no cubre no han cambiado desde la solicitud (DD-4, CA-13).
 
 No hay pruebas U, DB ni E2E: el cambio no toca código de la aplicación. REV-05 no se hace a ojo. `tools/recount.mjs` recalcula desde TASK_BREAKDOWN:
@@ -25,8 +25,8 @@ El script se probó con mutaciones sobre una copia de `docs/` (una oleada, una c
 
 | Documento | SHA-256 |
 | --- | --- |
-| `docs/MVP_SCOPE.md` | `9d314d6a038e9b2859ceedd8ceb5b2878bc55856fc7ccefc442a33925e8971ca` |
-| `docs/TASK_BREAKDOWN.md` | `c54c9ba5464adf58147bc760ea44ae9579ba7da80b03b94292cba3e9b6891bc9` |
+| `docs/MVP_SCOPE.md` | `cce8224e78452aa1c624c619a17c89148d17eea747e828b71ef28bbdb767c228` |
+| `docs/TASK_BREAKDOWN.md` | `8ff23d2d8b72b52e2f00ab415f34ecd97a932d22ccb90a8014f27250be827e33` |
 | `docs/TRACEABILITY_MATRIX.md` | `b85ded28f36de036510211b520249c5587f9eefcd3fa684998932f0d118baae6` |
 
 ## 2. Tareas
@@ -37,7 +37,7 @@ El script se probó con mutaciones sobre una copia de `docs/` (una oleada, una c
 - **Ficheros:** `.gitignore`, `eslint.config.mjs`
 - **Pruebas:** REV-06
 - **Comando:** `node changes/CHG-001-mvp-scope/tools/rev06.mjs`
-- **TDD:** no aplica: configuración de herramientas sin código de la aplicación; `rev06.mjs` hace de prueba, en rojo antes de tocar la configuración (salida anotada en `07-verification.md`) y en verde al cerrar con `task done`
+- **TDD:** no aplica: configuración de herramientas sin código de la aplicación; `rev06.mjs` hace de prueba, en rojo antes de tocar la configuración (salida guardada en `rev06-antes.md`) y en verde al cerrar con `task done`
 - **DoD:** §2
 - **Hecho cuando:** `rev06.mjs` falla antes del cambio (la sonda aparece en `git status` y `npm run lint` falla por ella) y pasa después: la sonda no aparece en `git status`, `git check-ignore` la reconoce y `npm run typecheck` y `npm run lint` terminan en verde; la sonda no queda en el disco ni en git
 
@@ -75,5 +75,27 @@ P1 y después P2. No dependen entre sí, pero el harness admite una sola tarea e
 
 ## 6. Revisión previa
 
-<!-- Se completa con el resultado del subagente spec-reviewer. -->
-Pendiente del subagente `spec-reviewer`.
+Dos pasadas del subagente `spec-reviewer`, con contexto limpio. Las dos ejecutaron `recount.mjs`, `hashes.mjs --check` y `check --change CHG-001` en verde.
+
+**1.ª pasada: 3 bloqueantes y 12 observaciones.**
+
+| Id | Hallazgo | Resolución |
+| --- | --- | --- |
+| R1 | `CLAUDE.md` y las skills `dev-flow` y `sdd-workflow` impiden lo que permite DM-08 (preparar una tarea con dependencias en PR), y `next` propondría tareas de fuera del MVP. Este cambio no puede tocarlas. | DA-7 y paso 4 de MVP_SCOPE §6.2: un cambio `harness` de solo texto antes de abrir los carriles (03-spec.md §6). |
+| R2 | T3-04 seguía con AT-28 (DB) entera, contra TEST_PLAN §3.1. | «AT-28 (DB, parte: confirmar)». |
+| R3 | El umbral configurable y «corregir» de AT-28 se quedaban sin E2E sin decirlo. | Solo DB, por TEST_PLAN §1 regla 5, explícito en DA-6 y TEST_PLAN §3.1. |
+| O1 a O12 | Comando de P1 sin sonda; CA-12 con la prueba equivocada; `recount.mjs` más corto de lo que decía; MVP_SCOPE fuera de toda zona protegida; 02-impact.md desfasado; migraciones tras T8-02; prioridad M de RF-31 y RF-32; `@axe-core/playwright`; RNF-07 en REV-05; erratas; huellas antes del PR; HC-06 tras un rebase. | Aplicadas: `rev06.mjs`, CA-12 a REV-05, CA-13 y CA-14, `recount.mjs` ampliado y probado con mutaciones, 02-impact.md corregido, DEPLOYMENT_PLAN §7, DA-5, T7-03, REV-05, DEFINITION_OF_DONE §1 y erratas. MVP_SCOPE como documento normativo pasa al segundo cambio `harness` de 03-spec.md §6. |
+
+**2.ª pasada, sobre las correcciones: R1, R2 y R3 resueltos; 1 bloqueante nuevo y 6 observaciones.**
+
+| Id | Hallazgo | Resolución |
+| --- | --- | --- |
+| R1 | El cambio `harness` de DA-7 mezclaba texto con código del harness (prefijos DM y MR, MVP_SCOPE normativo), y DA-7 lo llamaba pequeño: Dani decidiría con el coste mal estimado. | 03-spec.md §6 lo parte en dos: el de DA-7, solo texto y previo a los carriles; el otro, con código, después y sin bloquearlos. |
+| O1 | `07-verification.md` no se puede escribir en implementation. | La salida en rojo de `rev06.mjs` va a `rev06-antes.md` y se copia en la verificación. |
+| O2 | REV-05 no cubría CA-13 ni CA-14. | REV-05 incluye las huellas y el cambio `harness` previo. |
+| O3 | Etiqueta de AT-28 distinta en T3-09 y TEST_PLAN. | Igualada: «umbral, umbral configurable y corregir». |
+| O4 | T3-09 no decía cómo preparar el ticket corregido sin depender de T3-03. | Con la factoría (C-02) y `reviewed_at` no nulo, como lo deja `correct_ticket_category`. |
+| O5 | MR-02 no nombraba el riesgo de DM-08. | Ampliado. |
+| O6 | Erratas en 03-spec.md §6 y 02-impact.md. | Corregidas. |
+
+No hubo tercera pasada: las correcciones de la segunda son de redacción y las comprobaciones automáticas siguen en verde.

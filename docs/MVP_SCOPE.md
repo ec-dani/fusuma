@@ -268,7 +268,7 @@ Complementan IR-01 a IR-16 de IMPLEMENTATION_PLAN §7.
 | Id | Riesgo | Mitigación |
 | --- | --- | --- |
 | MR-01 | Dani es el cuello de botella: con 4 sesiones puede tener hasta 4 puertas y 4 PR abiertos a la vez. | Prioridad fija a L1 en las puertas; DM-08 para que cada sesión llegue a la puerta con el plan ya hecho; DM-10 quita 4 puertas de la cadena de base de datos; no abrir L4 hasta T2-10. |
-| MR-02 | Abrir worktrees antes de arreglar DM-05 y DM-06 hace que T3-01, T1-10 o las tareas de CI se bloqueen a mitad. | Cambio `docs` de §9 y cambio `harness` de §6.2 antes de la etapa 1. |
+| MR-02 | Abrir worktrees antes de arreglar DM-05 y DM-06 hace que T3-01, T1-10 o las tareas de CI se bloqueen a mitad; y antes de alinear `CLAUDE.md` y las skills con DM-08, las sesiones no preparan tareas con dependencias en PR. | Cambio `docs` de §9 y cambio `harness` de §6.2 antes de la etapa 1. |
 | MR-03 | Un post-MVP con migraciones se fusiona y Vercel despliega código que espera un esquema que producción aún no tiene. | Dani aplica `supabase db push` antes de fusionar ese PR (§3.1). |
 | MR-04 | Recortar T3-04 deja tickets correctos marcados como «Baja confianza» para siempre si nadie los corrige. | Asumido en el MVP y explicado en el README; T3-04 es la 3.ª tarea post-MVP. |
 

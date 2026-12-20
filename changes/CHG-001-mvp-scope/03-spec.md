@@ -63,14 +63,17 @@ REV-05 y REV-06 son revisiones nuevas que este cambio añade a TEST_PLAN §3.2 (
 ## 6. Fuera de alcance
 
 - Las especificaciones de producto: FUNCTIONAL_REQUIREMENTS, PRODUCT_SPEC y ACCEPTANCE_TESTS no cambian (DA-5).
-- La zona harness, que este cambio de tipo `docs` no puede tocar (HR-09). Queda como trabajo nuevo para el cambio `harness` de DA-7:
+- La zona harness, que este cambio de tipo `docs` no puede tocar (HR-09). Queda como trabajo nuevo en dos cambios `harness`:
+- El primero, el de DA-7, es solo texto y es requisito para abrir los carriles (MVP_SCOPE §6.2, paso 4):
   - `CLAUDE.md`: la tabla de contratos (C-09 con T3-12), la ruta de los worktrees y «una tarea que usa un contrato aún no fusionado no puede empezar», que con DM-08 es empezar la implementación.
   - `.claude/skills/dev-flow/SKILL.md`: el paso 0 exige dependencias fusionadas antes de `new`, contra DM-08; `next` propondría tareas de fuera del MVP; la ruta de los worktrees.
   - `.claude/skills/sdd-workflow/SKILL.md` §3: «usar uno no fusionado bloquea el inicio», que pasa a «bloquea la implementación».
-  - El catálogo de prefijos del CLI (DM, MR) y MVP_SCOPE como documento normativo en HARNESS_SPEC §3.3.8 y `model.ts`, para que entre en el hash de las aprobaciones y solo cambie en specification o planning. Hoy está en la zona «Resto»: cualquier cambio lo puede tocar en cualquier fase.
+- El segundo lleva código del harness (TDD, pruebas HT) y no bloquea los carriles:
+  - El catálogo de prefijos del CLI (DM, MR), que HC-03 hoy ignora.
+  - MVP_SCOPE como documento normativo en HARNESS_SPEC §3.3.8 y `model.ts`, para que entre en el hash de las aprobaciones y solo cambie en specification o planning. Hoy está en la zona «Resto»: cualquier cambio lo puede tocar en cualquier fase. Mientras tanto, la huella de DD-4 lo protege en este cambio y la revisión de cada PR, en los siguientes.
 - El README: «Qué he dejado fuera» lo escribe T8-08.
 - Implementar cualquier tarea del backlog. La configuración de Vitest es de T1-04.
-- Crear los worktrees de los carriles: es el paso 4 de MVP_SCOPE §9, después de fusionar este cambio.
+- Crear los worktrees de los carriles: es el paso 4 de MVP_SCOPE §9, después de fusionar este cambio y el primer cambio `harness` de DA-7.
 
 ## 7. Documentos de especificación afectados
 
@@ -105,4 +108,4 @@ Documentos que también cambian y que el harness no incluye en el hash (DD-4):
 
 > **DA-6.** ¿Quién escribe la parte de AT-28 que se queda en el MVP (umbral, umbral configurable y «corregir quita la marca»)? Hasta ahora la escribían T3-04 (DB) y T6-07 (E2E, entera), y las dos pierden esa parte. **Propuesta:** T3-09 en DB las tres partes y T6-09 en E2E solo el umbral, porque son las tareas que calculan y muestran la marca; el umbral configurable y «corregir» se quedan solo en DB, como pide la pirámide de TEST_PLAN §1 (regla 5): la E2E comprueba que la pantalla muestra la marca, no cada regla. Sin esto, RF-31 se quedaría sin prueba en el MVP. Alternativas: también la E2E de «corregir» en T6-08; o solo DB en el MVP y la E2E entera con T6-13.
 
-> **DA-7.** Las instrucciones que siguen las sesiones contradicen DM-08: la skill `dev-flow` exige dependencias fusionadas antes de `new`, `CLAUDE.md` dice que una tarea con un contrato no fusionado «no puede empezar» y `sdd-workflow` §3 que «bloquea el inicio». Además, `next` propondría tareas de fuera del MVP. Este cambio no puede tocarlas (zona harness, HR-09). ¿El cambio `harness` que las alinea (§6) va antes de abrir los carriles? **Propuesta:** sí, como paso 4 de los prerrequisitos de MVP_SCOPE §6.2, justo después de fusionar CHG-001. Es pequeño (texto de `CLAUDE.md` y de dos skills) y sin él DM-08, lo que más acorta el calendario de L1, no se puede usar. Alternativa: abrir los carriles ya y hacer el cambio `harness` en paralelo; hasta que se fusione, cada sesión espera a que sus dependencias estén en `main` para crear el cambio.
+> **DA-7.** Las instrucciones que siguen las sesiones contradicen DM-08: la skill `dev-flow` exige dependencias fusionadas antes de `new`, `CLAUDE.md` dice que una tarea con un contrato no fusionado «no puede empezar» y `sdd-workflow` §3 que «bloquea el inicio». Además, `next` propondría tareas de fuera del MVP. Este cambio no puede tocarlas (zona harness, HR-09). ¿El cambio `harness` que las alinea (el primero de §6) va antes de abrir los carriles? **Propuesta:** sí, como paso 4 de los prerrequisitos de MVP_SCOPE §6.2, justo después de fusionar CHG-001. Es solo texto (`CLAUDE.md` y dos skills; el CLI no comprueba que las dependencias del backlog estén fusionadas) y sin él DM-08, lo que más acorta el calendario de L1, no se puede usar. El segundo cambio `harness` de §6 (prefijos DM y MR, y MVP_SCOPE como documento normativo) lleva código y va después, sin bloquear los carriles. Alternativa: abrir los carriles ya y hacer el cambio `harness` en paralelo; hasta que se fusione, cada sesión espera a que sus dependencias estén en `main` para crear el cambio.
