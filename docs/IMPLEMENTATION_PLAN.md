@@ -2,17 +2,18 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.2, 19/12/2026 (decisiones de planificación cerradas, salvo DP-11; especificaciones actualizadas) |
+| Estado | Borrador v1.3, 19/12/2026 (CHG-001, alcance del MVP: fases, oleadas y ruta crítica del MVP, carriles en [MVP_SCOPE](MVP_SCOPE.md), T3-12 y T6-13, DM-04 en §4.2, `package.json` en §6.4 y excepción de DM-10 en DP-08). v1.2: decisiones de planificación cerradas, salvo DP-11; especificaciones actualizadas |
 | Fuentes | [PRODUCT_SPEC](PRODUCT_SPEC.md) · [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) · [DOMAIN_MODEL](DOMAIN_MODEL.md) · [ARCHITECTURE](ARCHITECTURE.md) · [DATA_MODEL](DATA_MODEL.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md); `analisis/04-decisiones.md` y `analisis/05-riesgos.md` |
-| Documentos relacionados | [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [TEST_PLAN](TEST_PLAN.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
+| Documentos relacionados | [MVP_SCOPE](MVP_SCOPE.md) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [TEST_PLAN](TEST_PLAN.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
-La implementación se hace en ocho fases y 80 tareas del núcleo, ordenadas para que ningún agente trabaje sobre un contrato que aún puede cambiar. La base de datos y el clasificador avanzan en paralelo desde el principio, porque el clasificador no toca la base de datos. La precisión, que es lo que más pesa en la evaluación, se mide en la fase 4 y no al final. Este documento no repite las especificaciones: las cita por identificador.
+La implementación se hace en ocho fases y 82 tareas del núcleo, más tres opcionales, ordenadas para que ningún agente trabaje sobre un contrato que aún puede cambiar. La base de datos y el clasificador avanzan en paralelo desde el principio, porque el clasificador no toca la base de datos. La precisión, que es lo que más pesa en la evaluación, se mide en la fase 4 y no al final. El MVP, lo que se entrega si el tiempo se acaba, son 77 de esas tareas ([MVP_SCOPE](MVP_SCOPE.md)); las oleadas y la ruta crítica de §6 son las del MVP. Este documento no repite las especificaciones: las cita por identificador.
 
 ## 1. Cómo se usan estos documentos
 
 | Documento | Responde a |
 | --- | --- |
 | Este | En qué orden se construye, qué puede ir en paralelo, qué contratos se congelan y qué falta decidir. |
+| [MVP_SCOPE](MVP_SCOPE.md) | Qué tareas forman el MVP y por qué, en qué orden va lo de fuera, y cómo se reparte el trabajo entre sesiones en paralelo (carriles y etapas). |
 | [TASK_BREAKDOWN](TASK_BREAKDOWN.md) | Qué hace cada tarea, de qué depende y cómo se acepta. |
 | [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) | Qué debe cumplir cualquier tarea para cerrarse. |
 | [TEST_PLAN](TEST_PLAN.md) | Qué pruebas hay por funcionalidad, en qué nivel y cuándo se ejecutan. |
@@ -33,7 +34,7 @@ El roadmap de ocho fases se mantiene. Estos son los ajustes que propongo, con su
 | 4 | **Esqueleto desplegado en Vercel en F1** (T1-08, DP-01). | Los problemas de build, región o plataforma aparecen el primer día y no el último. |
 | 5 | **El login se divide.** Proxy, clientes y acciones en F2 (T2-11 a T2-13); pantalla en F6 (T6-02). | Las pruebas DB y E2E necesitan sesión antes de que exista la interfaz. |
 | 6 | **Cada control de seguridad se prueba cuando aparece su riesgo.** AT-36 en F2, cuando entra la clave secreta (T2-14); la auditoría de catálogo TP-04 antes de crear funciones (T2-10). | Una prueba de seguridad escrita al final llega tarde para guiar el diseño. |
-| 7 | **El proyecto Supabase de producción se crea al final** (T8-01). | Supabase Free pausa los proyectos inactivos (R-01); crearlo antes consume la ventana. |
+| 7 | **El proyecto Supabase de producción se crea al final** (T8-01), en paralelo al cierre de la suite (DM-04). | Supabase Free pausa los proyectos inactivos (R-01); crearlo antes consume la ventana. |
 | 8 | **Dependencias de npm instaladas de una vez en T1-02** (DP-15). | Varias tareas en paralelo añadiendo paquetes producen conflictos en `package-lock.json`. |
 
 Tareas que el roadmap no nombraba y que el plan añade: guía para agentes (T1-09), especificaciones al día con las decisiones de planificación (T1-11, ya hecha), clasificador falso como pieza de pruebas (T4-04), elección del modelo como tarea de Dani (T4-12), conjunto sintético (T4-09), arnés de pruebas DB y E2E (T2-08, T6-03), ensayo general con el modelo real (T7-05), copia de los datos de producción (T8-06) y comprobación del día de entrega (T8-09).
@@ -44,13 +45,15 @@ Tareas que el roadmap no nombraba y que el plan añade: guía para agentes (T1-0
 | --- | --- | --- | --- | --- | --- |
 | F1 Foundation & tooling | Repositorio, Next.js, lint con reglas de arquitectura, pruebas, CI, configuración, cabeceras y esqueleto desplegado. | T1-01 a T1-11 | Inmediatamente | **H1**: CI obligatorio en verde (typecheck, lint, unit, build, audit) y esqueleto desplegado. | ARCHITECTURE §2, §4, §7 · SECURITY_SPEC §4, §7 |
 | F2 Database & authentication | Esquema, RLS, seed, arnés DB, clientes de Supabase, proxy y acciones de sesión. | T2-01 a T2-14 | T1-01 (carril BD) y T1-05 (clientes) | **H2**: `db reset` y seed reproducibles; AT-31, AT-32 (escritura directa), AT-34, AT-35, AT-36 y TP-04 en CI. | DATA_MODEL §2, §3, §6, §7, §8 · SECURITY_SPEC §2, §3 |
-| F3 Ticket domain | Tipos de dominio, funciones de usuario y de sistema, vista de resumen, consultas y Server Actions de usuario. | T3-01 a T3-11 | T3-01: tras T1-02. Funciones: tras H2 (T2-10). | **H3**: todas las funciones de DATA_MODEL §5.1 y §5.2 (salvo la opcional) con sus AT de nivel DB en verde. | DOMAIN_MODEL §5 a §8 · DATA_MODEL §4, §5 |
+| F3 Ticket domain | Tipos de dominio, funciones de usuario y de sistema, vista de resumen, consultas y Server Actions de usuario. | T3-01 a T3-12 | T3-01: tras T1-04 (DM-05). Funciones: tras H2 (T2-10). | **H3**: las funciones de DATA_MODEL §5.1 y §5.2 con sus AT de nivel DB en verde, salvo la opcional y las de T3-04 (`assign_ticket_category` y `confirm_ticket_classification`, fuera del MVP). | DOMAIN_MODEL §5 a §8 · DATA_MODEL §4, §5 |
 | F4 AI classification | Contrato, esquema, prompt, clasificador falso y real, reintentos, logs, evaluación y elección del modelo. | T4-01 a T4-13 | T3-01 | **H4**: AT-06, AT-08, AT-09 y AT-43 en verde y AT-38 ≥ 90 % con el modelo elegido. | AI_SPECIFICATION completo |
 | F5 Email import pipeline | Servicio de clasificación, importación idempotente, CLI y acciones de administrador. | T5-01 a T5-05 | T3-06, T3-07 y T4-04, T4-06 | **H5**: AT-01 (DB), AT-02, AT-03, AT-04 (U y CLI) y AT-05 con el clasificador falso. | ARCHITECTURE §5.1, §5.2, §9 · RF-01 a RF-06, RF-37 |
-| F6 Frontend | Layout, login, kanban, detalle, administración, alta manual y arnés E2E. | T6-01 a T6-12 | T2-12, T2-13, T3-09 | **H6**: pantallas de PRODUCT_SPEC §6 (salvo la opcional) con sus AT E2E en verde. | PRODUCT_SPEC §6 · RF-16 a RF-25, RF-31 a RF-36 |
-| F7 Integration & quality | Cierre de la suite, auditoría de seguridad, accesibilidad, navegadores, evaluación con el pool y ensayo general. | T7-01 a T7-05 | H6 (T7-04 solo necesita H4) | **H7**: 40 AT automáticas estables; AT-39 ≥ 45 de 50; ensayo general < 2 min; auditoría sin hallazgos abiertos. | ACCEPTANCE_TESTS §1 a §9 · SECURITY_SPEC |
-| F8 Production deployment | Supabase y Vercel de producción, migraciones, seed, importación, humo y README. | T8-01 a T8-09 | H7 | **H8**: AT-40 en verde sobre la URL pública y lista de ACCEPTANCE_TESTS §10 completa. | [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · ARCHITECTURE §8 |
-| F9 Opcionales | RF-41 a RF-43. | T9-01 a T9-03 | H7, y solo si el resto está terminado | Según PRODUCT_SPEC §4.2 | FUNCTIONAL_REQUIREMENTS §7 |
+| F6 Frontend | Layout, login, kanban, detalle, administración, alta manual y arnés E2E. | T6-01 a T6-13 | T2-12, T2-13, T3-09 | **H6**: pantallas de PRODUCT_SPEC §6 (salvo la opcional) con sus AT E2E del MVP en verde; sin «Confirmar» ni «Asignar categoría» (T6-13, fuera del MVP). | PRODUCT_SPEC §6 · RF-16 a RF-25, RF-31 a RF-36 |
+| F7 Integration & quality | Cierre de la suite, auditoría de seguridad, accesibilidad, navegadores, evaluación con el pool y ensayo general. | T7-01 a T7-05 | H6 (T7-04 solo necesita H4; T7-05, T5-03 y T7-04) | **H7**: AT automáticas del MVP estables (T7-01); AT-39 ≥ 45 de 50; ensayo general < 2 min. La auditoría (T7-02) y la accesibilidad con axe (T7-03) quedan fuera del MVP (DM-03). | ACCEPTANCE_TESTS §1 a §9 · SECURITY_SPEC |
+| F8 Production deployment | Supabase y Vercel de producción, migraciones, seed, importación, humo y README. | T8-01 a T8-09 | T8-01 a T8-04: con las dependencias de T7-01 fusionadas, en paralelo a T7-01 (DM-04). T8-05: H7 | **H8**: AT-40 en verde sobre la URL pública y lista de ACCEPTANCE_TESTS §10 completa. | [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · ARCHITECTURE §8 |
+| F9 Opcionales | RF-41 a RF-43. | T9-01 a T9-03 | Con el MVP en producción (H8), en el orden de MVP_SCOPE §3.1 (DM-01). T9-03, solo antes de T8-06 | Según PRODUCT_SPEC §4.2 | FUNCTIONAL_REQUIREMENTS §7 |
+
+Las tareas fuera del MVP de F3, F6 y F7 (T3-04, T3-12, T6-13, T7-02 y T7-03) no cuentan para el hito de su fase. Se hacen con el MVP en producción, en el orden de MVP_SCOPE §3.1 (DM-01), igual que F9.
 
 ## 4. Dependencias
 
@@ -72,23 +75,25 @@ flowchart LR
     F4 --> T704[T7-04 Validación con el pool]
     T704 --> F7
     F7 --> F8[F8 Production]
-    F7 -. opcional .-> F9[F9 Opcionales]
+    F7 -. tras el MVP .-> F9[F9 Opcionales]
 ```
 
-Las flechas son de fase a fase para leerlo de un vistazo; las dependencias reales son de tarea a tarea y están en [TASK_BREAKDOWN](TASK_BREAKDOWN.md) §2. Ninguna tarea depende de otra de una fase posterior, y el grafo no tiene ciclos ([TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) §1).
+Las flechas son de fase a fase para leerlo de un vistazo; las dependencias reales son de tarea a tarea y están en [TASK_BREAKDOWN](TASK_BREAKDOWN.md) §2. Ninguna tarea depende de otra de una fase posterior, y el grafo no tiene ciclos ([TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) §1). Que lo de fuera del MVP vaya después de producción es un orden (MVP_SCOPE §3.1), no una dependencia.
 
 ### 4.2 Dependencias que conviene conocer
 
 | Dependencia | Por qué existe |
 | --- | --- |
+| T1-04 → T3-01 y T1-10 | Sus pruebas (TP-11 y TP-07) necesitan Vitest; con TDD no se pueden cerrar antes (DM-05). |
 | T2-10 → todas las funciones de F3 | TP-04 audita cada función nueva (`SECURITY DEFINER`, `search_path`, privilegios). Debe existir antes de la primera función. |
 | T3-01 → T4-01, T4-02 | El enumerado de categorías del esquema del LLM se deriva de los tipos de dominio (AI_SPECIFICATION §4, «Correspondencia»). |
 | T1-10 → T4-03 | TP-13 comprueba que ningún correo del pool está en el prompt; necesita el fichero. |
+| T4-03 → T4-09 | Las dos escriben la prueba TP-13; la segunda amplía la de la primera (DM-05). |
 | T4-04 → T5-01, T6-03 | El clasificador falso es lo que permite probar la importación y la interfaz sin red ni coste. |
 | T6-03 → pantallas de F6 | Toda pantalla entrega su AT en E2E, así que el arnés va antes. Crea las sesiones por API para no depender de la pantalla de login. |
-| T6-06 → T6-07 y T6-08; T6-09 → T6-10 y T6-11 | Las tareas posteriores rellenan huecos de componente que dejan las primeras, para no editar el mismo fichero en paralelo. |
+| T6-06 → T6-07 y T6-08; T6-07 → T6-13; T6-09 → T6-10 y T6-11 | Las tareas posteriores rellenan huecos de componente que dejan las primeras, para no editar el mismo fichero en paralelo. |
 | T4-13 → T7-04 | El pool solo se mide cuando el sintético está en verde (AI_SPECIFICATION §9). |
-| T7-01 → T8-01 | No se crea producción hasta que la suite automática está completa y estable. |
+| Dependencias de T7-01 → T8-01; T7-01 → T8-05 | Producción se prepara en paralelo al cierre de la suite (T8-01 a T8-04), pero no se despliega hasta que la suite automática del MVP está completa y estable (DM-04). |
 
 ## 5. Contratos y puntos de congelación
 
@@ -104,7 +109,7 @@ Un contrato es una interfaz que usan tareas distintas de la que lo crea. Se cong
 | C-06 | Contrato del clasificador | T4-01 | AI_SPECIFICATION §1, §7 | F4, F5 |
 | C-07 | Programación del clasificador falso | T4-04 | ACCEPTANCE_TESTS §1 | Pruebas U, DB y E2E |
 | C-08 | Forma de los datos de lectura | T3-09 | DATA_MODEL §4 | F6 |
-| C-09 | Firmas de las Server Actions | T3-10, T3-11, T5-04, T5-05 | ARCHITECTURE §1 | F6 |
+| C-09 | Firmas de las Server Actions | T3-10, T3-11, T3-12, T5-04, T5-05 | ARCHITECTURE §1 | F6 |
 | C-10 | Informe de importación | T5-02 | RF-37 y DP-10 | T5-03, T5-04, T6-11, T8-06 |
 
 C-01 y C-05 ya están definidos al detalle en DATA_MODEL, así que una tarea de interfaz puede preparar su trabajo leyendo la especificación, pero solo lo fusiona cuando el contrato está en `main`.
@@ -113,78 +118,71 @@ C-01 y C-05 ya están definidos al detalle en DATA_MODEL, así que una tarea de 
 
 ### 6.1 Oleadas
 
-Cada oleada agrupa las tareas que pueden empezar en el mismo momento si sus dependencias se terminan en cuanto pueden. Dentro de una oleada no hay dependencias entre tareas. Una tarea puede empezar más tarde que su oleada sin retrasar el plan, salvo que esté en la ruta crítica.
+Cada oleada agrupa las tareas que pueden empezar en el mismo momento si sus dependencias se terminan en cuanto pueden. Dentro de una oleada no hay dependencias entre tareas. Una tarea puede empezar más tarde que su oleada sin retrasar el plan, salvo que esté en la ruta crítica. Son las oleadas del MVP con las dependencias de [TASK_BREAKDOWN](TASK_BREAKDOWN.md) v1.5, contando todas las tareas, también las hechas.
 
 | Oleada | Tareas que pueden ejecutarse en paralelo |
 | --- | --- |
 | 1 | T1-01, T4-12 |
 | 2 | T1-02, T1-09, T1-11, T2-01 |
-| 3 | T1-03, T1-04, T1-08, T1-10, T2-02, T3-01 |
-| 4 | T1-05, T1-06, T1-07, T2-03, T4-01, T4-09 |
-| 5 | T2-04, T2-07, T4-02, T4-03, T4-06 |
-| 6 | T2-05, T4-04, T4-05 |
-| 7 | T2-06, T4-07 |
-| 8 | T2-08, T4-08 |
-| 9 | T2-09, T2-10, T2-11, T4-10, T4-11 |
-| 10 | T2-12, T2-13, T2-14, T3-02, T3-03, T3-04, T3-05, T3-06, T3-07, T3-08, T4-13 |
-| 11 | T3-09, T3-10, T3-11, T5-01, T6-01, T6-03, T7-04 |
-| 12 | T5-02, T5-05, T6-02, T6-04, T6-06, T6-09 |
+| 3 | T1-03, T1-04, T1-08, T2-02 |
+| 4 | T1-05, T1-06, T1-07, T1-10, T2-03, T3-01 |
+| 5 | T2-04, T2-07, T4-01 |
+| 6 | T2-05, T4-02, T4-03, T4-06 |
+| 7 | T2-06, T4-04, T4-05, T4-09 |
+| 8 | T2-08, T4-07 |
+| 9 | T2-09, T2-10, T2-11, T4-08, T4-11 |
+| 10 | T2-12, T2-13, T2-14, T3-02, T3-03, T3-05, T3-06, T3-07, T3-08, T4-10 |
+| 11 | T3-09, T3-10, T3-11, T4-13, T5-01, T6-01, T6-03 |
+| 12 | T5-02, T5-05, T6-02, T6-04, T6-06, T6-09, T7-04 |
 | 13 | T5-03, T5-04, T6-05, T6-08, T6-10, T6-12 |
-| 14 | T6-07, T6-11 |
-| 15 | T7-01 |
-| 16 | T7-02, T7-03, T7-05, T8-01 |
-| 17 | T8-02, T8-04 |
-| 18 | T8-03 |
-| 19 | T8-05 |
-| 20 | T8-06 |
-| 21 | T8-07 |
-| 22 | T8-08 |
-| 23 | T8-09 |
+| 14 | T6-07, T6-11, T7-05 |
+| 15 | T7-01, T8-01 |
+| 16 | T8-02, T8-04 |
+| 17 | T8-03 |
+| 18 | T8-05 |
+| 19 | T8-06 |
+| 20 | T8-07 |
+| 21 | T8-08 |
+| 22 | T8-09 |
 
-T9-01 a T9-03 (opcionales) no están en las oleadas: se abren después de H7 si queda tiempo.
+Las ocho tareas fuera del MVP (T3-04, T3-12, T6-13, T7-02, T7-03 y T9-01 a T9-03) no están en las oleadas: se abren con el MVP en producción, en el orden de MVP_SCOPE §3.1. Las oleadas no dicen quién hace cada tarea; eso lo dicen los carriles (§6.3).
 
 ### 6.2 Ruta crítica
 
-T1-01 → T2-01 → T2-02 → T2-03 → T2-04 → T2-05 → T2-06 → T2-08 → T2-10 → T3-07 → T5-01 → T5-02 → T5-04 → T6-07 → T7-01 → T8-01 → T8-02 → T8-03 → T8-05 → T8-06 → T8-07 → T8-08 → T8-09
+T1-01 → T2-01 → T2-02 → T2-03 → T2-04 → T2-05 → T2-06 → T2-08 → T2-10 → T3-07 → T5-01 → T5-02 → T5-04 → T6-07 → T8-01 → T8-02 → T8-03 → T8-05 → T8-06 → T8-07 → T8-08 → T8-09
 
-Son 23 tareas. Contando S como ½ y M como 1 unidad de trabajo, la ruta crítica suma 16 unidades frente a 51 de esfuerzo total, así que el paralelismo útil ronda 3 personas o agentes a la vez. Más de 4 agentes simultáneos no acortan el plan y aumentan el coste de coordinación. Los tamaños son cotas superiores; sirven para comparar, no para fechar.
+Son 22 tareas. Contando S como ½ y M como 1 unidad de trabajo, la ruta crítica del MVP suma 14,5 unidades (14 sin T1-01, ya hecha) frente a 49 de esfuerzo total del MVP (47 pendientes), así que el paralelismo útil ronda 3 personas o agentes a la vez. Más de 4 agentes simultáneos no acortan el plan y aumentan el coste de coordinación. Los tamaños son cotas superiores; sirven para comparar, no para fechar. MVP_SCOPE §5 compara la ruta con y sin los ajustes del MVP, lista las tareas casi críticas y explica por qué las puertas de aprobación pesan más que las unidades (DM-10).
 
 Lo que dice la ruta crítica:
 
-- **El carril de base de datos manda** (T2-01 a T2-10). Son migraciones encadenadas por naturaleza. Conviene que las haga un solo agente seguido y que sea lo primero que arranque.
+- **El carril de base de datos manda** (T2-01 a T2-10). Son migraciones encadenadas por naturaleza. Conviene que las haga un solo agente seguido y que sea lo primero que arranque. T2-01 a T2-06 van en dos cambios agrupados (DM-10, TASK_BREAKDOWN §1).
 - **F8 es una cadena de pasos cortos** que dependen de cuentas de Dani. Su duración real depende de que Dani esté disponible, no del tamaño de las tareas.
 - **El clasificador no está en la ruta crítica** gracias al ajuste 2 del §2. Tiene holgura para iterar el prompt si AT-38 no llega a la primera.
 
 ### 6.3 Carriles recomendados
 
-| Carril | Tareas | Quién |
-| --- | --- | --- |
-| A. Base de datos y dominio | T2-01 a T2-10, después T3-02 a T3-09 | Un agente hasta T2-10; en la oleada 10 las 7 funciones (T3-02 a T3-08) se pueden repartir entre 2 o 3 agentes. |
-| B. Clasificador | T3-01, T4-01 a T4-11, T4-13, T7-04 | Un agente. Es independiente de A hasta T4-11 y T5-01. |
-| C. Plataforma y sesión | T1-02 a T1-11, T2-09, T2-11 a T2-14 | Un agente; después pasa al carril E. |
-| D. Ingesta | T5-01 a T5-05 | El agente de A o de B cuando terminan su carril. |
-| E. Interfaz | T6-01 a T6-12 | 1 o 2 agentes desde la oleada 11. |
-| Dani | T1-01, T1-08, T4-12 (desde el primer día), revisión de T4-09, F8 | Dani. |
+Los carriles y las etapas están en MVP_SCOPE §6.3 y §6.4 (DM-09): tres sesiones permanentes, L1 (base de datos e ingesta: la ruta crítica hasta T6-07, y después T7-01), L2 (clasificador, SQL de sistema y administración) y L3 (plataforma, sesión y tablero), y una cuarta temporal, L4 (funciones de usuario, detalle y alta), desde que T2-10 está en `main` hasta acabar la interfaz. F8 y las cuentas son de Dani. Sustituyen a los carriles A a E de la v1.2 de este documento.
 
 ### 6.4 Paralelismo seguro
 
-Dos tareas de la misma oleada se pueden ejecutar a la vez si no tocan el mismo fichero. Los puntos de choque previsibles y cómo se evitan:
+Dos tareas de la misma oleada se pueden ejecutar a la vez si no tocan el mismo fichero. Los puntos de choque previsibles y cómo se evitan (MVP_SCOPE §6.5 los detalla por carril):
 
 | Punto de choque | Tareas | Cómo se evita |
 | --- | --- | --- |
 | `package.json` y `package-lock.json` | Cualquiera | Todas las dependencias se instalan en T1-02 (DP-15). Una dependencia nueva va en un PR propio, pequeño, que se fusiona antes. |
+| `package.json` (`scripts`) | T1-03, T1-04, T2-07, T4-10, T5-03 | Una línea por tarea. Si choca al rebasar, se conservan las dos líneas. |
 | `supabase/migrations/` | T2-02 a T2-06, T3-02 a T3-08 | Un fichero nuevo por tarea, nunca se edita uno fusionado (DP-02). Antes de fusionar, se rebasa sobre `main` y se ejecuta `supabase db reset`. |
 | Tipos de dominio y catálogo de errores | F3, F4, F6 | Se congelan en T3-01 (C-04) con todos los códigos de DATA_MODEL §5.1. |
-| Página de detalle | T6-07, T6-08 | T6-06 deja huecos de componente; cada tarea rellena el suyo. |
+| Página de detalle | T6-07, T6-08, T6-13 | T6-06 deja huecos de componente; cada tarea rellena el suyo. T6-13 rellena el que deja T6-07. |
 | Página `/admin` | T6-10, T6-11 | T6-09 deja huecos de componente. |
-| Server Actions | T3-10, T3-11, T5-04, T5-05 | Un fichero de acciones por tarea. |
+| Server Actions | T3-10, T3-11, T3-12, T5-04, T5-05 | Un fichero de acciones por tarea. |
 | Utilidades de pruebas | Todas las de DB y E2E | Se congelan en T2-08 y T6-03 (C-02). Ampliarlas es una tarea pequeña previa, no un cambio dentro de otra tarea. |
 
-Pares que **no** se deben paralelizar aunque el grafo lo permita: T2-02 a T2-06 entre sí (mismo esquema, orden de migraciones) y T4-13 con T7-04 (el segundo solo se lanza si el primero está en verde).
+Pares que **no** se deben paralelizar aunque el grafo lo permita: T2-02 a T2-06 entre sí (mismo esquema, orden de migraciones; van en los cambios agrupados de DM-10) y T4-13 con T7-04 (el segundo solo se lanza si el primero está en verde).
 
 ## 7. Riesgos de implementación
 
-Complementan el registro R-01 a R-16 de `analisis/05-riesgos.md`; donde coinciden, se cita.
+Complementan el registro R-01 a R-16 de `analisis/05-riesgos.md`; donde coinciden, se cita. Los riesgos propios del MVP y del trabajo en carriles (MR-01 a MR-04) están en MVP_SCOPE §7.
 
 | Id | Riesgo | Prob. | Impacto | Mitigación en el plan |
 | --- | --- | --- | --- | --- |
@@ -220,6 +218,8 @@ Al planificar aparecieron seis puntos en los que las especificaciones se contrad
 
 ## 9. Decisiones de planificación
 
+Las decisiones del alcance del MVP (DM-01 a DM-10) están en MVP_SCOPE §8; CHG-001 las aplica a este documento y al backlog.
+
 **Estado a 19/12/2026:** Dani aceptó todas las propuestas. Quedan dos matices: DP-11 (región) sigue abierta hasta el despliegue por diseño, y DP-13 se cierra sin mecanismo para mantener activo el proyecto, solo con una nota. Las que modificaban una especificación ya están aplicadas (T1-11, hecha).
 
 | Id | Tema | Decisión | Alternativa descartada | Tareas | Especificación actualizada |
@@ -231,7 +231,7 @@ Al planificar aparecieron seis puntos en los que las especificaciones se contrad
 | DP-05 | Redirección por rol (IC-03) | **En la acción de login y en la página `/`**; el proxy solo refresca la sesión y envía a `/login`. | En el proxy, leyendo `profiles` en cada petición. | T2-12, T2-13, T6-01 | SECURITY_SPEC §3.3 (v1.3) y ARCHITECTURE §6 (v1.3) |
 | DP-06 | Referencia del pool para AT-39 | **Versionar `tests/fixtures/pool-expected.json`**, generado desde `analisis/06-revision-emails.md`, con una nota que diga que es mi etiquetado y que solo se usa para la medición final. Es transparente y reproducible. | Mantenerlo fuera del repositorio y pasarlo al script por ruta. | T4-10, T7-04 | Ninguna |
 | DP-07 | Vistas previas de Vercel | **Solo build**, sin variables ni base de datos. | Un segundo proyecto Supabase Free como staging para las vistas previas; más realista, pero duplica seed y secretos. | T1-08, T8-04 | Ninguna |
-| DP-08 | Convención de commits y fusión | **Un PR por tarea, fusión squash** con título `tipo(ámbito): descripción [T?-??]` (Conventional Commits en español). Un commit por tarea en `main` deja un historial legible (RNF-07). | Fusión con rebase conservando los commits de la rama. | Todas | Ninguna |
+| DP-08 | Convención de commits y fusión | **Un PR por tarea, fusión squash** con título `tipo(ámbito): descripción [T?-??]` (Conventional Commits en español). Un commit por tarea en `main` deja un historial legible (RNF-07). Excepción: los dos cambios agrupados de la cadena de base de datos, `T2-01` (T2-01 a T2-03) y `T2-04` (T2-04 a T2-06), con un PR cada uno que cita el id del cambio en el título y el resto de tareas en el cuerpo (DM-10, TASK_BREAKDOWN §1). | Fusión con rebase conservando los commits de la rama. | Todas | Ninguna |
 | DP-09 | Identificadores de seguridad (IC-05) | **Mover el índice SEC-01 a SEC-19 de TEST_PLAN §4 a SECURITY_SPEC** como fuente, y que TEST_PLAN solo lo cite. | Dejarlo en TEST_PLAN. | T7-02 | SECURITY_SPEC §10 (v1.3) |
 | DP-10 | Duración en el informe de importación (IC-04) | **Añadir la duración en milisegundos** al informe. | Medirla aparte con los logs. | T5-02, T6-11, T8-06 | RF-37 (FUNCTIONAL_REQUIREMENTS v1.4) y AT-05 |
 | DP-11 | Región | **Abierta hasta el despliegue.** Se elige en T8-01 según dónde permitan desplegar Supabase y Vercel en ese momento. Preferencia: Supabase en Frankfurt (`eu-central-1`) y funciones de Vercel en `fra1`, porque los usuarios están en España y R-16 pide región UE. Lo único fijo: las funciones de Vercel van en la región disponible más cercana a la de Supabase (Hobby admite una sola y por defecto usa `iad1`), y ambas regiones se anotan en el README. | No hay alternativa que decidir ahora: la región es un parámetro del despliegue. | T1-08, T8-01, T8-04, T8-08 | Ninguna: ARCHITECTURE §8 no fija región |

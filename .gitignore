@@ -47,6 +47,9 @@ yarn-error.log*
 # claude code: interruptor local de Dani (HR-43), nunca se versiona
 .claude/settings.local.json
 
+# worktrees de los carriles dentro del repositorio (MVP_SCOPE §6.1, CHG-001)
+/.worktrees/
+
 # vercel
 .vercel
 

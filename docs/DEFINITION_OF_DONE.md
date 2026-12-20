@@ -2,21 +2,22 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.1, 19/12/2026 (decisiones de planificación cerradas) |
+| Estado | Borrador v1.2, 19/12/2026 (CHG-001, alcance del MVP: la condición de inicio es de la implementación, DM-08; excepción de los cambios agrupados, DM-10; T3-12 y T6-13; axe fuera del MVP, DM-03; entrega del MVP). v1.1: decisiones de planificación cerradas |
 | Fuentes | [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) (RNF) · [ARCHITECTURE](ARCHITECTURE.md) · [DATA_MODEL](DATA_MODEL.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) |
-| Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [TEST_PLAN](TEST_PLAN.md) |
+| Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [MVP_SCOPE](MVP_SCOPE.md) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [TEST_PLAN](TEST_PLAN.md) |
 
 Una tarea está terminada cuando cumple sus criterios de aceptación de [TASK_BREAKDOWN](TASK_BREAKDOWN.md), la lista común de la sección 2 y la lista de su tipo de la sección 3, y está fusionada en `main` con CI en verde. Si una condición no se puede cumplir, la tarea no se cierra: se parte, se bloquea o se pide una decisión a Dani. Las condiciones citan el requisito o la especificación de la que salen; no la repiten.
 
 ## 1. Condición de inicio
 
-Antes de empezar una tarea:
+Antes de empezar la implementación de una tarea (fase `implementation` del harness). Las fases 1 a 4, de discovery a planning, y la solicitud de aprobación se pueden preparar con las dependencias aún en verificación o en PR, leyendo su especificación ([MVP_SCOPE](MVP_SCOPE.md) DM-08):
 
 - [ ] Todas sus dependencias están fusionadas en `main`.
+- [ ] Si la rama se creó antes de fusionarse alguna dependencia, está rebasada sobre `main`. Si el rebase cambia un documento de la §7 de su especificación, la aprobación deja de valer (HC-06): `reopen` y nueva aprobación. Si cambia otra cosa en la que se apoyaban la especificación o el plan, también `reopen`.
 - [ ] Los contratos que usa están congelados ([IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §5).
 - [ ] Las referencias de la tarea están leídas; si alguna contradice a otra, se resuelve primero (corrigiendo la especificación o pidiendo decisión a Dani), no durante la implementación.
 - [ ] Si la afecta una decisión `DP-xx` aún abierta (a 19/12/2026, solo DP-11, la región), se sigue la propuesta de [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §9.
-- [ ] Hay una rama nueva desde `main` con el id de la tarea en el nombre (`t3-04-assign-confirm`).
+- [ ] Hay una rama creada desde `main` con el id de la tarea en el nombre (`t3-04-assign-confirm`).
 
 ## 2. Lista común
 
@@ -25,7 +26,7 @@ Aplica a todas las tareas que cambian el repositorio.
 ### 2.1 Alcance
 
 - [ ] Se cumplen todos los criterios de aceptación de la tarea en [TASK_BREAKDOWN](TASK_BREAKDOWN.md).
-- [ ] No incluye trabajo de otra tarea. Lo que se descubre fuera de alcance se anota como tarea nueva, no se hace de paso.
+- [ ] No incluye trabajo de otra tarea. Lo que se descubre fuera de alcance se anota como tarea nueva, no se hace de paso. Única excepción: los dos cambios agrupados de la cadena de base de datos, `T2-01` (T2-01 a T2-03) y `T2-04` (T2-04 a T2-06), que incluyen el trabajo de sus tareas con una tarea del plan por cada una (DM-10, TASK_BREAKDOWN §1).
 - [ ] Si la tarea cambia un contrato, la especificación que lo define se actualiza en el mismo PR y sube de versión.
 
 ### 2.2 Calidad del código
@@ -55,7 +56,7 @@ Aplica a todas las tareas que cambian el repositorio.
 - [ ] PR con la plantilla: id de la tarea, resumen, referencias, pruebas añadidas y cualquier desviación de la especificación.
 - [ ] CI en verde: typecheck, lint, unitarias, build, audit y, según lo que toque la tarea, DB y E2E.
 - [ ] Revisado por otra persona o por un segundo agente que no la implementó, con los comentarios resueltos.
-- [ ] Fusión squash con título `tipo(ámbito): descripción [T?-??]` (DP-08, RNF-07).
+- [ ] Fusión squash con título `tipo(ámbito): descripción [T?-??]` (DP-08, RNF-07). En un cambio agrupado, el id es el del cambio y el cuerpo cita las demás tareas (DM-10).
 - [ ] El README se actualiza si la tarea cambia el arranque local, los scripts, las variables o una decisión que el README documenta.
 
 ## 3. Condiciones por tipo de tarea
@@ -74,7 +75,7 @@ T2-02 a T2-06, T3-02 a T3-08, T9-01, T9-02.
 
 ### 3.2 Server Actions
 
-T3-10, T3-11, T5-04, T5-05. Las acciones de inicio y cierre de sesión (T2-13) siguen solo las dos últimas condiciones.
+T3-10, T3-11, T3-12, T5-04, T5-05. Las acciones de inicio y cierre de sesión (T2-13) siguen solo las dos últimas condiciones.
 
 - [ ] Primero la sesión (`requireUser` o `requireAdmin`, con `getClaims`), después la validación con Zod y después el resto (SECURITY_SPEC §2, §3.3; TP-10).
 - [ ] Usan el cliente de usuario. La clave secreta solo aparece en operaciones de sistema y después de comprobar que el usuario es administrador (AD-05, SECURITY_SPEC §3.3).
@@ -90,10 +91,11 @@ T4-01 a T4-08, T5-01, T5-02.
 
 ### 3.4 Interfaz
 
-T6-01 a T6-12, T9-01.
+T6-01 a T6-13, T9-01.
 
 - [ ] Textos en español; fechas en Europe/Madrid (RNF-12).
-- [ ] Operable solo con teclado, con etiquetas en los campos, foco visible y contraste suficiente; sin infracciones serias ni críticas de axe en la pantalla (RNF-11, TP-08).
+- [ ] Operable solo con teclado, con etiquetas en los campos, foco visible y contraste suficiente (RNF-11), comprobado en la verificación del cambio y anotado en `07-verification.md`.
+- [ ] Sin infracciones serias ni críticas de axe en la pantalla (TP-08). Se exige desde que T7-03 esté fusionada; en el MVP no, porque T7-03 queda fuera (DM-03).
 - [ ] Estados de carga, vacío y error previstos.
 - [ ] Ningún HTML del usuario se interpreta; prohibido `dangerouslySetInnerHTML` (SECURITY_SPEC §6).
 - [ ] Las acciones que el rol no puede usar no se muestran, sabiendo que eso no es una barrera de seguridad (SECURITY_SPEC §3.3).
@@ -136,7 +138,7 @@ T4-12 y las `DP-xx` que se decidan.
 
 ### 4.1 Migraciones de F2
 
-T2-04, T2-05 y T2-06 se cierran con `supabase db reset` en verde, sin pruebas de comportamiento propias, porque el arnés de pruebas DB (T2-08) necesita que el esquema y el seed existan. Sus pruebas las aporta T2-10, que es la tarea siguiente del mismo carril y bloquea toda la fase F3. Ninguna otra tarea puede acogerse a esta excepción.
+T2-04, T2-05 y T2-06, que van juntas en el cambio agrupado `T2-04` (DM-10), se cierran con `supabase db reset` en verde, sin pruebas de comportamiento propias, porque el arnés de pruebas DB (T2-08) necesita que el esquema y el seed existan. Sus pruebas las aporta T2-10, que es la tarea siguiente del mismo carril y bloquea toda la fase F3. Ninguna otra tarea puede acogerse a esta excepción.
 
 ### 4.2 Tareas sin cambios en el repositorio
 
@@ -144,11 +146,11 @@ T4-12, T8-01, T8-03, T8-04 y T8-09 no generan PR. Se cierran con la evidencia de
 
 ## 5. Condiciones de fase
 
-Una fase se cierra cuando todas sus tareas están terminadas y se cumple su hito de [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §3 (H1 a H8). La fase siguiente puede haber empezado antes por las tareas cuyas dependencias ya están en `main`: el hito marca cuándo la fase está terminada, no cuándo puede empezar la siguiente.
+Una fase se cierra cuando todas sus tareas del MVP están terminadas y se cumple su hito de [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) §3 (H1 a H8). La fase siguiente puede haber empezado antes por las tareas cuyas dependencias ya están en `main`: el hito marca cuándo la fase está terminada, no cuándo puede empezar la siguiente. Las tareas fuera del MVP de una fase ([MVP_SCOPE](MVP_SCOPE.md) §3) no impiden cerrarla.
 
 ## 6. Condiciones de la entrega
 
 - [ ] Lista de [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) §10 completa.
-- [ ] Las 80 tareas del núcleo cerradas; las opcionales, cerradas o anotadas como no hechas en el README.
+- [ ] Las 77 tareas del MVP cerradas ([MVP_SCOPE](MVP_SCOPE.md) §2); las de fuera del MVP (§3), cerradas o anotadas como no hechas en el README con su motivo (T8-08).
 - [ ] Ninguna `DP-xx` sin decidir que afecte a lo entregado.
 - [ ] Hito H8 cumplido y comprobación del día de entrega (T8-09) hecha.

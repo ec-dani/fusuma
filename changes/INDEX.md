@@ -10,6 +10,7 @@ Ninguno.
 
 | Cambio | Título | Fase final | PR |
 | --- | --- | --- | --- |
+| [CHG-001](CHG-001-mvp-scope/state.md) | Alcance del MVP y ajustes del backlog | done | #3 |
 | [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | done | #2 |
 | [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | done | #1 |
 
@@ -19,10 +20,10 @@ Ninguno.
 | --- | --- | --- | --- |
 | F1. Foundation & tooling | 11 | 4 (T1-01, T1-02, T1-09, T1-11) | 0 |
 | F2. Database & authentication | 14 | 0 | 0 |
-| F3. Ticket domain | 11 | 0 | 0 |
+| F3. Ticket domain | 12 | 0 | 0 |
 | F4. AI classification | 13 | 0 | 0 |
 | F5. Email import pipeline | 5 | 0 | 0 |
-| F6. Frontend | 12 | 0 | 0 |
+| F6. Frontend | 13 | 0 | 0 |
 | F7. Integration & quality | 5 | 0 | 0 |
 | F8. Production deployment | 9 | 0 | 0 |
 | F9. Opcionales (C) | 3 | 0 | 0 |
