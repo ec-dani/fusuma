@@ -352,7 +352,7 @@ export function toImplementation(r: TestRepo, opts: { docs?: string[] } = {}): v
     const o = r.cli(args);
     if (o.status !== 0) throw new Error(`${args.join(' ')}: ${o.stdout}${o.stderr}`);
   };
-  run(['new', 'T3-04', 'assign-confirm', '--type', 'feature']);
+  run(['new', 'T3-04', 'assign-confirm', '--type', 'feature', '--level', 'full']);
   r.write(`${dir}/01-discovery.md`, discovery('T3-04'));
   run(['advance', 'T3-04']);
   r.write(`${dir}/02-impact.md`, impact());
@@ -377,7 +377,8 @@ export function toLegacyFormat(r: TestRepo, dir: string): void {
   const specHash = sha256(normalizeText(r.read(`${dir}/03-spec.md`)));
   const planHash = sha256(normalizeText(r.read(`${dir}/04-plan.md`)));
   const docsHash = sha256('docs');
-  const state = r.read(`${dir}/state.md`);
+  const state = r.read(`${dir}/state.md`).replace(/^level: .*\n/m, '');
+  r.write(`${dir}/state.md`, state);
   if (/^request_spec_sha256: [0-9a-f]{64}$/m.test(state)) {
     r.write(`${dir}/state.md`, state.replace(/^request_spec_sha256: .*$/m, `request_spec_sha256: ${specHash}`).replace(/^request_plan_sha256: .*$/m, `request_plan_sha256: ${planHash}`).replace(/^request_docs_sha256: .*$/m, `request_docs_sha256: ${docsHash}`));
   }

@@ -10,7 +10,7 @@ import { classify, decideWrite, type WriteContext } from '../lib/zones.ts';
 import { guardBash, guardMcp, parseShell, type GuardContext } from '../lib/bashguard.ts';
 import { checkCommitTitle, historyErrors } from '../lib/checks.ts';
 import { matchesGlob, normalizeText } from '../lib/util.ts';
-import { branchToId, isValidTransition, levelOf, nextPhase, startPhase } from '../lib/model.ts';
+import { branchToId, isValidTransition, defaultLevel, levelOf, nextPhase, startPhase } from '../lib/model.ts';
 import { parseVitest, parsePlaywright, evaluate, type Outcome } from '../lib/tdd.ts';
 import { spec, plan, lightSpec } from './helpers.ts';
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
@@ -484,4 +484,13 @@ test('TP-19 HT-22 loadPlan lee las tareas de 03-spec.md si el cambio es ligero y
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('TP-19 HT-22 nivel por defecto: completo para harness, T2-xx y T4-xx; ligero en el resto', () => {
+  assert.equal(defaultLevel('T3-04', 'feature'), 'light');
+  assert.equal(defaultLevel('CHG-005', 'fix'), 'light');
+  assert.equal(defaultLevel('CHG-005', 'harness'), 'full');
+  assert.equal(defaultLevel('T2-03', 'feature'), 'full');
+  assert.equal(defaultLevel('T4-01', 'feature'), 'full');
+  assert.equal(defaultLevel('T1-05', 'chore'), 'light');
 });

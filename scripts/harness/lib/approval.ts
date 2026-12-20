@@ -220,7 +220,8 @@ export function reject(repo: Repo, change: ChangeRef, input: DecisionInput): Sta
     },
     previous,
   );
-  const to = /^plan:/i.test(reason) ? 'planning' : 'specification';
+  // En el nivel ligero no hay fase de planning: el plan es la sección «Tareas» de la especificación (§3.6).
+  const to = /^plan:/i.test(reason) && state.fm.level !== 'light' ? 'planning' : 'specification';
   addHistory(state, input.now, 'awaiting-approval', to, `${approver} (${input.channel})`, `Rechazado: ${reason}`);
   state.fm.phase = to;
   for (const k of ['request_spec_sha256', 'request_plan_sha256', 'request_docs_sha256', 'requested_at']) state.fm[k] = '';

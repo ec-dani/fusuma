@@ -722,6 +722,10 @@ export function runChecks(repo: Repo, change: ChangeRef, opts: CheckOptions): Fi
         break;
       case 'specification':
         hc03(ctx, ['03-spec.md']);
+        if (state.fm.level === 'light') {
+          hc04(ctx);
+          hc05(ctx);
+        }
         hc16(ctx);
         break;
       case 'planning':

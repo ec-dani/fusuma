@@ -1,7 +1,7 @@
 // Recorrido completo de un cambio por las ocho fases, con hooks y git hooks reales.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, toLegacyFormat, CMD } from './helpers.ts';
+import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, toLegacyFormat, lightSpec, CMD } from './helpers.ts';
 
 const failing = { exit: 1, files: [{ name: 'tests/unit/assign.test.ts', status: 'failed', cases: [{ title: 'AT-01 confirma la asignación', status: 'failed' }] }] };
 const passing = { exit: 0, files: [{ name: 'tests/unit/assign.test.ts', status: 'passed', cases: [{ title: 'AT-01 confirma la asignación', status: 'passed' }] }] };
@@ -13,7 +13,7 @@ test('HT-02 HT-03 HT-04 HT-05 HT-10 HT-11 HT-19 flujo completo de T3-04 de disco
     assert.match(r.writeDenied('src/assign.ts') ?? '', /no es la de un cambio/);
     assert.match(r.bashDenied('git commit -m "x"') ?? '', /main/);
 
-    let out = r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature']);
+    let out = r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature', '--level', 'full']);
     assert.equal(out.status, 0, out.stdout + out.stderr);
     assert.equal(r.git('branch', '--show-current'), 't3-04-assign-confirm');
     const dir = 'changes/T3-04-assign-confirm';
@@ -270,7 +270,7 @@ test('TP-19 HT-26 una solicitud antigua pendiente se aprueba y se rechaza con el
       const o = r.cli(args);
       assert.equal(o.status, 0, `${args.join(' ')}: ${o.stdout}${o.stderr}`);
     };
-    run(['new', 'T3-04', 'assign-confirm', '--type', 'feature']);
+    run(['new', 'T3-04', 'assign-confirm', '--type', 'feature', '--level', 'full']);
     r.write(`${dir}/01-discovery.md`, discovery('T3-04'));
     run(['advance', 'T3-04']);
     r.write(`${dir}/02-impact.md`, impact());
@@ -299,7 +299,7 @@ test('TP-19 HT-26 aprobar una solicitud antigua pendiente escribe la aprobación
       const o = r.cli(args);
       assert.equal(o.status, 0, `${args.join(' ')}: ${o.stdout}${o.stderr}`);
     };
-    run(['new', 'T3-04', 'assign-confirm', '--type', 'feature']);
+    run(['new', 'T3-04', 'assign-confirm', '--type', 'feature', '--level', 'full']);
     r.write(`${dir}/01-discovery.md`, discovery('T3-04'));
     run(['advance', 'T3-04']);
     r.write(`${dir}/02-impact.md`, impact());
@@ -378,6 +378,74 @@ test('TP-19 HT-23 tras cambiar los criterios, reopen, advance y una nueva aproba
     assert.match(String(h?.systemMessage), /aprobado/);
     assert.match(r.read(`${dir}/state.md`), /phase: implementation/);
     assert.doesNotMatch(r.cli(['check']).stdout, /HC-06/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-22 new fija el nivel: ligero por defecto, completo con harness y --level; harness no puede ser ligero', () => {
+  const r = TestRepo.create();
+  try {
+    const bad = r.cli(['new', 'CHG', 'cambio-harness', '--type', 'harness', '--level', 'light', '--title', 'Cambio']);
+    assert.notEqual(bad.status, 0);
+    assert.match(`${bad.stdout}${bad.stderr}`, /harness.*completo|nivel completo/i);
+    assert.notEqual(r.cli(['new', 'CHG', 'x', '--type', 'docs', '--level', 'medio', '--title', 'Cambio']).status, 0);
+    const o = r.cli(['new', 'T3-04', 'assign-confirm', '--type', 'feature']);
+    assert.equal(o.status, 0, o.stdout + o.stderr);
+    const dir = 'changes/T3-04-assign-confirm';
+    const st = r.read(`${dir}/state.md`);
+    assert.match(st, /^level: light$/m);
+    assert.match(st, /^phase: specification$/m);
+    assert.equal(r.exists(`${dir}/01-discovery.md`), false);
+    assert.equal(r.exists(`${dir}/04-plan.md`), false);
+    assert.match(r.read(`${dir}/03-spec.md`), /## 3\. Tareas/);
+    assert.match(st, /\| — \| specification \|/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-22 un cambio ligero llega a implementación con una sola especificación y una sola aprobación', () => {
+  const r = TestRepo.create();
+  try {
+    const dir = 'changes/T3-04-assign-confirm';
+    const run = (args: string[]): string => {
+      const o = r.cli(args);
+      assert.equal(o.status, 0, `${args.join(' ')}: ${o.stdout}${o.stderr}`);
+      return o.stdout;
+    };
+    run(['new', 'T3-04', 'assign-confirm', '--type', 'feature']);
+    // La plantilla sin rellenar no pasa.
+    const no = r.cli(['advance', 'T3-04']);
+    assert.notEqual(no.status, 0);
+    assert.match(no.stdout, /HC-02/);
+    r.write(`${dir}/03-spec.md`, lightSpec());
+    // Hay que confirmar la especificación en git antes de pedir la aprobación.
+    const dirty = r.cli(['advance', 'T3-04']);
+    assert.notEqual(dirty.status, 0);
+    assert.match(dirty.stdout, /confirmad/);
+    r.commitAll('docs(tickets): especificación ligera [T3-04]');
+    run(['advance', 'T3-04']);
+    const st = r.read(`${dir}/state.md`);
+    assert.match(st, /phase: awaiting-approval/);
+    assert.match(st, /^request_spec_sha256: [0-9a-f]{64}$/m);
+    assert.match(st, /\| P1 \|/);
+    assert.equal(r.exists(`${dir}/04-plan.md`), false);
+    // RECHAZO en ligero vuelve siempre a specification, aunque empiece por «plan:».
+    const rej = r.hook('user-prompt-submit', { prompt: 'RECHAZO T3-04: plan: falta una tarea' });
+    assert.match(String(rej?.systemMessage), /rechaz/i);
+    assert.match(r.read(`${dir}/state.md`), /phase: specification/);
+    r.commitAll('chore(tickets): rechazo registrado [T3-04]');
+    run(['advance', 'T3-04']);
+    const h = r.hook('user-prompt-submit', { prompt: 'APRUEBO T3-04' });
+    assert.match(String(h?.systemMessage), /aprobado/);
+    r.commitAll('chore(tickets): aprobación registrada [T3-04]');
+    run(['task', 'start', 'T3-04', 'P1']);
+    assert.equal(r.writeDenied('tests/unit/assign.test.ts'), null);
+    // reopen ligero solo admite specification.
+    const bad = r.cli(['reopen', 'T3-04', '--to', 'planning', '--reason', 'x']);
+    assert.notEqual(bad.status, 0);
+    assert.match(`${bad.stdout}${bad.stderr}`, /specification/);
   } finally {
     r.cleanup();
   }

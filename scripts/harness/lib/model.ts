@@ -35,6 +35,11 @@ export function levelOf(fm: Record<string, string>): Level {
   return fm.level === 'light' ? 'light' : 'full';
 }
 
+/** Nivel por defecto de un cambio nuevo (§3.6): completo para `harness` y las tareas de F2 y F4. */
+export function defaultLevel(id: string, type: string): Level {
+  return type === 'harness' || /^T[24]-/.test(id) ? 'full' : 'light';
+}
+
 /** Fase en la que empieza un cambio de cada nivel. */
 export function startPhase(level: Level): Phase {
   return level === 'light' ? 'specification' : 'discovery';
