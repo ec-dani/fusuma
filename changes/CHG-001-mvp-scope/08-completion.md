@@ -83,4 +83,4 @@ Ninguna respecto a lo aprobado. Tres notas de proceso:
 
 ## 7. Pull request
 
-Pendiente de la confirmación de Dani para el push y el PR. Título: `docs(mvp): alcance del MVP y ajustes del backlog [CHG-001]`.
+[PR #3](https://github.com/ec-dani/fusuma/pull/3), abierto el 20/12/2026 con la confirmación de Dani. Título: `docs(mvp): alcance del MVP y ajustes del backlog [CHG-001]`. Fusión squash, la hace Dani.
