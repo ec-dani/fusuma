@@ -9,6 +9,17 @@ const localBaseURL = "http://localhost:3000";
 // Con E2E_BASE_URL la app ya está arrancada y Playwright no la arranca (DA-3 de T1-04).
 const externalBaseURL = process.env.E2E_BASE_URL || undefined;
 
+// La app valida su configuración al arrancar (ARCHITECTURE §7.1). E2E siempre usa el
+// clasificador falso (TEST_PLAN §2); Supabase sale del entorno o de `.env.local` (DA-2 de T1-05).
+// Playwright ya combina `env` con el entorno del proceso; se hace explícito para que se vea.
+function webServerEnv(): Record<string, string> {
+  const inherited: Record<string, string> = {};
+  for (const [name, value] of Object.entries(process.env)) {
+    if (value !== undefined) inherited[name] = value;
+  }
+  return { ...inherited, CLASSIFIER_MODE: "fake" };
+}
+
 const config: PlaywrightTestConfig = {
   forbidOnly: true,
   // Como máximo un reintento en CI, y solo en E2E (TEST_PLAN §9).
@@ -33,6 +44,7 @@ const config: PlaywrightTestConfig = {
         url: localBaseURL,
         reuseExistingServer: !isCI,
         timeout: 300_000,
+        env: webServerEnv(),
       },
 };
 

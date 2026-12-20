@@ -71,4 +71,17 @@ describe("Configuración de Playwright, proyecto e2e", () => {
     expect(ci.forbidOnly).toBe(true);
     expect(ci.retries).toBe(1);
   });
+
+  it("TP-21 el webServer arranca la app con el clasificador falso y conserva el resto del entorno", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:54321");
+    vi.stubEnv("CLASSIFIER_MODE", "live");
+    const config = await loadConfig({});
+
+    expect(config.webServer).toMatchObject({
+      env: {
+        CLASSIFIER_MODE: "fake",
+        NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
+      },
+    });
+  });
 });

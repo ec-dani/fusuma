@@ -32,8 +32,17 @@ Requisitos: Node 24 (`.nvmrc`) y npm.
 
 ```bash
 npm ci
+cp .env.example .env.local   # y rellena los valores
 npm run dev
 ```
+
+La aplicación valida su configuración al arrancar y no arranca si falta una variable obligatoria o tiene una forma inválida; el mensaje nombra cada variable, nunca su valor. Las variables, sus valores por defecto y las reglas están en [ARCHITECTURE §7](docs/ARCHITECTURE.md). En local:
+
+- Las tres de Supabase salen de `supabase status` (claves `sb_publishable_…` y `sb_secret_…`).
+- Con `CLASSIFIER_MODE=fake` no hace falta modelo ni clave. Con `live`, `CLASSIFIER_MODEL` (`creador/modelo`) y `AI_GATEWAY_API_KEY` o el token de `vercel env pull`.
+- `DEMO_PASSWORD` solo la usa el seed.
+
+`.env.local` no se versiona. Las pruebas E2E arrancan la app con `CLASSIFIER_MODE=fake` y toman el resto de `.env.local`.
 
 Comprobaciones disponibles hoy:
 
