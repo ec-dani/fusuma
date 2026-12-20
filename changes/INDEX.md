@@ -19,6 +19,7 @@
 | [T1-04](T1-04-test-infra/state.md) | Infraestructura de pruebas | done | #5 |
 | [T1-05](T1-05-config-validada/state.md) | Configuración validada y `.env.example` | done | https://github.com/ec-dani/fusuma/pull/8 |
 | [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | done | #1 |
+| [T3-01](T3-01-domain-types/state.md) | Tipos y reglas puras del dominio | done | #10 |
 
 ## Progreso del backlog
 
@@ -26,7 +27,7 @@
 | --- | --- | --- | --- |
 | F1. Foundation & tooling | 11 | 6 (T1-01, T1-02, T1-04, T1-05, T1-09, T1-11) | 0 |
 | F2. Database & authentication | 14 | 0 | 0 |
-| F3. Ticket domain | 12 | 0 | 0 |
+| F3. Ticket domain | 12 | 1 (T3-01) | 0 |
 | F4. AI classification | 13 | 0 | 0 |
 | F5. Email import pipeline | 5 | 0 | 0 |
 | F6. Frontend | 13 | 0 | 0 |
