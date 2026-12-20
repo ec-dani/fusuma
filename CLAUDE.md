@@ -24,7 +24,7 @@ Mesa de soporte con clasificación automática de tickets por LLM (prueba técni
 - Cada cambio, sea feature, fix, docs o cualquier otro tipo, va en su rama `<id>-<slug>`, creada con `node scripts/harness/cli.ts new` desde `main`. En `main` no se escribe, no se confirma y no se empuja.
 - Antes de la aprobación solo se confirman `changes/` y los `docs/` de la §7. Tras `APRUEBO <id>`, el primer commit es la aprobación sola; después, el código por tareas.
 - `git push` solo con el cambio aprobado (fase `implementation` o posterior), de su rama y sin forzar. El PR se abre en `completion`. Dani confirma cada push y cada PR, y es el único que fusiona.
-- Varios cambios a la vez: uno por worktree, siempre en `.worktrees/<id>` con el id en minúsculas (`new <id> <slug> --type <tipo> --worktree .worktrees/<id>`), con su propia sesión y `npm ci` dentro. Antes de crearlo y después de cada fusión, `main` al día: `git -C <raíz> pull --ff-only origin main` si la raíz está en `main` y sin cambios; si no, avisa a Dani (DEV_FLOW §8). Dentro de un cambio, una tarea en curso; los subagentes revisan, no implementan en paralelo.
+- Cada cambio, uno por worktree, siempre en `.worktrees/<id>` con el id en minúsculas (`new <id> <slug> --type <tipo> --worktree .worktrees/<id>`), con su propia sesión y `npm ci` dentro. Antes de crearlo y después de cada fusión, `main` al día: `git -C <raíz> pull --ff-only origin main` si la raíz está en `main` y sin cambios; si no, no toques la raíz y avisa a Dani (DEV_FLOW §8). Dentro de un cambio, una tarea en curso; los subagentes revisan, no implementan en paralelo.
 
 ## Las ocho fases
 
