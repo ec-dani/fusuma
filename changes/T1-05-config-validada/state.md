@@ -3,7 +3,7 @@ id: T1-05
 title: "Configuración validada y `.env.example`"
 type: feature
 source: backlog
-phase: implementation
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: t1-05-config-validada
@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-20T21:33:43Z
 created_at: 2026-12-20T12:29:03Z
-updated_at: 2026-12-20T22:00:42Z
+updated_at: 2026-12-20T22:00:58Z
 ---
 # Estado del cambio
 
@@ -57,6 +57,7 @@ updated_at: 2026-12-20T22:00:42Z
 | 2026-12-20T21:53:54Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-20T21:55:19Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-20T22:00:16Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
+| 2026-12-20T22:00:58Z | implementation | verification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
