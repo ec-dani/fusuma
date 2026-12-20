@@ -4,7 +4,7 @@ title: "Reverificar un cambio en completion tras integrar main"
 type: harness
 level: full
 source: ad-hoc
-phase: discovery
+phase: impact
 blocked: false
 blocked_reason: ""
 branch: chg-005-reverificar-tras-main
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-20T21:31:51Z
-updated_at: 2026-12-20T21:31:51Z
+updated_at: 2026-12-20T21:33:01Z
 ---
 # Estado del cambio
 
@@ -31,6 +31,7 @@ updated_at: 2026-12-20T21:31:51Z
 | Fecha (UTC) | De | A | Actor | Nota |
 | --- | --- | --- | --- | --- |
 | 2026-12-20T21:31:51Z | — | discovery | Claude | Cambio creado |
+| 2026-12-20T21:33:01Z | discovery | impact | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
