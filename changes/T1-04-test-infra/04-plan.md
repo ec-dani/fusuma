@@ -44,7 +44,7 @@ Nota: el harness ejecuta los `Comando` de `tdd` con `CI=1`. Con eso, en P5 `reus
 - **Comando:** `npm run test:unit -- tests/unit/vitest-config.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2
-- **Hecho cuando:** la prueba de configuración cubre el proyecto `db`: `include` en `tests/db/`, `exclude` con `**/.worktrees/**`, ficheros en serie (`fileParallelism: false`), `allowOnly: false` y `retry: 0` (CA-2, CA-7 y CA-8 para `db`).
+- **Hecho cuando:** la prueba de configuración cubre el proyecto `db`: `include` en `tests/db/`, `exclude` con `**/.worktrees/**`, ficheros en serie (`fileParallelism: false`), `allowOnly: false`, `retry: 0` y `tests/db/schema/**` excluida (CA-2, CA-7, CA-8 y CA-11 para `db`).
 
 ### P4 · Configuración de Playwright e2e
 
@@ -99,7 +99,7 @@ P1 → P2 → P3 → P4 → P5 → P6 → P7, una tarea en curso cada vez (CLAUD
 | 3 | Importar la configuración de Playwright desde Vitest carga `@playwright/test` y choca con el `expect` de Vitest. | DD-8: las configuraciones solo importan tipos. Si aun así falla, `reopen` y CA-5, CA-6 y CA-8 de Playwright pasan a `npx playwright test --list` con evidencia. |
 | 4 | `next build` falla o tarda en la máquina local por causas ajenas. | Se diagnostica aparte; la prueba E2E no se relaja. |
 | 5 | El puerto 3000 está ocupado (otra sesión con `next dev`). Con `CI=1`, que pone el harness, Playwright no reutiliza el servidor y el comando falla. | Antes de P5 se comprueba que el puerto está libre; si no, se avisa en lugar de parar procesos de otras sesiones. |
-| 6 | L1 añade ficheros a `tests/db/` en paralelo. | Este cambio solo añade `tests/db/test-infra.test.ts`; se avisa al carril L1 al fusionar. |
+| 6 | L1 añade ficheros a `tests/db/` en paralelo: T2-01 escribe pruebas `node --test` en `tests/db/schema/`, y las dos ramas suben TEST_PLAN a v1.7. | `tests/db/schema/**` excluida (DA-5, CA-11). La segunda rama que se fusione rebasa, sube TEST_PLAN a v1.8 y, como cambia un documento aprobado, hace `reopen` y pide de nuevo la aprobación. |
 | 7 | La prueba de CA-10 necesita un módulo de `src/` que importar por `@/`, y hoy solo hay la app provisional. | Importa `@/app/page`, que existirá siempre, y solo comprueba que exporta una función. |
 
 ## 5. Definition of Done aplicable
@@ -114,5 +114,7 @@ Subagente `spec-reviewer`, veredicto inicial «cambios necesarios», con dos blo
 - **R2.** Las aserciones del proyecto `db` no se ejecutaban con el `Comando` de su tarea. Resuelto: P2 se parte en P2 (script y prueba trivial) y P3 (configuración de `db`), cada una con su comando.
 
 Observaciones aplicadas: O1 → DD-8 (configuraciones con `import type`); O2 → explicado en §1; O3 → `reuseExistingServer` en CA-5 y efecto de `CI=1` en §1 y riesgo 5; O4 → motivo en P5; O5 → `testMatch` en CA-6, P4, P6 y TEST_PLAN §2.1; O6 → segunda parte de CA-7 con evidencia; O7 → DA-4 y CA-10 (`resolve.tsconfigPaths`); O8 → el comando de P7 busca «TEST_PLAN §2.1». O9 confirma DA-1 a DA-3, versiones y opciones de CA-8; nada que cambiar.
+
+Tras la revisión, el choque con T2-01 añadió DA-5 y CA-11 (exclusión de `tests/db/schema/**`), sin nueva revisión por ser una línea de configuración con su prueba.
 
 Preguntas del revisor para Dani, que van en el resumen de la puerta: permiso para instalar Chromium, y que la parte SMOKE de CA-4 se demuestre con la salida de una ejecución local en `07-verification.md`, fuera de `tdd`.

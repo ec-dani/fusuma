@@ -44,6 +44,7 @@ Los niveles U, DB, E2E, EVAL y SMOKE son los de [ACCEPTANCE_TESTS](ACCEPTANCE_TE
 - **URL base.** E2E usa `E2E_BASE_URL` si está definida (la app ya está arrancada) y, si no, compila y arranca la app local en `http://localhost:3000` con `next build && next start`. SMOKE exige `SMOKE_BASE_URL` y falla con un mensaje claro si no está; nunca arranca la app.
 - **SMOKE fuera de la ejecución por defecto.** Tiene su propio fichero de configuración, así que `npx playwright test` y `npm run test:e2e` nunca la ejecutan, tampoco en CI.
 - **Worktrees.** Vitest solo recoge `tests/unit/` y `tests/db/` y excluye `**/.worktrees/**` ([MVP_SCOPE](MVP_SCOPE.md) §6.1).
+- **Pruebas `node --test` de T2-01.** `tests/db/schema/` queda fuera del proyecto `db` hasta que T2-08 o T2-10 migren esas pruebas a Vitest y quiten la exclusión.
 - **Imports.** Las pruebas importan el código de `src/` con el alias `@/` del `tsconfig.json`; Vitest lo resuelve con `resolve.tsconfigPaths`.
 - **Sin `.only` ni reintentos ocultos.** Vitest se configura con `allowOnly: false` y Playwright con `forbidOnly: true`. Reintentos según §9: ninguno en U y DB; en E2E, uno solo en CI.
 
