@@ -52,4 +52,4 @@ TRACEABILITY_MATRIX no gana filas de requisito porque TP-20 y REV-08 no cubren n
 
 ## 7. Pull request
 
-Pendiente de crear.
+[#5](https://github.com/ec-dani/fusuma/pull/5): `chore(tests): infraestructura de pruebas con Vitest y Playwright [T1-04]`. Fusión squash; la hace Dani.

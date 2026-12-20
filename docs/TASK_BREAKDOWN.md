@@ -186,7 +186,7 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-02**
 
 #### T1-04 · Infraestructura de pruebas
 
-**Estado:** hecha el 20/12/2026 (cambio `changes/T1-04-test-infra/`; PR pendiente).
+**Estado:** hecha el 20/12/2026 (cambio `changes/T1-04-test-infra/`; PR #5).
 
 Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-02**
 
