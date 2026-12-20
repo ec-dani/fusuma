@@ -9,31 +9,31 @@ Resultado de `node scripts/harness/cli.ts verify T3-01`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 27 |
-| lint | `npm run lint` | ok | 24.6 |
+| typecheck | `npm run typecheck` | ok | 10.7 |
+| lint | `npm run lint` | ok | 30.7 |
 | format | `npm run format:check` | no disponible | 0 |
-| unit | `npm run test:unit` | ok | 6.1 |
+| unit | `npm run test:unit` | ok | 13.4 |
 | db | `npm run test:db` | no aplica | 0 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 32.8 |
-| audit | `npm audit --audit-level=high` | ok | 18.7 |
-| harness | `node scripts/harness/cli.ts check --change T3-01` | ok | 3 |
+| build | `npm run build` | ok | 37.5 |
+| audit | `npm audit --audit-level=high` | ok | 8.3 |
+| harness | `node scripts/harness/cli.ts check --change T3-01` | ok | 2.1 |
 
-Commit verificado: `16e0e1a76180` · Árbol limpio: sí · Fecha (UTC): 2026-12-20T13:18:54Z
+Commit verificado: `2181dad54635` · Árbol limpio: sí · Fecha (UTC): 2026-12-20T23:02:52Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
-| CA-1 | TP-11 · `tests/unit/domain/enums.test.ts` (7 pruebas, valores con `expect` y tipos con `expectTypeOf`) | Pasa | gate `unit`, commit `16e0e1a`; parte de tipos: gate `typecheck` ok en el mismo commit |
-| CA-2 | TP-11 · `tests/unit/domain/labels.test.ts` (8 pruebas, incluida la que recorre las siete tuplas) | Pasa | gate `unit`, commit `16e0e1a`; `Record` exhaustivo: gate `typecheck` ok |
-| CA-3 | TP-11 · `tests/unit/domain/categories.test.ts` (3 pruebas: códigos, `z.enum` con `otros` rechazado, nombres) | Pasa | gate `unit`, commit `16e0e1a` |
-| CA-4 | TP-11 · `tests/unit/domain/board.test.ts` (2 pruebas) | Pasa | gate `unit`, commit `16e0e1a` |
-| CA-5 | TP-11 · `tests/unit/domain/low-confidence.test.ts` (9 pruebas: 0,69, 0,699, 0,70, 0,95, revisado, `manual_assignment`, sin origen, confianza nula y umbral 0,80) | Pasa | gate `unit`, commit `16e0e1a` |
-| CA-6 | TP-11 · `tests/unit/domain/errors.test.ts` (códigos exactos, mensajes de DA-1, ningún mensaje con el código, `ticket_not_found` sin «permiso») | Pasa | gate `unit`, commit `16e0e1a` |
-| CA-7 | TP-11 · `tests/unit/domain/errors.test.ts` (`XX000`, cadena vacía, `__proto__`, `toString`, `constructor` → mensaje genérico; guarda de tipo) | Pasa | gate `unit`, commit `16e0e1a` |
-| CA-8 | TP-11 · `tests/unit/domain/purity.test.ts` (utilidad probada con ejemplos en línea y recorrido de `src/domain/`) | Pasa | gate `unit`, commit `16e0e1a`; RED real registrado en `06-tdd-log.md` (#21) |
+| CA-1 | TP-11 · `tests/unit/domain/enums.test.ts` (7 pruebas, valores con `expect` y tipos con `expectTypeOf`) | Pasa | gate `unit`, commit `2181dad`; parte de tipos: gate `typecheck` ok en el mismo commit |
+| CA-2 | TP-11 · `tests/unit/domain/labels.test.ts` (8 pruebas, incluida la que recorre las siete tuplas) | Pasa | gate `unit`, commit `2181dad`; `Record` exhaustivo: gate `typecheck` ok |
+| CA-3 | TP-11 · `tests/unit/domain/categories.test.ts` (3 pruebas: códigos, `z.enum` con `otros` rechazado, nombres) | Pasa | gate `unit`, commit `2181dad` |
+| CA-4 | TP-11 · `tests/unit/domain/board.test.ts` (2 pruebas) | Pasa | gate `unit`, commit `2181dad` |
+| CA-5 | TP-11 · `tests/unit/domain/low-confidence.test.ts` (9 pruebas: 0,69, 0,699, 0,70, 0,95, revisado, `manual_assignment`, sin origen, confianza nula y umbral 0,80) | Pasa | gate `unit`, commit `2181dad` |
+| CA-6 | TP-11 · `tests/unit/domain/errors.test.ts` (códigos exactos, mensajes de DA-1, ningún mensaje con el código, `ticket_not_found` sin «permiso») | Pasa | gate `unit`, commit `2181dad` |
+| CA-7 | TP-11 · `tests/unit/domain/errors.test.ts` (`XX000`, cadena vacía, `__proto__`, `toString`, `constructor` → mensaje genérico; guarda de tipo) | Pasa | gate `unit`, commit `2181dad` |
+| CA-8 | TP-11 · `tests/unit/domain/purity.test.ts` (utilidad probada con ejemplos en línea y recorrido de `src/domain/`) | Pasa | gate `unit`, commit `2181dad`; RED real registrado en `06-tdd-log.md` (#21) |
 
 ## 3. Definition of Done
 
