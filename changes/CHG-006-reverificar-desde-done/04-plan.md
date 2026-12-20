@@ -15,12 +15,12 @@ TypeScript del harness con pruebas `node:test` en `scripts/harness/test/` (nivel
 ### P1 · `back` desde done a verification con el PR sin fusionar
 
 - **Depende de:** —
-- **Ficheros:** `scripts/harness/lib/model.ts`, `scripts/harness/cli.ts`, `scripts/harness/test/flow.test.ts`, `scripts/harness/test/helpers.ts`
+- **Ficheros:** `scripts/harness/lib/model.ts`, `scripts/harness/cli.ts`, `scripts/harness/test/flow.test.ts`, `scripts/harness/test/helpers.ts` (ayudante `toDone`: `08-completion.md` con el enlace del PR y la ficha de TASK_BREAKDOWN para HC-11)
 - **Pruebas:** TP-19
 - **Comando:** `node --test scripts/harness/test/flow.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.5
-- **Hecho cuando:** en un repositorio temporal, `back` sobre un cambio aprobado en `done` cuyo `state.md` no está en `done` en la rama base lo deja en `verification` con la fila `done → verification` y la nota por defecto de DA-2 (o la de `--reason`), sin cambiar `05-approval.md`, los hashes de la solicitud, `07` ni `08`, con HC-06 y HC-01 en verde (CA-1); con el `state.md` en `done` en `main` (simulando la fusión) o sin rama base, falla con HC-01, un mensaje que lo explica y `state.md` intacto; desde `verification` y `completion` se comporta como hoy y desde las demás fases falla con HC-01 (CA-3).
+- **Hecho cuando:** en un repositorio temporal, `back` sobre un cambio aprobado en `done` cuyo `state.md` no está en `done` en la rama base lo deja en `verification` con la fila `done → verification` y la nota por defecto de DA-2 (o la de `--reason`), sin cambiar `05-approval.md`, los hashes de la solicitud, `07` ni `08`, con HC-06 y HC-01 en verde (CA-1); con el `state.md` en `done` en `main` (simulando la fusión) o sin rama base (se renombra `main` estando en la rama del cambio; el repositorio temporal no tiene `origin`), falla con HC-01, un mensaje que lo explica y recuerda `git fetch`, y `state.md` intacto; el mensaje de éxito propone `verify`, `advance` y `advance` y recuerda `git fetch`, y la ayuda del CLI describe `back` desde `done`; desde `verification` y `completion` se comporta como hoy y desde las demás fases falla con HC-01 (CA-3).
 
 ### P2 · HC-09 en done propone `back` y el recorrido hasta done
 
@@ -30,7 +30,7 @@ TypeScript del harness con pruebas `node:test` en `scripts/harness/test/` (nivel
 - **Comando:** `node --test scripts/harness/test/flow.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.5
-- **Hecho cuando:** un cambio en `done` que integra `main` con un merge y otro cuyo bloque cita un commit inexistente fallan `check --change <id>` con HC-09 y todas sus ayudas proponen `back <id>` y `verify <id>`; tras `back`, `verify`, `advance` y `advance`, el bloque registra el `HEAD` integrado, el cambio está en `done` y `check --change <id> --ready` no da HC-09, HC-01, HC-11 ni HC-20, sin `reopen` ni nueva aprobación (CA-2).
+- **Hecho cuando:** un cambio en `done` que integra `main` con un merge y otro cuyo bloque cita un commit inexistente fallan `check --change <id>` con HC-09 y todos sus mensajes con ayuda proponen `back <id>` y `verify <id>`; tras `back`, `verify`, `advance` y `advance`, el bloque registra el `HEAD` integrado, el cambio está en `done` y `check --change <id> --ready` no da HC-09, HC-01, HC-11 ni HC-20, sin `reopen` ni nueva aprobación (CA-2).
 
 ### P3 · Instrucciones alineadas y suite completa
 
@@ -59,4 +59,13 @@ P1, P2 y P3 en secuencia: P2 usa la transición de P1 y P3 describe lo que ya ex
 
 ## 6. Revisión previa
 
-<!-- Se completa con el veredicto de spec-reviewer antes de solicitar la aprobación. -->
+Revisión de `spec-reviewer` (contexto limpio) sobre `01` a `04`, el diff de `docs/` y el código del harness: veredicto «aprobado», sin bloqueantes. Confirma que `TRANSITIONS` solo alimenta `isValidTransition`, que la guarda sigue a `repo.baseRef()` (el mismo criterio que HC-09), que HC-09 ya se evalúa en `done`, que `zones.ts` no necesita cambios y que ninguna prueba existente contradice el cambio. Observaciones:
+
+- O1 (no existe un caso `done` en HT-27): CA-4 dice que HT-01 a HT-27 no cambian; el caso fusionado es de HT-28. P1 añade el ayudante `toDone`.
+- O2 («todos» los mensajes de HC-09): CA-2 y P2 dicen «los que llevan ayuda» y los enumeran.
+- O3 (mensaje de `back` y ayuda del CLI): en el «Hecho cuando» de P1.
+- O4 (prueba sin rama base): P1 explica cómo se monta.
+- O5 (`origin/main` desactualizado): el mensaje de `back` recuerda siempre `git fetch` (CA-3); el riesgo residual queda en DA-3 para Dani.
+- O6 (TEST_PLAN TP-19 sigue en «HT-01 a HT-21», desfase previo): fuera de alcance, anotado en la bitácora como trabajo nuevo.
+- O7 (versión de HARNESS_SPEC si `chg-003` entra antes): ya en riesgos.
+- O8: esta sección.

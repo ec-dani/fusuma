@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-20T23:26:20Z
-updated_at: 2026-12-20T23:29:08Z
+updated_at: 2026-12-20T23:31:23Z
 ---
 # Estado del cambio
 
@@ -38,3 +38,5 @@ updated_at: 2026-12-20T23:29:08Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-20T23:31:23Z · Fuera de alcance: TEST_PLAN TP-19 sigue diciendo HT-01 a HT-21 (desfase desde CHG-004/005); actualizarlo en la consolidación de docs.
