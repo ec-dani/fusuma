@@ -21,7 +21,7 @@ Que las sesiones de Claude Code preparen una tarea (fases 1 a 4) aunque sus depe
 
 ## Origen
 
-Petición de Dani a través del coordinador del proyecto, 20/12/2026: abrir el cambio `harness` de DA-7 de CHG-001, solo texto, y dejar una sola convención de worktrees en `.worktrees/<id>`. El 19/12/2026 Dani pidió coordinar las tareas en hilos con un máximo de tres a la vez, que es lo que obliga a trabajar dentro del repositorio.
+Petición de Dani a través del coordinador del proyecto, 20/12/2026: abrir el cambio `harness` de DA-7 de CHG-001, solo texto, y dejar una sola convención de worktrees en `.worktrees/<id>`. El 19/12/2026 Dani pidió coordinar las tareas en hilos con un máximo de tres a la vez, que es lo que obliga a trabajar dentro del repositorio. El 20/12/2026, a las 01:32 UTC, Dani añadió una norma para todas las sesiones: «Que no se te olvide hacer git pull en la rama main» (actualizar `main` antes de crear cada worktree y después de cada fusión); entra aquí porque toca las mismas líneas de los worktrees.
 
 ## Fuera de alcance
 

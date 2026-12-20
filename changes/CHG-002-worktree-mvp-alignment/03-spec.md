@@ -17,18 +17,18 @@ Que las instrucciones que leen las sesiones (`CLAUDE.md` y las skills `dev-flow`
 
 ## 3. Criterios de aceptación
 
-Todas las pruebas son de revisión (REV-07), con comando y salida literal en `07-verification.md`.
+CA-1 a CA-7 son de revisión (REV-07), con comando y salida literal en `07-verification.md`.
 
 | Id | Criterio | Prueba | Nivel |
 | --- | --- | --- | --- |
-| CA-1 | Dado el repositorio tras el cambio, cuando se busca `fusuma-` fuera de `changes/`, entonces no aparece ninguna ruta de worktree; y `CLAUDE.md`, `dev-flow`, DEV_FLOW §8, HARNESS_SPEC §3.5 y MVP_SCOPE §6.1 dan `.worktrees/<id>` como única ruta. | REV-07 (`git grep -n "fusuma-" -- . ':!changes'` sin resultados) | REV |
+| CA-1 | Dado el repositorio tras el cambio, cuando se buscan rutas `../fusuma-` fuera de `changes/`, entonces no aparece ninguna; y `CLAUDE.md`, `dev-flow`, DEV_FLOW §8, HARNESS_SPEC §3.5 y MVP_SCOPE §6.1 dan `.worktrees/<id>` como única ruta. | REV-07 (`git grep -n -F "../fusuma-" -- . ":!changes"` sin resultados; el nombre de paquete `fusuma-harness` no es una ruta) | REV |
 | CA-2 | Dado `CLAUDE.md`, cuando se lee la regla de contratos de «Fuentes de verdad», entonces dice que una tarea con un contrato no fusionado no puede empezar la implementación, y que discovery a planning sí se pueden preparar (DM-08). | REV-07 | REV |
 | CA-3 | Dada la tabla de contratos de `CLAUDE.md`, cuando se compara C-09 con IMPLEMENTATION_PLAN §5, entonces lista las mismas tareas (T3-10, T3-11, T3-12, T5-04, T5-05). | REV-07 | REV |
 | CA-4 | Dado el paso 0 de `dev-flow`, cuando una tarea del backlog tiene dependencias en PR o en verificación, entonces la skill permite `new` y las fases 1 a 4, y exige la condición de DEFINITION_OF_DONE §1 antes de implementar (tras `APRUEBO`, con la rama rebasada sobre `main`). | REV-07 | REV |
 | CA-5 | Dado `next` en `dev-flow`, cuando se busca la siguiente tarea, entonces la skill descarta las fichas con la marca «Fuera del MVP» y ordena por la oleada de TASK_BREAKDOWN §2 y la ruta crítica de MVP_SCOPE §5, y admite proponer una tarea cuyas dependencias estén en PR para prepararla (DM-08). | REV-07 | REV |
 | CA-6 | Dada `sdd-workflow` §3, cuando se lee la dimensión de contratos, entonces dice que usar un contrato no fusionado bloquea la implementación, no el inicio. | REV-07 | REV |
-| CA-7 | Dados `CLAUDE.md` y `dev-flow`, cuando se lee cómo abrir un worktree, entonces piden `git pull --ff-only origin main` en el checkout principal antes de crearlo y después de cada fusión, y `npm ci` dentro del worktree. | REV-07 | REV |
-| CA-8 | Dado el cambio terminado, cuando se ejecuta `node scripts/harness/cli.ts verify CHG-002`, entonces las comprobaciones del harness y sus pruebas HT (HT-18 incluida) siguen en verde: no se ha tocado código del harness. | `verify` | REV |
+| CA-7 | Dados `CLAUDE.md` y `dev-flow`, cuando se lee cómo abrir un worktree, entonces piden actualizar `main` en el checkout principal antes de crearlo y después de cada fusión, con quién lo hace y con qué comando según DA-3, y `npm ci` dentro del worktree. | REV-07 | REV |
+| CA-8 | Dado el cambio terminado, cuando se ejecuta `npm run test:harness` (y `verify CHG-002`), entonces la suite del harness, HT-18 incluida, sigue en verde: no se ha tocado código del harness. | TP-19 | U |
 
 ## 4. Decisiones de diseño
 
@@ -54,7 +54,7 @@ No usa ni cambia contratos. Corrige la copia de C-09 en `CLAUDE.md` para que coi
 
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
-| `docs/process/DEV_FLOW.md` | v1.2 | v1.3 | §8: una sola ruta `.worktrees/<id>`, `git pull` de `main` antes del worktree y tras cada fusión, y motivo completo de `npm ci`. |
+| `docs/process/DEV_FLOW.md` | v1.2 | v1.3 | §8: una sola ruta `.worktrees/<id>`, actualizar `main` antes del worktree y tras cada fusión (DA-3), y motivo completo de `npm ci`. |
 | `docs/HARNESS_SPEC.md` | v1.3 | v1.4 | §3.5: una sola ruta de worktree; el CLI acepta cualquiera, la convención es de proceso. |
 | `docs/TEST_PLAN.md` | v1.5 | v1.6 | REV-07 nueva; la casilla de cierre cuenta REV-01 a REV-07. |
 
@@ -65,3 +65,5 @@ También cambia `docs/MVP_SCOPE.md` (v1.1 → v1.2): §6.1 con una sola ruta y e
 > **DA-1.** ¿Se elimina la ruta `../fusuma-<id>` o se mantiene como alternativa para sesiones de Claude Code abiertas en el portátil fuera de los hilos del proyecto? **Propuesta:** eliminarla y dejar solo `.worktrees/<id>`, porque las sesiones de los hilos no pueden salir de la carpeta del repositorio, todo cambio en curso queda en un mismo sitio y `.worktrees/` ya está ignorada en git, ESLint, TypeScript y Prettier. El coste es que Vitest (desde T1-04) y cualquier herramienta nueva que no respete `.gitignore` deben excluir `.worktrees/`. Alternativa: mantener las dos rutas, como en CHG-001, y que cada sesión elija.
 
 > **DA-2.** ¿Entra en este cambio el motivo completo de `npm ci` en cada worktree, que CHG-001 dejó como propuesta (su `07-verification.md` §4, I1)? **Propuesta:** sí, una frase en DEV_FLOW §8 y MVP_SCOPE §6.1, porque son las mismas líneas que ya se tocan por la ruta y la instrucción actual da un motivo incompleto (el build falla sin `node_modules` propio). Alternativa: dejarlo para el siguiente cambio `docs`.
+
+> **DA-3.** ¿Quién actualiza `main` en el checkout principal (`D:\Code\FUSUMA`) antes de crear un worktree y tras cada fusión? **Propuesta:** la sesión que va a crear el worktree o que ve la fusión, con `git -C <raíz> pull --ff-only origin main`, solo si la raíz está en `main` y sin cambios; si no lo está, no toca nada y avisa a Dani. Así se cumple la norma de Dani sin que una sesión cambie de rama ni pise trabajo en la raíz. Alternativa: que lo haga siempre Dani.

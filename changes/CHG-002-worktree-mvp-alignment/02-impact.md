@@ -35,11 +35,12 @@ Para las sesiones de Claude Code y para Dani, no para el usuario de la aplicaci�
 | `.claude/skills/dev-flow/SKILL.md` `next` | Cualquier tarea del backlog | Solo tareas del MVP, por las oleadas y ruta crítica de MVP_SCOPE §5 y §6 |
 | `.claude/skills/dev-flow/SKILL.md` «Ramas…» | `../fusuma-<id>` | `.worktrees/<id>` |
 | `.claude/skills/sdd-workflow/SKILL.md` §3 | Contrato no fusionado «bloquea el inicio» | Bloquea la implementación |
-| `docs/process/DEV_FLOW.md` §8 | Dos rutas | Una sola, con el motivo completo de `npm ci` si se acepta DA-2 |
+| `docs/process/DEV_FLOW.md` §8 | Dos rutas | Una sola, con el motivo completo de `npm ci` si se acepta DA-2 y el `git pull` de `main` que pidió Dani el 20/12/2026 |
+| `.claude/skills/dev-flow/phases.md` y `templates/02-impact.md` | «¿Qué tareas deben estar fusionadas?» | «… antes de implementar» (DM-08) |
 | `docs/HARNESS_SPEC.md` §3.5 | Dos rutas | Una sola |
 | `docs/MVP_SCOPE.md` §6.1 y §6.2 | Dos rutas; paso 4 pendiente | Una sola; el paso 4 apunta a este cambio |
 
-Pruebas existentes que deben seguir en verde: las HT del harness (`npm run harness:test` o el comando que use `verify`), en especial HT-18, que crea worktrees en una ruta temporal y no depende de la convención.
+Pruebas existentes que deben seguir en verde: las HT del harness (`npm run test:harness`, TP-19), en especial HT-18, que crea worktrees en una ruta temporal y no depende de la convención.
 
 ## Dependencias y contratos
 
