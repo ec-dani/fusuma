@@ -3,18 +3,18 @@ id: T2-01
 title: "Supabase local, tipos enumerados, profiles y categories"
 type: feature
 source: backlog
-phase: verification
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t2-01-supabase-local-esquema-base
 security_review: required
 current_task: ""
-request_spec_sha256: aa024f0f5233d1c5063ddbbf2650dce37d7b79d8ef54ef3521ef90884c7f6a6d
-request_plan_sha256: f5c0ed74d3f432e62e3f6d4b986b72211f4ccd6dace66a4dc65e06768d833839
-request_docs_sha256: 431cba89ced75578379ba4ef0d00670850f30a0d1f906ca9d26e2d389193b10b
-requested_at: 2026-12-20T11:48:29Z
+request_spec_sha256: ""
+request_plan_sha256: ""
+request_docs_sha256: ""
+requested_at: ""
 created_at: 2026-12-20T02:09:06Z
-updated_at: 2026-12-20T12:24:13Z
+updated_at: 2026-12-20T12:26:08Z
 ---
 # Estado del cambio
 
@@ -43,6 +43,7 @@ updated_at: 2026-12-20T12:24:13Z
 | 2026-12-20T11:48:29Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec aa024f0f, plan f5c0ed74, docs 431cba89) |
 | 2026-12-20T11:50:33Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-20T12:24:13Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-20T12:26:08Z | verification | specification | Claude | Reapertura: Rebase sobre main con T1-04 (PR 5): TEST_PLAN pasa a v1.8 sobre la v1.7 de T1-04; y DD-7 se alinea con la implementación (supabase db query admite una sola sentencia por llamada: catálogo comparado en TS y casos de CA-8 en un único bloque DO). |
 
 ## Bitácora
 
