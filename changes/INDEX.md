@@ -7,7 +7,7 @@
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
-| [T1-05](T1-05-config-validada/state.md) | Configuración validada y `.env.example` | feature | implementation | P11 | — | `t1-05-config-validada` |
+| [T1-05](T1-05-config-validada/state.md) | Configuración validada y `.env.example` | feature | verification | — | — | `t1-05-config-validada` |
 
 ## Cambios cerrados
 

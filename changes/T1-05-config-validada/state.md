@@ -3,18 +3,18 @@ id: T1-05
 title: "Configuración validada y `.env.example`"
 type: feature
 source: backlog
-phase: implementation
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: t1-05-config-validada
 security_review: required
-current_task: P11
+current_task: ""
 request_spec_sha256: 17cd8a6b490db6feed4a7e5bd928c6e74a10d40fa6eec610334d2911b13e1ee0
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-20T21:33:43Z
 created_at: 2026-12-20T12:29:03Z
-updated_at: 2026-12-20T22:07:04Z
+updated_at: 2026-12-20T22:07:55Z
 ---
 # Estado del cambio
 
@@ -34,7 +34,7 @@ updated_at: 2026-12-20T22:07:04Z
 | P8 | Terminar el proceso si la configuración no es válida | done | #25 CHECK |
 | P9 | Tipos de la prueba de P8 | done | #26 CHECK |
 | P10 | Código solo de Node fuera del módulo común de instrumentation | done | #27 CHECK |
-| P11 | Fallar cerrado ante cualquier error de arranque fuera de Vercel | green | #30 REFACTOR |
+| P11 | Fallar cerrado ante cualquier error de arranque fuera de Vercel | done | #31 CHECK |
 
 ## Historial
 
@@ -60,6 +60,7 @@ updated_at: 2026-12-20T22:07:04Z
 | 2026-12-20T22:00:16Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-20T22:00:58Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-20T22:06:06Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
+| 2026-12-20T22:07:55Z | implementation | verification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
