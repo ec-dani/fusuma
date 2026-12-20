@@ -23,12 +23,15 @@ El clasificador es una interfaz con dos implementaciones: la real, sobre AI SDK,
 
 El contrato vive en `src/server/classifier/contract.ts`, sin AI SDK ni Next, y lo congela T4-01 (IMPLEMENTATION_PLAN §5).
 
-- **Entrada:** `{ subject, body }`. Se construye con `toClassifierInput`, que copia solo esos dos campos aunque reciba un ticket entero.
-- **Interfaz:** `classify(input)` devuelve una promesa que nunca se rechaza: todo fallo es un resultado de error. La misma interfaz sirve para un intento (T4-05) y para el envoltorio que reintenta (T4-06).
-- **Resultado correcto** (`ok: true`): `category`, `confidence`, `reason`, `modelId` (el modelo que respondió), `promptVersion`, `attempts`, `latencyMs` y `usage`.
-- **Resultado de error** (`ok: false`): `error` (código de la sección 7), `attempts`, `latencyMs`, `usage` y `retryAfterMs` (solo con `rate_limited`, si la respuesta lo trae; si no, `null`).
-- **Intentos, latencia y consumo:** `attempts` cuenta las llamadas al modelo; `latencyMs` es el tiempo total de `classify`, esperas entre intentos incluidas; `usage` suma los tokens de entrada y de salida de todos los intentos, y cada uno vale `null` si algún intento no los informó.
-- **Mensaje breve:** lo que se guarda en `last_classification_error` es `<código>: <mensaje>`, con el mensaje fijo de la sección 7. Nunca lleva texto del modelo ni del SDK (RN-09).
+- **Entrada:** `ClassifierInput = { subject, body }`, los dos de tipo texto. Se construye con `toClassifierInput`, que copia solo esos dos campos aunque reciba un ticket entero.
+- **Contexto:** `ClassifyContext = { ticketId: string | null }`. Sirve solo para el log de cada llamada (sección 10) y nunca llega al modelo ni al mensaje.
+- **Interfaz:** `Classifier.classify(input, context)` devuelve una promesa que nunca se rechaza: todo fallo es un resultado de error. La misma interfaz sirve para un intento (T4-05) y para el envoltorio que reintenta (T4-06).
+- **Resultado correcto** (`ClassificationSuccess`, `ok: true`): `category` (`CategoryCode` de C-04), `confidence` (número de 0 a 1, ya normalizado según la sección 4), `reason` (texto de 10 a 300 caracteres, ya recortado), `modelId` (texto, el modelo que respondió), `promptVersion` (texto), `attempts` (entero ≥ 1), `latencyMs` (≥ 0) y `usage`.
+- **Resultado de error** (`ClassificationFailure`, `ok: false`): `error` (`ClassifierErrorCode`, sección 7), `attempts`, `latencyMs`, `usage` y `retryAfterMs`. `retryAfterMs` es la espera que pidió el servidor en milisegundos, sin acotar (acotarla es de T4-06); vale `null` si el código no es `rate_limited` o si la respuesta no la trae.
+- **Unión:** `ClassificationResult` es la unión de los dos, discriminada por `ok`; `isClassificationSuccess(result)` es la guarda de tipo.
+- **Intentos, latencia y consumo:** `attempts` cuenta las llamadas al modelo; `latencyMs` es el tiempo total de `classify`, esperas entre intentos incluidas; `usage` (`TokenUsage`) suma `inputTokens` y `outputTokens` de todos los intentos, y cada uno vale `null` si algún intento no lo informó. Los datos de cada intento (latencia, tokens, código) van al log de esa llamada, que emite el clasificador de un intento (T4-05, T4-07).
+- **Política por código:** `CLASSIFIER_ERROR_CODES` lista los seis códigos de la sección 7 en su orden; `isRetryableError(code)` dice si se reintenta y `stopsBatch(code)` si detiene el lote (solo `config_error`).
+- **Mensaje breve:** `CLASSIFIER_ERROR_MESSAGES` da, para cada código, el mensaje de la columna «Mensaje breve» de la sección 7. Nunca lleva texto del modelo ni del SDK (RN-09). Quién lo guarda en `last_classification_error` lo decide la tarea de `record_classification_failure` (T3-07, C-05); este contrato no lo escribe.
 
 ## 2. Modelo
 
@@ -66,7 +69,7 @@ Después se pasa una vez la validación de la sección 9 con ese modelo. No es u
 | `providerOptions` | Ninguna por defecto | Solo si el modelo elegido necesita una opción propia (sección 3.1) |
 | `maxOutputTokens` | 2.000 | Margen para el razonamiento y el JSON |
 | `maxRetries` del SDK | 0 | Los reintentos los controla el clasificador (sección 7), para no multiplicarlos |
-| `timeout` | 30 s por intento | | El modelo no respondió a tiempo. |
+| `timeout` | 30 s por intento | |
 | Concurrencia | 5 llamadas simultáneas (`CLASSIFIER_CONCURRENCY`) | Respeta los límites de la API y el tiempo de Vercel |
 
 Los avisos que devuelve el SDK (`warnings`: ajuste no admitido o redondeado a otro nivel) se registran en el log y aparecen en el informe de la validación.
