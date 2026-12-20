@@ -27,7 +27,7 @@ La puerta de aprobación es un control de seguridad del proceso (HR-04, HR-40). 
 
 - No cambia quién puede aprobar: canales `prompt` y `cli` (§4.2), HR-04, HR-21, HR-23 y las reglas `deny` de §8.2 quedan intactos.
 - No cambia HR-25 (push y PR con puerta) ni los git hooks de §9 en lo que se refiere a `main`, `--no-verify`, fusionar o aprobar PR.
-- Lo que se debilita, a propósito: que el hash cubra el plan y los documentos de `docs/`. Una vez aprobado, el plan y el resto de la especificación pueden cambiar sin reaprobar; lo que sigue ligado a la firma de Dani son los criterios de aceptación. Riesgo residual nuevo (HR-47 de la especificación): un cambio de alcance disfrazado de ajuste de plan. Mitigación: HC-17 (ficheros fuera del plan justificados), `code-reviewer`, la revisión de Dani en el PR, y los CA siguen ligados.
+- Lo que se debilita, a propósito: que el hash cubra el plan y los documentos de `docs/`. Una vez aprobado, el plan y el resto de la especificación pueden cambiar sin reaprobar; lo que sigue ligado a la firma de Dani son los criterios de aceptación. Riesgo residual nuevo (se documentará como límite en HARNESS_SPEC §13): un cambio de alcance disfrazado de ajuste de plan. Mitigación: HC-17 (ficheros fuera del plan justificados), `code-reviewer`, la revisión de Dani en el PR, y los CA siguen ligados.
 - Revisión de seguridad: **no obligatoria** por la regla actual (no toca `supabase/**`, sesión, Server Actions ni clasificador, y no cita un SEC crítico). Dudoso: hay un argumento a favor de pedirla porque se relaja una guarda. Propuesta marcada como DA-6 de la especificación: `code-reviewer` con la lista de comprobación de la puerta (HR-04, HR-25, §4.2) y sin `security-reviewer`.
 
 ## Clasificador IA
