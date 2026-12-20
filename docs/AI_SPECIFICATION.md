@@ -19,6 +19,17 @@ Una llamada por ticket a través de Vercel AI SDK, con salida estructurada `{ mo
 
 El clasificador es una interfaz con dos implementaciones: la real, sobre AI SDK, y una falsa para pruebas que devuelve respuestas o errores programados (AD-08). Ninguna otra parte de la aplicación importa AI SDK ni sabe qué modelo hay detrás.
 
+### 1.1 Forma en código (C-06)
+
+El contrato vive en `src/server/classifier/contract.ts`, sin AI SDK ni Next, y lo congela T4-01 (IMPLEMENTATION_PLAN §5).
+
+- **Entrada:** `{ subject, body }`. Se construye con `toClassifierInput`, que copia solo esos dos campos aunque reciba un ticket entero.
+- **Interfaz:** `classify(input)` devuelve una promesa que nunca se rechaza: todo fallo es un resultado de error. La misma interfaz sirve para un intento (T4-05) y para el envoltorio que reintenta (T4-06).
+- **Resultado correcto** (`ok: true`): `category`, `confidence`, `reason`, `modelId` (el modelo que respondió), `promptVersion`, `attempts`, `latencyMs` y `usage`.
+- **Resultado de error** (`ok: false`): `error` (código de la sección 7), `attempts`, `latencyMs`, `usage` y `retryAfterMs` (solo con `rate_limited`, si la respuesta lo trae; si no, `null`).
+- **Intentos, latencia y consumo:** `attempts` cuenta las llamadas al modelo; `latencyMs` es el tiempo total de `classify`, esperas entre intentos incluidas; `usage` suma los tokens de entrada y de salida de todos los intentos, y cada uno vale `null` si algún intento no los informó.
+- **Mensaje breve:** lo que se guarda en `last_classification_error` es `<código>: <mensaje>`, con el mensaje fijo de la sección 7. Nunca lleva texto del modelo ni del SDK (RN-09).
+
 ## 2. Modelo
 
 | | Qué |
@@ -55,7 +66,7 @@ Después se pasa una vez la validación de la sección 9 con ese modelo. No es u
 | `providerOptions` | Ninguna por defecto | Solo si el modelo elegido necesita una opción propia (sección 3.1) |
 | `maxOutputTokens` | 2.000 | Margen para el razonamiento y el JSON |
 | `maxRetries` del SDK | 0 | Los reintentos los controla el clasificador (sección 7), para no multiplicarlos |
-| `timeout` | 30 s por intento | |
+| `timeout` | 30 s por intento | | El modelo no respondió a tiempo. |
 | Concurrencia | 5 llamadas simultáneas (`CLASSIFIER_CONCURRENCY`) | Respeta los límites de la API y el tiempo de Vercel |
 
 Los avisos que devuelve el SDK (`warnings`: ajuste no admitido o redondeado a otro nivel) se registran en el log y aparecen en el informe de la validación.
@@ -159,14 +170,14 @@ Riesgo residual: un correo podría sesgar la categoría sin una orden explícita
 
 ## 7. Errores y reintentos
 
-| Código | Causa | ¿Se reintenta? |
-| --- | --- | --- |
-| `invalid_output` | La salida no valida contra el esquema (`NoObjectGeneratedError`) o se cortó por longitud (`finishReason` `length`) | Sí |
-| `timeout` | Más de 30 s sin respuesta | Sí |
-| `rate_limited` | HTTP 429 del Gateway o del proveedor | Sí, respetando `retry-after` si cabe en la espera máxima |
-| `provider_error` | HTTP 5xx, error de red u otro error que AI SDK marca como reintentable (`isRetryable`) | Sí |
-| `refused` | El modelo bloquea la respuesta con sus filtros (`finishReason` `content-filter`) | No |
-| `config_error` | Credenciales del Gateway inválidas, modelo que no existe en el Gateway u otro 4xx | No. Además detiene el lote: no tiene sentido hacer 50 llamadas que fallarán igual |
+| Código | Causa | ¿Se reintenta? | Mensaje breve |
+| --- | --- | --- | --- |
+| `invalid_output` | La salida no valida contra el esquema (`NoObjectGeneratedError`) o se cortó por longitud (`finishReason` `length`) | Sí | La respuesta del modelo no cumple el esquema. |
+| `timeout` | Más de 30 s sin respuesta | Sí | El modelo no respondió a tiempo. |
+| `rate_limited` | HTTP 429 del Gateway o del proveedor | Sí, respetando `retry-after` si cabe en la espera máxima | Se superó el límite de peticiones al modelo. |
+| `provider_error` | HTTP 5xx, error de red u otro error que AI SDK marca como reintentable (`isRetryable`) | Sí | Error del proveedor del modelo o de la red. |
+| `refused` | El modelo bloquea la respuesta con sus filtros (`finishReason` `content-filter`) | No | El modelo se negó a responder por sus filtros de seguridad. |
+| `config_error` | Credenciales del Gateway inválidas, modelo que no existe en el Gateway u otro 4xx | No. Además detiene el lote: no tiene sentido hacer 50 llamadas que fallarán igual | Error de configuración del clasificador: credenciales o modelo. |
 
 La traducción de errores a códigos usa los tipos y la `finishReason` de AI SDK, no los de un proveedor, así que no cambia al cambiar de modelo.
 

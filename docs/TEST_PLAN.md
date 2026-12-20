@@ -145,6 +145,7 @@ Cubren lo que las AT no cubren o lo cubren solo de forma indirecta. Los ids `TP`
 | REV-07 | Revisión | Las instrucciones de las sesiones coinciden con la documentación: `CLAUDE.md` y las skills `dev-flow` y `sdd-workflow` exigen dependencias y contratos fusionados antes de implementar, no antes de preparar (DM-08); C-09 coincide con IMPLEMENTATION_PLAN §5; `next` solo propone tareas del MVP; y ningún fichero del repositorio, salvo el historial de `changes/`, propone otra ruta de worktree que `.worktrees/<id>`. | MVP_SCOPE DM-08 y §6.1 | CHG-002 |
 | TP-20 | U, DB, E2E, SMOKE | Cada nivel tiene su comando y una prueba trivial en verde (`npm run test:unit`, `test:db`, `test:e2e` y `test:smoke` con `SMOKE_BASE_URL`), y la configuración cumple §2.1: Vitest no recoge `.worktrees/` ni pruebas de Playwright, rechaza `.only` y no reintenta; la configuración por defecto de Playwright solo tiene el proyecto `e2e`, lee `E2E_BASE_URL` y reintenta como máximo una vez en CI; la de humo falla sin `SMOKE_BASE_URL`. | §2.1 · ACCEPTANCE_TESTS §1 · MVP_SCOPE §6.1 | T1-04 |
 | TP-21 | U | La configuración valida todas las variables de ARCHITECTURE §7 según §7.1: obligatorias, forma, rangos y valores por defecto; un solo error nombra todas las variables que fallan y nunca incluye un valor; el esquema no importa `server-only` y el envoltorio sí; `register()` no arranca con configuración inválida y no valida durante el build; `.env.example` tiene todos los nombres de §7 y ningún valor. | ARCHITECTURE §7, §7.1 · SECURITY_SPEC §4 | T1-05 |
+| TP-22 | U | Contrato del clasificador (C-06): la entrada copia solo asunto y cuerpo; los seis códigos de error de AI_SPECIFICATION §7 con su política de reintento, `config_error` como único que detiene el lote y su mensaje breve fijo; la forma de los resultados correcto y de error; el contrato no importa AI SDK, Next ni `server-only`. | AI_SPECIFICATION §1, §7 · RF-07 · RN-09 | T4-01 |
 | REV-08 | Revisión | La convención de §2.1 (id al principio del título, extensiones, URL base y cómo ejecutar una sola prueba) está documentada aquí y resumida en el README con los cuatro comandos. | §1 (punto 4) · §2.1 | T1-04 |
 
 ### 3.3 Pruebas propuestas para los opcionales
@@ -250,7 +251,7 @@ El método y los criterios están en [AI_SPECIFICATION](AI_SPECIFICATION.md) §9
 La aplicación, es decir, el MVP de [MVP_SCOPE](MVP_SCOPE.md), está lista para entregar cuando:
 
 - [ ] Las AT automáticas del MVP, las 40 salvo AT-27 y la parte de confirmar de AT-28, pasan en CI en tres ejecuciones seguidas (T7-01).
-- [ ] TP-01 a TP-18, TP-20 y TP-21 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-08 hechas.
+- [ ] TP-01 a TP-18 y TP-20 a TP-22 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-08 hechas.
 - [ ] AT-38 ≥ 90 % con 3 de 3 inyecciones, y AT-39 ≥ 45 de 50 con `MAIL-017` en `acceso`.
 - [ ] AT-40 en verde sobre la URL pública.
 - [ ] Los controles críticos SEC-01 a SEC-11 tienen su prueba en verde o su verificación con evidencia.
