@@ -31,4 +31,4 @@ Ninguna. Un efecto a tener en cuenta: los hooks de Claude Code usan el CLI de la
 
 ## 7. Pull request
 
-Pendiente: Dani confirma el push y la creación del PR. Título previsto: `feat(harness): reverificar un cambio en completion tras integrar main [CHG-005]`.
+https://github.com/ec-dani/fusuma/pull/9 · `feat(harness): reverificar un cambio en completion tras integrar main [CHG-005]`
