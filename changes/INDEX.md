@@ -6,7 +6,7 @@
 
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
-| [T2-01](T2-01-supabase-local-esquema-base/state.md) | Supabase local, tipos enumerados, profiles y categories | feature | awaiting-approval | P1 | — | `t2-01-supabase-local-esquema-base` |
+| [T2-01](T2-01-supabase-local-esquema-base/state.md) | Supabase local, tipos enumerados, profiles y categories | feature | implementation | P1 | — | `t2-01-supabase-local-esquema-base` |
 
 ## Cambios cerrados
 

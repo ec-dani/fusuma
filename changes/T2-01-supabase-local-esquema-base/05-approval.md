@@ -3,9 +3,9 @@ change: T2-01
 decision: approved
 approver: J.Daniel
 channel: cli
-at: 2026-12-20T11:44:45Z
-spec_sha256: 747d98948b6cde277717d923fecb87d73ecce94a5f67096816d576718a5f77c9
-plan_sha256: 80062512aed4699883f92515bd59c88e9e9edf1ed4eac43d4ed293759546cd58
+at: 2026-12-20T11:50:33Z
+spec_sha256: aa024f0f5233d1c5063ddbbf2650dce37d7b79d8ef54ef3521ef90884c7f6a6d
+plan_sha256: f5c0ed74d3f432e62e3f6d4b986b72211f4ccd6dace66a4dc65e06768d833839
 docs_sha256: 431cba89ced75578379ba4ef0d00670850f30a0d1f906ca9d26e2d389193b10b
 reason: ""
 ---
@@ -18,3 +18,4 @@ reason: ""
 | Fecha (UTC) | Decisión | Aprobador | Canal | Motivo |
 | --- | --- | --- | --- | --- |
 | 2026-12-20T11:44:45Z | approved | J.Daniel | cli | — |
+| 2026-12-20T11:50:33Z | approved | J.Daniel | cli | — |
