@@ -46,4 +46,4 @@ Ninguna respecto a lo aprobado. Tras la revisión de código, `CLAUDE.md:27` se 
 
 ## 7. Pull request
 
-<!-- RELLENAR: enlace al PR y título con el formato de DP-08. -->
+[#4](https://github.com/ec-dani/fusuma/pull/4) · `docs(harness): alinear instrucciones con DM-08 y ruta única de worktrees [CHG-002]`
