@@ -7,6 +7,7 @@
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
+| [T4-01](T4-01-classifier-contract/state.md) | Contrato del clasificador | feature | discovery | — | — | `t4-01-classifier-contract` |
 
 ## Cambios cerrados
 
@@ -28,7 +29,7 @@
 | F1. Foundation & tooling | 11 | 6 (T1-01, T1-02, T1-04, T1-05, T1-09, T1-11) | 0 |
 | F2. Database & authentication | 14 | 0 | 0 |
 | F3. Ticket domain | 12 | 1 (T3-01) | 0 |
-| F4. AI classification | 13 | 0 | 0 |
+| F4. AI classification | 13 | 0 | 1 (T4-01) |
 | F5. Email import pipeline | 5 | 0 | 0 |
 | F6. Frontend | 13 | 0 | 0 |
 | F7. Integration & quality | 5 | 0 | 0 |
