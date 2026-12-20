@@ -8,13 +8,13 @@ blocked: false
 blocked_reason: ""
 branch: t1-05-config-validada
 security_review: required
-current_task: P3
+current_task: P4
 request_spec_sha256: 0515c6262471603d73464666635cf317f9f1a00e3668ac81243ff3c1fe3a230d
 request_plan_sha256: dab6f1b886388ddb2626a22f6568fd8fbc48d46ad70b4beba8932d40110f8570
 request_docs_sha256: 7d47c7e70b1664a8a83cbd6bfe0cd4fdf1d2be01f3be97b9bd102f1518df16dd
 requested_at: 2026-12-20T12:44:23Z
 created_at: 2026-12-20T12:29:03Z
-updated_at: 2026-12-20T13:07:53Z
+updated_at: 2026-12-20T13:13:41Z
 ---
 # Estado del cambio
 
@@ -26,8 +26,8 @@ updated_at: 2026-12-20T13:07:53Z
 | --- | --- | --- | --- |
 | P1 | Esquema de Supabase y ConfigError | done | #4 CHECK |
 | P2 | Esquema del clasificador | done | #8 CHECK |
-| P3 | Configuración de la app y del seed | green | #11 REFACTOR |
-| P4 | Envoltorio server-only | pending | — |
+| P3 | Configuración de la app y del seed | done | #12 CHECK |
+| P4 | Envoltorio server-only | green | #14 GREEN |
 | P5 | Validación al arrancar | pending | — |
 | P6 | .env.example | pending | — |
 | P7 | Clasificador falso en E2E | pending | — |
