@@ -72,10 +72,10 @@ test('AT-34 la configuración local es supabase/config.toml, sin config.json ni 
   assert.ok(!existsSync(join(SUPABASE_DIR, 'config.jsonc')), 'config.jsonc tendría precedencia sobre config.toml');
 });
 
-test('AT-34 config.toml desactiva el registro por email y el anónimo', () => {
+test('AT-34 config.toml desactiva el registro y el acceso anónimo, y mantiene el email para iniciar sesión', () => {
   const values = readTomlValues(CONFIG_TOML);
   assert.equal(values.get('auth.enable_signup'), 'false');
-  assert.equal(values.get('auth.email.enable_signup'), 'false');
+  assert.equal(values.get('auth.email.enabled'), 'true', 'el inicio de sesión con email debe seguir disponible');
   assert.equal(values.get('auth.enable_anonymous_sign_ins'), 'false');
   assert.equal(values.get('db.seed.enabled'), 'false');
   assert.equal(values.get('.project_id'), '"fusuma"');
