@@ -19,7 +19,7 @@ import {
 import { checkSections, citedIds, parsePlan, parseSpec, readTemplate, dodSections, type Finding, type PlanInfo, type SpecInfo } from './artifacts.ts';
 import { buildCatalog, prefixOf, catalogLevels } from './catalog.ts';
 import { approvalValidity, readApproval, parseApproval } from './approval.ts';
-import { loadState, type State } from './state.ts';
+import { loadState, type HistoryRow, type State } from './state.ts';
 import { readTddLog, type TddRow } from './tdd.ts';
 import { gateSpecs, parseBlock } from './verify.ts';
 import { generateIndex, INDEX_PATH } from './indexgen.ts';
@@ -109,6 +109,26 @@ function added(ctx: Ctx): Map<string, string[]> {
 
 // ---------------------------------------------------------------- HC-01
 
+/** Errores del historial de fases (HC-01). Un cambio con `level` puede empezar en `specification` (§3.2). */
+export function historyErrors(h: readonly HistoryRow[], level: string | undefined, phase: string): string[] {
+  if (h.length === 0) return ['state.md no tiene historial de fases.'];
+  const out: string[] = [];
+  const starts = level === undefined ? ['discovery'] : ['discovery', 'specification'];
+  if (!starts.includes(h[0]?.to ?? '')) out.push(level === undefined ? 'El historial debe empezar en discovery.' : 'El historial debe empezar en discovery o, en un cambio con `level`, en specification.');
+  for (let i = 1; i < h.length; i++) {
+    const prev = h[i - 1];
+    const row = h[i];
+    if (!prev || !row) continue;
+    if (row.from !== prev.to) out.push(`Historial fila ${i + 1}: sale de «${row.from}» pero la fase anterior era «${prev.to}».`);
+    if (!isPhase(row.from) || !isPhase(row.to) || !isValidTransition(row.from, row.to)) out.push(`Historial fila ${i + 1}: «${row.from} → ${row.to}» no es una transición válida (§3.2).`);
+    // Sin `level`, el recorrido ligero no existe: no se puede saltar de specification a awaiting-approval.
+    else if (level === undefined && row.from === 'specification' && row.to === 'awaiting-approval') out.push(`Historial fila ${i + 1}: «specification → awaiting-approval» solo existe en el nivel ligero (§3.6).`);
+  }
+  const last = h[h.length - 1];
+  if (last && last.to !== phase) out.push(`La fase es «${phase}» pero el historial termina en «${last.to}». La fase solo la cambia el CLI (HR-03).`);
+  return out;
+}
+
 function hc01(ctx: Ctx): void {
   const { state, change, repo } = ctx;
   const f = ctx.findings;
@@ -118,21 +138,8 @@ function hc01(ctx: Ctx): void {
     f.push(err('HC-01', `state.md dice rama «${state.fm.branch}» pero la rama actual es «${branch}».`));
   }
   if (!state.fm.branch?.endsWith(`-${change.slug}`)) f.push(err('HC-01', `La rama «${state.fm.branch}» no termina en el slug de la carpeta («${change.slug}»).`));
-  const h = state.history;
-  if (h.length === 0) {
-    f.push(err('HC-01', 'state.md no tiene historial de fases.'));
-    return;
-  }
-  if (h[0]?.to !== 'discovery') f.push(err('HC-01', 'El historial debe empezar en discovery.'));
-  for (let i = 1; i < h.length; i++) {
-    const prev = h[i - 1];
-    const row = h[i];
-    if (!prev || !row) continue;
-    if (row.from !== prev.to) f.push(err('HC-01', `Historial fila ${i + 1}: sale de «${row.from}» pero la fase anterior era «${prev.to}».`));
-    if (!isPhase(row.from) || !isPhase(row.to) || !isValidTransition(row.from, row.to)) f.push(err('HC-01', `Historial fila ${i + 1}: «${row.from} → ${row.to}» no es una transición válida (§3.2).`));
-  }
-  const last = h[h.length - 1];
-  if (last && last.to !== state.fm.phase) f.push(err('HC-01', `La fase es «${state.fm.phase}» pero el historial termina en «${last.to}». La fase solo la cambia el CLI (HR-03).`));
+  for (const m of historyErrors(state.history, state.fm.level, state.fm.phase ?? '')) f.push(err('HC-01', m));
+  if (state.history.length === 0) return;
   if (state.fm.blocked === 'true' && !(state.fm.blocked_reason ?? '').trim()) f.push(err('HC-01', 'blocked: true sin blocked_reason.'));
 }
 

@@ -3,12 +3,13 @@ import { join } from 'node:path';
 import { existsSync } from 'node:fs';
 import { HarnessError, readText, writeText, cell } from './util.ts';
 import { parseFrontmatter, serializeFrontmatter, findSection, firstTable } from './md.ts';
-import { CHANGE_TYPES, ID_RE, TASK_STATUSES, isPhase, type Phase, type TaskStatus } from './model.ts';
+import { CHANGE_TYPES, ID_RE, LEVELS, TASK_STATUSES, isPhase, type Phase, type TaskStatus } from './model.ts';
 
 export const STATE_KEYS = [
   'id',
   'title',
   'type',
+  'level',
   'source',
   'phase',
   'blocked',
@@ -59,10 +60,11 @@ export function phaseOf(state: State): Phase {
 
 export function parseState(text: string, what = 'state.md'): State {
   const { data, body } = parseFrontmatter(text, what);
-  for (const k of STATE_KEYS) if (!(k in data)) throw new HarnessError(`${what}: falta el campo «${k}».`, 'HC-01');
+  for (const k of STATE_KEYS) if (k !== 'level' && !(k in data)) throw new HarnessError(`${what}: falta el campo «${k}».`, 'HC-01');
   const errs: string[] = [];
   if (!ID_RE.test(data.id ?? '')) errs.push(`id «${data.id}» no es T<f>-<nn> ni CHG-<nnn>`);
   if (!(CHANGE_TYPES as readonly string[]).includes(data.type ?? '')) errs.push(`type «${data.type}» no es ${CHANGE_TYPES.join(', ')}`);
+  if ('level' in data && !(LEVELS as readonly string[]).includes(data.level ?? '')) errs.push(`level «${data.level}» no es ${LEVELS.join(' ni ')}`);
   if (!['backlog', 'ad-hoc'].includes(data.source ?? '')) errs.push(`source «${data.source}» no es backlog ni ad-hoc`);
   if (!isPhase(data.phase ?? '')) errs.push(`phase «${data.phase}» no es una fase válida`);
   if (!['true', 'false'].includes(data.blocked ?? '')) errs.push(`blocked debe ser true o false`);

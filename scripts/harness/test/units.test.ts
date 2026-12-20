@@ -7,9 +7,9 @@ import { parseSpec, parsePlan, checkSections } from '../lib/artifacts.ts';
 import { parseFrontmatter, serializeFrontmatter, splitSections, parseTables } from '../lib/md.ts';
 import { classify, decideWrite, type WriteContext } from '../lib/zones.ts';
 import { guardBash, guardMcp, parseShell, type GuardContext } from '../lib/bashguard.ts';
-import { checkCommitTitle } from '../lib/checks.ts';
+import { checkCommitTitle, historyErrors } from '../lib/checks.ts';
 import { matchesGlob, normalizeText } from '../lib/util.ts';
-import { branchToId } from '../lib/model.ts';
+import { branchToId, isValidTransition, levelOf, nextPhase, startPhase } from '../lib/model.ts';
 import { parseVitest, parsePlaywright, evaluate, type Outcome } from '../lib/tdd.ts';
 import { spec, plan } from './helpers.ts';
 
@@ -392,4 +392,42 @@ test('HT-10 informes de Vitest y Playwright y relación con la tarea', () => {
   assert.equal(evaluate('RED', { ...base, failedFiles: ['tests/unit/a.test.ts'], cases: [] }, task).ok, true, 'un fichero de la tarea que no compila es un RED');
   assert.equal(evaluate('RED', { ...base, runner: 'unknown', report: false, output: 'No test files found' }, task).ok, false);
   assert.equal(evaluate('GREEN', { ...base, status: 0, cases: [{ name: 'AT-01 algo', file: 'tests/unit/a.test.ts', status: 'passed' }] }, task).ok, true);
+});
+
+test('TP-19 HT-22 level opcional en state.md: ida y vuelta, ausencia = completo y valores inválidos', () => {
+  const light = baseState();
+  light.fm.level = 'light';
+  light.fm.phase = 'specification';
+  const text = serializeState(light);
+  assert.match(text, /^level: light$/m);
+  assert.equal(parseState(text).fm.level, 'light');
+  assert.equal(serializeState(parseState(text)), text);
+  // Sin `level` no se escribe y se lee como nivel completo.
+  const legacy = serializeState(baseState());
+  assert.doesNotMatch(legacy, /^level:/m);
+  assert.equal(levelOf(parseState(legacy).fm), 'full');
+  assert.equal(levelOf(parseState(text).fm), 'light');
+  assert.throws(() => parseState(text.replace('level: light', 'level: medio')), /HC-01|level/);
+});
+
+test('TP-19 HT-22 fases por nivel: el ligero salta discovery, impact y planning y se puede promover', () => {
+  assert.equal(startPhase('light'), 'specification');
+  assert.equal(startPhase('full'), 'discovery');
+  assert.equal(nextPhase('light', 'specification'), 'awaiting-approval');
+  assert.equal(nextPhase('full', 'specification'), 'planning');
+  assert.equal(nextPhase('light', 'implementation'), 'verification');
+  assert.equal(isValidTransition('specification', 'discovery'), true, 'promote');
+  assert.equal(isValidTransition('specification', 'awaiting-approval'), true);
+  assert.equal(isValidTransition('discovery', 'awaiting-approval'), false);
+});
+
+test('TP-19 HT-22 HC-01 historial: el ligero empieza en specification y el promovido sigue en discovery', () => {
+  const row = (from: string, to: string) => ({ at: '2026-12-19T10:00:00Z', from, to, actor: 'Claude', note: '' });
+  const light = [row('—', 'specification'), row('specification', 'awaiting-approval'), row('awaiting-approval', 'implementation')];
+  assert.deepEqual(historyErrors(light, 'light', 'implementation'), []);
+  assert.deepEqual(historyErrors(light, undefined, 'implementation').length > 0, true, 'sin level debe empezar en discovery');
+  const promoted = [row('—', 'specification'), row('specification', 'discovery'), row('discovery', 'impact')];
+  assert.deepEqual(historyErrors(promoted, 'full', 'impact'), []);
+  const jump = [row('—', 'discovery'), row('discovery', 'awaiting-approval')];
+  assert.match(historyErrors(jump, 'full', 'awaiting-approval').join('\n'), /no es una transición válida/);
 });

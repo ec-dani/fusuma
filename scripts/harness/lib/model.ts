@@ -27,6 +27,19 @@ export function atLeast(p: Phase, min: Phase): boolean {
   return p !== 'cancelled' && phaseIndex(p) >= phaseIndex(min);
 }
 
+/** Niveles de tarea (HARNESS_SPEC §3.6). Un `state.md` sin `level` es de nivel completo. */
+export const LEVELS = ['light', 'full'] as const;
+export type Level = (typeof LEVELS)[number];
+
+export function levelOf(fm: Record<string, string>): Level {
+  return fm.level === 'light' ? 'light' : 'full';
+}
+
+/** Fase en la que empieza un cambio de cada nivel. */
+export function startPhase(level: Level): Phase {
+  return level === 'light' ? 'specification' : 'discovery';
+}
+
 export const CHANGE_TYPES = ['feature', 'fix', 'refactor', 'docs', 'harness', 'deps', 'chore'] as const;
 export type ChangeType = (typeof CHANGE_TYPES)[number];
 
@@ -159,6 +172,9 @@ export const TRANSITIONS: readonly Transition[] = [
   { from: 'impact', to: 'specification', command: 'advance' },
   { from: 'specification', to: 'planning', command: 'advance' },
   { from: 'planning', to: 'awaiting-approval', command: 'advance' },
+  // Nivel ligero (§3.2): la especificación lleva el plan y pide la aprobación; `promote` pasa a nivel completo.
+  { from: 'specification', to: 'awaiting-approval', command: 'advance' },
+  { from: 'specification', to: 'discovery', command: 'promote' },
   { from: 'awaiting-approval', to: 'implementation', command: 'approve' },
   { from: 'awaiting-approval', to: 'specification', command: 'reject' },
   { from: 'awaiting-approval', to: 'planning', command: 'reject' },
@@ -189,6 +205,12 @@ export const ADVANCE_NEXT: Partial<Record<Phase, Phase>> = {
   verification: 'completion',
   completion: 'done',
 };
+
+/** Siguiente fase de `advance` según el nivel. */
+export function nextPhase(level: Level, from: Phase): Phase | undefined {
+  if (level === 'light' && from === 'specification') return 'awaiting-approval';
+  return ADVANCE_NEXT[from];
+}
 
 /** Fases en las que la aprobación debe ser válida para escribir código o empujar la rama. */
 export const APPROVED_PHASES: readonly Phase[] = ['implementation', 'verification', 'completion', 'done'];
