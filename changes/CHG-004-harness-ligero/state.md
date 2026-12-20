@@ -3,7 +3,7 @@ id: CHG-004
 title: "Harness ligero: dos niveles de tarea y una sola aprobación"
 type: harness
 source: ad-hoc
-phase: discovery
+phase: impact
 blocked: false
 blocked_reason: ""
 branch: chg-004-harness-ligero
@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-20T17:23:30Z
-updated_at: 2026-12-20T17:23:30Z
+updated_at: 2026-12-20T17:29:47Z
 ---
 # Estado del cambio
 
@@ -30,6 +30,7 @@ updated_at: 2026-12-20T17:23:30Z
 | Fecha (UTC) | De | A | Actor | Nota |
 | --- | --- | --- | --- | --- |
 | 2026-12-20T17:23:30Z | — | discovery | Claude | Cambio creado |
+| 2026-12-20T17:29:47Z | discovery | impact | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
