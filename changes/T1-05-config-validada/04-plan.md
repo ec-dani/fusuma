@@ -84,16 +84,26 @@ No se pudo comprobar antes de la aprobación que un `register()` que lanza impid
 - **DoD:** §2
 - **Hecho cuando:** un caso nuevo titulado «TP-21 …» comprueba que el `webServer` lleva `env` con `CLASSIFIER_MODE: "fake"` y el resto del entorno del proceso; los casos de TP-20 de T1-04 no se tocan y siguen en verde (CA-15, DA-2).
 
+### P8 · Terminar el proceso si la configuración no es válida
+
+- **Depende de:** P5
+- **Ficheros:** `src/instrumentation.ts`, `tests/unit/config/instrumentation.test.ts`
+- **Pruebas:** AT-43, TP-21
+- **Comando:** `npm run test:unit -- tests/unit/config/instrumentation.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** fuera de Vercel, con un entorno inválido, `register()` escribe en stderr el mensaje de `ConfigError` (que nombra la variable) y llama a `process.exit(1)`, sustituido en la prueba con `vi.spyOn`. Con `VERCEL=1` sigue lanzando `ConfigError`. Los casos de P5 que esperan el lanzamiento fijan `VERCEL=1`, sin quitar ni relajar ninguna aserción (DA-6). En verificación, `next start` con `fake` y `VERCEL_ENV=production` termina con código distinto de 0 (CA-6).
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7, una tarea en curso cada vez. P6 y P7 no dependen de las demás, pero no compensa adelantarlas.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8, una tarea en curso cada vez. P1 a P7 ya están hechas; P8 se añade al reabrir por DA-6. P6 y P7 no dependen de las demás, pero no compensa adelantarlas.
 
 ## 4. Riesgos del plan
 
 | # | Riesgo | Qué se hará |
 | --- | --- | --- |
 | 1 | `register()` también se ejecuta durante `next build` y la guarda `NEXT_PHASE` no basta. | El gate `build` de `verify` corre en el worktree sin `.env*`. Si falla, se diagnostica, y si hay que cambiar el diseño de DD-2, `reopen`. |
-| 2 | Lanzar en `register()` no impide que `next start` sirva peticiones. | Se comprueba en verificación (parte REV de CA-6). Si el servidor arranca igual, `reopen` para decidir otro mecanismo. |
+| 2 | Lanzar en `register()` no impide que `next start` sirva peticiones. **Ocurrió:** el proceso siguió vivo y respondió 500; se reabrió con DA-6 y P8. | Se comprueba en verificación (parte REV de CA-6). Si el servidor arranca igual, `reopen` para decidir otro mecanismo. |
 | 3 | La API de Zod 4 difiere de la recordada (R-14). | Se consultan los tipos de `node_modules/zod`. Los mensajes del `ConfigError` se construyen con los nombres de variable, sin depender del texto de Zod. |
 | 4 | `vi.mock("server-only")` o la importación dinámica con `vi.resetModules` no se comportan como se espera. | Se ajusta la prueba sin cambiar lo que comprueba. Si no hay forma de probarlo en U, `reopen` y CA-2 pasa a revisión. |
 | 5 | Playwright reemplaza el entorno en lugar de combinarlo cuando se pasa `webServer.env`. | La configuración combina `process.env` de forma explícita. |

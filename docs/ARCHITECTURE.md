@@ -257,7 +257,7 @@ Las variables se validan al arrancar con un esquema Zod; si falta una obligatori
 5. `CLASSIFIER_MODE=fake` con `VERCEL_ENV=production` es un error (DP-04, SEC-18). `NODE_ENV` no interviene.
 6. En `live`, `AI_GATEWAY_API_KEY` es obligatoria salvo en un despliegue de Vercel (`VERCEL_ENV` igual a `production` o `preview`, que usa OIDC) o con el token de `vercel env pull` (`VERCEL_OIDC_TOKEN`) (AI_SPECIFICATION §2.1). La clave no forma parte de `AppConfig`: AI SDK la lee del entorno.
 7. El mensaje de `ConfigError` nombra cada variable y su motivo, y nunca incluye un valor.
-8. `register()` de `instrumentation.ts` llama a `parseAppConfig(process.env)` en el runtime `nodejs`, salvo durante `next build` (`NEXT_PHASE=phase-production-build`). Si lanza, el servidor no arranca.
+8. `register()` de `instrumentation.ts` llama a `parseAppConfig(process.env)` en el runtime `nodejs`, salvo durante `next build` (`NEXT_PHASE=phase-production-build`). Si falla fuera de Vercel, escribe el mensaje en stderr y termina el proceso con código 1, porque Next 16 sigue escuchando aunque `register` lance. En Vercel (`VERCEL=1`) lanza el error: la función no se inicializa y cada petición responde 500.
 9. Solo `index.ts` e `instrumentation.ts` leen `process.env`. `schema.ts` recibe el entorno por parámetro y nunca lo lee. Excepción a SECURITY_SPEC §4, regla 2: `instrumentation.ts` no importa `server-only` porque Next no lo compila con la condición `react-server`, en la que `server-only` está vacío, y no se puede importar desde el cliente. Solo valida y no devuelve ni guarda nada.
 
 ## 8. Entornos y despliegue

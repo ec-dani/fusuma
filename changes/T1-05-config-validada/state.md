@@ -3,18 +3,18 @@ id: T1-05
 title: "Configuración validada y `.env.example`"
 type: feature
 source: backlog
-phase: verification
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t1-05-config-validada
 security_review: required
 current_task: ""
-request_spec_sha256: 0515c6262471603d73464666635cf317f9f1a00e3668ac81243ff3c1fe3a230d
-request_plan_sha256: dab6f1b886388ddb2626a22f6568fd8fbc48d46ad70b4beba8932d40110f8570
-request_docs_sha256: 7d47c7e70b1664a8a83cbd6bfe0cd4fdf1d2be01f3be97b9bd102f1518df16dd
-requested_at: 2026-12-20T12:44:23Z
+request_spec_sha256: ""
+request_plan_sha256: ""
+request_docs_sha256: ""
+requested_at: ""
 created_at: 2026-12-20T12:29:03Z
-updated_at: 2026-12-20T13:20:18Z
+updated_at: 2026-12-20T13:23:56Z
 ---
 # Estado del cambio
 
@@ -43,7 +43,10 @@ updated_at: 2026-12-20T13:20:18Z
 | 2026-12-20T12:44:23Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec 0515c626, plan dab6f1b8, docs 7d47c7e7) |
 | 2026-12-20T12:48:01Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-20T13:20:18Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-20T13:23:56Z | verification | specification | Claude | Reapertura: CA-6: register() que lanza no detiene next start en Next 16.5.3 (el proceso sigue vivo y responde 500). Hay que decidir el mecanismo (DA-6). |
 
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-20T13:23:56Z · Verificación CA-6 (riesgo 2 del plan): con CLASSIFIER_MODE=fake y VERCEL_ENV=production, next start 16.5.3 imprime Ready, register() lanza ConfigError (salida nombra CLASSIFIER_MODE), pero el proceso sigue vivo y responde 500 a todo; timeout lo mató a los 60 s (exit 124). No cumple 'no arranca' de AT-43 y CA-6: reopen a specification para DA-6.
