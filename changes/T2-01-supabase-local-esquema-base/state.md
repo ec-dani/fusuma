@@ -3,7 +3,7 @@ id: T2-01
 title: "Supabase local, tipos enumerados, profiles y categories"
 type: feature
 source: backlog
-phase: completion
+phase: done
 blocked: false
 blocked_reason: ""
 branch: t2-01-supabase-local-esquema-base
@@ -14,7 +14,7 @@ request_plan_sha256: e4a70c4c12bdaa7331b1c13359eec104bdfae77ff50dd294dc06520d378
 request_docs_sha256: c2d7bbaaf53a7b0c27730c074b4c742af34dfa7ca147df2bc24949243a6d9310
 requested_at: 2026-12-20T12:28:36Z
 created_at: 2026-12-20T02:09:06Z
-updated_at: 2026-12-20T23:09:16Z
+updated_at: 2026-12-20T23:14:30Z
 ---
 # Estado del cambio
 
@@ -51,6 +51,7 @@ updated_at: 2026-12-20T23:09:16Z
 | 2026-12-20T13:02:30Z | verification | completion | Claude | Criterios de salida comprobados |
 | 2026-12-20T23:03:11Z | completion | verification | Claude | Vuelta a verificación para reverificar tras integrar main |
 | 2026-12-20T23:09:16Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-20T23:14:30Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
