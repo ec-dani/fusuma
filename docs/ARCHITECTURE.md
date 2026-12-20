@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.3, 19/12/2026 (producción se detecta con `VERCEL_ENV`, DP-04; el proxy no redirige por rol, DP-05) |
+| Estado | Borrador v1.4, 20/12/2026 (T1-04: `tests/smoke/` y configuración de Vitest y Playwright en §4). v1.3, 19/12/2026 (producción se detecta con `VERCEL_ENV`, DP-04; el proxy no redirige por rol, DP-05) |
 | Fuentes | Enunciado §5; [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md); [DOMAIN_MODEL](DOMAIN_MODEL.md); documentación oficial citada al final |
 | Documentos relacionados | [DATA_MODEL](DATA_MODEL.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) · [SECURITY_SPEC](SECURITY_SPEC.md) |
 
@@ -110,7 +110,11 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 │   ├── unit/                       Clasificador con modelo falso, reglas de dominio
 │   ├── db/                         RLS y funciones contra Supabase local
 │   ├── e2e/                        Flujos en navegador
+│   ├── smoke/                      Humo contra la URL pública (AT-40)
 │   └── fixtures/                   Casos sintéticos del clasificador
+├── vitest.config.ts              Proyectos unit y db
+├── playwright.config.ts          Proyecto e2e (app local)
+├── playwright.smoke.config.ts    Proyecto smoke (SMOKE_BASE_URL)
 ├── .env.example
 └── README.md
 ```

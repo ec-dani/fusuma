@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.6, 20/12/2026 (CHG-002: REV-07, instrucciones de las sesiones alineadas con DM-08 y ruta única de worktrees). v1.5, 19/12/2026 (CHG-001, alcance del MVP: AT-27 y la parte de confirmar de AT-28 pasan a T3-04 y T6-13, fuera del MVP; la parte de umbral de AT-28 en E2E pasa a T6-09; TP-08 y TP-09 fuera del MVP; T3-12 en TP-10, SEC-06 y SEC-15; excepción de DM-10 en REV-01; REV-05 y REV-06; §6 y §10 del MVP). v1.4, T1-01: VER-09 para la protección de `main` y REV-04 para la plantilla de PR, `docs/` y el README. v1.3, T1-09: TP-19 para la suite del harness y REV-03 para su validación manual. v1.2: §4 cita el índice de SECURITY_SPEC §10, DP-09) |
+| Estado | Borrador v1.7, 20/12/2026 (T1-04: §2.1 convenciones de los runners y de los títulos; TP-20 para la infraestructura de pruebas y REV-08 para la convención documentada). v1.6, 20/12/2026 (CHG-002: REV-07, instrucciones de las sesiones alineadas con DM-08 y ruta única de worktrees). v1.5, 19/12/2026 (CHG-001, alcance del MVP: AT-27 y la parte de confirmar de AT-28 pasan a T3-04 y T6-13, fuera del MVP; la parte de umbral de AT-28 en E2E pasa a T6-09; TP-08 y TP-09 fuera del MVP; T3-12 en TP-10, SEC-06 y SEC-15; excepción de DM-10 en REV-01; REV-05 y REV-06; §6 y §10 del MVP). v1.4, T1-01: VER-09 para la protección de `main` y REV-04 para la plantilla de PR, `docs/` y el README. v1.3, T1-09: TP-19 para la suite del harness y REV-03 para su validación manual. v1.2: §4 cita el índice de SECURITY_SPEC §10, DP-09) |
 | Fuentes | [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) · [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) §9 |
 | Documentos relacionados | [MVP_SCOPE](MVP_SCOPE.md) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
@@ -29,6 +29,24 @@ Los niveles U, DB, E2E, EVAL y SMOKE son los de [ACCEPTANCE_TESTS](ACCEPTANCE_TE
 | **EVAL** | `npm run eval:classifier` | Local | `classifier-cases.json` y pool | Real (`CLASSIFIER_MODEL`) | Al cambiar prompt, esquema, modelo u opciones; antes de entregar |
 | **SMOKE** | Playwright (`test:smoke`) y verificaciones manuales | URL pública | Producción | Real | Tras desplegar y antes de entregar |
 | **REV** | Revisión humana | Repositorio y logs | | | Antes de entregar |
+
+### 2.1 Convenciones de los runners
+
+| Nivel | Comando | Configuración | Carpeta y ficheros | Ejecutar una sola prueba |
+| --- | --- | --- | --- | --- |
+| **U** | `npm run test:unit` | `vitest.config.ts`, proyecto `unit` | `tests/unit/**/*.test.ts` | `npm run test:unit -- tests/unit/<fichero>.test.ts -t "TP-11"` |
+| **DB** | `npm run test:db` | `vitest.config.ts`, proyecto `db`, ficheros en serie | `tests/db/**/*.test.ts` | `npm run test:db -- tests/db/<fichero>.test.ts -t "AT-15"` |
+| **E2E** | `npm run test:e2e` | `playwright.config.ts`, proyecto `e2e`, solo Chromium | `tests/e2e/**/*.spec.ts` | `npm run test:e2e -- tests/e2e/<fichero>.spec.ts -g "AT-21"` |
+| **SMOKE** | `npm run test:smoke` | `playwright.smoke.config.ts`, proyecto `smoke` | `tests/smoke/**/*.spec.ts` | `npm run test:smoke -- -g "AT-40"` |
+
+- **Título.** Toda prueba (`test`, `it`) empieza por el id que verifica, un espacio y la descripción: `AT-15 un responsable no mueve un ticket ajeno`, `TP-04 toda tabla de public tiene RLS`. Varias pruebas pueden compartir id cuando verifican partes del mismo escenario. Un `describe` puede agrupar, pero no sustituye al id en cada prueba. Los ids son los de este plan y de [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md); el harness usa los suyos (HT-xx, [HARNESS_SPEC](HARNESS_SPEC.md) §12).
+- **Extensión.** `*.test.ts` es de Vitest y `*.spec.ts` de Playwright (`testMatch` en las dos configuraciones de Playwright); así ningún runner recoge las pruebas del otro.
+- **URL base.** E2E usa `E2E_BASE_URL` si está definida (la app ya está arrancada) y, si no, compila y arranca la app local en `http://localhost:3000` con `next build && next start`. SMOKE exige `SMOKE_BASE_URL` y falla con un mensaje claro si no está; nunca arranca la app.
+- **SMOKE fuera de la ejecución por defecto.** Tiene su propio fichero de configuración, así que `npx playwright test` y `npm run test:e2e` nunca la ejecutan, tampoco en CI.
+- **Worktrees.** Vitest solo recoge `tests/unit/` y `tests/db/` y excluye `**/.worktrees/**` ([MVP_SCOPE](MVP_SCOPE.md) §6.1).
+- **Pruebas `node --test` de T2-01.** `tests/db/schema/` queda fuera del proyecto `db` hasta que T2-08 o T2-10 migren esas pruebas a Vitest y quiten la exclusión.
+- **Imports.** Las pruebas importan el código de `src/` con el alias `@/` del `tsconfig.json`; Vitest lo resuelve con `resolve.tsconfigPaths`.
+- **Sin `.only` ni reintentos ocultos.** Vitest se configura con `allowOnly: false` y Playwright con `forbidOnly: true`. Reintentos según §9: ninguno en U y DB; en E2E, uno solo en CI.
 
 ## 3. Catálogo de pruebas
 
@@ -125,6 +143,8 @@ Cubren lo que las AT no cubren o lo cubren solo de forma indirecta. Los ids `TP`
 | REV-05 | Revisión | Los ajustes de [MVP_SCOPE](MVP_SCOPE.md) §4 están aplicados en TASK_BREAKDOWN, IMPLEMENTATION_PLAN, DEFINITION_OF_DONE, TEST_PLAN, DEPLOYMENT_PLAN y TRACEABILITY_MATRIX sin contradicciones entre ellos; DEV_FLOW §8, HARNESS_SPEC §3.5 y MVP_SCOPE §6.1 admiten los worktrees en `.worktrees/<id>`; MVP_SCOPE §6.2 y §9 exigen el cambio `harness` previo a los carriles; las cifras (tareas, dependencias, oleadas, ruta crítica y criterios) coinciden con las que un script calcula desde TASK_BREAKDOWN; y las huellas de los documentos que el hash de la aprobación no cubre coinciden con las del plan del cambio. | MVP_SCOPE §4, §5, §6 | CHG-001 |
 | REV-06 | Revisión | Un worktree en `.worktrees/` no ensucia el repositorio principal: `git status` no lo lista, y `npm run typecheck` y `npm run lint` no recorren sus ficheros. | MVP_SCOPE §6.1 | CHG-001 |
 | REV-07 | Revisión | Las instrucciones de las sesiones coinciden con la documentación: `CLAUDE.md` y las skills `dev-flow` y `sdd-workflow` exigen dependencias y contratos fusionados antes de implementar, no antes de preparar (DM-08); C-09 coincide con IMPLEMENTATION_PLAN §5; `next` solo propone tareas del MVP; y ningún fichero del repositorio, salvo el historial de `changes/`, propone otra ruta de worktree que `.worktrees/<id>`. | MVP_SCOPE DM-08 y §6.1 | CHG-002 |
+| TP-20 | U, DB, E2E, SMOKE | Cada nivel tiene su comando y una prueba trivial en verde (`npm run test:unit`, `test:db`, `test:e2e` y `test:smoke` con `SMOKE_BASE_URL`), y la configuración cumple §2.1: Vitest no recoge `.worktrees/` ni pruebas de Playwright, rechaza `.only` y no reintenta; la configuración por defecto de Playwright solo tiene el proyecto `e2e`, lee `E2E_BASE_URL` y reintenta como máximo una vez en CI; la de humo falla sin `SMOKE_BASE_URL`. | §2.1 · ACCEPTANCE_TESTS §1 · MVP_SCOPE §6.1 | T1-04 |
+| REV-08 | Revisión | La convención de §2.1 (id al principio del título, extensiones, URL base y cómo ejecutar una sola prueba) está documentada aquí y resumida en el README con los cuatro comandos. | §1 (punto 4) · §2.1 | T1-04 |
 
 ### 3.3 Pruebas propuestas para los opcionales
 
@@ -229,7 +249,7 @@ El método y los criterios están en [AI_SPECIFICATION](AI_SPECIFICATION.md) §9
 La aplicación, es decir, el MVP de [MVP_SCOPE](MVP_SCOPE.md), está lista para entregar cuando:
 
 - [ ] Las AT automáticas del MVP, las 40 salvo AT-27 y la parte de confirmar de AT-28, pasan en CI en tres ejecuciones seguidas (T7-01).
-- [ ] TP-01 a TP-18 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-07 hechas.
+- [ ] TP-01 a TP-18 y TP-20 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-08 hechas.
 - [ ] AT-38 ≥ 90 % con 3 de 3 inyecciones, y AT-39 ≥ 45 de 50 con `MAIL-017` en `acceso`.
 - [ ] AT-40 en verde sobre la URL pública.
 - [ ] Los controles críticos SEC-01 a SEC-11 tienen su prueba en verde o su verificación con evidencia.

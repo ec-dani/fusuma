@@ -43,8 +43,14 @@ Comprobaciones disponibles hoy:
 | `npm run lint` | ESLint |
 | `npm run build` | Build de producción, sin variables de entorno |
 | `npm run test:harness` | Pruebas del propio harness |
+| `npm run test:unit` | Pruebas unitarias (Vitest, `tests/unit/`) |
+| `npm run test:db` | Pruebas de base de datos (Vitest, `tests/db/`, en serie) |
+| `npm run test:e2e` | Pruebas en navegador (Playwright, Chromium). Compila y arranca la app en `http://localhost:3000`, o usa `E2E_BASE_URL` si la app ya está arrancada |
+| `npm run test:smoke` | Humo contra la URL de `SMOKE_BASE_URL` (obligatoria). No corre en CI |
 
-Supabase local, seed y pruebas de la aplicación: pendiente (T2-01, T2-07, T1-04).
+Playwright necesita su navegador: `npx playwright install chromium` la primera vez. El título de cada prueba empieza por su id (`AT-15 …`, `TP-04 …`); la convención completa y cómo ejecutar una sola prueba están en [TEST_PLAN §2.1](docs/TEST_PLAN.md).
+
+Supabase local y seed: pendiente (T2-01, T2-07).
 
 ## Credenciales demo
 

@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.4, 19/12/2026 (CHG-001, alcance del MVP: regenerada con TASK_BREAKDOWN v1.5, 85 tareas y 156 dependencias; oleadas y ruta crítica del MVP; nueva §1.8; T3-12 y T6-13 en RF-31, RF-32, SEC-06 y SEC-15). v1.3, T1-01: VER-09 y REV-04 en RNF-07. v1.2, T1-09: TP-19 y REV-03 en RNF-07; T1-09 deja de estar entre las tareas sin prueba propia. v1.1: inconsistencias resueltas). Generada a partir de [TASK_BREAKDOWN](TASK_BREAKDOWN.md); si cambia una tarea, se regenera. |
+| Estado | Borrador v1.5, 20/12/2026 (T1-04: TP-20 y REV-08; T1-04 deja de estar entre las tareas sin prueba propia). v1.4, 19/12/2026 (CHG-001, alcance del MVP: regenerada con TASK_BREAKDOWN v1.5, 85 tareas y 156 dependencias; oleadas y ruta crítica del MVP; nueva §1.8; T3-12 y T6-13 en RF-31, RF-32, SEC-06 y SEC-15). v1.3, T1-01: VER-09 y REV-04 en RNF-07. v1.2, T1-09: TP-19 y REV-03 en RNF-07; T1-09 deja de estar entre las tareas sin prueba propia. v1.1: inconsistencias resueltas). Generada a partir de [TASK_BREAKDOWN](TASK_BREAKDOWN.md); si cambia una tarea, se regenera. |
 | Fuentes | [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) §9 · [SECURITY_SPEC](SECURITY_SPEC.md) §10 · [TEST_PLAN](TEST_PLAN.md) §3, §4 · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [MVP_SCOPE](MVP_SCOPE.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) |
 
@@ -31,11 +31,11 @@ Las 85 tareas tienen criterios de aceptación (299 casillas en total, al menos u
 
 La v1.3 decía 282, pero el mismo recuento sobre sus fichas daba 288; la diferencia con 299 son las fichas nuevas T3-12 y T6-13 y los criterios que CHG-001 añade o reescribe.
 
-12 tareas no escriben una prueba con id propio, todas del MVP. Es intencionado y cada caso tiene otra forma de verificarse:
+11 tareas no escriben una prueba con id propio, todas del MVP. Es intencionado y cada caso tiene otra forma de verificarse:
 
 | Tareas | Por qué no tienen prueba propia | Cómo se verifican |
 | --- | --- | --- |
-| T1-04, T2-08, T4-04 | Son la infraestructura de pruebas y el clasificador falso. | Las usan todas las pruebas posteriores; un fallo suyo rompe la suite. |
+| T2-08, T4-04 | Son la infraestructura de las pruebas DB y el clasificador falso. | Las usan todas las pruebas posteriores; un fallo suyo rompe la suite. |
 | T2-04, T2-05, T2-06 | Excepción de [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) §4.1: el arnés DB aún no existe. Van juntas en el cambio agrupado `T2-04` (DM-10). | `db reset` en CI; sus pruebas llegan en T2-10, que bloquea F3. |
 | T2-01 | Solo configura Supabase local. | AT-34 en T2-10. |
 | T4-01 | Solo define tipos. | Typecheck y las pruebas de T4-02 a T4-08. |
