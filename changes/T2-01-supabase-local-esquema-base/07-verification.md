@@ -48,6 +48,8 @@ $ node --test --test-concurrency=1 tests/db/schema/at-34-local-auth.test.ts test
 ℹ fail 0
 ```
 
+La prueba de CA-8 decide por el código de salida de `supabase db query -f`, sin marca de éxito (el riesgo 2 del plan §4 la mencionaba): el RED #9 demuestra que un `RAISE EXCEPTION` sale con código distinto de 0, y DD-7, tras el segundo `reopen`, ya lo describe así.
+
 Las pruebas se ejecutan en serie (`--test-concurrency=1`): cada fichero hace `supabase db reset` y, en paralelo, los reinicios de la base se pisan (lo comprobé: con la concurrencia por defecto fallan las pruebas de pila de dos ficheros). Se documenta así en el README. Estas pruebas no corren en el gate `db` de §1: T1-04 excluye `tests/db/schema/**` del proyecto `db` de Vitest (TEST_PLAN §2.1) hasta que T2-08 o T2-10 las migren.
 
 | CA | Prueba | Resultado | Evidencia |
@@ -63,7 +65,7 @@ Las pruebas se ejecutan en serie (`--test-concurrency=1`): cada fichero hace `su
 | CA-9 | TP-04 («RLS activado y ninguna política») | ok | Salida de arriba |
 | CA-10 | AT-41 («db reset aplica exactamente las migraciones…») | ok | `enum_types` y `profiles_categories` en `supabase_migrations.schema_migrations` |
 | CA-11 | REV-04 | pendiente de completion | La sección «Arranque local» del README solo se puede escribir en completion (HARNESS_SPEC §11); se revisa allí y se registra en `08-completion.md` |
-| CA-12 | REV-04 («sin ficheros de entorno versionados ni claves…») | ok | Salida de arriba; `supabase/.gitignore` ignora `.env.keys`, `.env.local` y `.env.*.local` |
+| CA-12 | REV-04 («sin ficheros de entorno versionados ni claves…») | ok | Salida de arriba. La prueba solo busca claves en `config.toml` y en su propio fichero (hallazgo I1 de §4), así que se completa a mano sobre todos los ficheros: `git ls-files supabase tests/db \| xargs grep -lE "sb_(secret\|publishable)_[A-Za-z0-9_-]{8,}\|eyJ[A-Za-z0-9_-]{20,}"` no devuelve ningún fichero (salida vacía, código 123 de `xargs`). `git check-ignore -v`: `supabase/.gitignore:6:.env.keys`, `:7:.env.local` y `:8:.env.*.local` ignoran `supabase/.env.keys`, `supabase/.env.local` y `supabase/.env.test.local` |
 
 ## 3. Definition of Done
 
@@ -103,11 +105,27 @@ Las pruebas se ejecutan en serie (`--test-concurrency=1`): cada fichero hace `su
 
 ## 4. Revisión de código
 
-<!-- RELLENAR: veredicto del subagente code-reviewer (aprobado / cambios necesarios), hallazgos por severidad y cómo se resolvió cada bloqueante. Formato del veredicto: «Veredicto: aprobado». -->
+Veredicto: aprobado
+
+Subagente `code-reviewer` sobre el commit `792c2c6`. Volvió a ejecutar las tres pruebas en serie: 12 de 12 en verde.
+
+- Bloqueantes: ninguno.
+- **I1 (importante).** La prueba REV-04 de CA-12 solo busca claves en `config.toml` y en su propio fichero, y comprueba el `.gitignore` con una expresión débil. No incumple CA-12 hoy: la comprobación manual sobre todos los ficheros está en §2. No se corrige en este cambio porque endurecer una aserción no admite un RED legítimo y estas pruebas se reescriben en Vitest en T2-08 o T2-10; se anota como trabajo nuevo para esa migración (recorrer `git ls-files` y usar `git check-ignore`).
+- **I2 (importante).** Las pruebas de CA-10 («exactamente dos migraciones») y de TP-04 («ninguna política») dejarán de cumplirse por diseño con el cambio `T2-04` y con T2-06, y no corren en ningún gate. Se anota como consecuencia en `08-completion.md`: la especificación de `T2-04` debe incluir un CA para actualizarlas o retirarlas, salvo que T2-08 las absorba antes.
+- **M1 (menor).** Sin marca de éxito en la prueba de CA-8: aclarado en §2.
+- **M2 (menor).** El caso #10 solo comprueba `created_at is not null`; el valor por defecto `now()` lo cubre la prueba de catálogo de CA-6. Sin cambio.
+- **M3, M4, M5, M6 (menores).** Rutas relativas al directorio de trabajo en `at-34-local-auth.test.ts`, `countAuthUsers` sin `--agent no`, una prueba cuyo cuerpo delega en `before`, y el código de arranque copiado en los tres ficheros. Sin cambio: son pruebas provisionales que la migración a Vitest sustituye; se anotan para ella.
 
 ## 5. Revisión de seguridad
 
-<!-- RELLENAR: veredicto del subagente security-reviewer si state.md dice security_review: required. Si no, «No aplica: <motivo>». -->
+Veredicto: aprobado
+
+Subagente `security-reviewer` sobre el commit `792c2c6`, con consultas de solo lectura a la base local.
+
+- Bloqueantes: ninguno.
+- **S1 (importante).** RLS sin políticas bloquea filas por la API de datos, pero `anon` y `authenticated` conservan los privilegios por defecto de Supabase sobre `profiles` y `categories` (también `TRUNCATE`, `REFERENCES` y `TRIGGER`), y `anon` puede ver nombres de tablas y columnas por la introspección de GraphQL. No es explotable hoy (no hay producción hasta T8-01, y PostgREST y GraphQL no ejecutan `TRUNCATE`), pero la justificación de DA-2 («deniega todo») es inexacta. Se anota para el cambio `T2-04`: T2-06 empieza con `revoke all on all tables in schema public from anon, authenticated`, revisa los `default privileges` y concede solo `SELECT` a `authenticated`; TP-04 en T2-10 comprueba privilegios por rol; y ningún `supabase db push` a un entorno remoto antes de fusionar T2-06.
+- **S2 (importante).** SEC-05 está comprobado en local; en producción queda para VER-08 (T8-02), que ya lo cubre.
+- **S3 (importante).** `minimum_password_length = 6` y `password_requirements = ""` son los valores por defecto del CLI; se anota para la configuración de Auth de producción en T8-01.
 
 ## 6. Ficheros fuera del alcance del plan
 

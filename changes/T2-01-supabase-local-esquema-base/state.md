@@ -14,7 +14,7 @@ request_plan_sha256: e4a70c4c12bdaa7331b1c13359eec104bdfae77ff50dd294dc06520d378
 request_docs_sha256: c2d7bbaaf53a7b0c27730c074b4c742af34dfa7ca147df2bc24949243a6d9310
 requested_at: 2026-12-20T12:28:36Z
 created_at: 2026-12-20T02:09:06Z
-updated_at: 2026-12-20T12:31:07Z
+updated_at: 2026-12-20T13:02:22Z
 ---
 # Estado del cambio
 
@@ -58,3 +58,5 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-20T12:06:14Z · P1 hecha. Supabase CLI 3.7.0, Postgres major_version 17 (para la ficha de T8-01). Arranque: supabase start (el primero descarga imágenes, unos 10 min), supabase db reset, supabase stop; pruebas: node --test tests/db/schema/<fichero>. Auth responde 422 signup_disabled y anonymous_provider_disabled. Aviso MODULE_TYPELESS_PACKAGE_JSON de Node: inocuo; desaparece al migrar a Vitest (T2-08/T2-10). supabase init generó supabase/README.md genérico y se borró (fuera del plan).
 - 2026-12-20T12:09:36Z · P2 RED: falla porque no hay tipos en public (actual {}), la razón esperada. Desvío de DD-7 a revisar en verificación: supabase db query no admite varias sentencias por fichero (error 'cannot insert multiple commands into a prepared statement'), así que los .sql de catálogo son una sola SELECT que devuelve JSON y la prueba compara con DATA_MODEL en TS (--agent no -o json); los casos de CA-8 irán en un único bloque DO que falla con excepción.
 - 2026-12-20T12:15:39Z · P3 RED: las 5 pruebas fallan porque profiles y categories no existen (42P01 en todos los casos de CA-8; catálogo vacío). El alta de usuarios de prueba en auth.users funciona.
+- 2026-12-20T12:48:56Z · Seguridad (revisión, importantes, para cerrar en completion como trabajo nuevo): S1 RLS sin políticas no quita TRUNCATE, REFERENCES ni TRIGGER a anon/authenticated; T2-06 debe empezar con revoke all on all tables in schema public from anon, authenticated, revisar default privileges y conceder solo SELECT a authenticated; TP-04 (T2-10) debe comprobar privilegios por rol; ningún db push remoto antes de fusionar T2-06. S2 VER-08 en producción (T8). S3 política de contraseñas de producción (T8-01).
+- 2026-12-20T13:02:22Z · Revisión de código: I1 (REV-04 de CA-12 solo mira config.toml y su fichero), I2 (CA-10 y TP-04 de este cambio se rompen por diseño con T2-04/T2-06: la spec de T2-04 necesita un CA para actualizarlas), M3-M6 para la migración a Vitest.
