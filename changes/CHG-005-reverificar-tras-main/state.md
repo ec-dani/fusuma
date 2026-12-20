@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-20T21:37:30Z
 created_at: 2026-12-20T21:31:51Z
-updated_at: 2026-12-20T22:26:31Z
+updated_at: 2026-12-20T22:32:10Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-20T22:26:31Z
 | --- | --- | --- | --- |
 | P1 | `back` desde completion a verification | done | #3 CHECK |
 | P2 | HC-09 en completion propone `back` y el recorrido tras integrar main | done | #6 CHECK |
-| P3 | Instrucciones alineadas y suite completa | pending | — |
+| P3 | Instrucciones alineadas y suite completa | done | #7 CHECK |
 
 ## Historial
 

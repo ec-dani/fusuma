@@ -98,7 +98,7 @@ El hook te avisará: «Dani aprobó `<id>`» (o lo verás con `status`). Entonce
 | --- | --- |
 | Cambian los criterios de aceptación aprobados | Para. `reopen <id> --to specification --reason "…"`, corrige, vuelve a solicitar. |
 | El plan se queda corto o hay que añadir una tarea (por ejemplo, un hallazgo del revisor) | No reabras: añade la tarea al plan (`04-plan.md` o la sección «Tareas» del ligero) y `task start` la sincroniza. Si amplía lo que prometían los criterios, es un cambio de criterios. |
-| Rebase de `main` o cambio de versión en `docs/` | No reabre nada: la aprobación solo mira los criterios. |
+| Rebase de `main` o cambio de versión en `docs/` | No reabre nada: la aprobación solo mira los criterios. Si el cambio ya está en `completion`, HC-09 falla porque el bloque de gates no corresponde al código integrado: `back <id>` (vuelve a verification, conserva la aprobación y `08-completion.md`), `verify <id>` sobre el `HEAD` integrado, commit del bloque y `advance`. Con la rama ya empujada, integra `main` con merge, no con rebase (HR-23 prohíbe `push --force`). |
 | Necesitas tocar un fichero que el plan no lista | Si es auxiliar y del mismo alcance, hazlo y justifícalo en `07-verification.md` §6. Si amplía lo que prometían los criterios, `reopen`. |
 | Aparece trabajo fuera de alcance | `note <id> "Fuera de alcance: …"` y, al cerrar, en `08-completion.md` §6. No lo hagas. |
 | Dependencia, credencial o decisión que no puedes resolver | `block <id> --reason "…"` y explica a Dani qué necesitas. |

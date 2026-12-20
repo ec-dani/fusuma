@@ -28,6 +28,8 @@ Referencias: DEFINITION_OF_DONE §2, §3 · TEST_PLAN §2, §6 · HARNESS_SPEC �
 
 Si un gate falla: `back <id>`, corrige con TDD (una prueba que reproduzca el fallo si no la había), vuelve a esta skill desde el principio. No marques un gate como «fallo conocido».
 
+**Tras integrar `main` en `completion`** (rebase o merge), el bloque de gates deja de corresponder al código y HC-09 falla. Vuelve con `back <id>` (de completion a verification; la aprobación y `08-completion.md` se conservan), ejecuta `verify <id>` sobre el `HEAD` integrado, confirma el bloque y `advance`. El veredicto de `code-reviewer` se conserva si el rebase fue limpio; si resolvió conflictos en ficheros del propio cambio, pide una revisión nueva y regístrala en `07-verification.md` §4 (esta regla es de la skill: ningún HC la comprueba, DA-1). Con la rama ya empujada, integra `main` con merge, nunca con rebase.
+
 Un gate que aún no existe en el repositorio (antes de T1-03, T1-04 o T2-09) aparece como «no disponible»; no lo sustituyas por una comprobación manual inventada.
 
 ## 3. Criterios de aceptación
