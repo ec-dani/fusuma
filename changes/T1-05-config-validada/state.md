@@ -3,18 +3,18 @@ id: T1-05
 title: "Configuración validada y `.env.example`"
 type: feature
 source: backlog
-phase: implementation
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: t1-05-config-validada
 security_review: required
-current_task: P8
+current_task: ""
 request_spec_sha256: a4b12994661ea9963553d880921d7accc0fd5c903cea2766d47dff2d8f87ab44
 request_plan_sha256: ebc8e719c63b43ea16e3cf6c31091cc0b5de5434c1350a71b2e411f8219c0032
 request_docs_sha256: 9f72cabb53144b3605883dba34490cde7f3727594ebfb849a7b944c26fab8a6a
 requested_at: 2026-12-20T13:27:01Z
 created_at: 2026-12-20T12:29:03Z
-updated_at: 2026-12-20T21:30:36Z
+updated_at: 2026-12-20T21:31:21Z
 ---
 # Estado del cambio
 
@@ -31,7 +31,7 @@ updated_at: 2026-12-20T21:30:36Z
 | P5 | Validación al arrancar | done | #18 CHECK |
 | P6 | .env.example | done | #19 CHECK |
 | P7 | Clasificador falso en E2E | done | #22 CHECK |
-| P8 | Terminar el proceso si la configuración no es válida | green | #24 GREEN |
+| P8 | Terminar el proceso si la configuración no es válida | done | #25 CHECK |
 
 ## Historial
 
@@ -48,6 +48,7 @@ updated_at: 2026-12-20T21:30:36Z
 | 2026-12-20T13:24:39Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-20T13:27:01Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec a4b12994, plan ebc8e719, docs 9f72cabb) |
 | 2026-12-20T21:29:49Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
+| 2026-12-20T21:31:21Z | implementation | verification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
