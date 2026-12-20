@@ -4,18 +4,18 @@ title: "Reverificar un cambio en done con el PR sin fusionar"
 type: harness
 level: full
 source: ad-hoc
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: chg-006-reverificar-desde-done
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 548058b05d972f63ebacfce31ee1e30ecab2400dc0bb96cfe97525c69686eb14
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-20T23:31:30Z
 created_at: 2026-12-20T23:26:20Z
-updated_at: 2026-12-20T23:31:23Z
+updated_at: 2026-12-20T23:31:30Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,9 @@ updated_at: 2026-12-20T23:31:23Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | `back` desde done a verification con el PR sin fusionar | pending | — |
+| P2 | HC-09 en done propone `back` y el recorrido hasta done | pending | — |
+| P3 | Instrucciones alineadas y suite completa | pending | — |
 
 ## Historial
 
@@ -34,6 +37,7 @@ updated_at: 2026-12-20T23:31:23Z
 | 2026-12-20T23:27:29Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-20T23:27:58Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-20T23:29:08Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-20T23:31:30Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 548058b0) |
 
 ## Bitácora
 
