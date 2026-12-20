@@ -14,7 +14,7 @@ request_plan_sha256: ad32e6e901e90078e21dc4d5f081639441cf0bbd5ce11c85c962796f2f4
 request_docs_sha256: 38e286b7469f4a1e915f0b5ec24e64ca42016cd1dc6aab6f34cfe07054c06296
 requested_at: 2026-12-20T00:57:09Z
 created_at: 2026-12-19T22:31:23Z
-updated_at: 2026-12-20T01:01:53Z
+updated_at: 2026-12-20T01:15:00Z
 ---
 # Estado del cambio
 
@@ -49,3 +49,5 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-19T23:15:54Z · Planificación: rev06.mjs ejecutado antes de tocar la configuración. git status listaba .worktrees/sonda-rev06/a.ts, git check-ignore no la reconocía y npm run lint fallaba (no-explicit-any en la sonda); npm run typecheck pasaba con la sonda, lo que confirma DD-5. La sonda se borró.
 - 2026-12-19T23:15:54Z · spec-reviewer (1.ª pasada): 3 bloqueantes resueltos. R1, las skills dev-flow y sdd-workflow y CLAUDE.md contradicen DM-08 -> DA-7 y paso 4 de MVP_SCOPE §6.2 (cambio harness antes de abrir carriles). R2, T3-04 decía AT-28 (DB) entera -> parte: confirmar. R3, umbral configurable y corregir sin E2E -> solo DB, por TEST_PLAN §1 regla 5 (DA-6). Observaciones O1 a O12 aplicadas salvo O4 (MVP_SCOPE como normativo), que pasa al cambio harness.
 - 2026-12-20T00:57:04Z · spec-reviewer (2.ª pasada): R1 a R3 de la 1.ª resueltos. Un bloqueante nuevo (el cambio harness de DA-7 mezclaba texto y código) -> 03-spec §6 lo parte en dos: el de DA-7, solo texto y previo a los carriles; el otro (prefijos DM/MR, MVP_SCOPE normativo), con código y después. O1: la salida RED de rev06.mjs va a rev06-antes.md (07-verification no se escribe en implementation). O2 a O6 aplicadas.
+- 2026-12-20T01:14:59Z · Corrección de la nota de 22:57:26Z: sin node_modules propio, typecheck y lint funcionan con el del checkout principal, pero npm run build falla (Turbopack no resuelve paquetes fuera de la raíz del worktree: Could not find the Next.js package). Primer verify en rojo (build); npm ci en el worktree, sin tocar package.json ni el lockfile, y segundo verify en verde. La instrucción de DEV_FLOW §8 y MVP_SCOPE §6.1 (npm ci en cada worktree) es correcta, pero su motivo está incompleto: corregirlo en el cambio harness de DA-7 o en el siguiente cambio docs.
+- 2026-12-20T01:15:00Z · Revisiones de verificación: code-reviewer y security-reviewer aprobados, sin bloqueantes. S2 (rev06.mjs borraba .worktrees/ entera si no existía) corregido en c4f225e. Trabajo nuevo: S1 (con DM-04, T8-04 carga las variables de Production antes de H7 y la siguiente fusión despliega; decisión de Dani: a, b o c, y VER-10), S3 (T3-04 debe probar forbidden y AT-32 en sus funciones), M1 (agrupados T2-01 y T2-04: TDD y migración donde apliquen).
