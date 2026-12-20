@@ -3,7 +3,14 @@
 // git, typecheck y lint la ignoran, y la borra siempre al terminar. Sale con 1 si algo falla.
 // Uso, desde la raíz del repositorio: node changes/CHG-001-mvp-scope/tools/rev06.mjs
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, realpathSync, rmdirSync, rmSync, writeFileSync } from 'node:fs';
+
+// Solo desde la raíz del repositorio: todas las rutas son relativas a ella.
+const top = spawnSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).stdout?.trim();
+if (!top || realpathSync(top) !== realpathSync(process.cwd())) {
+  console.log('Ejecútalo desde la raíz del repositorio.');
+  process.exit(2);
+}
 
 const DIR = '.worktrees/sonda-rev06';
 const FILE = `${DIR}/a.ts`;
@@ -36,7 +43,14 @@ try {
   step('npm run lint en verde con la sonda', lint.code === 0, lint.code === 0 ? '' : lint.out.split('\n').slice(-15).join('\n'));
 } finally {
   rmSync(DIR, { recursive: true, force: true });
-  if (!parentExisted) rmSync('.worktrees', { recursive: true, force: true });
+  // Nunca recursivo: si otra sesión ha creado un worktree en .worktrees/ mientras tanto, se queda.
+  if (!parentExisted) {
+    try {
+      rmdirSync('.worktrees');
+    } catch {
+      // No está vacía: no es nuestra.
+    }
+  }
   console.log(`Sonda borrada (${DIR}).`);
 }
 process.exit(results.every(Boolean) ? 0 : 1);
