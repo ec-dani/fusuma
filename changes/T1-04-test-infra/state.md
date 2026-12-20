@@ -8,13 +8,13 @@ blocked: false
 blocked_reason: ""
 branch: t1-04-test-infra
 security_review: not-required
-current_task: P1
+current_task: ""
 request_spec_sha256: 241eceb05ef00491dab01aa0302e59814fe1e42af3d6188599e13f135a0675d6
 request_plan_sha256: 365013a26f7d7092985828f0c723fa98415cfedc09ed0c6f584edfdaee2f41eb
 request_docs_sha256: 9a18a75c52c3bfa5f0da9e07ffb3b37713823ab1fb55d80779d7d3783ffa9651
 requested_at: 2026-12-20T11:47:11Z
 created_at: 2026-12-20T02:10:32Z
-updated_at: 2026-12-20T11:49:01Z
+updated_at: 2026-12-20T11:49:33Z
 ---
 # Estado del cambio
 
@@ -24,7 +24,7 @@ updated_at: 2026-12-20T11:49:01Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Proyecto unit de Vitest | green | #2 GREEN |
+| P1 | Proyecto unit de Vitest | done | #4 CHECK |
 | P2 | Script test:db y prueba DB trivial | pending | — |
 | P3 | Configuración del proyecto db | pending | — |
 | P4 | Configuración de Playwright e2e | pending | — |
