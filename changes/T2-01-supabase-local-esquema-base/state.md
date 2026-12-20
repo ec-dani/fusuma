@@ -3,7 +3,7 @@ id: T2-01
 title: "Supabase local, tipos enumerados, profiles y categories"
 type: feature
 source: backlog
-phase: discovery
+phase: impact
 blocked: false
 blocked_reason: ""
 branch: t2-01-supabase-local-esquema-base
@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-20T02:09:06Z
-updated_at: 2026-12-20T02:09:06Z
+updated_at: 2026-12-20T02:12:04Z
 ---
 # Estado del cambio
 
@@ -30,6 +30,7 @@ updated_at: 2026-12-20T02:09:06Z
 | Fecha (UTC) | De | A | Actor | Nota |
 | --- | --- | --- | --- | --- |
 | 2026-12-20T02:09:06Z | — | discovery | Claude | Cambio creado |
+| 2026-12-20T02:12:04Z | discovery | impact | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
