@@ -8,13 +8,13 @@ blocked: false
 blocked_reason: ""
 branch: t1-04-test-infra
 security_review: not-required
-current_task: ""
+current_task: P1
 request_spec_sha256: 241eceb05ef00491dab01aa0302e59814fe1e42af3d6188599e13f135a0675d6
 request_plan_sha256: 365013a26f7d7092985828f0c723fa98415cfedc09ed0c6f584edfdaee2f41eb
 request_docs_sha256: 9a18a75c52c3bfa5f0da9e07ffb3b37713823ab1fb55d80779d7d3783ffa9651
 requested_at: 2026-12-20T11:47:11Z
 created_at: 2026-12-20T02:10:32Z
-updated_at: 2026-12-20T11:47:52Z
+updated_at: 2026-12-20T11:48:57Z
 ---
 # Estado del cambio
 
@@ -24,7 +24,7 @@ updated_at: 2026-12-20T11:47:52Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Proyecto unit de Vitest | pending | — |
+| P1 | Proyecto unit de Vitest | red | #1 RED |
 | P2 | Script test:db y prueba DB trivial | pending | — |
 | P3 | Configuración del proyecto db | pending | — |
 | P4 | Configuración de Playwright e2e | pending | — |
@@ -51,3 +51,4 @@ updated_at: 2026-12-20T11:47:52Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-20T11:46:44Z · Fuera de alcance (pedido por Dani vía coordinador, 20/12/2026): las pruebas DB de T2-01 en tests/db/schema/ usan node --test; se migrarán al proyecto db de Vitest en T2-08 o T2-10. Anotarlo en 08-completion.md §6.
+- 2026-12-20T11:48:57Z · P1: el harness no acepta como RED un script inexistente (sin informe de vitest). RED real: script test:unit y vitest.config.ts mínimo (solo name e include) con las aserciones de exclude, allowOnly, retry y tsconfigPaths fallando. Aplica igual a P2 y P5.
