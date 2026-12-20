@@ -3,18 +3,18 @@ id: CHG-001
 title: "Alcance del MVP y ajustes del backlog"
 type: docs
 source: ad-hoc
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: chg-001-mvp-scope
 security_review: required
 current_task: ""
-request_spec_sha256: ""
-request_plan_sha256: ""
-request_docs_sha256: ""
-requested_at: ""
+request_spec_sha256: 1c8de542e60bc5b0dc2300964d7fca5fd89abf7b385316a8e9961d358e1e92ea
+request_plan_sha256: ad32e6e901e90078e21dc4d5f081639441cf0bbd5ce11c85c962796f2f4bcab9
+request_docs_sha256: 38e286b7469f4a1e915f0b5ec24e64ca42016cd1dc6aab6f34cfe07054c06296
+requested_at: 2026-12-20T00:57:09Z
 created_at: 2026-12-19T22:31:23Z
-updated_at: 2026-12-20T00:57:04Z
+updated_at: 2026-12-20T00:57:09Z
 ---
 # Estado del cambio
 
@@ -24,6 +24,8 @@ updated_at: 2026-12-20T00:57:04Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Ignorar `.worktrees/` en git y en ESLint | pending | — |
+| P2 | Comprobar la coherencia del backlog y la planificación con MVP_SCOPE | pending | — |
 
 ## Historial
 
@@ -33,6 +35,7 @@ updated_at: 2026-12-20T00:57:04Z
 | 2026-12-19T22:37:57Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-19T22:39:30Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-19T22:55:33Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-20T00:57:09Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec 1c8de542, plan ad32e6e9, docs 38e286b7) |
 
 ## Bitácora
 

@@ -6,7 +6,7 @@
 
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
-| [CHG-001](CHG-001-mvp-scope/state.md) | Alcance del MVP y ajustes del backlog | docs | planning | — | — | `chg-001-mvp-scope` |
+| [CHG-001](CHG-001-mvp-scope/state.md) | Alcance del MVP y ajustes del backlog | docs | awaiting-approval | — | — | `chg-001-mvp-scope` |
 
 ## Cambios cerrados
 
