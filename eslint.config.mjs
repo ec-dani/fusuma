@@ -16,6 +16,9 @@ const eslintConfig = defineConfig([
     // tienen sus propias reglas y solo se tocan en un cambio de tipo harness (HR-09).
     "scripts/harness/**",
     "changes/**",
+    // Worktrees de otros cambios dentro del repositorio (MVP_SCOPE §6.1, CHG-001):
+    // cada uno se comprueba en su propia carpeta.
+    ".worktrees/**",
   ]),
 ]);
 
