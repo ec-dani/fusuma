@@ -40,10 +40,11 @@ Los niveles U, DB, E2E, EVAL y SMOKE son los de [ACCEPTANCE_TESTS](ACCEPTANCE_TE
 | **SMOKE** | `npm run test:smoke` | `playwright.smoke.config.ts`, proyecto `smoke` | `tests/smoke/**/*.spec.ts` | `npm run test:smoke -- -g "AT-40"` |
 
 - **Título.** Toda prueba (`test`, `it`) empieza por el id que verifica, un espacio y la descripción: `AT-15 un responsable no mueve un ticket ajeno`, `TP-04 toda tabla de public tiene RLS`. Varias pruebas pueden compartir id cuando verifican partes del mismo escenario. Un `describe` puede agrupar, pero no sustituye al id en cada prueba. Los ids son los de este plan y de [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md); el harness usa los suyos (HT-xx, [HARNESS_SPEC](HARNESS_SPEC.md) §12).
-- **Extensión.** `*.test.ts` es de Vitest y `*.spec.ts` de Playwright; así ningún runner recoge las pruebas del otro.
+- **Extensión.** `*.test.ts` es de Vitest y `*.spec.ts` de Playwright (`testMatch` en las dos configuraciones de Playwright); así ningún runner recoge las pruebas del otro.
 - **URL base.** E2E usa `E2E_BASE_URL` si está definida (la app ya está arrancada) y, si no, compila y arranca la app local en `http://localhost:3000` con `next build && next start`. SMOKE exige `SMOKE_BASE_URL` y falla con un mensaje claro si no está; nunca arranca la app.
 - **SMOKE fuera de la ejecución por defecto.** Tiene su propio fichero de configuración, así que `npx playwright test` y `npm run test:e2e` nunca la ejecutan, tampoco en CI.
 - **Worktrees.** Vitest solo recoge `tests/unit/` y `tests/db/` y excluye `**/.worktrees/**` ([MVP_SCOPE](MVP_SCOPE.md) §6.1).
+- **Imports.** Las pruebas importan el código de `src/` con el alias `@/` del `tsconfig.json`; Vitest lo resuelve con `resolve.tsconfigPaths`.
 - **Sin `.only` ni reintentos ocultos.** Vitest se configura con `allowOnly: false` y Playwright con `forbidOnly: true`. Reintentos según §9: ninguno en U y DB; en E2E, uno solo en CI.
 
 ## 3. Catálogo de pruebas
