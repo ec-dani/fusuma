@@ -24,23 +24,34 @@ Commit verificado: `3afba89592ae` · Árbol limpio: sí · Fecha (UTC): 2026-12-
 
 ## 2. Criterios de aceptación
 
-<!-- RELLENAR: cada CA de la especificación, la prueba que lo demuestra y su resultado en la última ejecución (gate y commit). -->
-
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
+| CA-1 | TP-19 HT-27 «back desde completion vuelve a verification y conserva la aprobación y 08-completion.md» | verde | gate unit/harness, commit verificado `3afba89` |
+| CA-2 | TP-19 HT-27 «tras un rebase…», «tras integrar main con merge…» y «con un commit verificado inexistente…» | verde | ídem |
+| CA-3 | TP-19 HT-27 «back falla con HC-01 fuera de verification y completion…» | verde | ídem |
+| CA-4 | Suite completa `node --test "scripts/harness/test/*.test.ts"` (cerrada en `task done P3`) | verde | gate harness y registro de P3 en `06-tdd-log.md` |
+| CA-5 | REV-03: `git grep -n -E "back\|rebase\|reopen" -- CLAUDE.md .claude changes/README.md docs/process/DEV_FLOW.md scripts/harness/lib` | cumplido | Revisión de `code-reviewer` (§4): sin frases que digan que `back` solo va a implementation ni que integrar main exija `reopen`; CLI, HARNESS_SPEC §3.2, §4.3 y §6, DEV_FLOW §6, skills `dev-flow` y `verification` coherentes |
 
 ## 3. Definition of Done
 
-<!-- RELLENAR: DEFINITION_OF_DONE §2 y la sección de §3 del tipo de tarea, punto por punto: cumplido (con evidencia), o no aplica (con motivo). -->
+- §2 (lista común): cumplido. Alcance respetado (§6 de este fichero), pruebas con el id en el título (`TP-19 HT-27`), sin `.only`/`.skip`/`.todo`, gates en verde (§1), commits pequeños con `[CHG-005]`, sin secretos ni dependencias nuevas.
+- §3.5 (scripts): cumplido. TypeScript sin dependencias, mensajes que explican cómo desbloquear (HR-08) y pruebas deterministas con repositorios temporales.
+- §4: sin excepciones.
 
 ## 4. Revisión de código
 
-<!-- RELLENAR: veredicto del subagente code-reviewer (aprobado / cambios necesarios), hallazgos por severidad y cómo se resolvió cada bloqueante. Formato del veredicto: «Veredicto: aprobado». -->
+Veredicto: aprobado
+
+Sin bloqueantes. Observaciones:
+
+- O1 (`scripts/harness/lib/zones.ts:156`, la denegación de escribir código en `completion` dice «vuelve con `back`»; ahora haría falta dos `back` hasta implementation): no bloquea y el fichero no está en el plan. Se anota como trabajo nuevo en `08-completion.md` §6.
+- O2 y O3: coherentes con el plan y con la fase.
 
 ## 5. Revisión de seguridad
 
-<!-- RELLENAR: veredicto del subagente security-reviewer si state.md dice security_review: required. Si no, «No aplica: <motivo>». -->
+No aplica: `security_review: not-required`; el cambio no toca rutas de `SENSITIVE_GLOBS` ni un SEC crítico y no relaja ninguna guarda (HC-09 conserva su regla).
 
 ## 6. Ficheros fuera del alcance del plan
 
-<!-- RELLENAR: cada fichero modificado que no está en los «Ficheros» del plan, con su justificación. Si no hay, escribe «Ninguno.» -->
+- `docs/HARNESS_SPEC.md` y `docs/process/DEV_FLOW.md`: no están en los «Ficheros» de las tareas, pero sí en la §7 de la especificación aprobada (v1.6 y v1.5, cambio `harness`).
+- `changes/**` e `changes/INDEX.md`: registro del cambio.
