@@ -3,18 +3,18 @@ id: T2-01
 title: "Supabase local, tipos enumerados, profiles y categories"
 type: feature
 source: backlog
-phase: specification
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t2-01-supabase-local-esquema-base
 security_review: required
 current_task: ""
-request_spec_sha256: ""
-request_plan_sha256: ""
-request_docs_sha256: ""
-requested_at: ""
+request_spec_sha256: a022c7981dd37024fa6d49ba913dbbe46cdecaa5cc5ce64a4a666579bfcb3f59
+request_plan_sha256: e4a70c4c12bdaa7331b1c13359eec104bdfae77ff50dd294dc06520d378833cb
+request_docs_sha256: c2d7bbaaf53a7b0c27730c074b4c742af34dfa7ca147df2bc24949243a6d9310
+requested_at: 2026-12-20T12:28:36Z
 created_at: 2026-12-20T02:09:06Z
-updated_at: 2026-12-20T12:26:08Z
+updated_at: 2026-12-20T12:28:36Z
 ---
 # Estado del cambio
 
@@ -44,6 +44,8 @@ updated_at: 2026-12-20T12:26:08Z
 | 2026-12-20T11:50:33Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-20T12:24:13Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-20T12:26:08Z | verification | specification | Claude | Reapertura: Rebase sobre main con T1-04 (PR 5): TEST_PLAN pasa a v1.8 sobre la v1.7 de T1-04; y DD-7 se alinea con la implementación (supabase db query admite una sola sentencia por llamada: catálogo comparado en TS y casos de CA-8 en un único bloque DO). |
+| 2026-12-20T12:28:32Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-20T12:28:36Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec a022c798, plan e4a70c4c, docs c2d7bbaa) |
 
 ## Bitácora
 
