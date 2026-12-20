@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.6, 20/12/2026 (T1-04: TP-20 y REV-08 como pruebas propias; T1-04 hecha). v1.5, 19/12/2026 (CHG-001, alcance del MVP: ajustes de [MVP_SCOPE](MVP_SCOPE.md) §4 por DM-02 a DM-06, DM-08 y DM-10; T3-12 y T6-13 nuevas con lo recortado de T3-11 y T6-07; marca «Fuera del MVP»; oleadas recalculadas. v1.4: T1-01 hecha: casillas, VER-09 y REV-04. v1.3: T1-02 hecha en la base inicial; T1-09 valida el kit del harness. v1.2: decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
+| Estado | Borrador v1.7, 20/12/2026 (T1-05: TP-21 en su ficha). v1.6, 20/12/2026 (T1-04: TP-20 y REV-08 como pruebas propias; T1-04 hecha). v1.5, 19/12/2026 (CHG-001, alcance del MVP: ajustes de [MVP_SCOPE](MVP_SCOPE.md) §4 por DM-02 a DM-06, DM-08 y DM-10; T3-12 y T6-13 nuevas con lo recortado de T3-11 y T6-07; marca «Fuera del MVP»; oleadas recalculadas. v1.4: T1-01 hecha: casillas, VER-09 y REV-04. v1.3: T1-02 hecha en la base inicial; T1-09 valida el kit del harness. v1.2: decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
 | Fuentes | Las 8 especificaciones de `docs/`; decisiones D-01 a D-07 y riesgos R-01 a R-16 de `analisis/` |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [TEST_PLAN](TEST_PLAN.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
@@ -221,7 +221,7 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04, T1-11**
 - [ ] `AI_GATEWAY_API_KEY` no es obligatoria en Vercel (OIDC) y sí en local en modo `live`; el build no necesita ninguna variable (TP-15).
 - [ ] `.env.example` con todos los nombres y sin valores.
 
-**Pruebas:** AT-43 (parte: config), TP-15
+**Pruebas:** AT-43 (parte: config), TP-15, TP-21 (validación completa y `.env.example`, TEST_PLAN §3.2)
 
 **Cubre:** RNF-03, RNF-05, SEC-08, SEC-18
 

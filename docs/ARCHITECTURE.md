@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.4, 20/12/2026 (T1-04: `tests/smoke/` y configuración de Vitest y Playwright en §4). v1.3, 19/12/2026 (producción se detecta con `VERCEL_ENV`, DP-04; el proxy no redirige por rol, DP-05) |
+| Estado | Borrador v1.5, 20/12/2026 (T1-05: contrato C-03 en §7.1, rangos y reglas de validación; `src/server/config/` e `instrumentation.ts` en §4). v1.4, 20/12/2026 (T1-04: `tests/smoke/` y configuración de Vitest y Playwright en §4). v1.3, 19/12/2026 (producción se detecta con `VERCEL_ENV`, DP-04; el proxy no redirige por rol, DP-05) |
 | Fuentes | Enunciado §5; [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md); [DOMAIN_MODEL](DOMAIN_MODEL.md); documentación oficial citada al final |
 | Documentos relacionados | [DATA_MODEL](DATA_MODEL.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) · [SECURITY_SPEC](SECURITY_SPEC.md) |
 
@@ -91,11 +91,13 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 │   │   ├── tickets/[id]/           Detalle (responsable y administrador)
 │   │   └── admin/                  Lista, resumen, importación, alta y aciertos
 │   ├── proxy.ts                    Refresco de sesión y redirecciones
+│   ├── instrumentation.ts          Valida la configuración al arrancar (§7.1)
 │   ├── domain/                     Tipos, enumerados y reglas puras
 │   ├── server/
 │   │   ├── actions/                Server Actions: validan y delegan
 │   │   ├── tickets/                Importar, crear, clasificar pendientes
 │   │   ├── classifier/             Prompt, esquema, llamada al modelo, reintentos
+│   │   ├── config/                 Esquema de configuración (C-03) y envoltorio server-only
 │   │   └── supabase/               Cliente de usuario y cliente de sistema
 │   └── components/                 Kanban, tablas, filtros, modal
 ├── supabase/
@@ -215,12 +217,47 @@ Detalle en [SECURITY_SPEC](SECURITY_SPEC.md).
 | `AI_GATEWAY_API_KEY` | **No** | Acceso a Vercel AI Gateway en local y en los scripts. En Vercel no hace falta: se usa OIDC | |
 | `CLASSIFIER_MODE` | No | `live` (AI SDK) o `fake` (solo pruebas). La aplicación no arranca con `fake` cuando `VERCEL_ENV` es `production`. Se usa `VERCEL_ENV` y no `NODE_ENV` porque las pruebas E2E corren sobre `next start`, que fija `NODE_ENV=production` (DP-04) | `live` |
 | `CLASSIFIER_MODEL` | No | Id del modelo en Vercel AI Gateway, con la forma `creador/modelo` ([AI_SPECIFICATION](AI_SPECIFICATION.md) §2.1). Obligatoria en modo `live` | Ninguno (D-07) |
-| `CLASSIFIER_REASONING` | No | Nivel de razonamiento portable de AI SDK | `low` |
-| `CLASSIFIER_CONCURRENCY` | No | Clasificaciones en paralelo | `5` |
-| `LOW_CONFIDENCE_THRESHOLD` | No | Umbral de baja confianza | `0.70` |
+| `CLASSIFIER_REASONING` | No | Nivel de razonamiento portable de AI SDK: `provider-default`, `none`, `minimal`, `low`, `medium`, `high`, `xhigh` o `max` | `low` |
+| `CLASSIFIER_CONCURRENCY` | No | Clasificaciones en paralelo; entero de 1 a 20 | `5` |
+| `LOW_CONFIDENCE_THRESHOLD` | No | Umbral de baja confianza; número mayor que 0 y menor que 1 | `0.70` |
 | `DEMO_PASSWORD` | No, solo seed local | Contraseña de los usuarios demo | |
 
 Las variables se validan al arrancar con un esquema Zod; si falta una obligatoria, la aplicación falla con un mensaje claro en lugar de fallar en la primera petición.
+
+### 7.1 Contrato de configuración (C-03)
+
+**Módulos.**
+
+| Módulo | `server-only` | Lo usan |
+| --- | --- | --- |
+| `src/server/config/schema.ts` | No: puro, solo Zod, sin `next/*` | `scripts/` y el resto de los módulos de esta tabla |
+| `src/server/config/index.ts` | Sí | Código de servidor de la aplicación |
+| `src/instrumentation.ts` | — | Next, al arrancar el servidor |
+
+**Exportaciones de `schema.ts`.** Cada función recibe un objeto de entorno (`process.env` u otro, en las pruebas), devuelve la configuración tipada y lanza `ConfigError` si algo no es válido:
+
+- `parseAppConfig(env)` → `AppConfig`, con `supabase: SupabaseConfig` y `classifier: ClassifierConfig`. Es la configuración de la aplicación.
+- `parseSupabaseConfig(env)` → `SupabaseConfig`, con `url`, `publishableKey` y `secretKey`.
+- `parseClassifierConfig(env)` → `ClassifierConfig`. Es una unión discriminada por `mode`:
+  - `{ mode: "live", model }`, con `model` obligatorio;
+  - `{ mode: "fake", model: string | null }`.
+  
+  Las dos variantes llevan además `reasoning`, `concurrency` y `lowConfidenceThreshold`.
+- `parseSeedConfig(env)` → `SeedConfig`, con `demoPassword`.
+- `ConfigError extends Error`, con `variables: readonly string[]`: los nombres de todas las variables que fallan, no solo de la primera.
+
+**Exportaciones de `index.ts`.** `getConfig(): AppConfig` valida `process.env` la primera vez que se llama y reutiliza el resultado. Importar el módulo no valida nada. Así el build no necesita variables (TP-15).
+
+**Reglas.**
+
+1. Una variable vacía cuenta como ausente.
+2. Validan forma: `NEXT_PUBLIC_SUPABASE_URL` es una URL `http` o `https`. `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` empieza por `sb_publishable_` y `SUPABASE_SECRET_KEY` por `sb_secret_`.
+3. Los valores por defecto son los de la tabla.
+4. `CLASSIFIER_MODEL` tiene la forma `creador/modelo`: el creador en minúsculas, con dígitos y guiones; el modelo, con letras, dígitos, `.`, `_`, `:` y `-`. Es obligatorio en `live`. En `fake` es opcional, pero si se da, se valida igual.
+5. `CLASSIFIER_MODE=fake` con `VERCEL_ENV=production` es un error (DP-04, SEC-18). `NODE_ENV` no interviene.
+6. En `live`, `AI_GATEWAY_API_KEY` es obligatoria salvo en Vercel (`VERCEL=1`, OIDC) o con el token de `vercel env pull` (`VERCEL_OIDC_TOKEN`) (AI_SPECIFICATION §2.1). La clave no forma parte de `AppConfig`: AI SDK la lee del entorno.
+7. El mensaje de `ConfigError` nombra cada variable y su motivo, y nunca incluye un valor.
+8. `register()` de `instrumentation.ts` llama a `parseAppConfig(process.env)` en el runtime `nodejs`, salvo durante `next build` (`NEXT_PHASE=phase-production-build`). Si lanza, el servidor no arranca.
 
 ## 8. Entornos y despliegue
 
