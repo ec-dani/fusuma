@@ -215,7 +215,7 @@ test('HT-02 HT-03 HT-04 HT-05 HT-10 HT-11 HT-19 flujo completo de T3-04 de disco
   }
 });
 
-test('HT-06 editar la especificación aprobada o un documento listado invalida la aprobación y vuelve a bloquear producción', () => {
+test('HT-06 editar la especificación aprobada invalida la aprobación y vuelve a bloquear producción; un documento de docs/ no', () => {
   const r = TestRepo.create();
   try {
     toImplementation(r, { docs: ['docs/DATA_MODEL.md'] });
@@ -229,9 +229,61 @@ test('HT-06 editar la especificación aprobada o un documento listado invalida l
     assert.match(chk.stdout, /HC-06/);
     r.git('checkout', '--', `${dir}/03-spec.md`);
     assert.equal(r.writeDenied('tests/unit/assign.test.ts'), null);
-    // Un documento normativo listado en §7 también invalida.
+    // CHG-004: un documento de docs/ listado en §7 ya no invalida la aprobación (HR-05).
     r.write('docs/DATA_MODEL.md', `${r.read('docs/DATA_MODEL.md')}\nOtro cambio.\n`);
-    assert.match(r.writeDenied('tests/unit/assign.test.ts') ?? '', /documentos de docs\/ listados/);
+    assert.equal(r.writeDenied('tests/unit/assign.test.ts'), null);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-26 una aprobación con el formato de la v1.4 no mira docs/ y sigue ligada a especificación y plan', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r, { docs: ['docs/DATA_MODEL.md'] });
+    const dir = 'changes/T3-04-assign-confirm';
+    assert.equal(r.cli(['task', 'start', 'T3-04', 'P1']).status, 0);
+    // Formato antiguo: sin `level` y con plan_sha256 y docs_sha256 no vacíos.
+    assert.doesNotMatch(r.read(`${dir}/state.md`), /^level:/m);
+    assert.match(r.read(`${dir}/05-approval.md`), /^plan_sha256: [0-9a-f]{64}$/m);
+    // Un rebase o un cambio que toca el documento no la invalida.
+    r.write('docs/DATA_MODEL.md', `${r.read('docs/DATA_MODEL.md')}\nLíneas de otro cambio.\n`);
+    assert.equal(r.writeDenied('tests/unit/assign.test.ts'), null);
+    // Si el documento de la §7 desaparece, la validez no falla por ello.
+    r.remove('docs/DATA_MODEL.md');
+    assert.equal(r.writeDenied('tests/unit/assign.test.ts'), null);
+    assert.doesNotMatch(r.cli(['check']).stdout, /HC-06/);
+    // Un cambio del plan completo sí la invalida, como hasta ahora.
+    r.write(`${dir}/04-plan.md`, `${r.read(`${dir}/04-plan.md`)}\nAjuste.\n`);
+    assert.match(r.writeDenied('tests/unit/assign.test.ts') ?? '', /04-plan\.md ha cambiado/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-26 una solicitud antigua pendiente se aprueba y se rechaza con el formato antiguo', () => {
+  const r = TestRepo.create();
+  try {
+    const dir = 'changes/T3-04-assign-confirm';
+    const run = (args: string[]): void => {
+      const o = r.cli(args);
+      assert.equal(o.status, 0, `${args.join(' ')}: ${o.stdout}${o.stderr}`);
+    };
+    run(['new', 'T3-04', 'assign-confirm', '--type', 'feature']);
+    r.write(`${dir}/01-discovery.md`, discovery('T3-04'));
+    run(['advance', 'T3-04']);
+    r.write(`${dir}/02-impact.md`, impact());
+    run(['advance', 'T3-04']);
+    r.write(`${dir}/03-spec.md`, spec());
+    run(['advance', 'T3-04']);
+    r.write(`${dir}/04-plan.md`, plan([{ id: 'P1', files: ['src/assign.ts', 'tests/unit/assign.test.ts'], tests: ['AT-01'], command: CMD }]));
+    r.commitAll('docs(tickets): especificación y plan [T3-04]');
+    run(['advance', 'T3-04']);
+    assert.match(r.read(`${dir}/state.md`), /^request_plan_sha256: [0-9a-f]{64}$/m);
+    const rej = r.hook('user-prompt-submit', { prompt: 'RECHAZO T3-04: plan: falta una tarea' });
+    assert.match(String(rej?.systemMessage), /rechaz/i);
+    assert.match(r.read(`${dir}/05-approval.md`), /^decision: rejected$/m);
+    assert.match(r.read(`${dir}/state.md`), /phase: planning/);
   } finally {
     r.cleanup();
   }

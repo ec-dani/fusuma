@@ -25,8 +25,9 @@ export function computeHashes(repo: Repo, change: ChangeRef): Hashes {
   const docList = spec.docs.filter((d) => (NORMATIVE_DOCS as readonly string[]).includes(d)).sort();
   let concat = '';
   for (const d of docList) {
+    // docs_sha256 es solo informativo desde la v1.5 (HR-05): un documento ausente no impide calcular ni validar.
     const content = readTextIfExists(repo.abs(d));
-    if (content === null) throw new HarnessError(`03-spec.md §7 lista ${d}, que no existe.`, 'HC-16');
+    if (content === null) continue;
     concat += `${d}\n${content}\n`;
   }
   return { spec: sha256(normalizeText(specText)), plan: sha256(normalizeText(planText)), docs: sha256(concat), docList };
@@ -82,7 +83,6 @@ export function approvalValidity(repo: Repo, change: ChangeRef, approval?: Appro
     const h = computeHashes(repo, change);
     if (d.spec_sha256 !== h.spec) reasons.push('03-spec.md ha cambiado desde la aprobación');
     if (d.plan_sha256 !== h.plan) reasons.push('04-plan.md ha cambiado desde la aprobación');
-    if (d.docs_sha256 !== h.docs) reasons.push('los documentos de docs/ listados en §7 han cambiado desde la aprobación');
   } catch (e) {
     reasons.push((e as Error).message);
   }
@@ -123,7 +123,6 @@ function preconditions(repo: Repo, change: ChangeRef): { state: State; hashes: H
   const changed: string[] = [];
   if (hashes.spec !== state.fm.request_spec_sha256) changed.push('03-spec.md');
   if (hashes.plan !== state.fm.request_plan_sha256) changed.push('04-plan.md');
-  if (hashes.docs !== state.fm.request_docs_sha256) changed.push('documentos de §7');
   if (changed.length) {
     throw new HarnessError(`El contenido ha cambiado desde la solicitud (${changed.join(', ')}). No se puede aprobar: Claude debe volver a solicitar con \`reopen\` y \`advance\`.`, 'HC-06');
   }
