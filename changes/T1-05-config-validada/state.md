@@ -3,7 +3,7 @@ id: T1-05
 title: "Configuración validada y `.env.example`"
 type: feature
 source: backlog
-phase: awaiting-approval
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t1-05-config-validada
@@ -14,7 +14,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-20T21:33:43Z
 created_at: 2026-12-20T12:29:03Z
-updated_at: 2026-12-20T21:33:43Z
+updated_at: 2026-12-20T21:53:54Z
 ---
 # Estado del cambio
 
@@ -53,6 +53,7 @@ updated_at: 2026-12-20T21:33:43Z
 | 2026-12-20T21:33:06Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-20T21:33:39Z | implementation | planning | Claude | Reapertura: Tarea P9 para corregir el tipo de la prueba de P8 (typecheck y build). La aprobación antigua incluye el hash del plan. |
 | 2026-12-20T21:33:43Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 17cd8a6b) |
+| 2026-12-20T21:53:54Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
