@@ -13,7 +13,7 @@ Que las instrucciones que leen las sesiones (`CLAUDE.md` y las skills `dev-flow`
 | DM-08 | Empezar una tarea es empezar su implementación; las fases 1 a 4 se preparan con dependencias en revisión. | Existente | MVP_SCOPE §8; DEFINITION_OF_DONE §1 |
 | C-09 | Firmas de las Server Actions, congeladas por T3-10, T3-11, T3-12, T5-04 y T5-05. | Existente | IMPLEMENTATION_PLAN §5 |
 | MVP_SCOPE §6.1, regla 1 | Un cambio por worktree, siempre en `.worktrees/<id>`, con `main` al día y `npm ci`. | Modificado (antes admitía `../fusuma-<id>`) | MVP_SCOPE §6.1; DEV_FLOW §8; HARNESS_SPEC §3.5 |
-| REV-07 | Revisión de que las instrucciones de las sesiones coinciden con la documentación. | Nuevo | TEST_PLAN §6 (tabla REV) |
+| REV-07 | Revisión de que las instrucciones de las sesiones coinciden con la documentación. | Nuevo | TEST_PLAN §3 (catálogo, pruebas REV) |
 
 ## 3. Criterios de aceptación
 
@@ -56,8 +56,9 @@ No usa ni cambia contratos. Corrige la copia de C-09 en `CLAUDE.md` para que coi
 | --- | --- | --- | --- |
 | `docs/process/DEV_FLOW.md` | v1.2 | v1.3 | §8: una sola ruta `.worktrees/<id>`, `git pull` de `main` antes del worktree y tras cada fusión, y motivo completo de `npm ci`. |
 | `docs/HARNESS_SPEC.md` | v1.3 | v1.4 | §3.5: una sola ruta de worktree; el CLI acepta cualquiera, la convención es de proceso. |
-| `docs/MVP_SCOPE.md` | v1.1 | v1.2 | §6.1: una sola ruta y motivo de `npm ci`; §6.2 paso 4 nombra CHG-002. |
 | `docs/TEST_PLAN.md` | v1.5 | v1.6 | REV-07 nueva; la casilla de cierre cuenta REV-01 a REV-07. |
+
+También cambia `docs/MVP_SCOPE.md` (v1.1 → v1.2): §6.1 con una sola ruta y el motivo de `npm ci`, y §6.2 paso 4 nombra CHG-002. No va en la tabla porque aún no es documento normativo para el harness (HARNESS_SPEC §3.3.8, HC-16) y no entra en el hash de la aprobación; incluirlo es el segundo cambio `harness` de CHG-001 §6. El diff del PR lo muestra para revisión.
 
 ## 8. Decisiones abiertas
 
