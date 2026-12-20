@@ -25,7 +25,7 @@ Usa Bash solo para leer (`git diff`, `git log`, `grep`, `ls`).
 - **Origen:** la especificación cubre todo el alcance y todos los criterios de la ficha del backlog; no añade alcance que nadie pidió.
 - **Verificabilidad:** cada CA está en *Dado / Cuando / Entonces*, describe un resultado observable y tiene una prueba con id y nivel coherentes con TEST_PLAN §2. Nada de «correctamente», «adecuado» o «rápido» sin cifra.
 - **Errores y límites:** hay CA para el camino de error y los límites, no solo el feliz.
-- **Coherencia:** los ids citados existen y dicen lo que la especificación cree; no contradice ninguna especificación de `docs/` ni un contrato congelado; los documentos de §7 están realmente cambiados en la rama con su versión subida.
+- **Coherencia:** los ids citados existen y dicen lo que la especificación cree; no contradice ninguna especificación de `docs/` ni un contrato congelado; los documentos de §7 están realmente cambiados en la rama (con su versión subida solo en cambios `docs` y `harness`; en los demás, `pendiente`).
 - **Decisiones abiertas:** toda duda está como DA con propuesta y motivo; no hay decisiones tomadas en silencio.
 - **Plan:** gramática de HARNESS_SPEC §3.3.4; tareas por comportamiento, de unas dos horas; dependencias en orden y sin ciclos; cada CA cubierto por las pruebas de alguna tarea; `Comando` que ejecuta solo las pruebas de la tarea; `TDD: no aplica` solo con motivo válido; DoD con las secciones correctas para el tipo.
 - **Seguridad:** si el impacto cita un SEC crítico o toca base de datos, sesión, Server Actions o clasificador, hay CA y pruebas de seguridad, y `security_review` debería ser `required`.

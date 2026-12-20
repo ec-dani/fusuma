@@ -15,6 +15,7 @@ Quien implementa no se revisa a sí mismo (DEFINITION_OF_DONE §2.5). La revisi�
    > Revisa el cambio `<id>` de la rama actual frente a `origin/main`. Especificación: `changes/<carpeta>/03-spec.md`; plan: `04-plan.md`; registro TDD: `06-tdd-log.md`; verificación: `07-verification.md`. Devuelve el veredicto y los hallazgos con el formato de tus instrucciones.
 3. Si `state.md` dice `security_review: required`, lanza también `security-reviewer` con el mismo encargo. Pueden ir en paralelo.
 4. Si el cambio toca el clasificador, pide a `code-reviewer` que aplique además la skill `ai-classification`.
+5. Si el cambio es del tipo `harness`, pide a `code-reviewer` que compruebe además: HR-04, HR-25, HARNESS_SPEC §4.2 y §8.2 intactos; HC-06 sigue fallando en cerrado; y que la compatibilidad con los cambios anteriores a la v1.5 (sin `level`, con `plan_sha256`) no abre ningún hueco. No hace falta `security-reviewer` si `state.md` no lo exige.
 
 ## 2. Qué revisa
 
@@ -27,7 +28,8 @@ Quien implementa no se revisa a sí mismo (DEFINITION_OF_DONE §2.5). La revisi�
 | Contratos | ¿Cambia un C-xx sin cambiar su especificación? |
 | Alcance | ¿Ficheros fuera del plan bien justificados? ¿Trabajo de otra tarea colado? |
 | Legibilidad | ¿Nombres, estructura y comentarios según `coding-standards`? |
-| Documentación | ¿`docs/` y README al día con versión? |
+| Documentación | ¿`docs/` y README al día? ¿Versión subida solo en cambios `docs` y `harness` (en los demás, `pendiente` en la §7)? |
+| Plan ajustado | ¿Las tareas que el plan ganó tras la aprobación (por ejemplo, por un hallazgo) caben en lo que prometían los criterios aprobados y tienen su RED/GREEN? (HR-47) |
 
 ## 3. Severidades
 

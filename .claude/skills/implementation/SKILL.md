@@ -5,12 +5,12 @@ description: Cómo ejecutar en Fusuma un plan ya aprobado. Disciplina de alcance
 
 # implementation
 
-El plan aprobado es el contrato. Implementar es ejecutarlo tarea a tarea con TDD, sin ampliarlo ni reinterpretarlo, y dejando en el repositorio todo lo que la siguiente sesión necesite.
+Los criterios de aceptación aprobados son el contrato; el plan es cómo se cumplen y se puede ajustar sin reabrir. Implementar es ejecutarlo tarea a tarea con TDD, sin ampliarlo ni reinterpretarlo, y dejando en el repositorio todo lo que la siguiente sesión necesite.
 
 ## 1. Antes de la primera tarea
 
 1. `node scripts/harness/cli.ts status`: la fase debe ser `implementation` y la aprobación válida. Si no, vuelve a `dev-flow`.
-2. Relee `03-spec.md` y `04-plan.md` completos, y las referencias de la tarea del backlog.
+2. Relee `03-spec.md` y el plan (`04-plan.md`, o la sección «Tareas» de `03-spec.md` en el nivel ligero) completos, y las referencias de la tarea del backlog.
 3. Comprueba que la rama está al día con `main` y que `main` contiene los contratos que usa el plan.
 4. Ejecuta la suite rápida (`npm run test:unit`, `npm run typecheck`) para saber de qué estado partes. Si algo ya está en rojo en `main`, para y avisa: no es tu tarea arreglarlo de paso.
 
@@ -30,12 +30,12 @@ Una tarea a la vez. No empieces la siguiente con la anterior en rojo.
 | --- | --- |
 | La tarea necesita un fichero auxiliar que el plan no lista, del mismo alcance | Hazlo y justifícalo en `07-verification.md` §6 (HC-17). |
 | Descubres un bug o una mejora en otra parte | `note … "Fuera de alcance: …"` y al cerrar a `08-completion.md` §6. No lo arregles. |
-| El plan es imposible o incorrecto tal como está | Para. `reopen <id> --to planning --reason "…"`. |
-| La especificación es incorrecta o incompleta | Para. `reopen <id> --to specification --reason "…"`. |
+| El plan se queda corto, hay que partir una tarea o corregir un hallazgo del revisor | No reabras: edita el plan y `task start` sincroniza `state.md`. Cada tarea nueva sigue su ciclo TDD. No se puede quitar ni renombrar una tarea ya iniciada. |
+| Los criterios de aceptación son incorrectos o incompletos, o el plan nuevo promete más de lo aprobado | Para. `reopen <id> --to specification --reason "…"` y nueva aprobación. |
 | Necesitas cambiar un contrato congelado (C-xx) | Para. Es un cambio de especificación con su aprobación. |
 | Necesitas una dependencia de npm nueva | Para. Es un cambio propio de tipo `deps` (DP-15). |
 | Falta una credencial, un servicio o una decisión de Dani | `block <id> --reason "…"` y explica qué necesitas. |
-| Un hook te deniega una escritura | Lee el motivo. Normalmente falta `task start`, el RED o la aprobación está caducada. Corrige el estado; no escribas el fichero por otra vía. |
+| Un hook te deniega una escritura | Lee el motivo. Normalmente falta `task start`, el RED o cambiaron los criterios de aceptación y la aprobación ya no vale. Corrige el estado; no escribas el fichero por otra vía. |
 
 «Ya que estoy» es la frase que hay que evitar.
 

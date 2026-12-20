@@ -2,6 +2,7 @@
 id: RELLENAR
 title: RELLENAR
 type: feature
+level: full
 source: backlog
 phase: discovery
 blocked: false

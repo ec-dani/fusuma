@@ -44,7 +44,7 @@ Recorre DEFINITION_OF_DONE §2 completo y la sección de §3 del tipo de tarea, 
 
 - Pruebas del camino de error, no solo del correcto (§2.3).
 - Ninguna prueba existente desactivada o relajada (§2.3, HC-13).
-- Especificación actualizada con versión nueva si el cambio tocó un contrato (§2.1, HC-16).
+- Especificación actualizada si el cambio tocó un contrato: versión nueva solo en cambios `docs` y `harness`; en los demás, listada en la §7 con `pendiente` (§2.1, HC-16).
 - README actualizado si cambian el arranque, los scripts o las variables (§2.5).
 - Ningún log con contenido de correos (§2.4).
 

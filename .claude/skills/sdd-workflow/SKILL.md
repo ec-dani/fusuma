@@ -65,7 +65,7 @@ Incluye el camino de error y los límites, no solo el caso feliz. Si la ficha de
 ## 5. Actualizar `docs/`
 
 - Edita el documento que define el concepto, no lo copies en otro. Los demás lo citan por id.
-- Sube la versión en la línea `Estado` de la tabla de cabecera con fecha y motivo breve: `Borrador v1.3, 19/12/2026 (DP-05: el proxy no redirige por rol)`. HC-16 lo comprueba.
+- En un cambio `docs` o `harness`, sube la versión en la línea `Estado` de la tabla de cabecera con fecha y motivo breve: `Borrador v1.3, 19/12/2026 (DP-05: el proxy no redirige por rol)`. En cualquier otro tipo, no la subas: lista el documento en la §7 con «Versión nueva» = `pendiente` y la sube la consolidación. HC-16 lo comprueba.
 - Los ids no se reutilizan ni se renumeran. Un requisito que deja de aplicar se marca «Retirado (<id del cambio>)» y se mantiene en su tabla.
 - Los ids nuevos siguen al último de su serie (`RF-45`). Un id nuevo de prueba se añade a TEST_PLAN §3 con la tarea que la escribe.
 - Lista cada documento tocado en la §7 de la especificación: sus hashes forman parte de lo que Dani aprueba.
@@ -97,5 +97,5 @@ En la fase de completion:
 - Copiar texto de una especificación en el código, en un comentario o en otro documento en lugar de citarla.
 - Cambiar el comportamiento sin cambiar antes la especificación, «porque era obvio».
 - Criterios que solo cubren el caso feliz.
-- Subir la versión de un documento sin decir qué cambió, o cambiarlo sin subirla.
+- Subir la versión de un documento sin decir qué cambió, o (en un cambio `docs` o `harness`) cambiarlo sin subirla; subirla en otro tipo de cambio.
 - Inventar ids o citar uno sin comprobar que existe (HC-03).
