@@ -8,13 +8,13 @@ blocked: false
 blocked_reason: ""
 branch: t1-05-config-validada
 security_review: required
-current_task: ""
+current_task: P11
 request_spec_sha256: 17cd8a6b490db6feed4a7e5bd928c6e74a10d40fa6eec610334d2911b13e1ee0
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-20T21:33:43Z
 created_at: 2026-12-20T12:29:03Z
-updated_at: 2026-12-20T22:06:06Z
+updated_at: 2026-12-20T22:07:04Z
 ---
 # Estado del cambio
 
@@ -34,6 +34,7 @@ updated_at: 2026-12-20T22:06:06Z
 | P8 | Terminar el proceso si la configuración no es válida | done | #25 CHECK |
 | P9 | Tipos de la prueba de P8 | done | #26 CHECK |
 | P10 | Código solo de Node fuera del módulo común de instrumentation | done | #27 CHECK |
+| P11 | Fallar cerrado ante cualquier error de arranque fuera de Vercel | green | #30 REFACTOR |
 
 ## Historial
 

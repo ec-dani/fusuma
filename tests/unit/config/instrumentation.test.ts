@@ -119,3 +119,39 @@ describe("register() fuera de un despliegue de Vercel (DA-6)", () => {
     expect(exitSpy).not.toHaveBeenCalled();
   });
 });
+
+describe("register() ante un error inesperado al validar (S1)", () => {
+  async function registerWithBrokenSchema(): Promise<() => Promise<void>> {
+    vi.resetModules();
+    vi.doMock("@/server/config/schema", async (importOriginal) => ({
+      ...(await importOriginal<typeof import("@/server/config/schema")>()),
+      parseAppConfig: () => {
+        throw new TypeError("detalle-interno-con-valor-secreto");
+      },
+    }));
+    return (await import("@/instrumentation")).register;
+  }
+
+  afterEach(() => {
+    vi.doUnmock("@/server/config/schema");
+  });
+
+  it("AT-43 fuera de Vercel escribe solo el nombre del error y termina con código 1", async () => {
+    const registerBroken = await registerWithBrokenSchema();
+    stubEnv({ NEXT_RUNTIME: "nodejs" });
+
+    await expect(registerBroken()).resolves.toBeUndefined();
+
+    expect(exitSpy).toHaveBeenCalledWith(1);
+    expect(stderrOutput()).toContain("TypeError");
+    expect(stderrOutput()).not.toContain("detalle-interno");
+  });
+
+  it("AT-43 en un despliegue de Vercel sigue lanzando el error", async () => {
+    const registerBroken = await registerWithBrokenSchema();
+    stubEnv({ NEXT_RUNTIME: "nodejs", VERCEL_ENV: "production" });
+
+    await expect(registerBroken()).rejects.toBeInstanceOf(TypeError);
+    expect(exitSpy).not.toHaveBeenCalled();
+  });
+});

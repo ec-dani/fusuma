@@ -14,12 +14,22 @@ function isVercelDeployment(): boolean {
   return vercelEnv === "production" || vercelEnv === "preview";
 }
 
+function exitWith(message: string): void {
+  // Se espera a que stderr se vacíe para no perder el mensaje al salir.
+  process.stderr.write(`${message}\n`, () => process.exit(1));
+}
+
 export function validateConfigOrExit(): void {
   try {
     parseAppConfig(process.env);
   } catch (error) {
-    if (!(error instanceof ConfigError) || isVercelDeployment()) throw error;
-    // Se espera a que stderr se vacíe para no perder el mensaje al salir.
-    process.stderr.write(`${error.message}\n`, () => process.exit(1));
+    if (isVercelDeployment()) throw error;
+    // Fallar cerrado ante cualquier error, no solo ConfigError. De un error
+    // inesperado solo se escribe el nombre: su mensaje podría llevar valores.
+    exitWith(
+      error instanceof ConfigError
+        ? error.message
+        : `Error inesperado al validar la configuración: ${error instanceof Error ? error.name : "desconocido"}`,
+    );
   }
 }
