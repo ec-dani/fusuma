@@ -11,8 +11,7 @@ describe("Pureza del contrato del clasificador (ARCHITECTURE §4, C-06)", () => 
   it("TP-22 no importa AI SDK, Next, server-only ni módulos de Node", () => {
     const source = readFileSync(CONTRACT, "utf8");
 
-    const allowed = ["../../domain/categories"];
-    expect(forbiddenImports(source).filter((s) => !allowed.includes(s))).toEqual([]);
+    expect(forbiddenImports(source)).toEqual(["../../domain/categories"]);
     expect(source).not.toMatch(/\brequire\s*\(/);
     expect(source).not.toMatch(/\bimport\s*\(/);
   });
