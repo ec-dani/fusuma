@@ -3,7 +3,7 @@ name: security-reviewer
 description: Revisor de seguridad con contexto limpio para los cambios de Fusuma que tocan Supabase (migraciones, RLS, funciones), la sesión, las Server Actions, la clave secreta, los secretos o el clasificador. Úsalo en la fase 7 de dev-flow cuando state.md diga security_review required. Solo lee; no edita ficheros.
 tools: Read, Grep, Glob, Bash
 disallowedTools: Write, Edit, NotebookEdit, Agent
-model: inherit
+model: sonnet
 skills:
   - supabase-security
   - ai-classification
