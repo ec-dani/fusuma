@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.5, 19/12/2026 (CHG-001, alcance del MVP: ajustes de [MVP_SCOPE](MVP_SCOPE.md) §4 por DM-02 a DM-06, DM-08 y DM-10; T3-12 y T6-13 nuevas con lo recortado de T3-11 y T6-07; marca «Fuera del MVP»; oleadas recalculadas. v1.4: T1-01 hecha: casillas, VER-09 y REV-04. v1.3: T1-02 hecha en la base inicial; T1-09 valida el kit del harness. v1.2: decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
+| Estado | Borrador v1.6, 20/12/2026 (T1-04: TP-20 y REV-08 como pruebas propias). v1.5, 19/12/2026 (CHG-001, alcance del MVP: ajustes de [MVP_SCOPE](MVP_SCOPE.md) §4 por DM-02 a DM-06, DM-08 y DM-10; T3-12 y T6-13 nuevas con lo recortado de T3-11 y T6-07; marca «Fuera del MVP»; oleadas recalculadas. v1.4: T1-01 hecha: casillas, VER-09 y REV-04. v1.3: T1-02 hecha en la base inicial; T1-09 valida el kit del harness. v1.2: decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
 | Fuentes | Las 8 especificaciones de `docs/`; decisiones D-01 a D-07 y riesgos R-01 a R-16 de `analisis/` |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [TEST_PLAN](TEST_PLAN.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
@@ -199,7 +199,7 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-02**
 - [ ] Convención documentada: el título de cada prueba empieza por su id (`AT-07 …`, `TP-04 …`).
 - [ ] Vitest no recoge pruebas de `.worktrees/`, donde viven los worktrees de las sesiones en paralelo ([MVP_SCOPE](MVP_SCOPE.md) §6.1).
 
-**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+**Pruebas:** TP-20 (una prueba trivial por nivel y la configuración de los runners), REV-08 (convención documentada) (TEST_PLAN §2.1, §3.2). Además, la verifican las tareas que dependen de ella.
 
 **Cubre:** Habilitadora (sin requisito propio)
 
