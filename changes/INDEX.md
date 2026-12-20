@@ -6,7 +6,7 @@
 
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
-| [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | implementation | — | — | `chg-004-harness-ligero` |
+| [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | verification | — | — | `chg-004-harness-ligero` |
 
 ## Cambios cerrados
 
