@@ -3,18 +3,18 @@ id: T1-05
 title: "Configuración validada y `.env.example`"
 type: feature
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t1-05-config-validada
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 17cd8a6b490db6feed4a7e5bd928c6e74a10d40fa6eec610334d2911b13e1ee0
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-20T21:33:43Z
 created_at: 2026-12-20T12:29:03Z
-updated_at: 2026-12-20T21:33:39Z
+updated_at: 2026-12-20T21:33:43Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-20T21:33:39Z
 | P6 | .env.example | done | #19 CHECK |
 | P7 | Clasificador falso en E2E | done | #22 CHECK |
 | P8 | Terminar el proceso si la configuración no es válida | done | #25 CHECK |
+| P9 | Tipos de la prueba de P8 | pending | — |
 
 ## Historial
 
@@ -51,6 +52,7 @@ updated_at: 2026-12-20T21:33:39Z
 | 2026-12-20T21:31:21Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-20T21:33:06Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-20T21:33:39Z | implementation | planning | Claude | Reapertura: Tarea P9 para corregir el tipo de la prueba de P8 (typecheck y build). La aprobación antigua incluye el hash del plan. |
+| 2026-12-20T21:33:43Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 17cd8a6b) |
 
 ## Bitácora
 
