@@ -14,7 +14,7 @@ request_plan_sha256: 365013a26f7d7092985828f0c723fa98415cfedc09ed0c6f584edfdaee2
 request_docs_sha256: 9a18a75c52c3bfa5f0da9e07ffb3b37713823ab1fb55d80779d7d3783ffa9651
 requested_at: 2026-12-20T11:47:11Z
 created_at: 2026-12-20T02:10:32Z
-updated_at: 2026-12-20T12:04:00Z
+updated_at: 2026-12-20T12:04:14Z
 ---
 # Estado del cambio
 
@@ -30,7 +30,7 @@ updated_at: 2026-12-20T12:04:00Z
 | P4 | Configuración de Playwright e2e | done | #16 CHECK |
 | P5 | Prueba E2E trivial y script test:e2e | done | #19 CHECK |
 | P6 | Configuración y prueba de humo | done | #23 CHECK |
-| P7 | Convención en el README | pending | — |
+| P7 | Convención en el README | done | #24 CHECK |
 
 ## Historial
 
