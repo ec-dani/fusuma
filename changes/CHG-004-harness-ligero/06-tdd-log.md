@@ -7,3 +7,6 @@
 | 1 | 2026-12-20T18:01:47Z | P1 | RED | `node --test scripts/harness/test/flow.test.ts scripts/harness/test/repo.test.ts` | exit 1 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | c341f09+ |
 | 2 | 2026-12-20T18:10:20Z | P1 | GREEN | `node --test scripts/harness/test/flow.test.ts scripts/harness/test/repo.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | c341f09+ |
 | 3 | 2026-12-20T18:12:42Z | P1 | CHECK | `node --test scripts/harness/test/flow.test.ts scripts/harness/test/repo.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 9fd1396+ |
+| 4 | 2026-12-20T18:15:35Z | P2 | RED | `node --test scripts/harness/test/units.test.ts` | exit 1 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | f4e7e6a+ |
+| 5 | 2026-12-20T18:15:58Z | P2 | GREEN | `node --test scripts/harness/test/units.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | f4e7e6a+ |
+| 6 | 2026-12-20T18:16:01Z | P2 | CHECK | `node --test scripts/harness/test/units.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 582959b+ |
