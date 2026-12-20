@@ -9,8 +9,8 @@ Supabase local queda reproducible con `supabase/config.toml`: registro público 
 ## 2. Documentación actualizada
 
 - `docs/DATA_MODEL.md` v1.3: §8, RLS al crear cada tabla (DA-2).
-- `docs/TEST_PLAN.md` v1.8: T2-01 en AT-34, AT-41 y TP-04, sobre la v1.7 de T1-04.
-- `docs/TASK_BREAKDOWN.md` v1.7: T2-01, T2-02 y T2-03 «hecha en el cambio T2-01»; consecuencias en T2-04, T2-05, T2-06, T2-10 y T8-01 (§6).
+- `docs/TEST_PLAN.md`, versión pendiente de consolidación: T2-01 en AT-34, AT-41 y TP-04. La v1.8 que preparaba este cambio la ocupó T1-05; al integrar main (CHG-005) se conserva su línea `Estado` y, con la regla de CHG-003, la versión la sube la consolidación.
+- `docs/TASK_BREAKDOWN.md`, versión pendiente de consolidación por el mismo motivo (T1-05 ocupó la v1.7): T2-01, T2-02 y T2-03 «hecha en el cambio T2-01»; consecuencias en T2-04, T2-05, T2-06, T2-10 y T8-01 (§6).
 - `docs/TRACEABILITY_MATRIX.md` v1.6: T2-01 sale de las tareas sin prueba propia; recuento de casillas (309, 286 en el MVP).
 - `README.md`: sección «Supabase local» dentro de «Arranque local», con requisitos, comandos, la pila compartida entre worktrees, Postgres 17 y cómo ejecutar las pruebas en serie (CA-11).
 
