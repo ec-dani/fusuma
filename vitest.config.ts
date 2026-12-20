@@ -25,6 +25,8 @@ const config: ViteUserConfig = {
         test: {
           name: "db",
           include: ["tests/db/**/*.test.ts"],
+          // Todas las pruebas DB comparten una única base de datos local.
+          fileParallelism: false,
         },
       },
     ],
