@@ -39,7 +39,7 @@ Ficha `T1-04 · Infraestructura de pruebas` de [TASK_BREAKDOWN](../../docs/TASK_
 
 | # | Pregunta | Dónde se buscó | Qué pasa con ella |
 | --- | --- | --- | --- |
-| 1 | ¿Qué id llevan las pruebas triviales? La ficha dice «sin prueba propia», pero la convención exige un id en cada título. | TASK_BREAKDOWN, TEST_PLAN §3.2, ACCEPTANCE_TESTS | Pasa a la especificación como DA-1 (propuesta: TP-20 nueva). |
+| 1 | ¿Qué id llevan las pruebas triviales? La ficha dice «sin prueba propia», pero la convención exige un id en cada título. | TASK_BREAKDOWN, TEST_PLAN §3.2, ACCEPTANCE_TESTS | Pasa a la especificación como DA-1 (propuesta: una prueba complementaria nueva en TEST_PLAN §3.2). |
 | 2 | ¿Qué variable da la `baseURL` de E2E? La ficha solo nombra `SMOKE_BASE_URL`. | ARCHITECTURE §7, TEST_PLAN §2, DEPLOYMENT_PLAN | DA-3 en la especificación. |
 | 3 | ¿Un fichero de Playwright con dos proyectos o dos ficheros? El `webServer` de Playwright es global y arrancaría la app local también al ejecutar `smoke`. | Documentación de Playwright 1.66 | DA-2 en la especificación. |
 | 4 | ¿Dónde viven las pruebas de humo? ARCHITECTURE §4 no tiene carpeta para ellas. | ARCHITECTURE §4, TEST_PLAN §2 | Decisión de diseño en la especificación (`tests/smoke/`) y ARCHITECTURE §4 actualizada. |
