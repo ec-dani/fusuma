@@ -3,18 +3,18 @@ id: T1-05
 title: "Configuración validada y `.env.example`"
 type: feature
 source: backlog
-phase: implementation
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: t1-05-config-validada
 security_review: required
 current_task: ""
-request_spec_sha256: a4b12994661ea9963553d880921d7accc0fd5c903cea2766d47dff2d8f87ab44
-request_plan_sha256: ebc8e719c63b43ea16e3cf6c31091cc0b5de5434c1350a71b2e411f8219c0032
-request_docs_sha256: 9f72cabb53144b3605883dba34490cde7f3727594ebfb849a7b944c26fab8a6a
-requested_at: 2026-12-20T13:27:01Z
+request_spec_sha256: ""
+request_plan_sha256: ""
+request_docs_sha256: ""
+requested_at: ""
 created_at: 2026-12-20T12:29:03Z
-updated_at: 2026-12-20T21:33:06Z
+updated_at: 2026-12-20T21:33:39Z
 ---
 # Estado del cambio
 
@@ -50,9 +50,11 @@ updated_at: 2026-12-20T21:33:06Z
 | 2026-12-20T21:29:49Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-20T21:31:21Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-20T21:33:06Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
+| 2026-12-20T21:33:39Z | implementation | planning | Claude | Reapertura: Tarea P9 para corregir el tipo de la prueba de P8 (typecheck y build). La aprobación antigua incluye el hash del plan. |
 
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-20T13:23:56Z · Verificación CA-6 (riesgo 2 del plan): con CLASSIFIER_MODE=fake y VERCEL_ENV=production, next start 16.5.3 imprime Ready, register() lanza ConfigError (salida nombra CLASSIFIER_MODE), pero el proceso sigue vivo y responde 500 a todo; timeout lo mató a los 60 s (exit 124). No cumple 'no arranca' de AT-43 y CA-6: reopen a specification para DA-6.
+- 2026-12-20T21:33:38Z · verify tras P8: typecheck y build fallan por TS7031 (any implícito) en tests/unit/config/instrumentation.test.ts:53. P8 está done (HC-19) y añadir P9 al plan invalida la aprobación en formato antiguo (HARNESS_SPEC §4.3): reopen a planning y nueva solicitud con el hash de criterios.
