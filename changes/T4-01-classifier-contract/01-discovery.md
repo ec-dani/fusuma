@@ -39,7 +39,7 @@ Ficha `T4-01 · Contrato del clasificador` de [TASK_BREAKDOWN](../../docs/TASK_B
 
 | # | Pregunta | Dónde se buscó | Qué pasa con ella |
 | --- | --- | --- | --- |
-| 1 | La ficha dice «sin prueba propia», pero con TDD obligatorio y el id en cada título hace falta una prueba con id. ¿Cuál? | TASK_BREAKDOWN, TEST_PLAN §3.2, ACCEPTANCE_TESTS | DA en la especificación (propuesta: TP-22 nueva, como hicieron T1-04 con TP-20 y T1-05 con TP-21). |
+| 1 | La ficha dice «sin prueba propia», pero con TDD obligatorio y el id en cada título hace falta una prueba con id. ¿Cuál? | TASK_BREAKDOWN, TEST_PLAN §3.2, ACCEPTANCE_TESTS | DA en la especificación (propuesta: una prueba complementaria nueva en TEST_PLAN §3.2, como hicieron T1-04 y T1-05). |
 | 2 | ¿Qué «mensaje breve» se guarda en `last_classification_error` (DATA_MODEL §3.3)? Los mensajes de error de AI SDK pueden incluir el texto que devolvió el modelo, y eso no puede guardarse (RN-09). | DATA_MODEL §3.3, AI_SPECIFICATION §7, §10 | DA en la especificación (propuesta: mensaje fijo por código, definido en el contrato). |
 | 3 | ¿La latencia del resultado es la de la última llamada, la suma de llamadas o el tiempo total con las esperas? | AI_SPECIFICATION §1, §9, §10 | DA en la especificación. |
 | 4 | ¿Qué es el «consumo» y qué pasa si el proveedor no informa de los tokens? | AI_SPECIFICATION §2.2, §9, §10 | Decisión de diseño en la especificación (tokens de entrada y salida, `null` si no se informan). |
