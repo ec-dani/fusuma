@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.5, 20/12/2026 (T1-04: TP-20 y REV-08; T1-04 deja de estar entre las tareas sin prueba propia). v1.4, 19/12/2026 (CHG-001, alcance del MVP: regenerada con TASK_BREAKDOWN v1.5, 85 tareas y 156 dependencias; oleadas y ruta crítica del MVP; nueva §1.8; T3-12 y T6-13 en RF-31, RF-32, SEC-06 y SEC-15). v1.3, T1-01: VER-09 y REV-04 en RNF-07. v1.2, T1-09: TP-19 y REV-03 en RNF-07; T1-09 deja de estar entre las tareas sin prueba propia. v1.1: inconsistencias resueltas). Generada a partir de [TASK_BREAKDOWN](TASK_BREAKDOWN.md); si cambia una tarea, se regenera. |
+| Estado | Borrador v1.6, 20/12/2026 (T2-01: T2-01 deja de estar entre las tareas sin prueba propia, porque escribe una primera versión de AT-34; 309 casillas tras las consecuencias del cambio en T2-04, T2-05, T2-06, T2-10 y T8-01). v1.5, 20/12/2026 (T1-04: TP-20 y REV-08; T1-04 deja de estar entre las tareas sin prueba propia). v1.4, 19/12/2026 (CHG-001, alcance del MVP: regenerada con TASK_BREAKDOWN v1.5, 85 tareas y 156 dependencias; oleadas y ruta crítica del MVP; nueva §1.8; T3-12 y T6-13 en RF-31, RF-32, SEC-06 y SEC-15). v1.3, T1-01: VER-09 y REV-04 en RNF-07. v1.2, T1-09: TP-19 y REV-03 en RNF-07; T1-09 deja de estar entre las tareas sin prueba propia. v1.1: inconsistencias resueltas). Generada a partir de [TASK_BREAKDOWN](TASK_BREAKDOWN.md); si cambia una tarea, se regenera. |
 | Fuentes | [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) §9 · [SECURITY_SPEC](SECURITY_SPEC.md) §10 · [TEST_PLAN](TEST_PLAN.md) §3, §4 · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [MVP_SCOPE](MVP_SCOPE.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) |
 
@@ -27,17 +27,16 @@ Las comprobaciones se hicieron sobre los datos de las 85 tareas (dependencias, p
 
 ### 1.2 Criterios de aceptación
 
-Las 85 tareas tienen criterios de aceptación (299 casillas en total, al menos una por tarea; 276 en las 77 del MVP), además de la [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md), que aplica a todas.
+Las 85 tareas tienen criterios de aceptación (309 casillas en total, al menos una por tarea; 286 en las 77 del MVP), además de la [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md), que aplica a todas.
 
 La v1.3 decía 282, pero el mismo recuento sobre sus fichas daba 288; la diferencia con 299 son las fichas nuevas T3-12 y T6-13 y los criterios que CHG-001 añade o reescribe.
 
-11 tareas no escriben una prueba con id propio, todas del MVP. Es intencionado y cada caso tiene otra forma de verificarse:
+10 tareas no escriben una prueba con id propio, todas del MVP. Es intencionado y cada caso tiene otra forma de verificarse:
 
 | Tareas | Por qué no tienen prueba propia | Cómo se verifican |
 | --- | --- | --- |
 | T2-08, T4-04 | Son la infraestructura de las pruebas DB y el clasificador falso. | Las usan todas las pruebas posteriores; un fallo suyo rompe la suite. |
 | T2-04, T2-05, T2-06 | Excepción de [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) §4.1: el arnés DB aún no existe. Van juntas en el cambio agrupado `T2-04` (DM-10). | `db reset` en CI; sus pruebas llegan en T2-10, que bloquea F3. |
-| T2-01 | Solo configura Supabase local. | AT-34 en T2-10. |
 | T4-01 | Solo define tipos. | Typecheck y las pruebas de T4-02 a T4-08. |
 | T1-11 | Documentación. | Revisión en el PR. |
 | T1-08, T8-01, T8-03 | Configuración de cuentas. | Evidencia según [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) §3.7 y pasos de [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) §7. |

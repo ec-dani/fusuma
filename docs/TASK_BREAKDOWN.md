@@ -349,6 +349,8 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
 
 #### T2-01 · Supabase local
 
+**Estado:** hecha en el cambio T2-01 el 20/12/2026 (`changes/T2-01-supabase-local-esquema-base/`).
+
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
 
 **Cambio:** agrupado `T2-01`, con T2-02 y T2-03 (DM-10).
@@ -359,15 +361,17 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
 
 **Criterios de aceptación:**
 
-- [ ] `supabase/config.toml` versionado con `enable_signup = false`.
-- [ ] `supabase start` y `supabase db reset` funcionan sin migraciones.
-- [ ] README: arranque local con los comandos.
+- [x] `supabase/config.toml` versionado con `enable_signup = false`.
+- [x] `supabase start` y `supabase db reset` funcionan sin migraciones.
+- [x] README: arranque local con los comandos.
 
 **Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
 
 **Cubre:** RF-27, SEC-05
 
 #### T2-02 · Migración: tipos enumerados
+
+**Estado:** hecha en el cambio T2-01 el 20/12/2026 (`changes/T2-01-supabase-local-esquema-base/`).
 
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-01**
 
@@ -379,14 +383,16 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-01**
 
 **Criterios de aceptación:**
 
-- [ ] Valores idénticos a DATA_MODEL §2, en inglés.
-- [ ] `supabase db reset` en verde.
+- [x] Valores idénticos a DATA_MODEL §2, en inglés.
+- [x] `supabase db reset` en verde.
 
 **Pruebas:** AT-41
 
 **Cubre:** RNF-02
 
 #### T2-03 · Migración: `profiles` y `categories`
+
+**Estado:** hecha en el cambio T2-01 el 20/12/2026 (`changes/T2-01-supabase-local-esquema-base/`).
 
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-02**
 
@@ -398,9 +404,9 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-02**
 
 **Criterios de aceptación:**
 
-- [ ] Columnas, FK (`ON DELETE CASCADE` a `auth.users`, `RESTRICT` en `owner_id`), `UNIQUE` y `CHECK` de DATA_MODEL §3.1 y §3.2.
-- [ ] `categories.owner_id NOT NULL` (RN-02).
-- [ ] `supabase db reset` en verde.
+- [x] Columnas, FK (`ON DELETE CASCADE` a `auth.users`, `RESTRICT` en `owner_id`), `UNIQUE` y `CHECK` de DATA_MODEL §3.1 y §3.2.
+- [x] `categories.owner_id NOT NULL` (RN-02).
+- [x] `supabase db reset` en verde.
 
 **Pruebas:** AT-41
 
@@ -421,6 +427,8 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-03**
 - [ ] Columnas y los 8 `CHECK` con los nombres de DATA_MODEL §3.3.
 - [ ] `UNIQUE (source, external_id)`, `tickets_board_idx` y `tickets_received_idx`.
 - [ ] Trigger `tickets_guard_immutable` rechaza cambios en los campos inmutables y en `model_category_code` una vez fijado, también con la clave secreta.
+- [ ] RLS activado en la misma migración que crea la tabla, sin políticas (DATA_MODEL §8 v1.3, decisión DA-2 del cambio T2-01).
+- [ ] La especificación del cambio `T2-04` incluye un CA para actualizar o retirar las aserciones de `tests/db/schema/at-41-profiles-categories.test.ts` que la nueva migración rompe por diseño (exactamente dos migraciones), salvo que T2-08 ya las haya absorbido.
 - [ ] `supabase db reset` en verde; las pruebas de comportamiento llegan en T2-10 (DEFINITION_OF_DONE §4.1).
 
 **Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
@@ -441,6 +449,7 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-04**
 
 - [ ] Columnas, FK e índice `(ticket_id, created_at)` de DATA_MODEL §3.4.
 - [ ] Trigger `ticket_events_append_only` rechaza `UPDATE` y `DELETE`, también con la clave secreta.
+- [ ] RLS activado en la misma migración que crea la tabla, sin políticas (DATA_MODEL §8 v1.3).
 - [ ] `supabase db reset` en verde; AT-35 llega en T2-10.
 
 **Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
@@ -455,13 +464,15 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T1-11, T2-05**
 
 **Referencias:** DATA_MODEL §5 (auxiliares), §6 · SECURITY_SPEC §3 · DP-03
 
-**Alcance:** Activar RLS con las políticas de lectura y revocar toda escritura directa, creando antes las funciones auxiliares que usan las políticas.
+**Alcance:** Crear las políticas de lectura sobre las cuatro tablas, que ya tienen RLS activado desde su migración (DATA_MODEL §8 v1.3), y revocar toda escritura directa, creando antes las funciones auxiliares que usan las políticas.
 
 **Criterios de aceptación:**
 
 - [ ] Esquema `private` con `is_admin()` creado antes de las políticas que lo usan (DP-03).
 - [ ] RLS activado en las cuatro tablas con las políticas `SELECT` de DATA_MODEL §6 y ninguna de escritura.
 - [ ] `SELECT` para `authenticated`; nada para `anon`; `INSERT`, `UPDATE` y `DELETE` revocados de ambos.
+- [ ] La migración empieza revocando todos los privilegios de tabla de `public` a `anon` y `authenticated` (también `TRUNCATE`, `REFERENCES` y `TRIGGER`, que Supabase concede por defecto y RLS no cubre) y revisa los `default privileges` del esquema, para que una tabla nueva no nazca abierta (hallazgo S1 de la revisión de seguridad de T2-01).
+- [ ] La especificación incluye un CA para actualizar la prueba «TP-04 … ninguna política» de `tests/db/schema/at-41-profiles-categories.test.ts`, salvo que T2-08 ya la haya absorbido.
 - [ ] `private` no figura en los esquemas expuestos de la API de datos.
 - [ ] `supabase db reset` en verde; AT-31, AT-32 y TP-04 llegan en T2-10.
 
@@ -540,6 +551,8 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
 - [ ] AT-31, AT-32 (parte de escritura directa), AT-34, AT-35 y AT-13 (parte del trigger) en verde.
 - [ ] Una fila válida y una inválida por cada `CHECK` de `tickets` (DATA_MODEL §3.3).
 - [ ] TP-04 recorre el catálogo: RLS activado en toda tabla de `public`, sin políticas de escritura, toda función de `public` con `SECURITY DEFINER` y `search_path` vacío, y `EXECUTE` solo para el rol previsto. Pasa en vacío para funciones aún no creadas y se aplica a todas las que lleguen.
+- [ ] TP-04 comprueba también los privilegios de tabla por rol (`has_table_privilege`): `anon` sin ninguno y `authenticated` solo con `SELECT` (hallazgo S1 de la revisión de seguridad de T2-01).
+- [ ] Las pruebas `node --test` de `tests/db/schema/` (T2-01) pasan al proyecto `db` de Vitest y se quita su exclusión, si T2-08 no lo hizo antes (petición de Dani del 20/12/2026). Al migrarlas: la de claves recorre todos los ficheros versionados y usa `git check-ignore` para `.env*`, y las rutas se resuelven desde el fichero de prueba.
 
 **Pruebas:** AT-31, AT-32 (parte: DML), AT-34, AT-35, AT-13 (parte: trigger), TP-04
 
@@ -1555,7 +1568,10 @@ Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T1-07, T2-14, T4-
 **Criterios de aceptación:**
 
 - [ ] Región elegida según la disponibilidad en ese momento, con Frankfurt como preferencia (DP-11), y anotada en el README.
-- [ ] Registro público desactivado en Auth.
+- [ ] Registro público y acceso anónimo desactivados en Auth (en local, `supabase/config.toml` con CLI 3.7.0).
+- [ ] Postgres 17, la misma versión mayor que la base local (`db.major_version` de `supabase/config.toml`).
+- [ ] Política de contraseñas de Auth decidida para producción: la local usa los valores por defecto del CLI (`minimum_password_length = 6`, sin requisitos), que no deben copiarse sin revisar.
+- [ ] Ningún `supabase db push` antes de que T2-06 esté fusionada: hasta entonces las tablas conservan los privilegios por defecto de Supabase.
 - [ ] Claves `sb_publishable_…` y `sb_secret_…` generadas; contraseña de la base de datos en un gestor de contraseñas.
 - [ ] Fecha de creación anotada para vigilar R-01.
 

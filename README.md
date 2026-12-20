@@ -59,7 +59,28 @@ Comprobaciones disponibles hoy:
 
 Playwright necesita su navegador: `npx playwright install chromium` la primera vez. El título de cada prueba empieza por su id (`AT-15 …`, `TP-04 …`); la convención completa y cómo ejecutar una sola prueba están en [TEST_PLAN §2.1](docs/TEST_PLAN.md).
 
-Supabase local y seed: pendiente (T2-01, T2-07).
+### Supabase local
+
+Requisitos: Docker en marcha y [Supabase CLI](https://supabase.com/docs/guides/local-development) 3.x (probado con 3.7.0). La configuración está en `supabase/config.toml`, con el registro público y el acceso anónimo desactivados (SEC-05), y las migraciones en `supabase/migrations/`.
+
+```bash
+supabase start      # arranca la pila local; la primera vez descarga las imágenes (unos 10 minutos)
+supabase db reset   # recrea la base de datos desde cero aplicando todas las migraciones
+supabase status     # URL de la API y claves locales de desarrollo, que no se copian a ningún fichero
+supabase stop       # para la pila
+```
+
+Hay una sola pila local por máquina (`project_id = "fusuma"`), compartida por todos los worktrees: un `supabase db reset` en uno borra la base de datos de los demás. La base de datos local usa Postgres 17.
+
+Las pruebas del esquema base (`tests/db/schema/`) usan `node --test` y se ejecutan en serie, porque cada fichero hace `supabase db reset`:
+
+```bash
+node --test --test-concurrency=1 tests/db/schema/at-34-local-auth.test.ts tests/db/schema/at-41-enum-types.test.ts tests/db/schema/at-41-profiles-categories.test.ts
+```
+
+Quedan fuera de `npm run test:db` hasta que pasen a Vitest (T2-08 o T2-10).
+
+Seed: pendiente (T2-07).
 
 ## Credenciales demo
 
