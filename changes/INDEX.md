@@ -4,14 +4,13 @@
 
 ## Cambios abiertos
 
-| Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
-| --- | --- | --- | --- | --- | --- | --- |
-| [CHG-001](CHG-001-mvp-scope/state.md) | Alcance del MVP y ajustes del backlog | docs | completion | — | — | `chg-001-mvp-scope` |
+Ninguno.
 
 ## Cambios cerrados
 
 | Cambio | Título | Fase final | PR |
 | --- | --- | --- | --- |
+| [CHG-001](CHG-001-mvp-scope/state.md) | Alcance del MVP y ajustes del backlog | done | #3 |
 | [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | done | #2 |
 | [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | done | #1 |
 
