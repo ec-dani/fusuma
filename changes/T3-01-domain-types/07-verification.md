@@ -86,7 +86,7 @@ Veredicto: aprobado
 - **I1 (importante):** la guarda de pureza no recorre subcarpetas, ignora `.tsx` y `.mts` y acepta rutas que empiezan por `./` pero salen de la carpeta (`./../server/x`). Con los seis ficheros actuales CA-8 se cumple. Corregirlo cambia lo que CA-8 aprobado dice («rutas relativas `./`») y el harness no permite reabrir una tarea hecha sin reabrir el plan, así que no se corrige aquí: se propone como trabajo nuevo para T1-03 (regla `no-restricted-imports` sobre `src/domain/`) en `08-completion.md` §6 y consta en la bitácora.
 - **M1:** `BOARD_COLUMNS` sin `as const`. No afecta a ningún consumidor; queda anotado.
 - **M2:** dos líneas superan el ancho de Prettier; el gate `format` está «no disponible» hasta T1-03, que formateará el repositorio.
-- **M3:** comentarios `RELLENAR` en esta verificación: corregido.
+- **M3:** marcadores de plantilla pendientes en esta verificación: corregido.
 - **M4:** importaciones internas sin extensión; hoy son todas `import type`. Se anota para T2-07 y T5-02 en `08-completion.md` §6.
 - Riesgos para consumidores de C-04 (T3-09, T3-10, T3-11, T4-01, T4-02, T6-01, T2-07): se trasladan a `08-completion.md` §6.
 
