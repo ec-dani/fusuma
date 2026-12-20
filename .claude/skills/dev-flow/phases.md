@@ -35,7 +35,7 @@ Cada fase termina con su artefacto completo y confirmado en git, y con `node scr
 | Seguridad | ¿Qué controles SEC toca y con qué criticidad? ¿Entra una clave, una entrada externa o una nueva superficie? | `supabase-security` |
 | Clasificador IA | ¿Toca contrato, prompt, esquema, modelo, reintentos, logs o evaluación? | `ai-classification` |
 | Funcionalidades afectadas | ¿Qué pantallas, comandos o flujos cambian para el usuario? ¿Qué AT existentes pueden romperse? | |
-| Dependencias y contratos | ¿Qué tareas deben estar fusionadas? ¿Usa o cambia contratos C-xx? ¿Choca con otra tarea en curso? | |
+| Dependencias y contratos | ¿Qué tareas deben estar fusionadas antes de implementar (DM-08)? ¿Usa o cambia contratos C-xx? ¿Choca con otra tarea en curso? | |
 | Riesgos | ¿Qué riesgos R o IR aplican? ¿Alguno nuevo? | |
 | Skills aplicadas | Qué skills consultaste y por qué | |
 

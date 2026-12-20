@@ -22,10 +22,10 @@ Orquesta un cambio de principio a fin. Las reglas mecánicas están en `docs/HAR
 1. Ejecuta `node scripts/harness/cli.ts status` (si el hook de inicio ya te dio el estado, úsalo).
 2. Según `$ARGUMENTS`:
    - **`<id>` de una tarea o cambio existente:** retómalo en su fase. Si la rama actual no es la suya, cámbiate (`git switch <rama>`).
-   - **`<id>` de una tarea del backlog sin carpeta:** comprueba la condición de inicio de DEFINITION_OF_DONE §1 (dependencias fusionadas en `main`, contratos congelados, referencias sin contradicciones). Si se cumple, `node scripts/harness/cli.ts new <id> <slug> --type <tipo>` desde `main` actualizado.
+   - **`<id>` de una tarea del backlog sin carpeta:** comprueba que entra en el MVP (sin la marca «Fuera del MVP»; si la lleva, avisa a Dani antes de seguir) y que sus dependencias están fusionadas o, al menos, en verificación o en PR. Con eso basta para `new <id> <slug> --type <tipo> --worktree .worktrees/<id>` y las fases 1 a 4, leyendo la especificación de las dependencias ([MVP_SCOPE](../../../docs/MVP_SCOPE.md) DM-08). La condición de inicio completa de DEFINITION_OF_DONE §1 (dependencias fusionadas en `main`, rama rebasada, contratos congelados) se exige antes de la primera tarea de implementation; si el rebase cambia algo en lo que se apoyaban la especificación o el plan, `reopen`.
    - **Petición sin id** (bug, mejora): comprueba que no la cubre ya una tarea del backlog; si no, crea un `CHG` con `new CHG <slug> --type <tipo>`.
    - **`status`:** resume fase, tarea en curso, bloqueos y siguiente acción. No hagas nada más.
-   - **`next`:** propone la siguiente tarea del backlog cuyas dependencias están fusionadas, por oleada (IMPLEMENTATION_PLAN §6.1) y priorizando la ruta crítica (§6.2). No la empieces sin que te lo pidan.
+   - **`next`:** propone la siguiente tarea del MVP: descarta las fichas con la marca «Fuera del MVP» y las que ya tienen carpeta en `changes/`, ordena por la columna Oleada de TASK_BREAKDOWN §2 y prioriza la ruta crítica y los carriles de MVP_SCOPE §5 y §6. Puede proponer una tarea cuyas dependencias estén en PR para prepararla (DM-08); dilo. No la empieces sin que te lo pidan.
 3. Si el cambio está `blocked`, explica el bloqueo y qué lo desbloquea antes de seguir.
 
 ## Qué hacer en cada fase
@@ -100,7 +100,7 @@ El hook te avisará: «Dani aprobó `<id>`» (o lo verás con `status`). Entonce
 - Antes de la aprobación solo confirmas `changes/<carpeta>/`, `changes/INDEX.md` y los `docs/` de la §7. Tras `APRUEBO`, el primer commit es la aprobación sola.
 - `git push` solo a partir de `implementation`, con aprobación válida, de la rama del cambio y sin forzar. Dani confirma cada push.
 - El PR se abre en `completion` (`gh pr create` con la plantilla), nunca antes. Dani lo confirma y es el único que fusiona. Tú no fusionas ni apruebas PR por ninguna vía.
-- Para trabajar en otro cambio a la vez: `new <id> <slug> --type <tipo> --worktree ../fusuma-<id>` y una sesión nueva de Claude Code en ese worktree. En una misma sesión, un solo cambio; dentro de un cambio, una sola tarea en curso. Los subagentes revisan e investigan; no implementan tareas en paralelo.
+- Cada cambio va en su worktree, siempre en `.worktrees/<id>` con el id en minúsculas: `new <id> <slug> --type <tipo> --worktree .worktrees/<id>`, `npm ci` dentro (sin él, el build falla) y una sesión de Claude Code en ese worktree. Antes de crearlo y después de cada fusión, `git -C <raíz> pull --ff-only origin main` si la raíz está en `main` y sin cambios; si no, no toques la raíz y avisa a Dani (DEV_FLOW §8). En una misma sesión, un solo cambio; dentro de un cambio, una sola tarea en curso. Los subagentes revisan e investigan; no implementan tareas en paralelo.
 
 ## Instalación del kit (T1-09)
 
