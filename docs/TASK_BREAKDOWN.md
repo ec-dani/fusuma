@@ -638,6 +638,8 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-11**
 
 #### T3-01 · Tipos y reglas puras del dominio
 
+**Estado:** hecha el 20/12/2026 (cambio `changes/T3-01-domain-types/`; PR #10).
+
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04** (TP-11 necesita Vitest, DM-05)
 
 **Referencias:** DOMAIN_MODEL §1, §2, §6 · DATA_MODEL §2 · INV-10 · RF-17
@@ -646,10 +648,10 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04** (TP-11 
 
 **Criterios de aceptación:**
 
-- [ ] Enumerados idénticos a DATA_MODEL §2 con etiquetas en español; los códigos de categoría son la única fuente para el esquema del LLM.
-- [ ] `isLowConfidence(ticket, umbral)` cumple INV-10: 0,69 sí, 0,70 no, `manual_assignment` no, revisado no.
-- [ ] Orden de columnas de RF-17 y mapa de códigos de error de DATA_MODEL §5.1 a mensajes en español.
-- [ ] Pruebas unitarias (TP-11).
+- [x] Enumerados idénticos a DATA_MODEL §2 con etiquetas en español; los códigos de categoría son la única fuente para el esquema del LLM.
+- [x] `isLowConfidence(ticket, umbral)` cumple INV-10: 0,69 sí, 0,70 no, `manual_assignment` no, revisado no.
+- [x] Orden de columnas de RF-17 y mapa de códigos de error de DATA_MODEL §5.1 a mensajes en español.
+- [x] Pruebas unitarias (TP-11).
 
 **Pruebas:** TP-11
 
