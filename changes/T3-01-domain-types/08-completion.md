@@ -10,7 +10,7 @@
 
 | Documento | Versión | Cambio |
 | --- | --- | --- |
-| `docs/TASK_BREAKDOWN.md` (registro) | Borrador v1.7 | Ficha de T3-01: estado «hecha» y casillas marcadas. |
+| `docs/TASK_BREAKDOWN.md` (registro) | Sin subir (la sube la consolidación) | Ficha de T3-01: estado «hecha» y casillas marcadas. |
 
 Ningún documento normativo cambia (`03-spec.md` §7). Los textos nuevos de C-04 que no están en `docs/` (mensajes de error y etiquetas de eventos) quedan fijados en `03-spec.md` (DA-1, DA-2, DA-5). README: no cambia.
 

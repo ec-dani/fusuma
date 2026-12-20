@@ -3,7 +3,7 @@ id: T3-01
 title: "Tipos y reglas puras del dominio"
 type: feature
 source: backlog
-phase: completion
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: t3-01-domain-types
@@ -14,7 +14,7 @@ request_plan_sha256: bc097939ea6ee035d6acba0972ea9d60c23ba1759c1fb8bcfbe36e6087e
 request_docs_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 requested_at: 2026-12-20T12:41:03Z
 created_at: 2026-12-20T12:26:07Z
-updated_at: 2026-12-20T21:22:06Z
+updated_at: 2026-12-20T23:02:46Z
 ---
 # Estado del cambio
 
@@ -45,6 +45,7 @@ updated_at: 2026-12-20T21:22:06Z
 | 2026-12-20T13:17:49Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-20T13:18:48Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-20T13:21:17Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-20T23:02:46Z | completion | verification | Claude | Vuelta a verificación para reverificar tras integrar main |
 
 ## Bitácora
 
