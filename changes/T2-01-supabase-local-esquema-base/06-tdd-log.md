@@ -8,3 +8,7 @@
 | 2 | 2026-12-20T12:02:02Z | P1 | GREEN | `node --test tests/db/schema/at-34-local-auth.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 29940b3+ |
 | 3 | 2026-12-20T12:03:12Z | P1 | REFACTOR | `node --test tests/db/schema/at-34-local-auth.test.ts` | exit 0 · sin informe (unknown) · typecheck ok, lint ok | ejecutor no reconocido: verde por código de salida | 66af4d9+ |
 | 4 | 2026-12-20T12:04:54Z | P1 | CHECK | `node --test tests/db/schema/at-34-local-auth.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 66af4d9+ |
+| 5 | 2026-12-20T12:08:57Z | P2 | RED | `node --test tests/db/schema/at-41-enum-types.test.ts` | exit 1 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | 8f5a499+ |
+| 6 | 2026-12-20T12:09:50Z | P2 | GREEN | `node --test tests/db/schema/at-41-enum-types.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | c714a74+ |
+| 7 | 2026-12-20T12:10:38Z | P2 | REFACTOR | `node --test tests/db/schema/at-41-enum-types.test.ts` | exit 0 · sin informe (unknown) · typecheck ok, lint ok | ejecutor no reconocido: verde por código de salida | fd5b568+ |
+| 8 | 2026-12-20T12:11:49Z | P2 | CHECK | `node --test tests/db/schema/at-41-enum-types.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | fd5b568+ |

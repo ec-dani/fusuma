@@ -14,7 +14,7 @@ request_plan_sha256: f5c0ed74d3f432e62e3f6d4b986b72211f4ccd6dace66a4dc65e06768d8
 request_docs_sha256: 431cba89ced75578379ba4ef0d00670850f30a0d1f906ca9d26e2d389193b10b
 requested_at: 2026-12-20T11:48:29Z
 created_at: 2026-12-20T02:09:06Z
-updated_at: 2026-12-20T12:06:14Z
+updated_at: 2026-12-20T12:11:49Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-20T12:06:14Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Supabase local con registro público desactivado (T2-01) | done | #4 CHECK |
-| P2 | Migración de los siete tipos enumerados (T2-02) | pending | — |
+| P2 | Migración de los siete tipos enumerados (T2-02) | done | #8 CHECK |
 | P3 | Migración de `profiles` y `categories` con RLS activado (T2-03) | pending | — |
 
 ## Historial
@@ -50,3 +50,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-20T11:46:14Z · Fuera de alcance: Dani pide que las pruebas de tests/db/schema (node --test) se migren al proyecto db de Vitest que monta T1-04, en T2-08 o T2-10, para no tener dos formas de probar la base de datos.
 - 2026-12-20T11:47:38Z · P1 RED #1: falla por 'falta supabase/config.toml' (CA-1), la razón esperada.
 - 2026-12-20T12:06:14Z · P1 hecha. Supabase CLI 3.7.0, Postgres major_version 17 (para la ficha de T8-01). Arranque: supabase start (el primero descarga imágenes, unos 10 min), supabase db reset, supabase stop; pruebas: node --test tests/db/schema/<fichero>. Auth responde 422 signup_disabled y anonymous_provider_disabled. Aviso MODULE_TYPELESS_PACKAGE_JSON de Node: inocuo; desaparece al migrar a Vitest (T2-08/T2-10). supabase init generó supabase/README.md genérico y se borró (fuera del plan).
+- 2026-12-20T12:09:36Z · P2 RED: falla porque no hay tipos en public (actual {}), la razón esperada. Desvío de DD-7 a revisar en verificación: supabase db query no admite varias sentencias por fichero (error 'cannot insert multiple commands into a prepared statement'), así que los .sql de catálogo son una sola SELECT que devuelve JSON y la prueba compara con DATA_MODEL en TS (--agent no -o json); los casos de CA-8 irán en un único bloque DO que falla con excepción.
