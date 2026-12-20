@@ -3,18 +3,18 @@ id: T3-01
 title: "Tipos y reglas puras del dominio"
 type: feature
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t3-01-domain-types
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
-request_plan_sha256: ""
-request_docs_sha256: ""
-requested_at: ""
+request_spec_sha256: 87e3c0dd5befa5b35087c9acaa4f8bdae70cf929d1a8e49e38dff81b3b322161
+request_plan_sha256: bc097939ea6ee035d6acba0972ea9d60c23ba1759c1fb8bcfbe36e6087e519d7
+request_docs_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+requested_at: 2026-12-20T12:41:03Z
 created_at: 2026-12-20T12:26:07Z
-updated_at: 2026-12-20T12:36:15Z
+updated_at: 2026-12-20T12:41:03Z
 ---
 # Estado del cambio
 
@@ -24,6 +24,12 @@ updated_at: 2026-12-20T12:36:15Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Enumerados y categorías | pending | — |
+| P2 | Etiquetas en español | pending | — |
+| P3 | Orden de columnas del tablero | pending | — |
+| P4 | Predicado de baja confianza | pending | — |
+| P5 | Catálogo de errores | pending | — |
+| P6 | Pureza de `src/domain/` | pending | — |
 
 ## Historial
 
@@ -33,6 +39,7 @@ updated_at: 2026-12-20T12:36:15Z
 | 2026-12-20T12:33:46Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-20T12:34:34Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-20T12:36:15Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-20T12:41:03Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec 87e3c0dd, plan bc097939, docs e3b0c442) |
 
 ## Bitácora
 
