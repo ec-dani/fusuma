@@ -1,7 +1,7 @@
 // Recorrido completo de un cambio por las ocho fases, con hooks y git hooks reales.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, toLegacyFormat, lightSpec, CMD } from './helpers.ts';
+import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, toLegacyFormat, toCompletion, lightSpec, CMD } from './helpers.ts';
 
 const failing = { exit: 1, files: [{ name: 'tests/unit/assign.test.ts', status: 'failed', cases: [{ title: 'AT-01 confirma la asignación', status: 'failed' }] }] };
 const passing = { exit: 0, files: [{ name: 'tests/unit/assign.test.ts', status: 'passed', cases: [{ title: 'AT-01 confirma la asignación', status: 'passed' }] }] };
@@ -583,6 +583,51 @@ test('TP-19 HT-24 HC-19: en implementación el estado cabe en el plan; a verific
     assert.match(o.stdout, /HC-19/);
     assert.match(o.stdout, /P1/);
     assert.match(o.stdout, /P2/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-27 back desde completion vuelve a verification y conserva la aprobación y 08-completion.md', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    toCompletion(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    assert.match(r.read(`${dir}/state.md`), /phase: completion/);
+    const approval = r.read(`${dir}/05-approval.md`);
+    const completion = r.read(`${dir}/08-completion.md`);
+    const request = r.read(`${dir}/state.md`).match(/^request_spec_sha256: .*$/m)?.[0];
+
+    const out = r.cli(['back', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout + out.stderr);
+    const state = r.read(`${dir}/state.md`);
+    assert.match(state, /phase: verification/);
+    assert.match(state, /\| completion \| verification \|/);
+    assert.equal(r.read(`${dir}/05-approval.md`), approval);
+    assert.equal(r.read(`${dir}/08-completion.md`), completion);
+    assert.equal(state.match(/^request_spec_sha256: .*$/m)?.[0], request);
+    assert.doesNotMatch(r.cli(['check', '--change', 'T3-04']).stdout, /HC-06|HC-01/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-27 back falla con HC-01 fuera de verification y completion y no cambia nada', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    const before = r.read(`${dir}/state.md`);
+    const out = r.cli(['back', 'T3-04']);
+    assert.equal(out.status, 1);
+    assert.match(out.stdout + out.stderr, /HC-01/);
+    assert.equal(r.read(`${dir}/state.md`), before);
+    // Desde verification sigue llevando a implementation.
+    toCompletion(r);
+    assert.equal(r.cli(['back', 'T3-04']).status, 0);
+    assert.equal(r.cli(['back', 'T3-04']).status, 0);
+    assert.match(r.read(`${dir}/state.md`), /phase: implementation/);
   } finally {
     r.cleanup();
   }
