@@ -6,7 +6,7 @@
 
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
-| [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
+| [T2-01](T2-01-supabase-local-esquema-base/state.md) | Supabase local, tipos enumerados, profiles y categories | feature | discovery | — | — | `t2-01-supabase-local-esquema-base` |
 
 ## Cambios cerrados
 
@@ -14,18 +14,15 @@
 | --- | --- | --- | --- |
 | [CHG-001](CHG-001-mvp-scope/state.md) | Alcance del MVP y ajustes del backlog | done | #3 |
 | [CHG-002](CHG-002-worktree-mvp-alignment/state.md) | Alinear CLAUDE.md y skills con DM-08 y una sola convención de worktrees | done | #4 |
-| [CHG-005](CHG-005-reverificar-tras-main/state.md) | Reverificar un cambio en completion tras integrar main | done | https://github.com/ec-dani/fusuma/pull/9 |
 | [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | done | #2 |
-| [T1-04](T1-04-test-infra/state.md) | Infraestructura de pruebas | done | #5 |
-| [T1-05](T1-05-config-validada/state.md) | Configuración validada y `.env.example` | done | https://github.com/ec-dani/fusuma/pull/8 |
 | [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | done | #1 |
 
 ## Progreso del backlog
 
 | Fase | Tareas | Hechas | En curso |
 | --- | --- | --- | --- |
-| F1. Foundation & tooling | 11 | 6 (T1-01, T1-02, T1-04, T1-05, T1-09, T1-11) | 0 |
-| F2. Database & authentication | 14 | 0 | 0 |
+| F1. Foundation & tooling | 11 | 4 (T1-01, T1-02, T1-09, T1-11) | 0 |
+| F2. Database & authentication | 14 | 0 | 1 (T2-01) |
 | F3. Ticket domain | 12 | 0 | 0 |
 | F4. AI classification | 13 | 0 | 0 |
 | F5. Email import pipeline | 5 | 0 | 0 |
