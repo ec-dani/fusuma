@@ -16,3 +16,6 @@
 | 10 | 2026-12-20T18:30:14Z | P4 | RED | `node --test scripts/harness/test/units.test.ts` | exit 1 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | 2b61868+ |
 | 11 | 2026-12-20T18:34:04Z | P4 | GREEN | `node --test scripts/harness/test/units.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 2b61868+ |
 | 12 | 2026-12-20T18:34:10Z | P4 | CHECK | `node --test scripts/harness/test/units.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 7252019+ |
+| 13 | 2026-12-20T18:34:43Z | P5 | RED | `node --test scripts/harness/test/flow.test.ts` | exit 1 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | 945b681+ |
+| 14 | 2026-12-20T18:48:43Z | P5 | GREEN | `node --test scripts/harness/test/flow.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 945b681+ |
+| 15 | 2026-12-20T18:52:51Z | P5 | CHECK | `node --test scripts/harness/test/flow.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | ff60d48+ |

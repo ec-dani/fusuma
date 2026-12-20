@@ -14,7 +14,7 @@ request_plan_sha256: d74215cb5ca497950079236670c7d313e1d14dc64d06b6f371a5f0ccf17
 request_docs_sha256: bb744ce66f4e6ae82258cc9bacd5c81515549cb7a3a36b20f0755a37bf2161e4
 requested_at: 2026-12-20T17:44:42Z
 created_at: 2026-12-20T17:23:30Z
-updated_at: 2026-12-20T18:34:10Z
+updated_at: 2026-12-20T18:52:51Z
 ---
 # Estado del cambio
 
@@ -28,7 +28,7 @@ updated_at: 2026-12-20T18:34:10Z
 | P2 | Nivel en el modelo de estado y en las fases | done | #6 CHECK |
 | P3 | Hash de criterios de aceptación para solicitudes y aprobaciones nuevas | done | #9 CHECK |
 | P4 | Especificación ligera con plan embebido | done | #12 CHECK |
-| P5 | `new --level` y avance del nivel ligero | pending | — |
+| P5 | `new --level` y avance del nivel ligero | done | #15 CHECK |
 | P6 | HC-21 y `promote` | pending | — |
 | P7 | Sincronización de tareas, HC-19 relajada y `security_review` vigente | pending | — |
 | P8 | Edición del plan y la especificación tras la aprobación, y mensajes por nivel | pending | — |
