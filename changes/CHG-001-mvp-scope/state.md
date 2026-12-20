@@ -14,7 +14,7 @@ request_plan_sha256: ad32e6e901e90078e21dc4d5f081639441cf0bbd5ce11c85c962796f2f4
 request_docs_sha256: 38e286b7469f4a1e915f0b5ec24e64ca42016cd1dc6aab6f34cfe07054c06296
 requested_at: 2026-12-20T00:57:09Z
 created_at: 2026-12-19T22:31:23Z
-updated_at: 2026-12-20T01:01:26Z
+updated_at: 2026-12-20T01:01:47Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-20T01:01:26Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Ignorar `.worktrees/` en git y en ESLint | done | #1 CHECK |
-| P2 | Comprobar la coherencia del backlog y la planificación con MVP_SCOPE | pending | — |
+| P2 | Comprobar la coherencia del backlog y la planificación con MVP_SCOPE | done | #2 CHECK |
 
 ## Historial
 
