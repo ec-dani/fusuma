@@ -14,7 +14,7 @@ request_plan_sha256: e4a70c4c12bdaa7331b1c13359eec104bdfae77ff50dd294dc06520d378
 request_docs_sha256: c2d7bbaaf53a7b0c27730c074b4c742af34dfa7ca147df2bc24949243a6d9310
 requested_at: 2026-12-20T12:28:36Z
 created_at: 2026-12-20T02:09:06Z
-updated_at: 2026-12-20T13:02:30Z
+updated_at: 2026-12-20T21:22:41Z
 ---
 # Estado del cambio
 
@@ -61,3 +61,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-20T12:15:39Z · P3 RED: las 5 pruebas fallan porque profiles y categories no existen (42P01 en todos los casos de CA-8; catálogo vacío). El alta de usuarios de prueba en auth.users funciona.
 - 2026-12-20T12:48:56Z · Seguridad (revisión, importantes, para cerrar en completion como trabajo nuevo): S1 RLS sin políticas no quita TRUNCATE, REFERENCES ni TRIGGER a anon/authenticated; T2-06 debe empezar con revoke all on all tables in schema public from anon, authenticated, revisar default privileges y conceder solo SELECT a authenticated; TP-04 (T2-10) debe comprobar privilegios por rol; ningún db push remoto antes de fusionar T2-06. S2 VER-08 en producción (T8). S3 política de contraseñas de producción (T8-01).
 - 2026-12-20T13:02:22Z · Revisión de código: I1 (REV-04 de CA-12 solo mira config.toml y su fichero), I2 (CA-10 y TP-04 de este cambio se rompen por diseño con T2-04/T2-06: la spec de T2-04 necesita un CA para actualizarlas), M3-M6 para la migración a Vitest.
+- 2026-12-20T21:22:41Z · Rebase sobre main con CHG-004 (PR 7) en completion: sin conflictos reales (INDEX.md y DEFINITION_OF_DONE.md, que ya quedaba igual que main). HC-09 falla porque compara el commit verificado con el árbol actual y cuenta los ficheros que trae main (.claude/**). verify solo se ejecuta en verification y back no sale de completion: la única vía del harness es reopen, que exige otra aprobación. Pendiente de decisión de Dani.
