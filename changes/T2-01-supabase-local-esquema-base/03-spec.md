@@ -68,8 +68,8 @@ Las comprobaciones de catálogo se hacen con `supabase db query` contra la base 
 
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
-| docs/DEFINITION_OF_DONE.md | v1.2 | v1.3 | §4.1: la excepción de las migraciones de F2 cubre T2-02 y T2-03 (cambio `T2-01`) además de T2-04 a T2-06, con consulta de catálogo como evidencia (DA-1). |
-| docs/DATA_MODEL.md | v1.2 | v1.3 | §8, paso 3: RLS se activa en la migración que crea cada tabla; políticas y privilegios siguen en el paso 3 (DA-2). |
+| `docs/DEFINITION_OF_DONE.md` | v1.2 | v1.3 | §4.1: la excepción de las migraciones de F2 cubre T2-02 y T2-03 (cambio `T2-01`) además de T2-04 a T2-06, con consulta de catálogo como evidencia (DA-1). |
+| `docs/DATA_MODEL.md` | v1.2 | v1.3 | §8, paso 3: RLS se activa en la migración que crea cada tabla; políticas y privilegios siguen en el paso 3 (DA-2). |
 
 El README (sección «Arranque local», CA-11) no es un documento normativo: se escribe en completion, que es cuando el harness permite editarlo.
 
