@@ -404,6 +404,19 @@ export function toCompletion(r: TestRepo): void {
   r.commitAll('docs(tickets): cierre [T3-04]');
 }
 
+/** Lleva T3-04 desde completion hasta done: ficha de TASK_BREAKDOWN hecha, índice regenerado y `advance` (HT-28). */
+export function toDone(r: TestRepo): void {
+  const run = (args: string[]): void => {
+    const o = r.cli(args);
+    if (o.status !== 0) throw new Error(`${args.join(' ')}: ${o.stdout}${o.stderr}`);
+  };
+  r.write('docs/TASK_BREAKDOWN.md', r.read('docs/TASK_BREAKDOWN.md').replace('#### T3-04 · Asignar y confirmar\n\n', '#### T3-04 · Asignar y confirmar\n\n**Estado:** hecha el 21/12/2026.\n\n'));
+  run(['index']);
+  r.commitAll('docs(tickets): registro del proyecto [T3-04]');
+  run(['advance', 'T3-04']);
+  r.commitAll('chore(tickets): cambio terminado, pendiente de fusión [T3-04]');
+}
+
 /**
  * Convierte la solicitud y la aprobación de un cambio al formato de la v1.4 (hashes completos de
  * especificación y plan, `plan_sha256` y `docs_sha256` no vacíos, sin `level`), como los de los carriles

@@ -1,7 +1,7 @@
 // Recorrido completo de un cambio por las ocho fases, con hooks y git hooks reales.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, toLegacyFormat, toCompletion, lightSpec, CMD } from './helpers.ts';
+import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, toLegacyFormat, toCompletion, toDone, lightSpec, CMD } from './helpers.ts';
 
 const failing = { exit: 1, files: [{ name: 'tests/unit/assign.test.ts', status: 'failed', cases: [{ title: 'AT-01 confirma la asignación', status: 'failed' }] }] };
 const passing = { exit: 0, files: [{ name: 'tests/unit/assign.test.ts', status: 'passed', cases: [{ title: 'AT-01 confirma la asignación', status: 'passed' }] }] };
@@ -717,6 +717,72 @@ test('TP-19 HT-27 con un commit verificado inexistente (clon fresco), todas las 
     assert.match(adv.stdout, /HC-09/);
     assert.match(adv.stdout, /verify T3-04/);
     assert.doesNotMatch(adv.stdout, /back T3-04/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-28 back desde done con el PR sin fusionar vuelve a verification y conserva la aprobación, 07 y 08', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    toCompletion(r);
+    toDone(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    assert.match(r.read(`${dir}/state.md`), /phase: done/);
+    const approval = r.read(`${dir}/05-approval.md`);
+    const verification = r.read(`${dir}/07-verification.md`);
+    const completion = r.read(`${dir}/08-completion.md`);
+    const request = r.read(`${dir}/state.md`).match(/^request_spec_sha256: .*$/m)?.[0];
+
+    const out = r.cli(['back', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout + out.stderr);
+    assert.match(out.stdout, /done → verification/);
+    assert.match(out.stdout, /verify T3-04/);
+    assert.match(out.stdout, /git fetch/);
+    const state = r.read(`${dir}/state.md`);
+    assert.match(state, /phase: verification/);
+    assert.match(state, /\| done \| verification \| .* \| Vuelta a verificación desde done/);
+    assert.equal(r.read(`${dir}/05-approval.md`), approval);
+    assert.equal(r.read(`${dir}/07-verification.md`), verification);
+    assert.equal(r.read(`${dir}/08-completion.md`), completion);
+    assert.equal(state.match(/^request_spec_sha256: .*$/m)?.[0], request);
+    assert.doesNotMatch(r.cli(['check', '--change', 'T3-04']).stdout, /HC-06|HC-01/);
+    assert.match(r.cli(['help']).stdout, /done → verification/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-28 back desde un done ya fusionado en la rama base, o sin rama base, falla con HC-01 y no cambia nada', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    toCompletion(r);
+    toDone(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    const before = r.read(`${dir}/state.md`);
+    // Sin rama base (ni origin/main ni main): falla en cerrado.
+    r.git('branch', '-m', 'main', 'trunk');
+    let out = r.cli(['back', 'T3-04']);
+    assert.equal(out.status, 1);
+    assert.match(out.stdout + out.stderr, /HC-01/);
+    assert.match(out.stdout + out.stderr, /git fetch/);
+    assert.equal(r.read(`${dir}/state.md`), before);
+    r.git('branch', '-m', 'trunk', 'main');
+    // Fusión squash en main: el state.md en la base está en done.
+    r.git('switch', 'main');
+    r.git('merge', '--squash', 't3-04-assign-confirm');
+    r.git('commit', '-q', '-m', 'feat(tickets): confirmar asignación [T3-04] (#12)');
+    r.git('switch', 't3-04-assign-confirm');
+    // El checkout puede reescribir los finales de línea: se compara con el fichero tras volver a la rama.
+    const merged = r.read(`${dir}/state.md`);
+    out = r.cli(['back', 'T3-04']);
+    assert.equal(out.status, 1);
+    assert.match(out.stdout + out.stderr, /HC-01/);
+    assert.match(out.stdout + out.stderr, /fusionado/);
+    assert.match(out.stdout + out.stderr, /git fetch/);
+    assert.equal(r.read(`${dir}/state.md`), merged);
   } finally {
     r.cleanup();
   }
