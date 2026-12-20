@@ -4,18 +4,18 @@ title: "Contrato del clasificador"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t4-01-classifier-contract
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 39abbff3f7eea9e1de1e6911b48052c87c8654f17bbeb5089fa7979e072e449f
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-20T23:18:35Z
 created_at: 2026-12-20T23:10:44Z
-updated_at: 2026-12-20T23:15:39Z
+updated_at: 2026-12-20T23:32:31Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,10 @@ updated_at: 2026-12-20T23:15:39Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Entrada del clasificador y pureza del contrato | pending | — |
+| P2 | Códigos de error, política de reintento y lote | pending | — |
+| P3 | Tipos de resultado, contexto e interfaz | pending | — |
+| P4 | Mensajes breves de error | pending | — |
 
 ## Historial
 
@@ -34,6 +38,8 @@ updated_at: 2026-12-20T23:15:39Z
 | 2026-12-20T23:13:19Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-20T23:14:01Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-20T23:15:39Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-20T23:18:35Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 39abbff3) |
+| 2026-12-20T23:32:31Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
