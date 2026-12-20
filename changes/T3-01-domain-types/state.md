@@ -8,13 +8,13 @@ blocked: false
 blocked_reason: ""
 branch: t3-01-domain-types
 security_review: not-required
-current_task: ""
+current_task: P1
 request_spec_sha256: 87e3c0dd5befa5b35087c9acaa4f8bdae70cf929d1a8e49e38dff81b3b322161
 request_plan_sha256: bc097939ea6ee035d6acba0972ea9d60c23ba1759c1fb8bcfbe36e6087e519d7
 request_docs_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 requested_at: 2026-12-20T12:41:03Z
 created_at: 2026-12-20T12:26:07Z
-updated_at: 2026-12-20T12:44:52Z
+updated_at: 2026-12-20T12:45:46Z
 ---
 # Estado del cambio
 
@@ -24,7 +24,7 @@ updated_at: 2026-12-20T12:44:52Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Enumerados y categorías | pending | — |
+| P1 | Enumerados y categorías | red | #1 RED |
 | P2 | Etiquetas en español | pending | — |
 | P3 | Orden de columnas del tablero | pending | — |
 | P4 | Predicado de baja confianza | pending | — |
