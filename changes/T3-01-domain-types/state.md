@@ -8,13 +8,13 @@ blocked: false
 blocked_reason: ""
 branch: t3-01-domain-types
 security_review: not-required
-current_task: P5
+current_task: P6
 request_spec_sha256: 87e3c0dd5befa5b35087c9acaa4f8bdae70cf929d1a8e49e38dff81b3b322161
 request_plan_sha256: bc097939ea6ee035d6acba0972ea9d60c23ba1759c1fb8bcfbe36e6087e519d7
 request_docs_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 requested_at: 2026-12-20T12:41:03Z
 created_at: 2026-12-20T12:26:07Z
-updated_at: 2026-12-20T13:00:27Z
+updated_at: 2026-12-20T13:02:09Z
 ---
 # Estado del cambio
 
@@ -28,8 +28,8 @@ updated_at: 2026-12-20T13:00:27Z
 | P2 | Etiquetas en español | done | #8 CHECK |
 | P3 | Orden de columnas del tablero | done | #12 CHECK |
 | P4 | Predicado de baja confianza | done | #16 CHECK |
-| P5 | Catálogo de errores | green | #18 GREEN |
-| P6 | Pureza de `src/domain/` | pending | — |
+| P5 | Catálogo de errores | done | #20 CHECK |
+| P6 | Pureza de `src/domain/` | red | #21 RED |
 
 ## Historial
 
