@@ -91,4 +91,6 @@ No aplica: `state.md` dice `security_review: not-required`. El cambio es solo te
 
 ## 6. Ficheros fuera del alcance del plan
 
-Ninguno fuera de lo aprobado. Los ficheros de `docs/` (DEV_FLOW, HARNESS_SPEC y TEST_PLAN, en §7 de la especificación, y MVP_SCOPE, con su huella en el plan) se cambiaron en specification y entran en la aprobación. `changes/CHG-002-worktree-mvp-alignment/` y `changes/INDEX.md` son del registro del cambio.
+- `docs/MVP_SCOPE.md`: cambia en specification (v1.2: ruta única en §6.1 y paso 4 de §6.2). No está en «Ficheros» ni en §7 de la especificación porque no es documento normativo para el harness (HC-16); su contenido lo fija la huella de 04-plan.md §1, comprobada igual en P4 (§2).
+
+Ninguno más fuera de lo aprobado. Los ficheros de `docs/` (DEV_FLOW, HARNESS_SPEC y TEST_PLAN, en §7 de la especificación, y MVP_SCOPE, con su huella en el plan) se cambiaron en specification y entran en la aprobación. `changes/CHG-002-worktree-mvp-alignment/` y `changes/INDEX.md` son del registro del cambio.
