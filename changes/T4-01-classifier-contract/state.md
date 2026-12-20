@@ -4,7 +4,7 @@ title: "Contrato del clasificador"
 type: feature
 level: full
 source: backlog
-phase: discovery
+phase: impact
 blocked: false
 blocked_reason: ""
 branch: t4-01-classifier-contract
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-20T23:10:44Z
-updated_at: 2026-12-20T23:10:44Z
+updated_at: 2026-12-20T23:13:19Z
 ---
 # Estado del cambio
 
@@ -31,6 +31,7 @@ updated_at: 2026-12-20T23:10:44Z
 | Fecha (UTC) | De | A | Actor | Nota |
 | --- | --- | --- | --- | --- |
 | 2026-12-20T23:10:44Z | — | discovery | Claude | Cambio creado |
+| 2026-12-20T23:13:19Z | discovery | impact | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
