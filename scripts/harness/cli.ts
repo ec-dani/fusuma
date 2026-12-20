@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url';
 import { HarnessError, nowIso, readText, readTextIfExists, writeText, run } from './lib/util.ts';
 import { Repo, type ChangeRef } from './lib/repo.ts';
 import {
-  ADVANCE_NEXT,
   APPROVED_PHASES,
   CHANGE_TYPES,
   ID_RE,
