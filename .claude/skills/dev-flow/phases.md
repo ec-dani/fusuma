@@ -122,6 +122,7 @@ Si toca un SEC crítico, `supabase/**`, la sesión, las Server Actions o el clas
 4. Revisión con `code-reviewer` y, si `security_review: required`, con `security-reviewer`. Resuelve los bloqueantes (vuelta a implementation con `back` si requieren código) y registra el veredicto.
 5. Justifica en §6 cada fichero tocado fuera de los `Ficheros` del plan.
 6. Si algo falla: `back`, corrige con TDD y repite desde el punto 1.
+7. Si ya estás en `completion` y integras `main` (rebase o merge), HC-09 falla: `back` (a verification), `verify` sobre el código integrado y `advance`. La aprobación y `08-completion.md` se conservan. Con la rama ya empujada, integra con merge, no con rebase.
 
 **Sale cuando:** HC-09, HC-10 y HC-17, con todos los CA verificados.
 

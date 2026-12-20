@@ -1,7 +1,7 @@
 // Recorrido completo de un cambio por las ocho fases, con hooks y git hooks reales.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, toLegacyFormat, lightSpec, CMD } from './helpers.ts';
+import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, toLegacyFormat, toCompletion, lightSpec, CMD } from './helpers.ts';
 
 const failing = { exit: 1, files: [{ name: 'tests/unit/assign.test.ts', status: 'failed', cases: [{ title: 'AT-01 confirma la asignación', status: 'failed' }] }] };
 const passing = { exit: 0, files: [{ name: 'tests/unit/assign.test.ts', status: 'passed', cases: [{ title: 'AT-01 confirma la asignación', status: 'passed' }] }] };
@@ -583,6 +583,140 @@ test('TP-19 HT-24 HC-19: en implementación el estado cabe en el plan; a verific
     assert.match(o.stdout, /HC-19/);
     assert.match(o.stdout, /P1/);
     assert.match(o.stdout, /P2/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-27 back desde completion vuelve a verification y conserva la aprobación y 08-completion.md', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    toCompletion(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    assert.match(r.read(`${dir}/state.md`), /phase: completion/);
+    const approval = r.read(`${dir}/05-approval.md`);
+    const completion = r.read(`${dir}/08-completion.md`);
+    const request = r.read(`${dir}/state.md`).match(/^request_spec_sha256: .*$/m)?.[0];
+
+    const out = r.cli(['back', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout + out.stderr);
+    const state = r.read(`${dir}/state.md`);
+    assert.match(state, /phase: verification/);
+    assert.match(state, /\| completion \| verification \|/);
+    assert.equal(r.read(`${dir}/05-approval.md`), approval);
+    assert.equal(r.read(`${dir}/08-completion.md`), completion);
+    assert.equal(state.match(/^request_spec_sha256: .*$/m)?.[0], request);
+    assert.doesNotMatch(r.cli(['check', '--change', 'T3-04']).stdout, /HC-06|HC-01/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-27 back falla con HC-01 fuera de verification y completion y no cambia nada', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    const before = r.read(`${dir}/state.md`);
+    const out = r.cli(['back', 'T3-04']);
+    assert.equal(out.status, 1);
+    assert.match(out.stdout + out.stderr, /HC-01/);
+    assert.equal(r.read(`${dir}/state.md`), before);
+    // Desde verification sigue llevando a implementation.
+    toCompletion(r);
+    assert.equal(r.cli(['back', 'T3-04']).status, 0);
+    assert.equal(r.cli(['back', 'T3-04']).status, 0);
+    assert.match(r.read(`${dir}/state.md`), /phase: implementation/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+/** Simula que `main` avanza con un cambio ajeno a `changes/` mientras el cambio está en completion. */
+function mainAdvances(r: TestRepo): void {
+  r.git('switch', 'main');
+  r.write('src/other.ts', 'export const other = 1;\n');
+  r.commitAll('feat(other): cambio ajeno [T1-01]');
+  r.git('switch', 't3-04-assign-confirm');
+}
+
+/** Tras `back`, `verify` y `advance`, el cambio vuelve a completion sin reabrir ni nueva aprobación. */
+function reverify(r: TestRepo, dir: string): void {
+  const approval = r.read(`${dir}/05-approval.md`);
+  let o = r.cli(['back', 'T3-04']);
+  assert.equal(o.status, 0, o.stdout + o.stderr);
+  o = r.cli(['verify', 'T3-04']);
+  assert.equal(o.status, 0, o.stdout + o.stderr);
+  r.commitAll('docs(tickets): reverificación [T3-04]');
+  o = r.cli(['advance', 'T3-04']);
+  assert.equal(o.status, 0, o.stdout + o.stderr);
+  assert.match(r.read(`${dir}/state.md`), /phase: completion/);
+  assert.equal(r.read(`${dir}/05-approval.md`), approval);
+  assert.match(r.read(`${dir}/07-verification.md`), new RegExp(`Commit verificado: \`${r.git('rev-parse', '--short=7', 'HEAD~1').slice(0, 7)}`));
+  const check = r.cli(['check', '--change', 'T3-04']);
+  assert.doesNotMatch(check.stdout, /HC-09|HC-01/);
+}
+
+test('TP-19 HT-27 tras un rebase sobre main, HC-09 propone back y verify y la reverificación devuelve el cambio a completion', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    toCompletion(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    assert.doesNotMatch(r.cli(['check', '--change', 'T3-04']).stdout, /HC-09/);
+    mainAdvances(r);
+    r.git('rebase', 'main');
+    const check = r.cli(['check', '--change', 'T3-04']);
+    assert.equal(check.status, 1);
+    assert.match(check.stdout, /HC-09/);
+    assert.match(check.stdout, /back T3-04/);
+    assert.match(check.stdout, /verify T3-04/);
+    reverify(r, dir);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-27 tras integrar main con merge, HC-09 propone back y verify y la reverificación devuelve el cambio a completion', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    toCompletion(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    mainAdvances(r);
+    r.git('merge', '--no-edit', 'main');
+    const check = r.cli(['check', '--change', 'T3-04']);
+    assert.match(check.stdout, /HC-09/);
+    assert.match(check.stdout, /back T3-04/);
+    reverify(r, dir);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-27 con un commit verificado inexistente (clon fresco), todas las ayudas de HC-09 en completion proponen back y verify; en verification, verify', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    toCompletion(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    const ver = r.read(`${dir}/07-verification.md`);
+    r.write(`${dir}/07-verification.md`, ver.replace(/Commit verificado: `[0-9a-f]+`/, `Commit verificado: \`${'deadbeef'.repeat(5)}\``).replace(/Árbol limpio: sí/, 'Árbol limpio: no'));
+    r.commitAll('docs(tickets): bloque de otro clon [T3-04]');
+    const check = r.cli(['check', '--change', 'T3-04']);
+    assert.match(check.stdout, /no existe/);
+    assert.match(check.stdout, /árbol sucio/);
+    // Todas las ayudas de HC-09 apuntan al camino que existe en completion.
+    assert.match(check.stdout, /back T3-04/);
+    assert.doesNotMatch(check.stdout.replace(/.*back T3-04.*/g, ''), /Vuelve a ejecutar `verify`|Confirma en git y vuelve a ejecutar/);
+    // En verification, la ayuda sigue siendo verify.
+    assert.equal(r.cli(['back', 'T3-04']).status, 0);
+    const adv = r.cli(['advance', 'T3-04']);
+    assert.equal(adv.status, 1);
+    assert.match(adv.stdout, /HC-09/);
+    assert.match(adv.stdout, /verify T3-04/);
+    assert.doesNotMatch(adv.stdout, /back T3-04/);
   } finally {
     r.cleanup();
   }

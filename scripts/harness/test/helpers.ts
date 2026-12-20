@@ -370,6 +370,40 @@ export function toImplementation(r: TestRepo, opts: { docs?: string[]; type?: st
   r.commitAll('chore(tickets): aprobación registrada [T3-04]');
 }
 
+/** Lleva T3-04 desde implementation hasta completion, con `08-completion.md` escrito y todo confirmado (HT-27). */
+export function toCompletion(r: TestRepo): void {
+  const dir = 'changes/T3-04-assign-confirm';
+  const run = (args: string[]): void => {
+    const o = r.cli(args);
+    if (o.status !== 0) throw new Error(`${args.join(' ')}: ${o.stdout}${o.stderr}`);
+  };
+  const outcome = (status: 'passed' | 'failed') => ({ exit: status === 'passed' ? 0 : 1, files: [{ name: 'tests/unit/assign.test.ts', status, cases: [{ title: 'AT-01 confirma la asignación', status }] }] });
+  run(['task', 'start', 'T3-04', 'P1']);
+  r.write('tests/unit/assign.test.ts', "import { it } from 'vitest';\nit('AT-01 confirma la asignación', () => {});\n");
+  setOutcome(r, outcome('failed'));
+  run(['tdd', 'red', 'T3-04', 'P1']);
+  r.write('src/assign.ts', 'export const assign = (): boolean => true;\n');
+  setOutcome(r, outcome('passed'));
+  run(['tdd', 'green', 'T3-04', 'P1']);
+  run(['tdd', 'refactor', 'T3-04', 'P1']);
+  run(['task', 'done', 'T3-04', 'P1']);
+  r.commitAll('feat(tickets): confirmar asignación [T3-04]');
+  run(['advance', 'T3-04']);
+  run(['verify', 'T3-04']);
+  const ver = r
+    .read(`${dir}/07-verification.md`)
+    .replace(/## 2\. Criterios de aceptación[\s\S]*?(?=## 3\.)/, '## 2. Criterios de aceptación\n\n| CA | Prueba | Resultado | Evidencia |\n| --- | --- | --- | --- |\n| CA-1 | AT-01 | verde | gate unit, commit verificado |\n\n')
+    .replace(/## 3\. Definition of Done[\s\S]*?(?=## 4\.)/, '## 3. Definition of Done\n\n§2 cumplido con evidencia en los gates; §3.3 cumplido.\n\n')
+    .replace(/## 4\. Revisión de código[\s\S]*?(?=## 5\.)/, '## 4. Revisión de código\n\nVeredicto: aprobado\n\n')
+    .replace(/## 5\. Revisión de seguridad[\s\S]*?(?=## 6\.)/, '## 5. Revisión de seguridad\n\n**Veredicto:** aprobado. Sin hallazgos.\n\n')
+    .replace(/## 6\. Ficheros fuera del alcance del plan[\s\S]*$/, '## 6. Ficheros fuera del alcance del plan\n\nNinguno.\n');
+  r.write(`${dir}/07-verification.md`, ver);
+  r.commitAll('docs(tickets): verificación [T3-04]');
+  run(['advance', 'T3-04']);
+  r.write(`${dir}/08-completion.md`, ['# Cierre', '', ...['Resumen', 'Documentación actualizada', 'Trazabilidad', 'Estado del proyecto', 'Desviaciones', 'Trabajo nuevo propuesto'].map((t, i) => `## ${i + 1}. ${t}\n\nContenido de ${t.toLowerCase()} del cambio.\n`), '## 7. Pull request', '', 'https://github.com/o/r/pull/12', ''].join('\n'));
+  r.commitAll('docs(tickets): cierre [T3-04]');
+}
+
 /**
  * Convierte la solicitud y la aprobación de un cambio al formato de la v1.4 (hashes completos de
  * especificación y plan, `plan_sha256` y `docs_sha256` no vacíos, sin `level`), como los de los carriles

@@ -187,6 +187,7 @@ export const TRANSITIONS: readonly Transition[] = [
   { from: 'implementation', to: 'verification', command: 'advance' },
   { from: 'verification', to: 'implementation', command: 'back' },
   { from: 'verification', to: 'completion', command: 'advance' },
+  { from: 'completion', to: 'verification', command: 'back' },
   { from: 'completion', to: 'done', command: 'advance' },
   { from: 'implementation', to: 'specification', command: 'reopen' },
   { from: 'implementation', to: 'planning', command: 'reopen' },

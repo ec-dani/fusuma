@@ -379,6 +379,8 @@ function testCorpus(repo: Repo, changeType: string): string[] {
 // ---------------------------------------------------------------- HC-09 y HC-10
 
 function hc09(ctx: Ctx): void {
+  // En completion `verify` no se puede ejecutar: el camino es `back` (a verification) y después `verify` (§3.2, §4.3).
+  const reverify = ctx.state.fm.phase === 'completion' ? `Vuelve a verification con \`back ${ctx.change.id}\`, ejecuta \`verify ${ctx.change.id}\` sobre el código integrado y \`advance\`.` : `Ejecuta \`node scripts/harness/cli.ts verify ${ctx.change.id}\`.`;
   const text = readTextIfExists(join(ctx.change.dir, '07-verification.md'));
   if (!text) {
     ctx.findings.push(err('HC-09', 'Falta 07-verification.md.'));
@@ -392,27 +394,27 @@ function hc09(ctx: Ctx): void {
     return;
   }
   if (!block) {
-    ctx.findings.push(err('HC-09', 'El bloque de gates está vacío.', `Ejecuta \`node scripts/harness/cli.ts verify ${ctx.change.id}\`.`));
+    ctx.findings.push(err('HC-09', 'El bloque de gates está vacío.', reverify));
     return;
   }
-  if (!block.clean) ctx.findings.push(err('HC-09', 'La verificación se hizo con el árbol sucio.', 'Confirma en git y vuelve a ejecutar `verify`.'));
+  if (!block.clean) ctx.findings.push(err('HC-09', 'La verificación se hizo con el árbol sucio.', `Confirma en git. ${reverify}`));
   const failed = block.runs.filter((r) => r.result === 'falla');
   if (failed.length) ctx.findings.push(err('HC-09', `Gates en rojo: ${failed.map((r) => r.gate).join(', ')}.`));
   const changed = ctx.base ? diff(ctx).map((d) => d.path) : [];
   for (const g of gateSpecs(ctx.repo, ctx.change, changed)) {
     const r = block.runs.find((x) => x.gate === g.gate);
     if (!r) ctx.findings.push(err('HC-09', `Falta el gate ${g.gate} en el bloque.`));
-    else if (g.applies && g.available && r.result !== 'ok') ctx.findings.push(err('HC-09', `El gate ${g.gate} está disponible y aplica, pero el bloque dice «${r.result}».`, 'Vuelve a ejecutar `verify`.'));
+    else if (g.applies && g.available && r.result !== 'ok') ctx.findings.push(err('HC-09', `El gate ${g.gate} está disponible y aplica, pero el bloque dice «${r.result}».`, reverify));
   }
   const exists = ctx.repo.tryGit(['cat-file', '-e', `${block.commit}^{commit}`]) !== null;
   if (!exists) {
-    ctx.findings.push(err('HC-09', `El commit verificado ${block.commit} no existe en este repositorio (¿se reescribió la rama?).`, 'Vuelve a ejecutar `verify`.'));
+    ctx.findings.push(err('HC-09', `El commit verificado ${block.commit} no existe en este repositorio (¿se reescribió la rama?).`, reverify));
     return;
   }
   const since = (ctx.repo.tryGit(['diff', '--name-only', block.commit]) ?? '').split('\n').filter(Boolean);
   const untracked = ctx.opts.mode === 'ci' ? [] : ctx.repo.status().filter((l) => l.startsWith('??')).map((l) => l.slice(3));
   const offending = [...since, ...untracked].filter((p) => !p.startsWith('changes/') && !(REGISTRY_DOCS as readonly string[]).includes(p));
-  if (offending.length) ctx.findings.push(err('HC-09', `Han cambiado ficheros después del commit verificado: ${unique(offending).slice(0, 8).join(', ')}.`, 'Vuelve a ejecutar `verify` sobre el commit actual.'));
+  if (offending.length) ctx.findings.push(err('HC-09', `Han cambiado ficheros después del commit verificado: ${unique(offending).slice(0, 8).join(', ')}.`, reverify));
 }
 
 const VERDICT_RE = /veredicto\s*:?\s*\**\s*:?\s*(aprobado|cambios necesarios)/gi;
