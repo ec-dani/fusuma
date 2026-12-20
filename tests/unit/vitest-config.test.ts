@@ -10,7 +10,9 @@ type ProjectTestConfig = {
 };
 
 function projectConfig(name: string): ProjectTestConfig {
-  const projects = (config.test?.projects ?? []) as Array<{ test?: ProjectTestConfig }>;
+  const projects = (config.test?.projects ?? []) as Array<{
+    test?: ProjectTestConfig;
+  }>;
   const project = projects.find((candidate) => candidate.test?.name === name);
   if (!project?.test) {
     throw new Error(`No existe el proyecto ${name} en vitest.config.ts`);

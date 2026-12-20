@@ -20,6 +20,13 @@ const config: ViteUserConfig = {
           retry: 0,
         },
       },
+      {
+        extends: true,
+        test: {
+          name: "db",
+          include: ["tests/db/**/*.test.ts"],
+        },
+      },
     ],
   },
 };
