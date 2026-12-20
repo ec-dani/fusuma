@@ -14,7 +14,7 @@ request_plan_sha256: bc097939ea6ee035d6acba0972ea9d60c23ba1759c1fb8bcfbe36e6087e
 request_docs_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 requested_at: 2026-12-20T12:41:03Z
 created_at: 2026-12-20T12:26:07Z
-updated_at: 2026-12-20T12:54:01Z
+updated_at: 2026-12-20T12:54:39Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-20T12:54:01Z
 | --- | --- | --- | --- |
 | P1 | Enumerados y categorías | done | #4 CHECK |
 | P2 | Etiquetas en español | done | #8 CHECK |
-| P3 | Orden de columnas del tablero | red | #9 RED |
+| P3 | Orden de columnas del tablero | green | #10 GREEN |
 | P4 | Predicado de baja confianza | pending | — |
 | P5 | Catálogo de errores | pending | — |
 | P6 | Pureza de `src/domain/` | pending | — |
