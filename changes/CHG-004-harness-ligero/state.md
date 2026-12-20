@@ -3,7 +3,7 @@ id: CHG-004
 title: "Harness ligero: dos niveles de tarea y una sola aprobación"
 type: harness
 source: ad-hoc
-phase: implementation
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: chg-004-harness-ligero
@@ -14,7 +14,7 @@ request_plan_sha256: d74215cb5ca497950079236670c7d313e1d14dc64d06b6f371a5f0ccf17
 request_docs_sha256: bb744ce66f4e6ae82258cc9bacd5c81515549cb7a3a36b20f0755a37bf2161e4
 requested_at: 2026-12-20T17:44:42Z
 created_at: 2026-12-20T17:23:30Z
-updated_at: 2026-12-20T20:38:52Z
+updated_at: 2026-12-20T20:53:20Z
 ---
 # Estado del cambio
 
@@ -47,6 +47,7 @@ updated_at: 2026-12-20T20:38:52Z
 | 2026-12-20T17:58:41Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-20T20:37:37Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-20T20:38:52Z | verification | implementation | Claude | typecheck: import sin usar en cli.ts |
+| 2026-12-20T20:53:20Z | implementation | verification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
