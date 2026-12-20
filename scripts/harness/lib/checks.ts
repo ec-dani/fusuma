@@ -15,9 +15,8 @@ import {
   type Phase,
   isPhase,
   PHASES,
-  SENSITIVE_GLOBS,
 } from './model.ts';
-import { checkSections, citedIds, parsePlan, parseSpec, readTemplate, dodSections, type Finding, type PlanInfo, type PlanTask, type SpecInfo } from './artifacts.ts';
+import { checkSections, citedIds, parsePlan, parseSpec, readTemplate, dodSections, sensitiveTaskFiles, type Finding, type PlanInfo, type SpecInfo } from './artifacts.ts';
 import { buildCatalog, prefixOf, catalogLevels } from './catalog.ts';
 import { approvalValidity, readApproval, parseApproval } from './approval.ts';
 import { loadState, type HistoryRow, type State } from './state.ts';
@@ -244,11 +243,7 @@ export function criticalSecIds(repo: Repo): Set<string> {
   return out;
 }
 
-/** Rutas de las tareas que caen en SENSITIVE_GLOBS (§3.6), sin repetir y ordenadas. */
-export function sensitiveTaskFiles(tasks: readonly PlanTask[]): string[] {
-  const hit = (f: string): boolean => matchesAny(f, SENSITIVE_GLOBS) || SENSITIVE_GLOBS.some((g) => f.startsWith(g.replace('/**', '/')));
-  return unique(tasks.flatMap((t) => t.files.filter(hit))).sort();
-}
+export { sensitiveTaskFiles };
 
 function hc21(ctx: Ctx): void {
   const { state, change, repo } = ctx;
@@ -701,9 +696,17 @@ function hc19(ctx: Ctx, checkIndex: boolean): void {
   if (atLeast(phase, 'awaiting-approval')) {
     const p = plan(ctx);
     if (p && p.errors.length === 0) {
-      const planIds = p.tasks.map((t) => t.id).join(',');
-      const stateIds = state.tasks.map((t) => t.id).join(',');
-      if (planIds !== stateIds) f.push(err('HC-19', `Las tareas de state.md (${stateIds || 'ninguna'}) no coinciden con las del plan (${planIds}).`));
+      const planIds = p.tasks.map((t) => t.id);
+      const stateIds = state.tasks.map((t) => t.id);
+      if (!atLeast(phase, 'implementation')) {
+        if (planIds.join(',') !== stateIds.join(',')) f.push(err('HC-19', `Las tareas de state.md (${stateIds.join(',') || 'ninguna'}) no coinciden con las del plan (${planIds.join(',')}).`));
+      } else {
+        // El plan se ajusta tras la aprobación (§3.3.4): puede tener más tareas que el estado hasta `task start`.
+        const extra = stateIds.filter((id) => !planIds.includes(id));
+        if (extra.length) f.push(err('HC-19', `state.md tiene tareas que no están en el plan: ${extra.join(', ')}.`, 'Restaura la tarea en el plan o, si estaba pendiente, ejecuta `task start` para sincronizar.'));
+        const absent = planIds.filter((id) => !stateIds.includes(id));
+        if (absent.length && atLeast(phase, 'verification')) f.push(err('HC-19', `Desde verification, todas las tareas del plan deben estar en state.md; faltan ${absent.join(', ')}.`));
+      }
     }
   }
   const ver = readTextIfExists(join(change.dir, '07-verification.md'));
@@ -772,10 +775,17 @@ export function runChecks(repo: Repo, change: ChangeRef, opts: CheckOptions): Fi
         hc05(ctx);
         hc16(ctx);
         break;
-      case 'implementation':
+      case 'implementation': {
         hc06(ctx);
         hc08(ctx);
+        // Todas las tareas del plan vigente, también las aún no sincronizadas, deben estar hechas (§3.3.4).
+        const p = plan(ctx);
+        if (p) {
+          const notDone = p.tasks.filter((t) => state.tasks.find((x) => x.id === t.id)?.status !== 'done').map((t) => t.id);
+          if (notDone.length) f.push(err('HC-19', `No se pasa a verification: faltan por terminar las tareas ${notDone.join(', ')}.`, 'Ciérralas con `task done` (las nuevas del plan se sincronizan con `task start`).'));
+        }
         break;
+      }
       case 'verification':
         hc06(ctx);
         hc09(ctx);

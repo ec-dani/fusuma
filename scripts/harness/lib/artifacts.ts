@@ -1,9 +1,9 @@
 // Artefactos del cambio: plantillas, secciones obligatorias, especificación y plan (§3.3.2 a §3.3.4).
 import { join } from 'node:path';
 import { existsSync } from 'node:fs';
-import { readText, readTextIfExists, HarnessError, unique } from './util.ts';
+import { readText, readTextIfExists, HarnessError, unique, matchesAny } from './util.ts';
 import { stripComments, splitSections, normalizeTitle, findSection, firstTable, codeSpans } from './md.ts';
-import { REQUIRED_SECTIONS, TEST_LEVELS } from './model.ts';
+import { REQUIRED_SECTIONS, SENSITIVE_GLOBS, TEST_LEVELS } from './model.ts';
 import type { Repo } from './repo.ts';
 
 export const TEMPLATES_DIR = '.claude/skills/dev-flow/templates';
@@ -270,6 +270,12 @@ function findCycle(tasks: readonly PlanTask[]): string[] | null {
     if (c) return c;
   }
   return null;
+}
+
+/** Rutas de las tareas que caen en SENSITIVE_GLOBS (§3.6), sin repetir y ordenadas. */
+export function sensitiveTaskFiles(tasks: readonly PlanTask[]): string[] {
+  const hit = (f: string): boolean => matchesAny(f, SENSITIVE_GLOBS) || SENSITIVE_GLOBS.some((g) => f.startsWith(g.replace('/**', '/')));
+  return unique(tasks.flatMap((t) => t.files.filter(hit))).sort();
 }
 
 export function readArtifact(changeDir: string, file: string): string | null {

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { parseState, serializeState, type State } from '../lib/state.ts';
 import { criteriaHash } from '../lib/approval.ts';
+import { syncTasksWithPlan } from '../lib/tdd.ts';
 import { parseSpec, parsePlan, checkSections, loadPlan } from '../lib/artifacts.ts';
 import { parseFrontmatter, serializeFrontmatter, splitSections, parseTables } from '../lib/md.ts';
 import { classify, decideWrite, type WriteContext } from '../lib/zones.ts';
@@ -499,4 +500,14 @@ test('TP-19 HT-22 sensitiveTaskFiles: rutas de SENSITIVE_GLOBS en las tareas del
   const p = parsePlan(lightSpec({ tasks: [{ id: 'P1', files: ['src/ui/a.ts', 'src/server/actions/assign.ts'], tests: ['AT-01'], command: 'x' }, { id: 'P2', files: ['supabase/migrations/1.sql', 'src/proxy.ts'], tests: ['AT-01'], command: 'x' }] }));
   assert.deepEqual(sensitiveTaskFiles(p.tasks), ['src/proxy.ts', 'src/server/actions/assign.ts', 'supabase/migrations/1.sql']);
   assert.deepEqual(sensitiveTaskFiles(parsePlan(lightSpec()).tasks), []);
+});
+
+test('TP-19 HT-24 syncTasksWithPlan: security_review solo sube y una tarea iniciada no se puede quitar', () => {
+  const st = baseState();
+  st.tasks = [{ id: 'P1', title: 'Uno', status: 'done', last: '#1 GREEN' }, { id: 'P2', title: 'Dos', status: 'pending', last: '' }];
+  st.fm.security_review = 'required';
+  syncTasksWithPlan(st, parsePlan(lightSpec({ tasks: [{ id: 'P1', files: ['src/a.ts'], tests: ['AT-01'], command: 'x' }, { id: 'P3', files: ['src/b.ts'], tests: ['AT-01'], command: 'x' }] })));
+  assert.deepEqual(st.tasks.map((t) => `${t.id}:${t.status}`), ['P1:done', 'P3:pending']);
+  assert.equal(st.fm.security_review, 'required', 'no baja');
+  assert.throws(() => syncTasksWithPlan(st, parsePlan(lightSpec({ tasks: [{ id: 'P3', files: ['src/b.ts'], tests: ['AT-01'], command: 'x' }] }))), /P1/);
 });

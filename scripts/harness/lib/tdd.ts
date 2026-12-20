@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { HarnessError, readText, readTextIfExists, writeText, runShell, cell, truncate, matchesAny, toPosix } from './util.ts';
 import { firstTable } from './md.ts';
-import { loadPlan, readTemplate, type PlanTask } from './artifacts.ts';
+import { loadPlan, readTemplate, sensitiveTaskFiles, type PlanTask } from './artifacts.ts';
 import { loadState, saveState, currentTask, type State } from './state.ts';
 import { approvalValidity } from './approval.ts';
 import type { Repo, ChangeRef } from './repo.ts';
@@ -259,9 +259,28 @@ function commitMark(repo: Repo): string {
   return `${repo.headShort()}${repo.isClean() ? '' : '+'}`;
 }
 
+/**
+ * Sincroniza las tareas de state.md con el plan vigente (§6): añade las nuevas, quita las pendientes que ya no están y
+ * falla si falta una iniciada o hecha. `security_review` solo sube a `required`, nunca baja.
+ */
+export function syncTasksWithPlan(state: State, plan: { tasks: readonly PlanTask[] }): void {
+  const planIds = new Set(plan.tasks.map((t) => t.id));
+  const missing = state.tasks.filter((t) => !planIds.has(t.id) && t.status !== 'pending');
+  if (missing.length) {
+    throw new HarnessError(`El plan ya no incluye ${missing.map((t) => `${t.id} (${t.status})`).join(', ')}, que está iniciada o hecha: no se puede quitar ni renombrar una tarea iniciada (§3.3.4). Restáurala en el plan.`, 'HC-19');
+  }
+  const prev = new Map(state.tasks.map((t) => [t.id, t]));
+  state.tasks = plan.tasks.map((t) => {
+    const old = prev.get(t.id);
+    return { id: t.id, title: t.title, status: old?.status ?? 'pending', last: old?.last ?? '' };
+  });
+  if (sensitiveTaskFiles(plan.tasks as PlanTask[]).length) state.fm.security_review = 'required';
+}
+
 export function taskStart(repo: Repo, change: ChangeRef, taskId: string, now: string): string {
   const state = loadState(change.dir);
   requireImplementation(repo, change, state);
+  syncTasksWithPlan(state, loadPlan(change.dir, state.fm.level));
   const t = planTask(change, taskId);
   const row = state.tasks.find((x) => x.id === taskId);
   if (!row) throw new HarnessError(`${taskId} no está en la tabla de tareas de state.md.`, 'HC-19');

@@ -524,3 +524,66 @@ test('TP-19 HT-22 promote falla si ya se pidió la aprobación o hay tareas inic
     r.cleanup();
   }
 });
+
+test('TP-19 HT-24 task start sincroniza state.md con el plan: añade, quita pendientes y deduce security_review solo hacia arriba', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    const base = { files: ['src/assign.ts', 'tests/unit/assign.test.ts'], tests: ['AT-01'], command: CMD };
+    // El plan vigente tiene una tarea más que el estado: HC-19 lo acepta en implementation.
+    r.write(`${dir}/04-plan.md`, plan([{ id: 'P1', ...base }, { id: 'P2', ...base, deps: ['P1'] }, { id: 'P3', files: ['supabase/migrations/1.sql', 'tests/db/x.test.ts'], tests: ['AT-01'], command: CMD, deps: ['P1'] }]));
+    assert.doesNotMatch(r.cli(['check']).stdout, /HC-19.*(no coinciden|plan)/);
+    let o = r.cli(['task', 'start', 'T3-04', 'P1']);
+    assert.equal(o.status, 0, o.stdout + o.stderr);
+    let st = r.read(`${dir}/state.md`);
+    assert.match(st, /\| P2 \| Tarea P2 \| pending \|/);
+    assert.match(st, /\| P3 \| Tarea P3 \| pending \|/);
+    assert.match(st, /^security_review: required$/m, 'una tarea nueva con ruta sensible lo exige');
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-24 task start quita del estado las pendientes que ya no están en el plan y no deja quitar las iniciadas', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    const base = { files: ['src/assign.ts', 'tests/unit/assign.test.ts'], tests: ['AT-01'], command: CMD };
+    r.write(`${dir}/04-plan.md`, plan([{ id: 'P2', ...base }]));
+    let o = r.cli(['task', 'start', 'T3-04', 'P2']);
+    assert.equal(o.status, 0, o.stdout + o.stderr);
+    const st = r.read(`${dir}/state.md`);
+    assert.doesNotMatch(st, /\| P1 \|/);
+    assert.match(st, /\| P2 \| Tarea P2 \| in-progress \|/);
+    r.write(`${dir}/04-plan.md`, plan([{ id: 'P3', ...base }]));
+    o = r.cli(['task', 'start', 'T3-04', 'P3']);
+    assert.notEqual(o.status, 0);
+    assert.match(`${o.stdout}${o.stderr}`, /P2/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-24 HC-19: en implementación el estado cabe en el plan; a verification solo se pasa con todo el plan hecho', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    const base = { files: ['src/assign.ts', 'tests/unit/assign.test.ts'], tests: ['AT-01'], command: CMD };
+    // Una tarea del estado que no está en el plan es un error.
+    r.write(`${dir}/04-plan.md`, plan([{ id: 'P9', ...base }]));
+    assert.match(r.cli(['check']).stdout, /HC-19/);
+    r.write(`${dir}/04-plan.md`, plan([{ id: 'P1', ...base }, { id: 'P2', ...base, deps: ['P1'] }]));
+    assert.doesNotMatch(r.cli(['check']).stdout, /HC-19/);
+    // advance a verification exige todas las tareas del plan en done, también las que aún no están en el estado.
+    const o = r.cli(['advance', 'T3-04']);
+    assert.notEqual(o.status, 0);
+    assert.match(o.stdout, /HC-19/);
+    assert.match(o.stdout, /P1/);
+    assert.match(o.stdout, /P2/);
+  } finally {
+    r.cleanup();
+  }
+});
