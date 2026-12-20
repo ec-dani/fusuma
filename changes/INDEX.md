@@ -6,7 +6,7 @@
 
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
-| [CHG-002](CHG-002-worktree-mvp-alignment/state.md) | Alinear CLAUDE.md y skills con DM-08 y una sola convención de worktrees | harness | verification | — | — | `chg-002-worktree-mvp-alignment` |
+| [CHG-002](CHG-002-worktree-mvp-alignment/state.md) | Alinear CLAUDE.md y skills con DM-08 y una sola convención de worktrees | harness | completion | — | — | `chg-002-worktree-mvp-alignment` |
 
 ## Cambios cerrados
 
