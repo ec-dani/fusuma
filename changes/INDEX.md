@@ -7,6 +7,7 @@
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
+| [CHG-006](CHG-006-reverificar-desde-done/state.md) | Reverificar un cambio en done con el PR sin fusionar | harness | discovery | — | — | `chg-006-reverificar-desde-done` |
 
 ## Cambios cerrados
 
