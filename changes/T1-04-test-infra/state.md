@@ -3,18 +3,18 @@ id: T1-04
 title: "Infraestructura de pruebas"
 type: chore
 source: backlog
-phase: specification
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t1-04-test-infra
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
-request_plan_sha256: ""
-request_docs_sha256: ""
-requested_at: ""
+request_spec_sha256: 241eceb05ef00491dab01aa0302e59814fe1e42af3d6188599e13f135a0675d6
+request_plan_sha256: 365013a26f7d7092985828f0c723fa98415cfedc09ed0c6f584edfdaee2f41eb
+request_docs_sha256: 9a18a75c52c3bfa5f0da9e07ffb3b37713823ab1fb55d80779d7d3783ffa9651
+requested_at: 2026-12-20T11:47:11Z
 created_at: 2026-12-20T02:10:32Z
-updated_at: 2026-12-20T11:46:50Z
+updated_at: 2026-12-20T11:47:11Z
 ---
 # Estado del cambio
 
@@ -42,6 +42,8 @@ updated_at: 2026-12-20T11:46:50Z
 | 2026-12-20T02:16:34Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-20T02:21:45Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec 7f34f261, plan ebd56ae7, docs 8ed44be8) |
 | 2026-12-20T11:46:50Z | awaiting-approval | specification | Claude | Reapertura: Choque con T2-01: sus pruebas node:test en tests/db/schema/*.test.ts las recogería el proyecto db de Vitest; se añade DA-5 |
+| 2026-12-20T11:47:10Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-20T11:47:11Z | planning | awaiting-approval | Claude | Solicitud de aprobación (spec 241eceb0, plan 365013a2, docs 9a18a75c) |
 
 ## Bitácora
 
