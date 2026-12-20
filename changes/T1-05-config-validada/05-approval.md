@@ -3,10 +3,10 @@ change: T1-05
 decision: approved
 approver: J.Daniel
 channel: cli
-at: 2026-12-20T12:48:01Z
-spec_sha256: 0515c6262471603d73464666635cf317f9f1a00e3668ac81243ff3c1fe3a230d
-plan_sha256: dab6f1b886388ddb2626a22f6568fd8fbc48d46ad70b4beba8932d40110f8570
-docs_sha256: 7d47c7e70b1664a8a83cbd6bfe0cd4fdf1d2be01f3be97b9bd102f1518df16dd
+at: 2026-12-20T21:29:49Z
+spec_sha256: a4b12994661ea9963553d880921d7accc0fd5c903cea2766d47dff2d8f87ab44
+plan_sha256: ebc8e719c63b43ea16e3cf6c31091cc0b5de5434c1350a71b2e411f8219c0032
+docs_sha256: 9f72cabb53144b3605883dba34490cde7f3727594ebfb849a7b944c26fab8a6a
 reason: ""
 ---
 # Aprobación del cambio
@@ -18,3 +18,4 @@ reason: ""
 | Fecha (UTC) | Decisión | Aprobador | Canal | Motivo |
 | --- | --- | --- | --- | --- |
 | 2026-12-20T12:48:01Z | approved | J.Daniel | cli | — |
+| 2026-12-20T21:29:49Z | approved | J.Daniel | cli | — |
