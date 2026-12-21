@@ -100,9 +100,17 @@ export async function classifyTickets(
     durationMs: 0,
   };
 
-  for (const ticket of tickets) {
-    report[await classifyOne(deps, ticket)] += 1;
-  }
+  // Trabajadores que toman el siguiente ticket de la lista: nunca hay más de `concurrency` en vuelo (DD-5).
+  let next = 0;
+  const worker = async () => {
+    while (next < tickets.length) {
+      const ticket = tickets[next];
+      next += 1;
+      if (ticket) report[await classifyOne(deps, ticket)] += 1;
+    }
+  };
+  const workers = Math.max(1, Math.min(deps.concurrency, tickets.length));
+  await Promise.all(Array.from({ length: workers }, worker));
 
   report.durationMs = now() - startedAt;
   return report;
