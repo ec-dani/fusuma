@@ -27,8 +27,13 @@ export type ParsedClassifierOutput =
  * el error de Zod ni el valor recibido (RN-09, SEC-13). Nunca lanza.
  */
 export function parseClassifierOutput(raw: unknown): ParsedClassifierOutput {
-  const parsed = classifierOutputSchema.safeParse(raw);
-  if (!parsed.success) return { ok: false };
-  const { motivo, categoria, confianza } = parsed.data;
-  return { ok: true, value: { reason: motivo, category: categoria, confidence: confianza } };
+  try {
+    const parsed = classifierOutputSchema.safeParse(raw);
+    if (!parsed.success) return { ok: false };
+    const { motivo, categoria, confianza } = parsed.data;
+    return { ok: true, value: { reason: motivo, category: categoria, confidence: confianza } };
+  } catch {
+    // Un getter o un proxy hostil puede lanzar con texto de la respuesta: no sale.
+    return { ok: false };
+  }
 }
