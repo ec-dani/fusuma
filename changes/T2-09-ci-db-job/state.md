@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T23:23:10Z
 created_at: 2026-12-21T23:11:54Z
-updated_at: 2026-12-21T23:44:23Z
+updated_at: 2026-12-21T23:57:34Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-21T23:44:23Z
 | --- | --- | --- | --- |
 | P1 | `checkDb` y su fichero real `db.yml` | done | #3 CHECK |
 | P2 | Casos defectuosos de `checkDb` y conservación de los otros workflows | done | #6 CHECK |
-| P3 | Evidencia remota de HV-06 | pending | — |
+| P3 | Evidencia remota de HV-06 | done | #7 CHECK |
 
 ## Historial
 
@@ -43,3 +43,5 @@ updated_at: 2026-12-21T23:44:23Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-21T23:57:32Z · HV-06 (push 574db83): run db 50929603683 en verde, job 2m27s (run 2m45s): supabase start y db reset OK, 5 migraciones, test:db 22 ficheros/52 pruebas en verde. quality y harness también en verde. El log de 'supabase start' imprime la tabla de claves locales por defecto (sb_publishable_/sb_secret_ de la pila efímera del runner, sin valor fuera de él), como anticipaba DD-4; ningún otro paso las imprime. Pendiente de Dani: añadir db al ruleset de main (CA-7).
