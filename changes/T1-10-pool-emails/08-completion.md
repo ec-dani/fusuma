@@ -29,4 +29,4 @@ Ninguna. Los cinco menores del code-reviewer (M1 a M5, ver `07-verification.md` 
 
 ## 7. Pull request
 
-Pendiente de abrir (Dani confirma el push y el PR). Título: `feat(pool): fichero del pool y su esquema [T1-10]`.
+https://github.com/ec-dani/fusuma/pull/15 · `feat(pool): fichero del pool y su esquema [T1-10]`
