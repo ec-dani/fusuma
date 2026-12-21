@@ -76,3 +76,51 @@ revoke execute on function public.apply_ticket_classification(uuid, text, numeri
   from public, anon, authenticated;
 grant execute on function public.apply_ticket_classification(uuid, text, numeric, text, text, text, integer)
   to service_role;
+
+create function public.record_classification_failure(
+  p_ticket_id uuid,
+  p_error_code text,
+  p_attempts integer
+) returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_ticket public.tickets;
+begin
+  -- Orden de errores (DA-1, DD-2): argumentos, ticket, estado. Los seis códigos son los de
+  -- AI_SPECIFICATION §7; `config_error` se acepta por completitud aunque el servicio no lo registre (DA-4).
+  if p_error_code is null
+     or p_error_code not in ('invalid_output', 'timeout', 'rate_limited', 'provider_error', 'refused', 'config_error')
+     or p_attempts is null or p_attempts < 1 then
+    raise exception using errcode = 'P0001', message = 'invalid_input';
+  end if;
+
+  select * into v_ticket from public.tickets where id = p_ticket_id for update;
+  if not found then
+    raise exception using errcode = 'P0001', message = 'ticket_not_found';
+  end if;
+
+  if v_ticket.classification_status = 'classified' then
+    return false;
+  end if;
+
+  update public.tickets
+     set classification_status = 'failed',
+         classification_attempts = classification_attempts + p_attempts,
+         last_classification_error = p_error_code
+   where id = p_ticket_id;
+
+  insert into public.ticket_events (ticket_id, type, actor_id, details)
+  values (p_ticket_id, 'classification_failed', null,
+          jsonb_build_object('error_code', p_error_code, 'attempts', p_attempts));
+
+  return true;
+end
+$$;
+
+revoke execute on function public.record_classification_failure(uuid, text, integer)
+  from public, anon, authenticated;
+grant execute on function public.record_classification_failure(uuid, text, integer)
+  to service_role;

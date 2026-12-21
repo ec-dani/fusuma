@@ -64,3 +64,15 @@ export async function categoryOwner(code: string): Promise<string> {
   if (error) throw new Error(`No se pudo leer la categoría: ${error.message}`);
   return data.owner_id as string;
 }
+
+export function recordFailure(
+  ticketId: string,
+  code: string,
+  attempts: number,
+) {
+  return secretClient().rpc("record_classification_failure", {
+    p_ticket_id: ticketId,
+    p_error_code: code,
+    p_attempts: attempts,
+  });
+}
