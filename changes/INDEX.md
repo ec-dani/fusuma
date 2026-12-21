@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T3-07](T3-07-funciones-sistema-clasificacion/state.md) | Funciones de sistema `apply_ticket_classification` y `record_classification_failure` | feature | discovery | — | — | `t3-07-funciones-sistema-clasificacion` |
+| [T3-07](T3-07-funciones-sistema-clasificacion/state.md) | Funciones de sistema `apply_ticket_classification` y `record_classification_failure` | feature | impact | — | — | `t3-07-funciones-sistema-clasificacion` |
 
 ## Cambios cerrados
 
