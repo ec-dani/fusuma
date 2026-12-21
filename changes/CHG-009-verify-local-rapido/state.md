@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T18:43:43Z
 created_at: 2026-12-21T17:45:07Z
-updated_at: 2026-12-21T20:01:23Z
+updated_at: 2026-12-21T20:01:46Z
 ---
 # Estado del cambio
 
@@ -29,7 +29,7 @@ updated_at: 2026-12-21T20:01:23Z
 | P2 | Gate harness-tests en verify | done | #8 CHECK |
 | P3 | --full-harness, fallo del gate y HC-09 | done | #12 CHECK |
 | P4 | Skills y CLAUDE.md: CI en verde y permiso de push | done | #13 CHECK |
-| P5 | Permisos de push intactos | pending | — |
+| P5 | Permisos de push intactos | done | #14 CHECK |
 
 ## Historial
 

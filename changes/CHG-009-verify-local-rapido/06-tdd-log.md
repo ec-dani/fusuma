@@ -17,3 +17,4 @@
 | 11 | 2026-12-21T19:52:26Z | P3 | REFACTOR | `node --test --test-name-pattern="HT-31" scripts/harness/test/flow.test.ts` | exit 0 · sin informe (unknown) · typecheck ok, lint ok | ejecutor no reconocido: verde por código de salida | 7ae8ef8+ |
 | 12 | 2026-12-21T19:56:47Z | P3 | CHECK | `node --test --test-name-pattern="HT-31" scripts/harness/test/flow.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 7ae8ef8+ |
 | 13 | 2026-12-21T20:01:23Z | P4 | CHECK | `grep -c "test:harness" CLAUDE.md` | exit 0 | — | 3358696+ |
+| 14 | 2026-12-21T20:01:46Z | P5 | CHECK | `git diff --exit-code origin/main...HEAD -- .claude/settings.json .githooks scripts/harness/lib/bashguard.ts scripts/harness/lib/hooks.ts` | exit 0 | — | d2a6e93+ |
