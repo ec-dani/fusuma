@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t1-03-lint-arquitectura
 security_review: required
-current_task: ""
+current_task: P1
 request_spec_sha256: 339f678aad01a95429862018a5e4041f6238e467619e4ef199af73fc50ee2b42
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T11:00:32Z
 created_at: 2026-12-21T10:46:56Z
-updated_at: 2026-12-21T11:34:05Z
+updated_at: 2026-12-21T11:35:36Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-21T11:34:05Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Reglas `react/no-danger` y `getSession` en el lint | pending | — |
+| P1 | Reglas `react/no-danger` y `getSession` en el lint | green | #3 REFACTOR |
 | P2 | Fronteras de importación de `ai`, Next y `server-only` | pending | — |
 | P3 | Prettier: scripts, exclusiones y formato del repositorio | pending | — |
 
