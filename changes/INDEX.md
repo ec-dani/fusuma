@@ -7,7 +7,7 @@
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
-| [T1-10](T1-10-pool-emails/state.md) | Fichero del pool y su esquema | feature | implementation | — | — | `t1-10-pool-emails` |
+| [T1-10](T1-10-pool-emails/state.md) | Fichero del pool y su esquema | feature | implementation | P1 | — | `t1-10-pool-emails` |
 
 ## Cambios cerrados
 
