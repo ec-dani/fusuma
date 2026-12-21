@@ -20,11 +20,11 @@ SEC-16 (CI sin secretos). El workflow usa `permissions: contents: read`, ningún
 
 ## Clasificador IA
 
-No aplica.
+No aplica: el cambio no toca el prompt, el esquema ni el modelo.
 
 ## Funcionalidades afectadas
 
-Ninguna del usuario. Para el equipo: cada push y PR ejecuta un job nuevo de CI. Un PR con lint, formato o tipos rotos pasa a rojo. Las pruebas del harness (`scripts/harness/test/`) siguen en verde y se añade una prueba nueva, HT-29.
+Ninguna del usuario. Para el equipo: cada push y PR ejecuta un job nuevo de CI. Un PR con lint, formato o tipos rotos pasa a rojo. Las pruebas del harness (`scripts/harness/test/`) siguen en verde y se añade una prueba nueva del harness (id propuesto en la especificación).
 
 ## Dependencias y contratos
 
@@ -42,4 +42,4 @@ Ninguna del usuario. Para el equipo: cada push y PR ejecuta un job nuevo de CI. 
 
 ## Skills aplicadas
 
-`dev-flow` (nivel completo por ser tipo `harness`), `sdd-workflow` (ids y trazabilidad), `tdd-workflow` (HT-29 antes del workflow).
+`dev-flow` (nivel completo por ser tipo `harness`), `sdd-workflow` (ids y trazabilidad), `tdd-workflow` (la prueba nueva antes del workflow).
