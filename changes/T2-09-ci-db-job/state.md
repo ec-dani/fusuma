@@ -4,7 +4,7 @@ title: "Job de CI con base de datos"
 type: harness
 level: full
 source: backlog
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: t2-09-ci-db-job
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-21T23:11:54Z
-updated_at: 2026-12-21T23:17:42Z
+updated_at: 2026-12-21T23:19:42Z
 ---
 # Estado del cambio
 
@@ -33,6 +33,7 @@ updated_at: 2026-12-21T23:17:42Z
 | 2026-12-21T23:11:54Z | — | discovery | Claude | Cambio creado |
 | 2026-12-21T23:16:46Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-21T23:17:42Z | impact | specification | Claude | Criterios de salida comprobados |
+| 2026-12-21T23:19:42Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
