@@ -4,7 +4,7 @@ title: "Clasificador real sobre AI SDK y traducción de errores"
 type: feature
 level: full
 source: backlog
-phase: verification
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t4-05-classifier-real-logs-factory
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T19:29:52Z
 created_at: 2026-12-21T19:15:59Z
-updated_at: 2026-12-21T20:30:28Z
+updated_at: 2026-12-21T20:38:57Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-21T20:30:28Z
 | P5 | [T4-07] Línea de log, línea de avisos y destino que falla | done | #19 CHECK |
 | P6 | [T4-08] Factoría: modo `fake`, modo `live` compuesto y log sin contenido | done | #23 CHECK |
 | P7 | [T4-08] `getClassifier()`: una instancia por proceso y pureza de la factoría | done | #27 CHECK |
+| P8 | [T4-05] Errores del Gateway con estado: la regla por nombre solo sin `statusCode` | done | #31 CHECK |
 
 ## Historial
 
@@ -44,6 +45,7 @@ updated_at: 2026-12-21T20:30:28Z
 | 2026-12-21T19:29:52Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 3f4060d0) |
 | 2026-12-21T19:37:33Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-21T20:30:28Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-21T20:36:58Z | verification | implementation | Claude | I1 del code-reviewer: errores del Gateway con estado |
 
 ## Bitácora
 

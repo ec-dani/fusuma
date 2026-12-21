@@ -117,15 +117,15 @@ function translateError(
   }
   const like = asErrorLike(error);
   const name = like.name;
+  const status = statusOf(like);
   if (
     LoadAPIKeyError.isInstance(error) ||
     NoSuchModelError.isInstance(error) ||
-    name === "GatewayAuthenticationError" ||
-    name === "GatewayError"
+    (status === undefined &&
+      (name === "GatewayAuthenticationError" || name === "GatewayError"))
   ) {
     return failure("config_error", latencyMs);
   }
-  const status = statusOf(like);
   if (
     name === "TimeoutError" ||
     name === "AbortError" ||
