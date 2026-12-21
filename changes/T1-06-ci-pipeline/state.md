@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:44:05Z
 created_at: 2026-12-21T15:34:32Z
-updated_at: 2026-12-21T16:44:17Z
+updated_at: 2026-12-21T16:46:10Z
 ---
 # Estado del cambio
 
@@ -27,6 +27,7 @@ updated_at: 2026-12-21T16:44:17Z
 | --- | --- | --- | --- |
 | P1 | Pasos nuevos de `quality.yml`: test:unit, build y audit | done | #4 CHECK |
 | P2 | Evidencia remota de HV-05, VER-09 y HV-04 | done | #5 CHECK |
+| P3 | Prueba con título TP-14 para la auditoría | done | #6 CHECK |
 
 ## Historial
 

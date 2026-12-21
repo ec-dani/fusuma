@@ -90,10 +90,17 @@ test('HT-29 existe .github/workflows/quality.yml', () => {
   assert.ok(existsSync(QUALITY), 'falta quality.yml');
 });
 
-test('TP-02 TP-14 HT-29 quality.yml cumple: siete pasos en orden, caché, versiones, disparadores, permisos, timeout y sin secretos ni env', () => {
+test('TP-02 HT-29 quality.yml cumple: siete pasos en orden, caché, versiones, disparadores, permisos, timeout y sin secretos ni env', () => {
   const real = readFileSync(QUALITY, 'utf8');
   const reference = readFileSync(HARNESS, 'utf8');
   assert.deepEqual(checkQuality(real, reference), []);
+});
+
+test('TP-14 HT-29 quality.yml ejecuta npm audit --audit-level=high sin anularlo', () => {
+  const real = readFileSync(QUALITY, 'utf8');
+  const audit = [...real.matchAll(/^\s*-?\s*run:\s*(npm audit.*?)\s*$/gm)].map((m) => m[1]);
+  assert.deepEqual(audit, ['npm audit --audit-level=high']);
+  assert.doesNotMatch(real, /npm audit[^\n]*\|\|/);
 });
 
 test('HT-29 checkQuality acepta el ejemplo bueno y rechaza cada defecto', () => {
