@@ -51,7 +51,7 @@ Usa C-04 (códigos de categoría) y C-06 (la entrada `subject`/`body`), congelad
 
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
-| docs/TEST_PLAN.md | v1.8 | pendiente | Añade REV-09 a §3 (revisión de Dani de las etiquetas) y lo suma al criterio de §3.3 («REV-01 a REV-09»). |
+| `docs/TEST_PLAN.md` | v1.8 | pendiente | Añade REV-09 a §3 (revisión de Dani de las etiquetas) y lo suma al criterio de §3.3 («REV-01 a REV-09»). |
 
 ## 8. Decisiones abiertas
 
