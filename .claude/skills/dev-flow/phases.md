@@ -122,7 +122,7 @@ Si toca un SEC crítico, `supabase/**`, la sesión, las Server Actions o el clas
 4. Revisión con `code-reviewer` y, si `security_review: required`, con `security-reviewer`. Resuelve los bloqueantes (vuelta a implementation con `back` si requieren código) y registra el veredicto.
 5. Justifica en §6 cada fichero tocado fuera de los `Ficheros` del plan.
 6. Si algo falla: `back`, corrige con TDD y repite desde el punto 1.
-7. Si ya estás en `completion` y integras `main` (rebase o merge), HC-09 falla: `back` (a verification), `verify` sobre el código integrado y `advance`. La aprobación y `08-completion.md` se conservan. Con la rama ya empujada, integra con merge, no con rebase.
+7. Si ya estás en `completion` y integras `main` (rebase o merge), HC-09 falla: `back` (a verification), `verify` sobre el código integrado y `advance`. La aprobación y `08-completion.md` se conservan. Si ya está en `done` (PR abierto, sin fusionar), el camino es el mismo con un `advance` más: `back <id>` (de done a verification), `verify <id>`, commit del bloque, `advance` a completion y `advance` a done; `back` se niega si el cambio ya está en `done` en `origin/main` (PR fusionado), así que haz `git fetch` antes. Con la rama ya empujada, integra con merge, no con rebase.
 
 **Sale cuando:** HC-09, HC-10 y HC-17, con todos los CA verificados.
 
@@ -140,4 +140,4 @@ Si toca un SEC crítico, `supabase/**`, la sesión, las Server Actions o el clas
 6. Commit, `git push -u origin <rama>` y PR con `.github/pull_request_template.md` (`gh pr create`; título `tipo(ámbito): descripción [<id>]`). Dani confirma el push y la creación del PR.
 7. Enlace del PR en `08-completion.md` §7, `advance` a done y confirma.
 
-**Sale cuando:** HC-11 y HC-02 sobre `08-completion.md`. Dani revisa y fusiona; tú nunca fusionas ni apruebas el PR.
+**Sale cuando:** HC-11 y HC-02 sobre `08-completion.md`. `done` es «PR abierto y listo para fusionar»; mientras el PR no se fusione, si entra otro PR en `main`, se reverifica desde `done` (paso 7). Dani revisa y fusiona; tú nunca fusionas ni apruebas el PR.

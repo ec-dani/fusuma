@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: chg-006-reverificar-desde-done
 security_review: not-required
-current_task: ""
+current_task: P3
 request_spec_sha256: 548058b05d972f63ebacfce31ee1e30ecab2400dc0bb96cfe97525c69686eb14
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-20T23:31:30Z
 created_at: 2026-12-20T23:26:20Z
-updated_at: 2026-12-21T00:17:36Z
+updated_at: 2026-12-21T00:22:29Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-21T00:17:36Z
 | --- | --- | --- | --- |
 | P1 | `back` desde done a verification con el PR sin fusionar | done | #3 CHECK |
 | P2 | HC-09 en done propone `back` y el recorrido hasta done | done | #6 CHECK |
-| P3 | Instrucciones alineadas y suite completa | pending | — |
+| P3 | Instrucciones alineadas y suite completa | in-progress | — |
 
 ## Historial
 

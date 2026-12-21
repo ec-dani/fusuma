@@ -35,7 +35,7 @@ TypeScript del harness con pruebas `node:test` en `scripts/harness/test/` (nivel
 ### P3 · Instrucciones alineadas y suite completa
 
 - **Depende de:** P1, P2
-- **Ficheros:** `.claude/skills/dev-flow/SKILL.md`, `.claude/skills/dev-flow/phases.md`, `.claude/skills/verification/SKILL.md`
+- **Ficheros:** `.claude/skills/dev-flow/SKILL.md`, `.claude/skills/dev-flow/phases.md`, `.claude/skills/verification/SKILL.md`, `scripts/harness/lib/zones.ts` (solo el texto del motivo de denegación en `done`, que ahora menciona `back`)
 - **Pruebas:** TP-19, REV-03
 - **Comando:** `node --test "scripts/harness/test/*.test.ts"`
 - **TDD:** no aplica: instrucciones en Markdown sin comportamiento ejecutable; la prueba es la suite completa en verde y la revisión REV-03.
