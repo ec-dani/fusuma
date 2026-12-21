@@ -1,16 +1,15 @@
-import type { generateText, LanguageModel } from "ai";
 import type { ClassifierConfig } from "../config/schema";
 import type { Classifier } from "./contract";
 import { createFakeClassifier } from "./fake";
-import { createLiveClassifier } from "./live";
+import { createLiveClassifier, type LiveConfig, type LiveDeps } from "./live";
 import { createAttemptLogger, createWarningLogger, type LogSink } from "./log";
 import { PROMPT_VERSION } from "./prompt";
 import { withRetries } from "./retry";
 
 /** Dependencias de pruebas: en producción se usan los valores por defecto. */
 export type ClassifierFactoryDeps = {
-  model?: LanguageModel;
-  generate?: typeof generateText;
+  model?: LiveConfig["model"];
+  generate?: LiveDeps["generate"];
   sleep?: (ms: number) => Promise<void>;
   random?: () => number;
   now?: () => number;

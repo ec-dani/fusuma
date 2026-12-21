@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T19:29:52Z
 created_at: 2026-12-21T19:15:59Z
-updated_at: 2026-12-21T20:25:39Z
+updated_at: 2026-12-21T20:30:07Z
 ---
 # Estado del cambio
 
@@ -31,7 +31,7 @@ updated_at: 2026-12-21T20:25:39Z
 | P4 | [T4-07] Reintentos: gancho `onAttempt` | done | #15 CHECK |
 | P5 | [T4-07] Línea de log, línea de avisos y destino que falla | done | #19 CHECK |
 | P6 | [T4-08] Factoría: modo `fake`, modo `live` compuesto y log sin contenido | done | #23 CHECK |
-| P7 | [T4-08] `getClassifier()`: una instancia por proceso y pureza de la factoría | pending | — |
+| P7 | [T4-08] `getClassifier()`: una instancia por proceso y pureza de la factoría | done | #27 CHECK |
 
 ## Historial
 
