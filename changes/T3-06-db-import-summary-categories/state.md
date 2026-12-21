@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t3-06-db-import-summary-categories
 security_review: required
-current_task: P1
+current_task: P2
 request_spec_sha256: 3980ab212b219da63f742d2264a4776fc0f8bb698a05dbdccde2490ea5fb261e
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T21:55:50Z
 created_at: 2026-12-21T21:42:26Z
-updated_at: 2026-12-21T22:37:19Z
+updated_at: 2026-12-21T22:45:17Z
 ---
 # Estado del cambio
 
@@ -25,8 +25,8 @@ updated_at: 2026-12-21T22:37:19Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | [T3-06] Función `import_email_tickets`: privilegios, inserción y lote vacío | green | #3 REFACTOR |
-| P2 | [T3-06] Idempotencia y duplicados dentro del lote | pending | — |
+| P1 | [T3-06] Función `import_email_tickets`: privilegios, inserción y lote vacío | done | #4 CHECK |
+| P2 | [T3-06] Idempotencia y duplicados dentro del lote | green | #6 GREEN |
 | P3 | [T3-06] Entrada inválida y lote atómico | pending | — |
 | P4 | [T3-06] Concurrencia de dos importaciones | pending | — |
 | P5 | [T3-08] Vista `ticket_summary` | pending | — |
