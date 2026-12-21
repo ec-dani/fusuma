@@ -7,7 +7,7 @@
 | Cambio | Título | Tipo | Fase | Tarea en curso | Bloqueo | Rama |
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
-| [T2-04](T2-04-supabase-tablas-tickets-rls/state.md) | Tablas tickets y ticket_events, esquema private y RLS | feature | implementation | — | — | `t2-04-supabase-tablas-tickets-rls` |
+| [T2-04](T2-04-supabase-tablas-tickets-rls/state.md) | Tablas tickets y ticket_events, esquema private y RLS | feature | verification | — | — | `t2-04-supabase-tablas-tickets-rls` |
 
 ## Cambios cerrados
 
