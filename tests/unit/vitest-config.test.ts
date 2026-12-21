@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import config from "../../vitest.config";
 
@@ -69,8 +71,33 @@ describe("Configuración de Vitest, proyecto db", () => {
     expect(projectConfig("db").exclude).toContain("**/.worktrees/**");
   });
 
-  it("TP-20 db excluye las pruebas node:test de T2-01 en tests/db/schema", () => {
-    expect(projectConfig("db").exclude).toContain("tests/db/schema/**");
+  it("AT-41 el proyecto db recoge las pruebas migradas de tests/db/schema", () => {
+    const { exclude } = projectConfig("db");
+
+    // Ya no se excluye el directorio entero: solo lo que aún no se ha migrado (P5 y P6 de T2-07).
+    expect(exclude).not.toContain("tests/db/schema/**");
+    for (const pattern of exclude ?? []) {
+      expect(pattern).not.toMatch(/at-41|tp-04/);
+    }
+  });
+
+  it("AT-41 ninguna prueba de tests/db importa node:test ni stack.ts y no queda exclusión", () => {
+    const { exclude } = projectConfig("db");
+    expect(exclude).toEqual(["**/node_modules/**", "**/.worktrees/**"]);
+
+    const stack: string[] = [];
+    const walk = (dir: string): void => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const path = join(dir, entry.name);
+        if (entry.isDirectory()) walk(path);
+        else if (entry.name.endsWith(".ts")) {
+          const code = readFileSync(path, "utf8");
+          if (/node:test|\/stack(\.ts)?["']/.test(code)) stack.push(path);
+        }
+      }
+    };
+    walk("tests/db");
+    expect(stack).toEqual([]);
   });
 
   it("TP-20 db ejecuta los ficheros en serie, rechaza .only y no reintenta", () => {

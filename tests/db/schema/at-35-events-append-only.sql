@@ -46,7 +46,7 @@ begin
       end if;
     end loop;
 
-    if (select count(*) from public.ticket_events) <> 1 then
+    if (select count(*) from public.ticket_events where ticket_id = t_main) <> 1 then
       failures := failures || '#4 el evento no sigue intacto tras los intentos'::text;
     end if;
 
