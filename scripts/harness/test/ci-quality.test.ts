@@ -8,7 +8,15 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const QUALITY = join(ROOT, '.github', 'workflows', 'quality.yml');
 const HARNESS = join(ROOT, '.github', 'workflows', 'harness.yml');
-const EXPECTED_RUNS = ['npm ci', 'npm run typecheck', 'npm run lint', 'npm run format:check'];
+const EXPECTED_RUNS = [
+  'npm ci',
+  'npm run typecheck',
+  'npm run lint',
+  'npm run format:check',
+  'npm run test:unit',
+  'npm run build',
+  'npm audit --audit-level=high',
+];
 
 function actionVersions(text: string): Record<string, string> {
   const out: Record<string, string> = {};
@@ -37,7 +45,8 @@ export function checkQuality(text: string, reference: string): string[] {
   const perms = text.match(/^permissions:\s*\n((?:[ \t]+\S.*\n?)+)/m);
   const permLines = perms?.[1] ? perms[1].split('\n').map((l) => l.trim()).filter(Boolean) : [];
   if (JSON.stringify(permLines) !== JSON.stringify(['contents: read'])) f.push(`permissions: ${JSON.stringify(permLines)}`);
-  if (!/^\s*timeout-minutes:\s*\d+/m.test(text)) f.push('falta timeout-minutes');
+  if (!/^\s*timeout-minutes:\s*15\s*$/m.test(text)) f.push('falta timeout-minutes: 15');
+  if (/^\s*env:/m.test(text)) f.push('no debe definir env: (sin variables de entorno)');
   if (!/^ {2}quality:\s*$/m.test(text)) f.push('el job debe llamarse quality');
   if (!/^\s*persist-credentials:\s*false\s*$/m.test(text)) f.push('falta persist-credentials: false');
   if (/continue-on-error/.test(text)) f.push('continue-on-error anula el check');
@@ -58,7 +67,7 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
@@ -71,6 +80,9 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run format:check
+      - run: npm run test:unit
+      - run: npm run build
+      - run: npm audit --audit-level=high
 `;
 const REF = 'uses: actions/checkout@v7\nuses: actions/setup-node@v7\n';
 
@@ -78,7 +90,7 @@ test('HT-29 existe .github/workflows/quality.yml', () => {
   assert.ok(existsSync(QUALITY), 'falta quality.yml');
 });
 
-test('TP-02 HT-29 quality.yml cumple: pasos en orden, caché, versiones, disparadores, permisos y sin secretos', () => {
+test('TP-02 TP-14 HT-29 quality.yml cumple: siete pasos en orden, caché, versiones, disparadores, permisos, timeout y sin secretos ni env', () => {
   const real = readFileSync(QUALITY, 'utf8');
   const reference = readFileSync(HARNESS, 'utf8');
   assert.deepEqual(checkQuality(real, reference), []);
@@ -88,13 +100,20 @@ test('HT-29 checkQuality acepta el ejemplo bueno y rechaza cada defecto', () => 
   assert.deepEqual(checkQuality(GOOD, REF), []);
   const defects: Array<[string, string]> = [
     ['pasos desordenados', GOOD.replace('npm run lint\n      - run: npm run format:check', 'npm run format:check\n      - run: npm run lint')],
+    ['sin test:unit', GOOD.replace('      - run: npm run test:unit\n', '')],
+    ['sin build', GOOD.replace('      - run: npm run build\n', '')],
+    ['sin audit', GOOD.replace('      - run: npm audit --audit-level=high\n', '')],
+    ['audit con nivel moderate', GOOD.replace('--audit-level=high', '--audit-level=moderate')],
+    ['audit anulado', GOOD.replace('npm audit --audit-level=high', 'npm audit --audit-level=high || true')],
+    ['bloque env', GOOD.replace('      - run: npm run build', '      - run: npm run build\n        env:\n          X: "1"')],
+    ['timeout distinto de 15', GOOD.replace('timeout-minutes: 15', 'timeout-minutes: 10')],
     ['sin typecheck', GOOD.replace('      - run: npm run typecheck\n', '')],
     ['sin caché', GOOD.replace('          cache: npm\n', '')],
     ['sin pull_request', GOOD.replace('  pull_request:\n    types: [opened, synchronize]\n', '')],
     ['sin branches-ignore', GOOD.replace('    branches-ignore: [main]', '    branches: [main]')],
     ['permisos amplios', GOOD.replace('  contents: read', '  contents: write')],
     ['permiso extra', GOOD.replace('  contents: read', '  contents: read\n  id-token: write')],
-    ['sin timeout', GOOD.replace('    timeout-minutes: 10\n', '')],
+    ['sin timeout', GOOD.replace('    timeout-minutes: 15\n', '')],
     ['continue-on-error', GOOD.replace('      - run: npm run lint', '      - run: npm run lint\n        continue-on-error: true')],
     ['secreto', GOOD.replace('      - run: npm ci', '      - run: npm ci\n        env: { T: "${{ secrets.X }}" }')],
     ['job con otro nombre', GOOD.replace('  quality:\n', '  checks:\n')],
