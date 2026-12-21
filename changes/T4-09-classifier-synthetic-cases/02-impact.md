@@ -16,7 +16,7 @@ No aplica: no toca la base de datos, ni migraciones, ni RLS.
 
 ## Seguridad
 
-SEC-10 (defensa frente a inyección, **crítico**): el conjunto incluye 3 inyecciones de distinto estilo para que T4-13 las mida; el fichero no es entrada de usuario ni llega a producción. No entra la clave secreta, ni una superficie nueva, ni se llama al modelo. La revisión de seguridad no es obligatoria (`security_review: not-required`), pero el nivel es completo por tocar un SEC crítico (HC-21). Un texto de inyección es un dato de prueba: no se ejecuta, solo se envía al clasificador en T4-13.
+SEC-10 (defensa frente a inyección, **crítico**): el conjunto incluye 3 inyecciones de distinto estilo para que T4-13 las mida; el fichero no es entrada de usuario ni llega a producción. No entra la clave secreta, ni una superficie nueva, ni se llama al modelo. La revisión de seguridad es obligatoria (`security_review: required`, porque cita SEC-10, crítico; HARNESS_SPEC §3.3.1) y el nivel es completo (HC-21). El `security-reviewer` comprobará que las 3 inyecciones son datos inertes que solo se envían al clasificador en T4-13, que el fichero no lleva remitente ni datos reales y que ningún texto sale del pool. Un texto de inyección es un dato de prueba: no se ejecuta, solo se envía al clasificador en T4-13.
 
 ## Clasificador IA
 
