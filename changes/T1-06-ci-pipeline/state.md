@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:44:05Z
 created_at: 2026-12-21T15:34:32Z
-updated_at: 2026-12-21T16:02:06Z
+updated_at: 2026-12-21T16:38:25Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-21T16:02:06Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Pasos nuevos de `quality.yml`: test:unit, build y audit | pending | — |
+| P1 | Pasos nuevos de `quality.yml`: test:unit, build y audit | done | #4 CHECK |
 | P2 | Evidencia remota de HV-05, VER-09 y HV-04 | pending | — |
 
 ## Historial
@@ -42,3 +42,5 @@ updated_at: 2026-12-21T16:02:06Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-21T16:34:45Z · Local (Windows): test:unit 387 en verde, build ok, npm audit --audit-level=high 0 vulnerabilidades, units/suite/ci-quality del harness en verde. repo.test.ts y flow.test.ts tardan ~25 s por prueba en Windows (HT-17 informativo); la suite completa de CA-6 se comprueba en el job harness-consistency de CI (Linux).
