@@ -9,17 +9,17 @@ Resultado de `node scripts/harness/cli.ts verify CHG-008`. El bloque lo escribe 
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 15.6 |
-| lint | `npm run lint` | ok | 14.9 |
-| format | `npm run format:check` | ok | 5.7 |
-| unit | `npm run test:unit` | ok | 20.3 |
-| db | `npm run test:db` | ok | 2.2 |
+| typecheck | `npm run typecheck` | ok | 15.1 |
+| lint | `npm run lint` | ok | 20.4 |
+| format | `npm run format:check` | ok | 5.8 |
+| unit | `npm run test:unit` | ok | 29.7 |
+| db | `npm run test:db` | ok | 4.6 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | falla | 20.6 |
-| audit | `npm audit --audit-level=high` | ok | 4 |
-| harness | `node scripts/harness/cli.ts check --change CHG-008` | ok | 1.3 |
+| build | `npm run build` | ok | 29.4 |
+| audit | `npm audit --audit-level=high` | ok | 10.6 |
+| harness | `node scripts/harness/cli.ts check --change CHG-008` | ok | 2 |
 
-Commit verificado: `d4f8decb0b7c` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T15:03:59Z
+Commit verificado: `81166ce2b522` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T15:13:12Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
