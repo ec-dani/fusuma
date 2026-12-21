@@ -36,32 +36,32 @@ Cinco tareas del plan para las tres del backlog: P1 y P2 son T2-04, P3 es T2-05,
 ### P2 · Triggers de `tickets`: inmutabilidad y `updated_at` (T2-04)
 
 - **Depende de:** P1
-- **Ficheros:** `supabase/migrations/*_tickets.sql`, `tests/db/schema/at-13-tickets-immutable.sql`, `tests/db/schema/at-41-tickets.test.ts`
-- **Pruebas:** AT-13
-- **Comando:** `node --test --test-concurrency=1 tests/db/schema/at-41-tickets.test.ts`
+- **Ficheros:** `supabase/migrations/*_tickets.sql`, `tests/db/schema/at-13-tickets-immutable.sql`, `tests/db/schema/at-41-tickets.test.ts`, `tests/db/schema/tp-04-trigger-functions.test.ts`
+- **Pruebas:** AT-13, TP-04
+- **Comando:** `node --test --test-concurrency=1 tests/db/schema/at-41-tickets.test.ts tests/db/schema/tp-04-trigger-functions.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.1
-- **Hecho cuando:** RED: la prueba «AT-13 …» de `at-41-tickets.test.ts`, que ejecuta `at-13-tickets-immutable.sql`, falla porque los `UPDATE` de las columnas inmutables se aceptan y `updated_at` no cambia. GREEN: la misma migración `tickets` añade `tickets_guard_immutable` (DD-4, comparación con `IS DISTINCT FROM`) y el trigger de `updated_at` (DD-6), y pasa CA-5.
+- **Hecho cuando:** RED: la prueba «AT-13 …» de `at-41-tickets.test.ts`, que ejecuta `at-13-tickets-immutable.sql`, falla porque los `UPDATE` de las columnas inmutables se aceptan y `updated_at` no cambia. GREEN: la misma migración `tickets` añade `tickets_guard_immutable` (DD-4, comparación con `IS DISTINCT FROM`) y el trigger de `updated_at` (DD-6), ambas funciones con `search_path` vacío, sin `SECURITY DEFINER` y con `REVOKE EXECUTE` de `PUBLIC`, `anon` y `authenticated` (DD-9); pasan CA-5 y CA-18 (las dos funciones; la prueba «TP-04 …» de `tp-04-trigger-functions.test.ts` falla antes porque `proacl` da `EXECUTE` a `anon`).
 
 ### P3 · Migración de `ticket_events` (T2-05)
 
 - **Depende de:** P2
-- **Ficheros:** `supabase/migrations/*_ticket_events.sql`, `tests/db/schema/at-41-ticket-events.test.ts`, `tests/db/schema/at-41-ticket-events.sql`, `tests/db/schema/at-35-events-append-only.sql`, `tests/db/schema/at-41-migrations.test.ts`
-- **Pruebas:** AT-41, AT-35
-- **Comando:** `node --test --test-concurrency=1 tests/db/schema/at-41-ticket-events.test.ts tests/db/schema/at-41-migrations.test.ts`
+- **Ficheros:** `supabase/migrations/*_ticket_events.sql`, `tests/db/schema/at-41-ticket-events.test.ts`, `tests/db/schema/at-41-ticket-events.sql`, `tests/db/schema/at-35-events-append-only.sql`, `tests/db/schema/at-41-migrations.test.ts`, `tests/db/schema/tp-04-trigger-functions.test.ts`
+- **Pruebas:** AT-41, AT-35, TP-04
+- **Comando:** `node --test --test-concurrency=1 tests/db/schema/at-41-ticket-events.test.ts tests/db/schema/at-41-migrations.test.ts tests/db/schema/tp-04-trigger-functions.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.1
-- **Hecho cuando:** RED: `at-41-migrations.test.ts` espera cuatro migraciones y `at-41-ticket-events.test.ts` (con las pruebas «AT-41 …» y «AT-35 …», esta última sobre `at-35-events-append-only.sql`) falla porque `ticket_events` no existe. GREEN: la migración, creada con `supabase migration new ticket_events`, crea la tabla con sus columnas, FK (`ON DELETE RESTRICT` en `ticket_id`) e índice, `ticket_events_append_only` (DD-4), `ENABLE ROW LEVEL SECURITY` y `REVOKE TRUNCATE` de `anon`, `authenticated` y `service_role` (DA-4), y pasan CA-6 a CA-9.
+- **Hecho cuando:** RED: `at-41-migrations.test.ts` espera cuatro migraciones y `at-41-ticket-events.test.ts` (con las pruebas «AT-41 …» y «AT-35 …», esta última sobre `at-35-events-append-only.sql`) falla porque `ticket_events` no existe. GREEN: la migración, creada con `supabase migration new ticket_events`, crea la tabla con sus columnas, FK (`ON DELETE RESTRICT` en `ticket_id`) e índice, `ticket_events_append_only` (DD-4), `ENABLE ROW LEVEL SECURITY` y `REVOKE TRUNCATE` de `anon`, `authenticated` y `service_role` (DA-4), y la función de trigger con `search_path` vacío y sin `EXECUTE` para `PUBLIC`, `anon` ni `authenticated` (DD-9); pasan CA-6 a CA-9 y CA-18 completo (se amplía la prueba de P2 a la tercera función).
 
 ### P4 · Esquema `private`, `is_admin()` y privilegios (T2-06)
 
 - **Depende de:** P3
-- **Ficheros:** `supabase/migrations/*_private_rls.sql`, `tests/db/schema/tp-04-privileges.test.ts`, `tests/db/schema/at-32-direct-writes.test.ts`, `tests/db/schema/at-32-direct-writes.sql`, `tests/db/schema/at-41-migrations.test.ts`
+- **Ficheros:** `supabase/migrations/*_private_rls.sql`, `tests/db/schema/tp-04-privileges.test.ts`, `tests/db/schema/tp-04-default-privileges.sql`, `tests/db/schema/at-32-direct-writes.test.ts`, `tests/db/schema/at-32-direct-writes.sql`, `tests/db/schema/at-41-migrations.test.ts`
 - **Pruebas:** TP-04, AT-32, AT-35, AT-41
 - **Comando:** `node --test --test-concurrency=1 tests/db/schema/tp-04-privileges.test.ts tests/db/schema/at-32-direct-writes.test.ts tests/db/schema/at-41-migrations.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.1
-- **Hecho cuando:** RED: `tp-04-privileges.test.ts` (CA-10, CA-11, CA-13 y CA-14) falla porque no existe `private` y `anon` y `authenticated` conservan privilegios; `at-32-direct-writes.test.ts` (con una prueba «AT-32 …» y otra «AT-35 …» para el `UPDATE` y el `DELETE` de un evento como `authenticated`, sobre `at-32-direct-writes.sql`) falla porque `authenticated` escribe sin error; `at-41-migrations.test.ts` espera cinco migraciones. GREEN: la migración, creada con `supabase migration new private_rls`, crea el esquema `private` y `private.is_admin()` con su `REVOKE` explícito y `GRANT EXECUTE` a `authenticated` (CA-10), revoca todos los privilegios de tabla y secuencia de `anon` y `authenticated`, concede `SELECT` de las cuatro tablas a `authenticated` y cambia los `default privileges` (DD-7, DA-3), y pasan CA-10, CA-11, CA-13, CA-14, CA-16 y CA-17.
+- **Hecho cuando:** RED: `tp-04-privileges.test.ts` (CA-10, CA-11, CA-13 y CA-14) falla porque no existe `private` y `anon` y `authenticated` conservan privilegios; `at-32-direct-writes.test.ts` (con una prueba «AT-32 …» y otra «AT-35 …» para el `UPDATE` y el `DELETE` de un evento como `authenticated`, sobre `at-32-direct-writes.sql`) falla porque el `SELECT` de `anon` no se deniega y el `UPDATE` y el `DELETE` de `authenticated` afectan a 0 filas sin error (el `INSERT` ya da `42501` por RLS: el `.sql` comprueba que el mensaje sea «permission denied for table», no «row-level security»); `at-41-migrations.test.ts` espera cinco migraciones. GREEN: la migración, creada con `supabase migration new private_rls`, crea el esquema `private` y `private.is_admin()` con su `REVOKE` explícito y `GRANT EXECUTE` a `authenticated` (CA-10), revoca todos los privilegios de tabla y secuencia de `anon` y `authenticated`, concede `SELECT` de las cuatro tablas a `authenticated` y cambia los `default privileges` (DD-7, DA-3), y pasan CA-10, CA-11, CA-13, CA-14 (con una función creada en `public` y otra en `private`, en `tp-04-default-privileges.sql`), CA-16 y CA-17. Las pruebas de `tickets`, `ticket_events` y `profiles_categories` que usan `service_role` se ejecutan en el `Comando` de P5, que cubre la regresión.
 
 ### P5 · Políticas de lectura (T2-06)
 
@@ -82,22 +82,22 @@ P1 → P2 → P3 → P4 → P5, en serie: `ticket_events` referencia a `tickets`
 | Riesgo | Qué se hará |
 | --- | --- |
 | `supabase db query` no permite `SET LOCAL ROLE` o el rol de la conexión no puede asumir `anon`, `authenticated` o `service_role`. | Se comprueba en el primer RED de P1 (CA-5 con `service_role`). Si no funciona, `reopen T2-04 --to planning` y se propone la conexión directa por `psql` del contenedor, con `supabase status` para el puerto. |
-| `auth.uid()` no lee `request.jwt.claims` fijado con `set_config(…, true)` dentro del bloque `DO`. | Se prueba con una sola política en el primer ciclo de P3 y, si hace falta, se fija también `request.jwt.claim.sub`. |
+| `auth.uid()` no lee `request.jwt.claims` fijado con `set_config(…, true)` dentro del bloque `DO`. | Se prueba con una sola política en el primer ciclo de P5 y, si hace falta, se fija también `request.jwt.claim.sub`. |
 | `RESET ROLE` o `SET LOCAL ROLE` dentro de `DO` falla o el rol no vuelve tras un `EXCEPTION`. | Cada caso fija su rol al inicio y lo restablece al final (estrategia); si aun así hay filtraciones entre casos, cada caso va en su propio script. |
 | El orden de los prefijos de fecha de tres migraciones creadas en pocos segundos falla o dos tienen el mismo prefijo. | Pausa entre `supabase migration new`; CA-17 comprueba el orden. |
 | Una política que llama a `private.is_admin()` falla en la consulta si `authenticated` no tiene `USAGE` sobre `private` o `EXECUTE` sobre la función. | CA-10 y CA-15 lo cubren: la prueba lee como `authenticated`. |
 | Postgres 17 añade el privilegio `MAINTAIN`, que Supabase concede por defecto: una comprobación de «siete privilegios» daría verde con él abierto. | CA-13 y CA-14 comprueban los ocho privilegios. |
 | El `EXECUTE` de `PUBLIC` sobre funciones nuevas es un valor global que un `ALTER DEFAULT PRIVILEGES IN SCHEMA` no quita. | DD-7 usa la forma global `FOR ROLE postgres` antes de crear `is_admin()`, y CA-14 comprueba también `PUBLIC`. Está sujeto a DA-3: si Dani lo rechaza, `reopen`. |
 | `ALTER DEFAULT PRIVILEGES` no afecta a las tablas que crean las pruebas, porque se ejecutan con otro rol que el de las migraciones. | CA-14 crea la tabla con el mismo rol que ejecuta las migraciones (`postgres`); si difiere, se anota y se ajusta el alcance de la sentencia. |
-| La revocación de `EXECUTE` por defecto rompe una extensión o una función de Supabase en `public`. | `supabase db reset` y todas las pruebas de T2-01 en verde tras P3; la revocación solo afecta a objetos nuevos del rol que migra. |
+| La revocación de `EXECUTE` por defecto rompe una extensión o una función de Supabase en `public`. | `supabase db reset` y todas las pruebas de T2-01 en verde tras P4; la revocación solo afecta a objetos nuevos del rol que migra. |
 | Al integrar `main` antes de fusionar, otro carril ha añadido una migración con fecha anterior. | Merge y `supabase db reset` antes de fusionar; en el momento de redactar este plan no hay otra migración prevista en los otros carriles. |
 | Las pruebas tardan: cada fichero hace `supabase db reset`. | Aceptado; se ejecutan en serie (`--test-concurrency=1`). Si alguna tarea resulta demasiado larga, se parte con `task start` sin reabrir (HARNESS_SPEC §11). |
 | Docker Desktop no está arrancado o la pila local la está usando otro carril. | `block T2-04 --reason …` y avisar a Dani; no parar una pila que no arrancó esta sesión. |
 
 ## 5. Definition of Done aplicable
 
-- §2 (lista común) en las tres tareas. §2.1 «no incluye trabajo de otra tarea»: excepción de DM-10 para el cambio agrupado `T2-04`.
-- §3.1 (migraciones) en las tres: migración nueva con `supabase migration new` y `supabase db reset` desde cero. «El seed funciona desde cero» se comprueba en T2-07. Los puntos de funciones (`SECURITY DEFINER`, `search_path`, `EXECUTE` mínimo) aplican a `private.is_admin()` en P3; los de bloqueo de fila, eventos y errores no, porque no hay funciones de comandos.
+- §2 (lista común) en las cinco tareas. §2.1 «no incluye trabajo de otra tarea»: excepción de DM-10 para el cambio agrupado `T2-04`.
+- §3.1 (migraciones) en las cinco: migración nueva con `supabase migration new` y `supabase db reset` desde cero. «El seed funciona desde cero» se comprueba en T2-07. Los puntos de funciones (`SECURITY DEFINER`, `search_path`, `EXECUTE` mínimo) aplican a `private.is_admin()` en P4; los de bloqueo de fila, eventos y errores no, porque no hay funciones de comandos.
 - §4.1 no se usa: el cambio tiene pruebas propias (DA-1). Si DA-1 se resolviera con la alternativa, las pruebas de comportamiento se retirarían y quedarían solo las de catálogo y `db reset`.
 - Revisión de seguridad obligatoria (`security_review: required`), con la lista `checklist.md` de la skill `supabase-security`, y hallazgos de T2-01 (S1) cerrados.
 
@@ -113,3 +113,4 @@ Subagente `spec-reviewer`, primera pasada: «cambios necesarios», con 3 bloquea
 - **O3** (SQLSTATE y casos de CA-5): `23000` en las filas 1 y 3, caso de «mismo valor», `IS DISTINCT FROM` y nulo a valor en `external_id` y `created_by`.
 - **O4 a O8**: `updated_at` insertado con valor antiguo (CA-5 fila 6); `NO ACTION` explícito en DD-3; «solo ese índice y el de la PK» en CA-6; CA-11 explicado como lectura de configuración; criterios que sobreviven a la alternativa de DA-1.
 - Pregunta del revisor sobre `service_role` y `DELETE` en `tickets`: nueva DA-6, con propuesta.
+- **Segunda pasada**: un bloqueante nuevo (funciones de trigger con los privilegios por defecto de Supabase, creadas antes de los `default privileges` de T2-06): DD-9, CA-18 y DA-7 en la especificación, y la prueba `tp-04-trigger-functions.test.ts` en P2 y P3. Observaciones: referencias de tarea corregidas, mensaje de `42501` comprobado en CA-16, `tp-04-default-privileges.sql` listado, CA-14 ampliado a `private`, regresión de P4 cubierta por el `Comando` de P5.
