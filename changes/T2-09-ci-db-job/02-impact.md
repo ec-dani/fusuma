@@ -32,7 +32,7 @@ T1-06 (pipeline `quality`, fusionada) y T2-08 (arnés DB, fusionada con T2-07). 
 
 ## Riesgos
 
-Riesgos nuevos: (1) el job es obligatorio y lento: un fallo del arranque de Supabase bloquearía fusiones; mitigación: `timeout-minutes` de 20 y diagnóstico con los logs de `supabase start` si falla; (2) diferencia entre el runner y el portátil de Dani (puertos, Docker): es la primera ejecución real fuera de su máquina, y la validación manual HV-06 la comprueba en el PR; (3) un nombre de check duplicado: nombre único `db`; (4) `-x` con un nombre de contenedor inexistente rompería el arranque: se prueba con la versión fijada. Sin IR específico en IMPLEMENTATION_PLAN.
+Riesgos nuevos: (1) el job es obligatorio y lento: un fallo del arranque de Supabase bloquearía fusiones; mitigación: `timeout-minutes` de 20 y diagnóstico con los logs de `supabase start` si falla; (2) diferencia entre el runner y el portátil de Dani (puertos, Docker): es la primera ejecución real fuera de su máquina, y una validación manual nueva (propuesta en la especificación) la comprueba en el PR; (3) un nombre de check duplicado: nombre único `db`; (4) `-x` con un nombre de contenedor inexistente rompería el arranque: se prueba con la versión fijada. Sin IR específico en IMPLEMENTATION_PLAN.
 
 ## Skills aplicadas
 
