@@ -15,7 +15,7 @@ La prueba HT-29 (`scripts/harness/test/ci-quality.test.ts`, de CHG-008) ya lee `
 - **Comando:** `node --test scripts/harness/test/ci-quality.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.7
-- **Hecho cuando:** `ci-quality.test.ts` tiene, escritos en este orden y cada uno con su RED: (1) la lista esperada de `run` pasa a siete pasos y la prueba del fichero real falla (RED de CA-1) hasta que `quality.yml` añade `npm run test:unit`, `npm run build` y `npm audit --audit-level=high` en ese orden (GREEN); (2) `checkQuality` falla si hay `env:` en cualquier parte (RED de CA-3), con el ejemplo bueno sin `env:`; (3) casos defectuosos de CA-2: sin `test:unit`, sin `build`, sin audit, audit con `--audit-level=moderate`, audit con `|| true`; (4) `timeout-minutes` es 15 en `quality.yml` (DD-5). Los títulos empiezan por `HT-29` o `TP-14`/`TP-02` según el criterio. La suite del harness entera sigue en verde (CA-6).
+- **Hecho cuando:** `ci-quality.test.ts` tiene, escritos en este orden y cada uno con su RED: (1) la lista esperada de `run` pasa a siete pasos y la prueba del fichero real falla (RED de CA-1) hasta que `quality.yml` añade `npm run test:unit`, `npm run build` y `npm audit --audit-level=high` en ese orden (GREEN); (2) `checkQuality` falla si hay `env:` en cualquier parte (RED de CA-3), con el ejemplo bueno sin `env:`; (3) casos defectuosos de CA-2: sin `test:unit`, sin `build`, sin audit, audit con `--audit-level=moderate`, audit con `|| true`; (4) `timeout-minutes` es 15 en `quality.yml` (CA-4, DD-5); (5) una prueba lee `harness.yml` y exige sus jobs `harness-consistency` y `harness-ready` (CA-6, ya existe de CHG-008 y se conserva). Los casos defectuosos de CA-5 (sin `pull_request`, permisos más amplios, `secrets.` y pasos desordenados) y varios de CA-2 ya los cubre `checkQuality` y pasarán a la primera: son pruebas de caracterización añadidas junto a los RED reales (la lista de siete pasos, el `env:` y el timeout), y el registro TDD lo dirá así. Antes de cerrar P1 se ejecutan en local `npm run test:unit`, `npm run build` y `npm audit --audit-level=high` y se anota la salida con `note` (mitigación de R-A, R-B y R-C). Los títulos empiezan por `HT-29` o `TP-14`/`TP-02` según el criterio. La suite del harness entera sigue en verde (CA-6).
 
 ### P2 · Evidencia remota de HV-05, VER-09 y HV-04
 - **Depende de:** P1
@@ -42,4 +42,4 @@ P1 y después P2. Sin paralelismo: P2 necesita la rama empujada y el PR, que Dan
 
 ## 6. Revisión previa
 
-Pendiente del subagente `spec-reviewer`.
+`spec-reviewer`: «listo para aprobación», sin bloqueantes y con 4 observaciones importantes y 5 menores, todas resueltas en esta versión: O1 y O2 (casos de CA-5 y CA-6 en P1, con aviso de caracterización), O3 (`timeout-minutes: 15` en CA-4), O4 (ejecución local previa en P1), O5 (frase de discovery), O6 (coma en HARNESS_SPEC), O7 (DA-1 duplicada eliminada; queda DA-1 sobre la auditoría), O8 (VER-09 en §2) y O9 (nota sobre el nivel U de TP-02 y TP-14).

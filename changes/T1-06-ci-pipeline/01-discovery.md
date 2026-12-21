@@ -12,7 +12,7 @@ Es la tarea T1-06 y cubre RNF-01 y SEC-16 (TP-02 y TP-14). CHG-008 (PR 19, fusio
 
 ## Problema que resuelve
 
-Hoy un PR con una prueba unitaria rota, un build que falla o una dependencia con vulnerabilidad alta puede pasar la CI en verde. Las tareas posteriores de F2 en adelante se fusionarían sin esa red. T2-09, T2-14 y T6-03 también ampliarán la CI y parten de este fichero.
+Hoy un PR con una prueba unitaria rota, un build que falla o una dependencia con vulnerabilidad alta puede pasar la CI en verde. Las tareas posteriores de F2 en adelante se fusionarían sin esa red. T2-09, T2-14 y T6-03 también ampliarán la CI, cada una en su propio workflow, y asumen que las comprobaciones rápidas ya están.
 
 ## Origen
 

@@ -13,19 +13,20 @@ Que el job `quality` de `.github/workflows/quality.yml` ejecute también `npm ru
 | RNF-01 | TypeScript estricto, comprobado en CI | Existente | FUNCTIONAL_REQUIREMENTS |
 | SEC-16 | Dependencias vigiladas: `npm audit` en CI y CI sin secretos | Existente | SECURITY_SPEC §7 |
 | HT-29 | `quality.yml` ejecuta en orden `npm ci`, typecheck, lint, `format:check`, `test:unit`, build y `npm audit --audit-level=high`, sin secretos ni variables | Modificado | HARNESS_SPEC §12 |
+| VER-09 | El ruleset de `main` exige el check `quality` | Existente | TEST_PLAN §3 |
 | HV-05 | El run remoto de `quality` en el PR de T1-06 pasa con los siete pasos | Nuevo | HARNESS_SPEC §12 |
 | HV-04 | El check `quality` es obligatorio en `main` y se pone en rojo con un PR roto | Existente (CHG-008) | HARNESS_SPEC §12 |
 
 ## 3. Criterios de aceptación
 
-HT-29 es `scripts/harness/test/ci-quality.test.ts`: lee el texto de `quality.yml` (sin dependencias nuevas, DP-15) con la función `checkQuality(texto, referencia)` y la prueba con el fichero real y con textos de ejemplo defectuosos. Los criterios de la ficha de TASK_BREAKDOWN (job con los seis comandos; check obligatorio; sin secretos ni modelo real y con caché) son CA-1 a CA-4 y CA-8.
+HT-29 es `scripts/harness/test/ci-quality.test.ts`: lee el texto de `quality.yml` (sin dependencias nuevas, DP-15) con la función `checkQuality(texto, referencia)` y la prueba con el fichero real y con textos de ejemplo defectuosos. TP-02 y TP-14 son de nivel CI en TEST_PLAN; aquí figuran con nivel U porque HT-29 es la prueba unitaria que comprueba el texto del workflow, y el run real en GitHub lo cubre HV-05. Los criterios de la ficha de TASK_BREAKDOWN (job con los seis comandos; check obligatorio; sin secretos ni modelo real y con caché) son CA-1 a CA-4 y CA-8.
 
 | Id | Criterio | Prueba | Nivel |
 | --- | --- | --- | --- |
 | CA-1 | Dado `quality.yml`, cuando se lee, entonces los pasos `run` son, en este orden, `npm ci`, `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run test:unit`, `npm run build` y `npm audit --audit-level=high`. | TP-02, TP-14, HT-29 | U |
 | CA-2 | Dado un `quality.yml` cuyo paso de auditoría baja el nivel (`moderate`), lo anula (`\|\| true`) o se omite, o que omite `test:unit` o `build`, cuando se evalúa, entonces `checkQuality` devuelve un fallo para cada defecto. | TP-14, HT-29 | U |
 | CA-3 | Dado `quality.yml`, cuando se lee, entonces no contiene `secrets.`, `AI_GATEWAY`, `ANTHROPIC` ni `OPENAI`, ni un bloque `env:` en ningún paso o job, y no usa `continue-on-error`. | TP-02, HT-29 | U |
-| CA-4 | Dado `quality.yml`, cuando se lee, entonces `actions/setup-node` lleva `cache: npm` y `node-version: 24`, las versiones de `actions/checkout` y `actions/setup-node` son las de `harness.yml`, `permissions` es solo `contents: read`, el checkout lleva `persist-credentials: false`, el job se llama `quality`, hay `timeout-minutes` y se dispara en `pull_request` y en `push` con `branches-ignore: [main]`. | TP-02, HT-29 | U |
+| CA-4 | Dado `quality.yml`, cuando se lee, entonces `actions/setup-node` lleva `cache: npm` y `node-version: 24`, las versiones de `actions/checkout` y `actions/setup-node` son las de `harness.yml`, `permissions` es solo `contents: read`, el checkout lleva `persist-credentials: false`, el job se llama `quality`, hay `timeout-minutes: 15` y se dispara en `pull_request` y en `push` con `branches-ignore: [main]`. | TP-02, HT-29 | U |
 | CA-5 | Dado un texto de workflow con `env:`, con un secreto, sin `pull_request`, con permisos más amplios o con los pasos desordenados, cuando se evalúa, entonces `checkQuality` devuelve un fallo para cada defecto. | TP-02, HT-29 | U |
 | CA-6 | Dado `harness.yml`, cuando termina este cambio, entonces conserva sus jobs `harness-consistency` y `harness-ready`, y la suite completa del harness pasa. | HT-29, TP-19 | U |
 | CA-7 | Dado un PR de este cambio en GitHub, cuando corre `quality`, entonces el check termina en verde con los siete pasos. | HV-05 | REV |
@@ -57,6 +58,4 @@ Marcar `quality` obligatorio en GitHub (lo hace Dani, DP-16; CA-8 recoge su evid
 
 ## 8. Decisiones abiertas
 
-> **DA-1.** ¿Un solo job con los siete pasos o jobs separados para pruebas, build y auditoría? **Propuesta:** un solo job, como en CHG-008 (DD-1 y DD-3 de aquella especificación): un único check obligatorio y pasos separados para ver cuál falla. Alternativa: tres jobs en paralelo, que ahorran tiempo de reloj pero cuestan más minutos y tres checks que proteger.
-
-> **DA-2.** Si en el primer run remoto `npm audit --audit-level=high` falla por una vulnerabilidad existente en `main`, ¿se corrige aquí? **Propuesta:** no; se anota y se resuelve con un cambio `deps` aparte (DP-15), y el PR espera a que esté resuelto antes de fusionarse. Alternativa: bajar el nivel temporalmente, que debilita TP-14.
+> **DA-1.** Si en el primer run remoto `npm audit --audit-level=high` falla por una vulnerabilidad existente en `main`, ¿se corrige aquí? **Propuesta:** no; se anota y se resuelve con un cambio `deps` aparte (DP-15), y el PR espera a que esté resuelto antes de fusionarse. Alternativa: bajar el nivel temporalmente, que debilita TP-14.
