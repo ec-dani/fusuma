@@ -31,4 +31,4 @@ Ninguna respecto a lo aprobado. Se añadieron al plan P5 (corregir el tipado de 
 
 ## 7. Pull request
 
-Pendiente de abrir.
+[PR 16](https://github.com/ec-dani/fusuma/pull/16): `feat(classifier): esquema de salida y normalización [T4-02]`.
