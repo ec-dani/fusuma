@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:45:17Z
 created_at: 2026-12-21T15:34:40Z
-updated_at: 2026-12-21T18:46:45Z
+updated_at: 2026-12-21T18:52:43Z
 ---
 # Estado del cambio
 
@@ -32,7 +32,7 @@ updated_at: 2026-12-21T18:46:45Z
 | P5 | Pruebas AT-41 y TP-04 de tests/db/schema pasan a Vitest (T2-10) | done | #15 CHECK |
 | P6 | AT-31, AT-32, AT-34 y REV-04 de tests/db/schema pasan a Vitest (T2-10) | done | #18 CHECK |
 | P7 | Aislamiento de lectura y escritura directa con clientes reales (T2-10) | done | #21 CHECK |
-| P8 | Historial inmutable, inmutabilidad y CHECK de tickets (T2-10) | pending | — |
+| P8 | Historial inmutable, inmutabilidad y CHECK de tickets (T2-10) | done | #24 CHECK |
 | P9 | Auditoría de catálogo (T2-10) | pending | — |
 
 ## Historial
