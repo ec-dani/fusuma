@@ -88,6 +88,16 @@ Tres módulos independientes, cada uno con su fichero nuevo y sus pruebas, en el
 - **DoD:** §2
 - **Hecho cuando:** CA-23 cumplido; en `07-verification.md` se registra un `grep -c` por cada elemento (versión, defensas, escape, pool, cambio de versión) y que ya no dice «Pendiente (T4-03)».
 
+### P9 · [T4-06] Revisión: imports exactos en las pruebas de pureza y marcador con confianza vacía
+
+- **Depende de:** P8
+- **Ficheros:** `src/server/classifier/fake.ts`, `tests/unit/classifier/retry-purity.test.ts`, `tests/unit/classifier/fake-purity.test.ts`, `tests/unit/classifier/prompt-purity.test.ts`, `tests/unit/classifier/fake-rules.test.ts`
+- **Pruebas:** AT-09, AT-06, TP-23
+- **Comando:** `npm run test:unit -- tests/unit/classifier/retry-purity.test.ts tests/unit/classifier/fake-purity.test.ts tests/unit/classifier/prompt-purity.test.ts tests/unit/classifier/fake-rules.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** las pruebas de pureza comprueban la lista exacta de especificadores (incluidos los `./`), y un marcador con `confidence=` vacío da `config_error`. Hallazgos I2 y M3 del code-reviewer. RED: el marcador vacío da éxito con confianza 0.
+
 ## 3. Orden y paralelismo
 
 P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8, en serie: dentro de un cambio va una tarea en curso a la vez y cada módulo tiene sus tareas encadenadas sobre el mismo fichero. Los módulos son independientes entre sí: si una tarea de un módulo se bloquea, las del siguiente pueden adelantarse reordenando el plan sin reabrir.

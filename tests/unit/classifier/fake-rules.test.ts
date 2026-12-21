@@ -90,6 +90,7 @@ describe("Clasificador falso: reglas y prioridad", () => {
     "[fake:category=acceso;confidence=1.5]",
     "[fake:error=explotar]",
     "[fake:category=acceso;error=timeout]",
+    "[fake:category=acceso;confidence=]",
     "[fake:confidence=0.5]",
   ])("TP-23 el marcador inválido %s da config_error", async (marker) => {
     expect(await run({}, `Hola ${marker}`)).toMatchObject({
