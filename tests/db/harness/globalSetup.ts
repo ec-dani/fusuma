@@ -1,5 +1,7 @@
 // Arranque único de la suite DB (C-02, CA-6, DD-4, DA-8): pila local, `db reset` y variables de entorno
 // para los trabajadores. No imprime ninguna clave.
+import { createClient } from "@supabase/supabase-js";
+import { runSeed } from "../../../scripts/seed/seed";
 import { resetDatabase, run } from "./sql";
 
 // Contraseña de demostración solo para pruebas locales (DA-2); nunca se aplica fuera de esta ejecución.
@@ -18,7 +20,7 @@ function statusEnv(): Record<string, string> {
   return values;
 }
 
-export default function setup(): void {
+export default async function setup(): Promise<void> {
   resetDatabase();
   const status = statusEnv();
   const url = status.API_URL;
@@ -33,4 +35,9 @@ export default function setup(): void {
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = publishableKey;
   process.env.SUPABASE_SECRET_KEY = secretKey;
   process.env.DEMO_PASSWORD ??= LOCAL_DEMO_PASSWORD;
+  // El mismo código que `npm run seed` (CA-6).
+  const client = createClient(url, secretKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+  await runSeed(client, process.env.DEMO_PASSWORD ?? LOCAL_DEMO_PASSWORD);
 }
