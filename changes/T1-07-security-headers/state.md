@@ -4,7 +4,7 @@ title: "Cabeceras de seguridad"
 type: feature
 level: light
 source: backlog
-phase: verification
+phase: completion
 blocked: false
 blocked_reason: ""
 branch: t1-07-security-headers
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T19:23:52Z
 created_at: 2026-12-21T19:17:37Z
-updated_at: 2026-12-21T21:26:01Z
+updated_at: 2026-12-21T21:31:13Z
 ---
 # Estado del cambio
 
@@ -39,6 +39,7 @@ updated_at: 2026-12-21T21:26:01Z
 | 2026-12-21T20:08:03Z | verification | completion | Claude | Criterios de salida comprobados |
 | 2026-12-21T20:21:43Z | completion | done | Claude | Criterios de salida comprobados |
 | 2026-12-21T21:26:01Z | done | verification | Claude | Vuelta a verificación desde done para reverificar tras integrar main (PR sin fusionar) |
+| 2026-12-21T21:31:13Z | verification | completion | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
