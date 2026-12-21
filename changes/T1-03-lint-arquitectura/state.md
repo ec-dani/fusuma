@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t1-03-lint-arquitectura
 security_review: required
-current_task: P6
+current_task: ""
 request_spec_sha256: 339f678aad01a95429862018a5e4041f6238e467619e4ef199af73fc50ee2b42
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T11:00:32Z
 created_at: 2026-12-21T10:46:56Z
-updated_at: 2026-12-21T14:00:49Z
+updated_at: 2026-12-21T14:01:22Z
 ---
 # Estado del cambio
 
@@ -30,7 +30,7 @@ updated_at: 2026-12-21T14:00:49Z
 | P3 | Prettier: scripts, exclusiones y formato del repositorio | done | #13 CHECK |
 | P4 | Directivas de TypeScript y tiempo de espera tras el formateo | done | #14 CHECK |
 | P5 | Hallazgos de la revisión de código y de seguridad | done | #18 CHECK |
-| P6 | Formato de los ficheros que trajo T2-04 | green | #21 REFACTOR |
+| P6 | Formato de los ficheros que trajo T2-04 | done | #22 CHECK |
 
 ## Historial
 
