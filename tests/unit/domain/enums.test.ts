@@ -29,7 +29,11 @@ describe("Enumerados del dominio (DATA_MODEL §2)", () => {
   });
 
   it("TP-11 classification_status tiene pending, classified y failed", () => {
-    expect(CLASSIFICATION_STATUSES).toEqual(["pending", "classified", "failed"]);
+    expect(CLASSIFICATION_STATUSES).toEqual([
+      "pending",
+      "classified",
+      "failed",
+    ]);
     expectTypeOf<ClassificationStatus>().toEqualTypeOf<
       "pending" | "classified" | "failed"
     >();

@@ -32,9 +32,17 @@ describe("Contrato del clasificador: entrada (C-06, RF-07)", () => {
     }>();
 
     // @ts-expect-error el remitente no es parte de la entrada
-    const withSender: ClassifierInput = { subject: "a", body: "b", fromEmail: "x@example.test" };
+    const withSender: ClassifierInput = {
+      subject: "a",
+      body: "b",
+      fromEmail: "x@example.test",
+    };
     // @ts-expect-error la fecha no es parte de la entrada
-    const withDate: ClassifierInput = { subject: "a", body: "b", receivedAt: "2026-12-01" };
+    const withDate: ClassifierInput = {
+      subject: "a",
+      body: "b",
+      receivedAt: "2026-12-01",
+    };
     // @ts-expect-error el id no es parte de la entrada
     const withId: ClassifierInput = { subject: "a", body: "b", id: "1" };
     // @ts-expect-error el cuerpo es obligatorio

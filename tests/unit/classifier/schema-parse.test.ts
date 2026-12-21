@@ -36,7 +36,12 @@ describe("parseClassifierOutput (C-06, RN-09)", () => {
   it("AT-08 una respuesta inválida da exactamente { ok: false }, sin rastro de su contenido", () => {
     const invalid = [
       { motivo: SENTINEL, categoria: "otros", confianza: 1.4 },
-      { motivo: SENTINEL, categoria: "acceso", confianza: 0.8, extra: SENTINEL },
+      {
+        motivo: SENTINEL,
+        categoria: "acceso",
+        confianza: 0.8,
+        extra: SENTINEL,
+      },
       { motivo: "corto", categoria: SENTINEL, confianza: SENTINEL },
     ];
 

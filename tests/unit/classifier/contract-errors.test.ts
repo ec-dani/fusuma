@@ -28,7 +28,12 @@ describe("Contrato del clasificador: cÃ³digos de error (C-06, AI_SPECIFICATION Â
 
   it("TP-22 se reintentan invalid_output, timeout, rate_limited y provider_error; no refused ni config_error", () => {
     const retryable = CLASSIFIER_ERROR_CODES.filter(isRetryableError);
-    expect(retryable).toEqual(["invalid_output", "timeout", "rate_limited", "provider_error"]);
+    expect(retryable).toEqual([
+      "invalid_output",
+      "timeout",
+      "rate_limited",
+      "provider_error",
+    ]);
   });
 
   it("TP-22 solo config_error detiene el lote", () => {
