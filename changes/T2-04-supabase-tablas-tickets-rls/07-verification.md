@@ -9,17 +9,17 @@ Resultado de `node scripts/harness/cli.ts verify T2-04`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | falla | 5.7 |
-| lint | `npm run lint` | ok | 12.7 |
+| typecheck | `npm run typecheck` | ok | 10.3 |
+| lint | `npm run lint` | ok | 7.7 |
 | format | `npm run format:check` | no disponible | 0 |
-| unit | `npm run test:unit` | ok | 8.3 |
-| db | `npm run test:db` | ok | 2.4 |
+| unit | `npm run test:unit` | ok | 6.1 |
+| db | `npm run test:db` | ok | 2.2 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | falla | 14.5 |
-| audit | `npm audit --audit-level=high` | ok | 4.3 |
+| build | `npm run build` | ok | 15.3 |
+| audit | `npm audit --audit-level=high` | ok | 4.5 |
 | harness | `node scripts/harness/cli.ts check --change T2-04` | ok | 1.5 |
 
-Commit verificado: `d9ad23110c39` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T11:14:36Z
+Commit verificado: `18bf06f13fd8` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T12:21:01Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
