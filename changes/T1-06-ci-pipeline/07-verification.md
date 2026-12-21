@@ -57,7 +57,7 @@ Veredicto: aprobado, sin bloqueantes.
 - I1 (secciones de este fichero sin rellenar): resuelto con esta versión.
 - I2 (un solo RED y un solo GREEN para P1): el RED fue la prueba del fichero real con la lista de siete pasos y el timeout; los casos de `env:`, de CA-2 y de CA-5 son de caracterización, como avisa el plan (§2, P1). P3 (prueba TP-14) es retroactiva por exigencia de HC-08.
 - I3 (`npm audit` depende del registro de npm): riesgo residual aceptado, anotado en `08-completion.md`.
-- Menores M1 a M4 (límites de la comprobación por texto, TP-14 repetida con TP-02, T6-03 omitido en la frase de §10, cabecera larga de HARNESS_SPEC): aceptados; M3 se corrige en completion.
+- Menores M1 a M4 (límites de la comprobación por texto, TP-14 repetida con TP-02, T6-03 omitido en la frase de §10, cabecera larga de HARNESS_SPEC): aceptados; M3 queda como trabajo nuevo, porque HARNESS_SPEC no se edita en completion.
 
 ## 5. Revisión de seguridad
 
