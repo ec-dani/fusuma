@@ -231,6 +231,8 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04, T1-11**
 
 #### T1-06 · Pipeline de CI
 
+**Estado:** hecha el 21/12/2026 (cambio `changes/T1-06-ci-pipeline/`), salvo marcar `quality` obligatorio en el ruleset de `main`, que hace Dani (ver `08-completion.md`).
+
 Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-03, T1-04**
 
 **Cambio:** de tipo `harness`, con un fichero de workflow por job (DM-06).
@@ -241,9 +243,9 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-03, T1-04**
 
 **Criterios de aceptación:**
 
-- [ ] Job con `npm ci`, typecheck, lint, `test:unit`, `npm run build` y `npm audit --audit-level=high`.
-- [ ] Check obligatorio en la protección de `main`.
-- [ ] Ningún job usa secretos reales ni llama al modelo real; caché de npm activa.
+- [x] Job con `npm ci`, typecheck, lint, `test:unit`, `npm run build` y `npm audit --audit-level=high`.
+- [x] Check obligatorio en la protección de `main`.
+- [x] Ningún job usa secretos reales ni llama al modelo real; caché de npm activa.
 
 **Pruebas:** TP-02, TP-14
 
