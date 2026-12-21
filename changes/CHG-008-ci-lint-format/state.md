@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T12:22:12Z
 created_at: 2026-12-21T12:18:19Z
-updated_at: 2026-12-21T15:03:50Z
+updated_at: 2026-12-21T15:05:59Z
 ---
 # Estado del cambio
 
@@ -46,3 +46,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 
 - 2026-12-21T14:58:37Z · Tras integrar main con T1-03: format:check, lint (solo avisos ajenos) y typecheck en verde en local; corregido error de tipos en ci-quality.test.ts que solo salta con tsc -p scripts/harness. HV-04 pendiente de push y PR de prueba.
 - 2026-12-21T15:03:46Z · HV-04: run remoto de quality en verde sobre la rama con T1-03 integrado (gh run 50828743469, 37s). Casos en rojo comprobados solo en local (prettier --check, tsc); PR remotos de prueba pendientes de decisión de Dani (DA-6).
+- 2026-12-21T15:05:59Z · verify: todo en verde salvo build (prerender de /_global-error: useContext null). El diff no toca src/ ni next.config; parece previo en main. Pendiente de decisión de Dani.
