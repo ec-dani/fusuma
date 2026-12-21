@@ -4,7 +4,7 @@ title: "Fichero del pool y su esquema"
 type: feature
 level: light
 source: backlog
-phase: verification
+phase: done
 blocked: false
 blocked_reason: ""
 branch: t1-10-pool-emails
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T08:53:42Z
 created_at: 2026-12-21T08:50:53Z
-updated_at: 2026-12-21T09:44:15Z
+updated_at: 2026-12-21T09:46:04Z
 ---
 # Estado del cambio
 
@@ -39,6 +39,8 @@ updated_at: 2026-12-21T09:44:15Z
 | 2026-12-21T09:14:51Z | verification | completion | Claude | Criterios de salida comprobados |
 | 2026-12-21T09:43:37Z | completion | done | Claude | Criterios de salida comprobados |
 | 2026-12-21T09:44:15Z | done | verification | Claude | Vuelta a verificación desde done para reverificar tras integrar main (PR sin fusionar) |
+| 2026-12-21T09:46:03Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-21T09:46:04Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
