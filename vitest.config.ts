@@ -34,6 +34,8 @@ const config: ViteUserConfig = {
             // Pruebas node:test de T2-01; se migran a este proyecto en T2-08 o T2-10 (DA-5 de T1-04).
             "tests/db/schema/**",
           ],
+          // Recrea la base y prepara el entorno local una vez por ejecución (C-02, T2-08).
+          globalSetup: ["tests/db/harness/globalSetup.ts"],
           // Todas las pruebas DB comparten una única base de datos local.
           fileParallelism: false,
           ...strictRun,

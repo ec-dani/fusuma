@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t2-07-seed-arnes-pruebas-db
 security_review: required
-current_task: ""
+current_task: P1
 request_spec_sha256: 37a62d498da46ab77daeb8e633d23a499224968f06eb6d6cd98769ea6582b540
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:45:17Z
 created_at: 2026-12-21T15:34:40Z
-updated_at: 2026-12-21T16:03:21Z
+updated_at: 2026-12-21T16:04:43Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-21T16:03:21Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Arnés base: entorno local y SQL (T2-08) | pending | — |
+| P1 | Arnés base: entorno local y SQL (T2-08) | green | #2 GREEN |
 | P2 | Script de seed (T2-07) | pending | — |
 | P3 | El arnés ejecuta el seed y ofrece clientes por rol (T2-08) | pending | — |
 | P4 | Factoría de tickets en cualquier estado (T2-08) | pending | — |
@@ -49,3 +49,5 @@ updated_at: 2026-12-21T16:03:21Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-21T16:04:15Z · Observación del coordinador (16:03Z): el DEMO_PASSWORD por defecto de DA-2 solo vive en globalSetup del arnés; el seed (scripts/seed.ts) falla si falta DEMO_PASSWORD (parseSeedConfig), nunca usa un valor por defecto. Revisar para T8-03.
