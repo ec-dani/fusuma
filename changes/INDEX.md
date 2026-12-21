@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [CHG-008](CHG-008-ci-lint-format/state.md) | CI: lint, format:check y typecheck en cada push y PR | harness | discovery | — | — | `chg-008-ci-lint-format` |
+| [CHG-008](CHG-008-ci-lint-format/state.md) | CI: lint, format:check y typecheck en cada push y PR | harness | impact | — | — | `chg-008-ci-lint-format` |
 
 ## Cambios cerrados
 
