@@ -35,9 +35,18 @@ La prueba HT-29 (`scripts/harness/test/ci-quality.test.ts`, de CHG-008) ya lee `
 - **DoD:** §2
 - **Hecho cuando:** existe «TP-14 HT-29 quality.yml ejecuta `npm audit --audit-level=high` sin anularlo» que lee el fichero real y falla si el paso falta, baja el nivel o lleva `|| true`; la prueba «TP-02 HT-29 …» conserva el resto.
 
+### P4 · Concurrencia por evento para que ningún run de `quality` quede cancelado
+- **Depende de:** P1
+- **Ficheros:** `scripts/harness/test/ci-quality.test.ts`, `.github/workflows/quality.yml`
+- **Pruebas:** TP-02, HT-29
+- **Comando:** `node --test scripts/harness/test/ci-quality.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.7
+- **Hecho cuando:** hallazgo tras abrir el PR 20: cada push lanza dos runs de `quality` (eventos `push` y `pull_request`) con el mismo grupo de concurrencia y `cancel-in-progress`, así que uno queda `cancelled` sobre el mismo commit y, al ser `quality` check obligatorio, GitHub bloquea la fusión. `checkQuality` exige que el grupo de `concurrency` incluya `github.event_name` (RED: el fichero real no lo tiene; defecto de ejemplo «grupo sin evento»), `quality.yml` lo incluye (GREEN) y se mantiene `cancel-in-progress: true` para cancelar solo runs antiguos del mismo evento y rama. No cambia ningún criterio de aceptación.
+
 ## 3. Orden y paralelismo
 
-P1, P3 y después P2 (P2 ya está hecha porque solo necesitaba el push). Sin paralelismo: P2 necesita la rama empujada y el PR, que Dani confirma.
+P1, P3, P4 y después P2 (P2 ya está hecha porque solo necesitaba el push). Sin paralelismo: P2 necesita la rama empujada y el PR, que Dani confirma.
 
 ## 4. Riesgos del plan
 
