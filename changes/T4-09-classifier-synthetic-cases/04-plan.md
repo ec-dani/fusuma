@@ -48,9 +48,19 @@ El producto es un fichero de datos, así que el RED lo dan las pruebas que lo de
 - **DoD:** §2, §3.3
 - **Hecho cuando:** las pruebas del detector (CA-5: un caso con un fragmento de 40 caracteres o 7 palabras de un correo del pool lo señala con el caso y el correo de origen; un caso limpio no) fallan antes porque el auxiliar no existe, y pasan con él. Ese es el RED de la tarea; la comprobación real de CA-4 (los 32 casos frente a los 50 correos) pasa en cuanto existe el detector. Si algún caso coincide, se reescribe en `tests/fixtures/classifier-cases.json` (sin editar pruebas) y se anota con `note`. Los títulos empiezan por `TP-13`.
 
+### P5 · Umbrales del detector y ajustes de la revisión de código
+
+- **Depende de:** P4
+- **Ficheros:** `tests/unit/classifier/synthetic-pool-limits.test.ts`, `tests/unit/classifier/synthetic-cases-totals.test.ts`, `tests/fixtures/classifier-cases.json`
+- **Pruebas:** TP-13
+- **Comando:** `npm run test:unit -- tests/unit/classifier/synthetic-pool-limits.test.ts`
+- **TDD:** no aplica: refuerza pruebas que ya pasan (hallazgos I1, M1 y M3 del `code-reviewer`). La comprobación equivalente al RED es de mutación: con `WORD_RUN` y `WINDOW_CHARS` cambiados, las pruebas nuevas fallan; se registra con `note`.
+- **DoD:** §2, §3.3
+- **Hecho cuando:** hay pruebas que fijan los dos umbrales del detector (6 palabras consecutivas reales del pool no se señalan como `words`; un fragmento de 40 caracteres se señala como `window` y uno de 39 no; la normalización ignora tildes), el marcador `não` del idioma portugués casa con letras Unicode, y SYN-16 deja de compartir 6 palabras seguidas con el pool. Los títulos empiezan por `TP-13`.
+
 ## 3. Orden y paralelismo
 
-P1 a P4 en ese orden, porque comparten `tests/fixtures/classifier-cases.json` y cada una amplía lo anterior. Nada puede ir en paralelo. La revisión de etiquetas de Dani (REV-09) no es una tarea de código: es evidencia de `verification` (CA-6). Se pide al terminar P4, y Dani confirma o pide cambios antes del cierre y de T4-13.
+P1 a P5 en ese orden, porque comparten `tests/fixtures/classifier-cases.json` y cada una amplía lo anterior. Nada puede ir en paralelo. La revisión de etiquetas de Dani (REV-09) no es una tarea de código: es evidencia de `verification` (CA-6). Se pide al terminar P5, y Dani confirma o pide cambios antes del cierre y de T4-13.
 
 ## 4. Riesgos del plan
 
