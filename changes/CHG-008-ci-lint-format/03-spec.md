@@ -44,7 +44,7 @@ Ninguno.
 
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
-| HARNESS_SPEC | Borrador v1.8 | Borrador v1.9 | §10: describe `quality.yml` y que sus gates son una parte de los de T1-06; §8: HT-29. |
+| `docs/HARNESS_SPEC.md` | Borrador v1.8 | Borrador v1.9 | §10: describe `quality.yml` y que sus gates son una parte de los de T1-06; §8: HT-29. |
 
 ## 8. Decisiones abiertas
 
