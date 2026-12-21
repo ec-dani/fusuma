@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T4-02](T4-02-classifier-schema/state.md) | Esquema de salida y normalización | feature | verification | — | — | `t4-02-classifier-schema` |
+| [T4-02](T4-02-classifier-schema/state.md) | Esquema de salida y normalización | feature | completion | — | — | `t4-02-classifier-schema` |
 
 ## Cambios cerrados
 
@@ -33,7 +33,7 @@
 | F1. Foundation & tooling | 11 | 6 (T1-01, T1-02, T1-04, T1-05, T1-09, T1-11) | 0 |
 | F2. Database & authentication | 14 | 3 (T2-01, T2-02, T2-03) | 0 |
 | F3. Ticket domain | 12 | 1 (T3-01) | 0 |
-| F4. AI classification | 13 | 1 (T4-01) | 1 (T4-02) |
+| F4. AI classification | 13 | 2 (T4-01, T4-02) | 0 |
 | F5. Email import pipeline | 5 | 0 | 0 |
 | F6. Frontend | 13 | 0 | 0 |
 | F7. Integration & quality | 5 | 0 | 0 |
