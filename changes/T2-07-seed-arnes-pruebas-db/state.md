@@ -4,7 +4,7 @@ title: "Script de seed"
 type: feature
 level: full
 source: backlog
-phase: completion
+phase: done
 blocked: false
 blocked_reason: ""
 branch: t2-07-seed-arnes-pruebas-db
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:45:17Z
 created_at: 2026-12-21T15:34:40Z
-updated_at: 2026-12-21T20:36:33Z
+updated_at: 2026-12-21T21:11:24Z
 ---
 # Estado del cambio
 
@@ -50,6 +50,7 @@ updated_at: 2026-12-21T20:36:33Z
 | 2026-12-21T20:01:18Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-21T20:19:25Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-21T20:36:33Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-21T21:11:24Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 

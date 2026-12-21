@@ -37,4 +37,4 @@ Fichas T2-07, T2-08 y T2-10 de TASK_BREAKDOWN marcadas como hechas en el cambio 
 
 ## 7. Pull request
 
-Pendiente: se abre con el permiso de Dani. Título previsto: `feat(db): seed, arnés de pruebas DB y pruebas de seguridad del esquema [T2-07]`.
+https://github.com/ec-dani/fusuma/pull/23 · `feat(db): seed, arnés de pruebas DB y pruebas de seguridad del esquema [T2-07]`.
