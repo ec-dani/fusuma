@@ -9,17 +9,17 @@ Resultado de `node scripts/harness/cli.ts verify T2-07`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 32.9 |
-| lint | `npm run lint` | ok | 31 |
-| format | `npm run format:check` | ok | 8.8 |
-| unit | `npm run test:unit` | ok | 44.6 |
-| db | `npm run test:db` | falla | 284.9 |
+| typecheck | `npm run typecheck` | ok | 53.3 |
+| lint | `npm run lint` | ok | 52.2 |
+| format | `npm run format:check` | ok | 19.7 |
+| unit | `npm run test:unit` | ok | 88.9 |
+| db | `npm run test:db` | ok | 524.5 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 42.4 |
-| audit | `npm audit --audit-level=high` | ok | 12 |
-| harness | `node scripts/harness/cli.ts check --change T2-07` | ok | 4.8 |
+| build | `npm run build` | ok | 49.4 |
+| audit | `npm audit --audit-level=high` | ok | 19.2 |
+| harness | `node scripts/harness/cli.ts check --change T2-07` | ok | 9.8 |
 
-Commit verificado: `b64de9c2b6d2` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T19:03:55Z
+Commit verificado: `3b4fe4e58a4c` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T19:44:38Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación

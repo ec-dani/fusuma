@@ -102,9 +102,19 @@ No hay migraciones nuevas. El arnés usa `supabase db query` para SQL de superus
 - **DoD:** §2
 - **Hecho cuando:** RED: «TP-04 auditoría: detecta una función sin search_path, sin SECURITY DEFINER o con EXECUTE para PUBLIC» y «TP-04 auditoría: detecta una tabla con RLS desactivado, una política de escritura o un privilegio de más» fallan porque `catalog.ts` (`auditFunctions` y `auditTables`, funciones puras sobre filas del catálogo) no existe; las dos pruebas les pasan filas defectuosas escritas a mano. GREEN: `catalog.ts` y las pruebas «TP-04 auditoría: el catálogo real de public y private cumple CA-16 y CA-17», que leen el catálogo con `sql.ts` y pasan en vacío para funciones aún no creadas. P9 aporta sobre lo migrado en P5 la auditoría genérica de todas las tablas y funciones (las pruebas de P5 miran cada objeto por su nombre). REFACTOR: lo común con `tp-04-*.test.ts` sube a `catalog.ts`.
 
+### P10 · Cierre de la revisión (T2-07)
+
+- **Depende de:** P9
+- **Ficheros:** `tests/db/schema/stack.ts`, `tests/db/harness/factory.ts`, `tests/db/security/at-41-tickets-checks.test.ts`
+- **Pruebas:** AT-41
+- **Comando:** `npm run test:db -- tests/db/security/at-41-tickets-checks.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2
+- **Hecho cuando:** RED: «AT-41 cada CHECK de tickets tiene su fila válida e inválida» exige además el SQLSTATE 23514 en el rechazo y falla porque la factoría pierde el código; GREEN: la factoría conserva `code` del error de Supabase y la prueba pasa; `tests/db/schema/stack.ts` se borra (B1 de la revisión) y nada lo importa.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9, en serie: el arnés lo usan todas las siguientes, el seed lo necesita P3 y las pruebas de seguridad necesitan la factoría. Ninguna conviene paralelizarla: comparten la pila local y el proyecto `db` corre sus ficheros en serie.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9 → P10, en serie: el arnés lo usan todas las siguientes, el seed lo necesita P3 y las pruebas de seguridad necesitan la factoría. Ninguna conviene paralelizarla: comparten la pila local y el proyecto `db` corre sus ficheros en serie.
 
 ## 4. Riesgos del plan
 
