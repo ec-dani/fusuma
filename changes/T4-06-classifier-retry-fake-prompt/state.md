@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:42:39Z
 created_at: 2026-12-21T15:34:43Z
-updated_at: 2026-12-21T16:11:18Z
+updated_at: 2026-12-21T16:18:42Z
 ---
 # Estado del cambio
 
@@ -28,7 +28,7 @@ updated_at: 2026-12-21T16:11:18Z
 | P1 | [T4-06] Reintentos: una llamada, esperas de 1 s y 3 s y tope de 3 intentos | done | #4 CHECK |
 | P2 | [T4-06] Reintentos: `retry-after`, acumulación y excepciones del intento | done | #8 CHECK |
 | P3 | [T4-04] Falso: clasificación por defecto determinista y pureza | done | #12 CHECK |
-| P4 | [T4-04] Falso: reglas por id de ticket, asunto y marcador, con su prioridad | pending | — |
+| P4 | [T4-04] Falso: reglas por id de ticket, asunto y marcador, con su prioridad | done | #16 CHECK |
 | P5 | [T4-04] Falso: espía, latencia simulada y fichero de escenario | pending | — |
 | P6 | [T4-03] Prompt: versión, mensaje de sistema literal, sin correos del pool y pureza | pending | — |
 | P7 | [T4-03] Prompt: mensaje de usuario delimitado y escapado, y `MAIL-017` | pending | — |
