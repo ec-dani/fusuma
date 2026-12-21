@@ -895,6 +895,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T3-01**
 
 #### T4-02 · Esquema de salida y normalización
 
+**Estado:** hecha el 21/12/2026 (cambio `changes/T4-02-classifier-schema/`).
+
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-01**
 
 **Referencias:** AI_SPECIFICATION §4
@@ -903,9 +905,9 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-01**
 
 **Criterios de aceptación:**
 
-- [ ] Orden `motivo`, `categoria`, `confianza`; sin propiedades adicionales; enumerado derivado de T3-01.
-- [ ] Motivo 10 a 300 caracteres recortado; confianza en [0, 1] redondeada a 3 decimales (0,8234 → 0,823).
-- [ ] Pruebas: `otros`, `1.4`, motivo vacío y propiedad extra son inválidos (AT-08, parte de esquema).
+- [x] Orden `motivo`, `categoria`, `confianza`; sin propiedades adicionales; enumerado derivado de T3-01.
+- [x] Motivo 10 a 300 caracteres recortado; confianza en [0, 1] redondeada a 3 decimales (0,8234 → 0,823).
+- [x] Pruebas: `otros`, `1.4`, motivo vacío y propiedad extra son inválidos (AT-08, parte de esquema).
 
 **Pruebas:** AT-07 (U), AT-08 (parte: esquema)
 
