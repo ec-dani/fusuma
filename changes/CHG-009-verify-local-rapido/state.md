@@ -4,7 +4,7 @@ title: "Verificación local rápida: la suite completa del harness pasa a la CI"
 type: harness
 level: full
 source: ad-hoc
-phase: verification
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: chg-009-verify-local-rapido
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T18:43:43Z
 created_at: 2026-12-21T17:45:07Z
-updated_at: 2026-12-21T20:02:19Z
+updated_at: 2026-12-21T22:05:31Z
 ---
 # Estado del cambio
 
@@ -30,6 +30,7 @@ updated_at: 2026-12-21T20:02:19Z
 | P3 | --full-harness, fallo del gate y HC-09 | done | #12 CHECK |
 | P4 | Skills y CLAUDE.md: CI en verde y permiso de push | done | #13 CHECK |
 | P5 | Permisos de push intactos | done | #14 CHECK |
+| P6 | Ajustes de la revisión de código | done | #15 CHECK |
 
 ## Historial
 
@@ -42,6 +43,7 @@ updated_at: 2026-12-21T20:02:19Z
 | 2026-12-21T18:43:43Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 7a7d3eac) |
 | 2026-12-21T19:02:56Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-21T20:02:19Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-21T22:04:52Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 
 ## Bitácora
 
@@ -49,3 +51,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 
 - 2026-12-21T19:04:54Z · P1: tras el RED ajusté el orden esperado de las aserciones (la selección va ordenada por ruta); sin relajar ninguna aserción.
 - 2026-12-21T19:33:46Z · P3: helpers.ts (baseEnv) borra NODE_TEST_CONTEXT: un node --test lanzado desde una prueba heredaba el contexto y salía siempre con 0. Fichero auxiliar fuera de los Ficheros del plan; justificar en 07 §6. Un bloque 07 sin la fila harness-tests sigue valiendo si la rama no toca el harness (checks.ts HC-09).
+- 2026-12-21T22:05:31Z · Registro TDD: los RED de P1 (harnesstests.ts inexistente), P2 (gate harness-tests inexistente) y P3 (--full-harness y la fila del gate en HC-09 inexistentes) se registraron agrupados, uno por tarea y no uno por caso como pedía el plan; el ejecutor es node --test y el RED se decide por el código de salida. P6 es una prueba de caracterización sin RED (I3 de code-reviewer).

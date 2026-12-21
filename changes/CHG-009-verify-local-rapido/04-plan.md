@@ -55,9 +55,18 @@ Efectos esperados, no sorpresas: el gate `harness-tests` se inserta antes de `ha
 - **DoD:** §2
 - **Hecho cuando:** el comando sale con 0, es decir, ninguna de las cuatro rutas cambia respecto a `main` (CA-8). Si P3 tuviera que tocar `hooks.ts`, se ajusta el plan con una comprobación por contenido de las reglas HR-25.
 
+### P6 · Ajustes de la revisión de código
+- **Depende de:** P5
+- **Ficheros:** `scripts/harness/lib/verify.ts`, `scripts/harness/test/units.test.ts`, `docs/HARNESS_SPEC.md`, `docs/process/DEV_FLOW.md`
+- **Pruebas:** HT-30
+- **Comando:** `node --test scripts/harness/test/units.test.ts`
+- **TDD:** no aplica: hallazgos I3, I4, M1 y M3 de `code-reviewer`: una prueba de caracterización de la transitividad (el código de P1 ya la cumple, por eso no tiene RED), un comentario, una cita y una nota de cobertura asumida; sin código de producción nuevo
+- **DoD:** §2
+- **Hecho cuando:** `units.test.ts` incluye una prueba «HT-30» con una cadena `a.test.ts -> ./helpers.ts -> ../lib/x.ts` y un ciclo de imports, y pasa; el JSDoc de `gateSpecs` está sobre `gateSpecs`; la línea `Estado` de DEV_FLOW v1.7 cita §6; HARNESS_SPEC §6.3 añade `.claude/**` y los ficheros no importados a la cobertura asumida.
+
 ## 3. Orden y paralelismo
 
-P1 a P5 en secuencia. Ninguna en paralelo: P1 a P3 comparten la selección y `verify.ts`, y P4 recoge lo que hacen.
+P1 a P6 en secuencia. Ninguna en paralelo: P1 a P3 comparten la selección y `verify.ts`, y P4 recoge lo que hacen.
 
 ## 4. Riesgos del plan
 

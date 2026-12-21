@@ -600,3 +600,21 @@ test('HT-30 el indicador full selecciona todos los ficheros existentes', () => {
   assert.deepEqual(r.run, [...ALL_TESTS].sort());
   assert.deepEqual(r.omitted, []);
 });
+
+test('HT-30 la selección sigue imports transitivos y no se queda en bucle con un ciclo de imports', () => {
+  const sources: Record<string, string> = {
+    [`${T}units.test.ts`]: '',
+    [`${T}suite.test.ts`]: '',
+    [`${T}ci-quality.test.ts`]: '',
+    [`${T}a.test.ts`]: "import { h } from './helpers.ts';\n",
+    [`${T}b.test.ts`]: "import { c } from './cycle-c.ts';\n",
+    [`${T}helpers.ts`]: "import { x } from '../lib/x.ts';\n",
+    [`${T}cycle-c.ts`]: "import { d } from './cycle-d.ts';\n",
+    [`${T}cycle-d.ts`]: "import { c } from './cycle-c.ts';\n",
+    'scripts/harness/lib/x.ts': '',
+  };
+  const tests = [...light, `${T}a.test.ts`, `${T}b.test.ts`];
+  const r = selectHarnessTests(['scripts/harness/lib/x.ts'], tests, (p) => sources[p] ?? null);
+  assert.deepEqual(r.run, [...light, `${T}a.test.ts`].sort());
+  assert.deepEqual(r.omitted, [`${T}b.test.ts`]);
+});

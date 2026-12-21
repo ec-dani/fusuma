@@ -40,7 +40,6 @@ function scripts(repo: Repo): Record<string, string> {
   }
 }
 
-/** Gates de §6.2 con su aplicabilidad para la rama. */
 /** Gate `harness-tests` (§6.3): solo depende de los ficheros cambiados y, si se pide, de `full`. */
 function harnessTestsGate(repo: Repo, changedFiles: readonly string[], full: boolean): GateSpec {
   const dir = 'scripts/harness/test';
@@ -50,6 +49,7 @@ function harnessTestsGate(repo: Repo, changedFiles: readonly string[], full: boo
   return { gate: 'harness-tests', command: applies ? `node --test ${sel.run.join(' ')}` : 'node --test (sin pruebas afectadas)', applies, available: true, omitted: sel.omitted };
 }
 
+/** Gates de §6.2 con su aplicabilidad para la rama. */
 export function gateSpecs(repo: Repo, change: ChangeRef, changedFiles: readonly string[], full = false): GateSpec[] {
   const s = scripts(repo);
   const has = (name: string): boolean => typeof s[name] === 'string';
