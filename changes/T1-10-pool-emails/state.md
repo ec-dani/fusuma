@@ -4,18 +4,18 @@ title: "Fichero del pool y su esquema"
 type: feature
 level: light
 source: backlog
-phase: specification
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t1-10-pool-emails
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: b881dffb722957537abae8d227000e98abc0ebb7011e686d484d9180c5de2f37
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-21T08:53:42Z
 created_at: 2026-12-21T08:50:53Z
-updated_at: 2026-12-21T08:50:53Z
+updated_at: 2026-12-21T08:53:42Z
 ---
 # Estado del cambio
 
@@ -25,12 +25,15 @@ updated_at: 2026-12-21T08:50:53Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Esquema estricto del pool | pending | — |
+| P2 | Carga estática del pool real y su hash | pending | — |
 
 ## Historial
 
 | Fecha (UTC) | De | A | Actor | Nota |
 | --- | --- | --- | --- | --- |
 | 2026-12-21T08:50:53Z | — | specification | Claude | Cambio creado |
+| 2026-12-21T08:53:42Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación b881dffb) |
 
 ## Bitácora
 
