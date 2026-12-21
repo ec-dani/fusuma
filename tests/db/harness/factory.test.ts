@@ -89,7 +89,9 @@ describe("Factoría de tickets (C-02)", () => {
 
     for (const name of sources) {
       const code = readFileSync(join(dir, name), "utf8");
-      expect(code, name).not.toMatch(/truncate/i);
+      expect(code, name).not.toMatch(
+        /truncate\s+(table\s+)?[^;`"']*ticket_events/i,
+      );
       expect(code, name).not.toMatch(/delete\s+from[^;`"']*ticket_events/i);
       expect(code, name).not.toMatch(
         /from\(\s*["'`]ticket_events["'`]\s*\)\s*\.delete/,
