@@ -31,8 +31,10 @@ const config: ViteUserConfig = {
           include: ["tests/db/**/*.test.ts"],
           exclude: [
             ...commonExclude,
-            // Pruebas node:test de T2-01; se migran a este proyecto en T2-08 o T2-10 (DA-5 de T1-04).
-            "tests/db/schema/**",
+            // Pruebas node:test de T2-01 aún sin migrar a este proyecto (P6 de T2-07, DA-5 de T1-04).
+            "tests/db/schema/at-31-*",
+            "tests/db/schema/at-32-*",
+            "tests/db/schema/at-34-*",
           ],
           // Recrea la base y prepara el entorno local una vez por ejecución (C-02, T2-08).
           globalSetup: ["tests/db/harness/globalSetup.ts"],

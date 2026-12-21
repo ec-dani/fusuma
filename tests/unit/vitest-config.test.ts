@@ -69,8 +69,14 @@ describe("Configuración de Vitest, proyecto db", () => {
     expect(projectConfig("db").exclude).toContain("**/.worktrees/**");
   });
 
-  it("TP-20 db excluye las pruebas node:test de T2-01 en tests/db/schema", () => {
-    expect(projectConfig("db").exclude).toContain("tests/db/schema/**");
+  it("AT-41 el proyecto db recoge las pruebas migradas de tests/db/schema", () => {
+    const { exclude } = projectConfig("db");
+
+    // Ya no se excluye el directorio entero: solo lo que aún no se ha migrado (P5 y P6 de T2-07).
+    expect(exclude).not.toContain("tests/db/schema/**");
+    for (const pattern of exclude ?? []) {
+      expect(pattern).not.toMatch(/at-41|tp-04/);
+    }
   });
 
   it("TP-20 db ejecuta los ficheros en serie, rechaza .only y no reintenta", () => {

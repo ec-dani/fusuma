@@ -1,9 +1,7 @@
 // Migración de ticket_events (T2-05, CA-6 a CA-9). Contra la base local recreada con
 // `supabase db reset`: catálogo, restricciones, índice, casos de comportamiento
 // (at-41-ticket-events.sql) y solo-inserción (at-35-events-append-only.sql).
-// Se lanza con `node --test --test-concurrency=1 tests/db/schema/at-41-ticket-events.test.ts`.
-// Primera versión de AT-41 y AT-35; T2-10 las pasa al proyecto db de Vitest.
-import { before, test } from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import {
@@ -12,9 +10,8 @@ import {
   constraints,
   indexes,
   query,
-  resetDatabase,
   runSqlFile,
-} from "./stack.ts";
+} from "../harness/sql";
 
 const CONSTRAINT_CASES_SQL = fileURLToPath(
   new URL("./at-41-ticket-events.sql", import.meta.url),
@@ -22,8 +19,6 @@ const CONSTRAINT_CASES_SQL = fileURLToPath(
 const APPEND_ONLY_SQL = fileURLToPath(
   new URL("./at-35-events-append-only.sql", import.meta.url),
 );
-
-before(() => resetDatabase());
 
 test("AT-41 ticket_events tiene las columnas de DATA_MODEL §3.4", () => {
   assert.deepEqual(columns("ticket_events"), [

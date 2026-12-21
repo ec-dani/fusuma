@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:45:17Z
 created_at: 2026-12-21T15:34:40Z
-updated_at: 2026-12-21T17:12:02Z
+updated_at: 2026-12-21T17:26:51Z
 ---
 # Estado del cambio
 
@@ -29,7 +29,7 @@ updated_at: 2026-12-21T17:12:02Z
 | P2 | Script de seed (T2-07) | done | #6 CHECK |
 | P3 | El arnés ejecuta el seed y ofrece clientes por rol (T2-08) | done | #9 CHECK |
 | P4 | Factoría de tickets en cualquier estado (T2-08) | done | #12 CHECK |
-| P5 | Pruebas AT-41 y TP-04 de tests/db/schema pasan a Vitest (T2-10) | pending | — |
+| P5 | Pruebas AT-41 y TP-04 de tests/db/schema pasan a Vitest (T2-10) | done | #15 CHECK |
 | P6 | AT-31, AT-32, AT-34 y REV-04 de tests/db/schema pasan a Vitest (T2-10) | pending | — |
 | P7 | Aislamiento de lectura y escritura directa con clientes reales (T2-10) | pending | — |
 | P8 | Historial inmutable, inmutabilidad y CHECK de tickets (T2-10) | pending | — |

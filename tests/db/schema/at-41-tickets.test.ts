@@ -1,8 +1,6 @@
 // Migración de tickets (T2-04, CA-1 a CA-5). Contra la base local recreada con `supabase db reset`:
 // catálogo, restricciones, índices y casos de comportamiento (at-41-tickets.sql).
-// Se lanza con `node --test --test-concurrency=1 tests/db/schema/at-41-tickets.test.ts`.
-// Primera versión de AT-41 y AT-13; T2-10 las pasa al proyecto db de Vitest.
-import { before, test } from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import {
@@ -10,9 +8,8 @@ import {
   constraintDefinition,
   constraints,
   indexes,
-  resetDatabase,
   runSqlFile,
-} from "./stack.ts";
+} from "../harness/sql";
 
 const CONSTRAINT_CASES_SQL = fileURLToPath(
   new URL("./at-41-tickets.sql", import.meta.url),
@@ -20,8 +17,6 @@ const CONSTRAINT_CASES_SQL = fileURLToPath(
 const IMMUTABLE_CASES_SQL = fileURLToPath(
   new URL("./at-13-tickets-immutable.sql", import.meta.url),
 );
-
-before(() => resetDatabase());
 
 test("AT-41 tickets tiene las 27 columnas de DATA_MODEL §3.3", () => {
   assert.deepEqual(columns("tickets"), [

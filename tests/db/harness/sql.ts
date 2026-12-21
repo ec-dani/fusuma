@@ -2,6 +2,9 @@
 // que solo admite una sentencia por llamada, y lee el catálogo. Sustituye a tests/db/schema/stack.ts.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 export type Row = Record<string, unknown>;
 type RunResult = { status: number | null; stdout: string; stderr: string };
@@ -41,19 +44,33 @@ export function query(sql: string): Row[] {
   return rows as Row[];
 }
 
+// El seed deja perfiles y categorías en la base. Los casos de los bloques DO insertan los suyos con
+// identificadores fijos y deben partir de una base sin ellos; el borrado va dentro del subbloque que
+// cada fichero deshace al final con una excepción controlada, así que nunca se confirma.
+const EMPTY_BASE =
+  "  begin\n    delete from public.categories;\n    delete from public.profiles;";
+
 /** Ejecuta un fichero SQL de un único bloque DO, que falla con la lista de discrepancias. */
 export function runSqlFile(path: string): void {
-  const result = run([
-    "db",
-    "query",
-    "-f",
-    path,
-    "--agent",
-    "no",
-    "-o",
-    "json",
-  ]);
-  assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  const source = readFileSync(path, "utf8").replace(/^ {2}begin$/m, EMPTY_BASE);
+  const dir = mkdtempSync(join(tmpdir(), "fusuma-sql-"));
+  try {
+    const file = join(dir, "case.sql");
+    writeFileSync(file, source);
+    const result = run([
+      "db",
+      "query",
+      "-f",
+      file,
+      "--agent",
+      "no",
+      "-o",
+      "json",
+    ]);
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 export function columns(table: string): Row[] {
