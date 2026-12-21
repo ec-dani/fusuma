@@ -7,3 +7,6 @@
 | 1 | 2026-12-21T23:40:00Z | P1 | RED | `node --test scripts/harness/test/ci-db.test.ts` | exit 1 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | 7ba36b1+ |
 | 2 | 2026-12-21T23:40:19Z | P1 | GREEN | `node --test scripts/harness/test/ci-db.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 7ba36b1+ |
 | 3 | 2026-12-21T23:40:56Z | P1 | CHECK | `node --test scripts/harness/test/ci-db.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 7ba36b1+ |
+| 4 | 2026-12-21T23:42:33Z | P2 | RED | `node --test scripts/harness/test/ci-db.test.ts scripts/harness/test/ci-quality.test.ts` | exit 1 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | c44f7e7+ |
+| 5 | 2026-12-21T23:43:05Z | P2 | GREEN | `node --test scripts/harness/test/ci-db.test.ts scripts/harness/test/ci-quality.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | c44f7e7+ |
+| 6 | 2026-12-21T23:44:23Z | P2 | CHECK | `node --test scripts/harness/test/ci-db.test.ts scripts/harness/test/ci-quality.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | c44f7e7+ |

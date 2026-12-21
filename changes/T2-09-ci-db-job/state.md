@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T23:23:10Z
 created_at: 2026-12-21T23:11:54Z
-updated_at: 2026-12-21T23:40:56Z
+updated_at: 2026-12-21T23:44:23Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-21T23:40:56Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | `checkDb` y su fichero real `db.yml` | done | #3 CHECK |
-| P2 | Casos defectuosos de `checkDb` y conservación de los otros workflows | pending | — |
+| P2 | Casos defectuosos de `checkDb` y conservación de los otros workflows | done | #6 CHECK |
 | P3 | Evidencia remota de HV-06 | pending | — |
 
 ## Historial

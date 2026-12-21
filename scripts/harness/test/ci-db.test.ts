@@ -38,7 +38,7 @@ export function checkDb(text: string, reference: string): string[] {
   const runs = [...text.matchAll(/^\s*-?\s*run:\s*(.+?)\s*$/gm)].map((m) => m[1] ?? '');
   if (JSON.stringify(runs) !== JSON.stringify(EXPECTED_RUNS)) f.push(`pasos run: ${JSON.stringify(runs)}`);
   const cli = text.match(/^\s*-?\s*uses:\s*supabase\/setup-cli@v3\s*$/m);
-  const version = text.match(/^\s*version:\s*(\S+)\s*$/m)?.[1];
+  const version = text.match(/supabase\/setup-cli@v3\s*\n\s*with:\s*\n\s*version:\s*(\S+)\s*\n/)?.[1];
   if (!cli) f.push('falta supabase/setup-cli@v3');
   if (version !== CLI_VERSION) f.push(`versión de la CLI: ${version}`);
   const firstRun = text.search(/^\s*-?\s*run:/m);
@@ -101,4 +101,84 @@ test('HT-30 db.yml no apunta a un proyecto remoto ni usa más claves que las loc
   assert.doesNotMatch(real, /continue-on-error/);
 });
 
-export { QUALITY };
+const GOOD = `name: db
+on:
+  pull_request:
+    types: [opened, synchronize]
+  push:
+    branches-ignore: [main]
+permissions:
+  contents: read
+concurrency:
+  group: db-\${{ github.event_name }}-\${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: \${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 3.7.0
+      - run: npm ci
+      - run: supabase start
+      - run: supabase db reset
+      - run: npm run test:db
+`;
+const REF = 'uses: actions/checkout@v7\nuses: actions/setup-node@v7\n';
+const SETUP = '      - uses: supabase/setup-cli@v3\n        with:\n          version: 3.7.0\n';
+
+test('HT-30 checkDb acepta el ejemplo bueno y rechaza cada defecto', () => {
+  assert.deepEqual(checkDb(GOOD, REF), []);
+  const defects: Array<[string, string]> = [
+    ['sin db reset', GOOD.replace('      - run: supabase db reset\n', '')],
+    ['sin start', GOOD.replace('      - run: supabase start\n', '')],
+    ['sin test:db', GOOD.replace('      - run: npm run test:db\n', '')],
+    ['pasos desordenados', GOOD.replace('supabase start\n      - run: supabase db reset', 'supabase db reset\n      - run: supabase start')],
+    ['CLI con latest', GOOD.replace('version: 3.7.0', 'version: latest')],
+    ['CLI con otra versión', GOOD.replace('version: 3.7.0', 'version: 3.6.0')],
+    ['CLI de otra versión mayor', GOOD.replace('setup-cli@v3', 'setup-cli@v4')],
+    ['sin CLI', GOOD.replace(SETUP, '')],
+    ['CLI después de supabase start', GOOD.replace(SETUP, '').replace('      - run: supabase start\n', '      - run: supabase start\n' + SETUP)],
+    ['versión fijada en otro paso', GOOD.replace(SETUP, '      - uses: supabase/setup-cli@v3\n        with:\n          version: latest\n').replace('          persist-credentials: false\n', '          persist-credentials: false\n          version: 3.7.0\n')],
+    ['otra versión de Node', GOOD.replace('node-version: 24', 'node-version: 22')],
+    ['secreto en with', GOOD.replace('          version: 3.7.0\n', '          version: 3.7.0\n          access-token: ${{ secrets.X }}\n')],
+    ['clave de proveedor', GOOD.replace('cache: npm\n', 'cache: npm # OPENAI\n')],
+    ['bloque env', GOOD.replace('      - run: npm run test:db', '      - run: npm run test:db\n        env:\n          X: "1"')],
+    ['secreto', GOOD.replace('      - run: npm ci', '      - run: npm ci\n        env: { T: "${{ secrets.X }}" }')],
+    ['continue-on-error', GOOD.replace('      - run: npm run test:db', '      - run: npm run test:db\n        continue-on-error: true')],
+    ['proyecto remoto con link', GOOD.replace('      - run: supabase start\n', '      - run: supabase link --project-ref x\n      - run: supabase start\n')],
+    ['db push', GOOD.replace('supabase db reset', 'supabase db push')],
+    ['db reset --linked', GOOD.replace('supabase db reset', 'supabase db reset --linked')],
+    ['db reset --db-url', GOOD.replace('supabase db reset', 'supabase db reset --db-url x')],
+    ['filtro de rutas', GOOD.replace('    types: [opened, synchronize]', '    types: [opened, synchronize]\n    paths: [supabase/**]')],
+    ['sin pull_request', GOOD.replace('  pull_request:\n    types: [opened, synchronize]\n', '')],
+    ['sin branches-ignore', GOOD.replace('    branches-ignore: [main]', '    branches: [main]')],
+    ['permisos amplios', GOOD.replace('  contents: read', '  contents: write')],
+    ['permiso extra', GOOD.replace('  contents: read', '  contents: read\n  id-token: write')],
+    ['job con otro nombre', GOOD.replace('  db:\n', '  database:\n')],
+    ['timeout distinto de 20', GOOD.replace('timeout-minutes: 20', 'timeout-minutes: 30')],
+    ['sin timeout', GOOD.replace('    timeout-minutes: 20\n', '')],
+    ['sin caché', GOOD.replace('          cache: npm\n', '')],
+    ['credenciales persistentes', GOOD.replace('          persist-credentials: false\n', '')],
+    ['ref del checkout distinto', GOOD.replace('github.event.pull_request.head.sha || github.sha', 'github.ref')],
+    ['grupo de concurrencia sin evento', GOOD.replace('db-\${{ github.event_name }}-', 'db-')],
+    ['versión de checkout distinta', GOOD.replace('checkout@v7', 'checkout@v6')],
+  ];
+  for (const [name, text] of defects) assert.notDeepEqual(checkDb(text, REF), [], name);
+});
+
+test('HT-30 harness.yml conserva sus dos jobs y quality.yml su job quality', () => {
+  const h = readFileSync(HARNESS, 'utf8');
+  assert.match(h, /^ {2}harness-consistency:\s*$/m);
+  assert.match(h, /^ {2}harness-ready:\s*$/m);
+  assert.match(readFileSync(QUALITY, 'utf8'), /^ {2}quality:\s*$/m);
+});
