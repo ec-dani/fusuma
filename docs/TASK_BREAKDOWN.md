@@ -168,6 +168,8 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-01**
 
 #### T1-03 · Lint, formato y reglas de arquitectura
 
+**Estado:** hecha el 21/12/2026 (cambio `changes/T1-03-lint-arquitectura/`).
+
 Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-02**
 
 **Referencias:** ARCHITECTURE §4, §6 · AI_SPECIFICATION §1 · SECURITY_SPEC §6
@@ -176,9 +178,9 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-02**
 
 **Criterios de aceptación:**
 
-- [ ] `npm run lint` y `npm run format:check` en verde.
-- [ ] Fallan el lint: `dangerouslySetInnerHTML` (`react/no-danger`); `auth.getSession` en `src/`; importar `ai` o `@ai-sdk/*` fuera de `src/server/classifier/`; importar `next/*` o `server-only` desde `src/domain/`, `src/server/tickets/` o `src/server/classifier/`.
-- [ ] Un fichero de muestra por regla en `tests/lint-fixtures/` demuestra que cada regla falla (TP-01).
+- [x] `npm run lint` y `npm run format:check` en verde.
+- [x] Fallan el lint: `dangerouslySetInnerHTML` (`react/no-danger`); `auth.getSession` en `src/`; importar `ai` o `@ai-sdk/*` fuera de `src/server/classifier/`; importar `next/*` o `server-only` desde `src/domain/`, `src/server/tickets/` o `src/server/classifier/`.
+- [x] Un fichero de muestra por regla en `tests/lint-fixtures/` demuestra que cada regla falla (TP-01).
 
 **Pruebas:** TP-01
 
