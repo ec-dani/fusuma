@@ -41,7 +41,7 @@ Cinco tareas del plan para las tres del backlog: P1 y P2 son T2-04, P3 es T2-05,
 - **Comando:** `node --test --test-concurrency=1 tests/db/schema/at-41-tickets.test.ts tests/db/schema/tp-04-trigger-functions.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.1
-- **Hecho cuando:** RED: la prueba «AT-13 …» de `at-41-tickets.test.ts`, que ejecuta `at-13-tickets-immutable.sql`, falla porque los `UPDATE` de las columnas inmutables se aceptan y `updated_at` no cambia. GREEN: la misma migración `tickets` añade `tickets_guard_immutable` (DD-4, comparación con `IS DISTINCT FROM`) y el trigger de `updated_at` (DD-6), ambas funciones con `search_path` vacío, sin `SECURITY DEFINER` y con `REVOKE EXECUTE` de `PUBLIC`, `anon` y `authenticated` (DD-9); pasan CA-5 y CA-18 (las dos funciones; la prueba «TP-04 …» de `tp-04-trigger-functions.test.ts` falla antes porque `proacl` da `EXECUTE` a `anon`).
+- **Hecho cuando:** RED: la prueba «AT-13 …» de `at-41-tickets.test.ts`, que ejecuta `at-13-tickets-immutable.sql`, falla porque los `UPDATE` de las columnas inmutables se aceptan y `updated_at` no cambia. GREEN: la misma migración `tickets` añade `tickets_guard_immutable` (DD-4, comparación con `IS DISTINCT FROM`) y el trigger de `updated_at` (DD-6), ambas funciones con `search_path` vacío, sin `SECURITY DEFINER` y con `REVOKE EXECUTE` de `PUBLIC`, `anon` y `authenticated` (DD-9); pasan CA-5 y CA-18 (las dos funciones; la prueba «TP-04 …» de `tp-04-trigger-functions.test.ts` falla antes porque las funciones no existen; si GREEN las creara sin `REVOKE`, fallaría por `proacl`).
 
 ### P3 · Migración de `ticket_events` (T2-05)
 
@@ -68,7 +68,7 @@ Cinco tareas del plan para las tres del backlog: P1 y P2 son T2-04, P3 es T2-05,
 - **Depende de:** P4
 - **Ficheros:** `supabase/migrations/*_private_rls.sql`, `tests/db/schema/tp-04-rls-policies.test.ts`, `tests/db/schema/at-31-read-isolation.test.ts`, `tests/db/schema/at-31-read-isolation.sql`, `tests/db/schema/at-41-profiles-categories.test.ts`
 - **Pruebas:** TP-04, AT-31
-- **Comando:** `node --test --test-concurrency=1 tests/db/schema/tp-04-rls-policies.test.ts tests/db/schema/at-31-read-isolation.test.ts tests/db/schema/at-41-profiles-categories.test.ts tests/db/schema/at-41-tickets.test.ts tests/db/schema/at-41-ticket-events.test.ts`
+- **Comando:** `node --test --test-concurrency=1 tests/db/schema/tp-04-rls-policies.test.ts tests/db/schema/at-31-read-isolation.test.ts tests/db/schema/at-41-profiles-categories.test.ts tests/db/schema/at-41-tickets.test.ts tests/db/schema/at-41-ticket-events.test.ts tests/db/schema/tp-04-trigger-functions.test.ts tests/db/schema/at-41-migrations.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.1
 - **Hecho cuando:** RED: `tp-04-rls-policies.test.ts` (CA-12) falla porque no hay ninguna política y `at-31-read-isolation.test.ts` (CA-15) falla porque un responsable no ve ni sus propios tickets (con RLS activado y sin políticas, `authenticated` recibe 0 filas). GREEN: la misma migración `private_rls` crea las cuatro políticas `SELECT` con `(select auth.uid())` (DD-5), y pasan CA-12 y CA-15. La prueba «TP-04 … ninguna política» de `at-41-profiles-categories.test.ts` ya no está, porque dejaría de cumplirse con esas políticas y la sustituye CA-12; el resto de ese fichero y las pruebas de `tickets` y `ticket_events` siguen en verde.
@@ -114,3 +114,4 @@ Subagente `spec-reviewer`, primera pasada: «cambios necesarios», con 3 bloquea
 - **O4 a O8**: `updated_at` insertado con valor antiguo (CA-5 fila 6); `NO ACTION` explícito en DD-3; «solo ese índice y el de la PK» en CA-6; CA-11 explicado como lectura de configuración; criterios que sobreviven a la alternativa de DA-1.
 - Pregunta del revisor sobre `service_role` y `DELETE` en `tickets`: nueva DA-6, con propuesta.
 - **Segunda pasada**: un bloqueante nuevo (funciones de trigger con los privilegios por defecto de Supabase, creadas antes de los `default privileges` de T2-06): DD-9, CA-18 y DA-7 en la especificación, y la prueba `tp-04-trigger-functions.test.ts` en P2 y P3. Observaciones: referencias de tarea corregidas, mensaje de `42501` comprobado en CA-16, `tp-04-default-privileges.sql` listado, CA-14 ampliado a `private`, regresión de P4 cubierta por el `Comando` de P5.
+- **Tercera pasada**: «listo para aprobación», sin bloqueantes. Observaciones aplicadas: razón del RED de P2, regresión de CA-18 y de las migraciones en el `Comando` de P5 y nota de DA-7 en §6 de la especificación.

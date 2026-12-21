@@ -135,7 +135,7 @@ Sentencias de CA-7:
 - Proyecto de producción, `supabase link` y `supabase db push`: Dani (DP-16, T8-01). Nada se fusiona ni se empuja a un entorno remoto con un esquema anterior a este cambio.
 - `package.json`, `src/` y `.env.example`: sin cambios.
 
-**Consecuencias en el registro del proyecto, que se escriben en completion:** las fichas de T2-04, T2-05 y T2-06 de TASK_BREAKDOWN quedan «**Estado:** hecha en el cambio T2-04» con sus casillas marcadas; la ficha de T2-08 recoge cómo limpiar los datos entre pruebas (`ticket_events` es solo de inserción y `service_role` no tiene `TRUNCATE`: hay que usar `supabase db reset` o una conexión de superusuario), y la de T2-10, que AT-31 espera «0 filas» de `anon` pero DATA_MODEL §6 da `42501` (DA-5).
+**Consecuencias en el registro del proyecto, que se escriben en completion:** las fichas de T2-04, T2-05 y T2-06 de TASK_BREAKDOWN quedan «**Estado:** hecha en el cambio T2-04» con sus casillas marcadas; la ficha de T2-08 recoge cómo limpiar los datos entre pruebas (`ticket_events` es solo de inserción y `service_role` no tiene `TRUNCATE`: hay que usar `supabase db reset` o una conexión de superusuario), y la de T2-10, que AT-31 espera «0 filas» de `anon` pero DATA_MODEL §6 da `42501` (DA-5), y que TP-04 se lee como «`SECURITY DEFINER` solo si la función lo necesita» (DA-7).
 
 ## 7. Documentos de especificación afectados
 
