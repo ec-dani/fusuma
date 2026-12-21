@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T21:55:50Z
 created_at: 2026-12-21T21:42:26Z
-updated_at: 2026-12-21T22:35:50Z
+updated_at: 2026-12-21T22:37:19Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-21T22:35:50Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | [T3-06] Función `import_email_tickets`: privilegios, inserción y lote vacío | green | #2 GREEN |
+| P1 | [T3-06] Función `import_email_tickets`: privilegios, inserción y lote vacío | green | #3 REFACTOR |
 | P2 | [T3-06] Idempotencia y duplicados dentro del lote | pending | — |
 | P3 | [T3-06] Entrada inválida y lote atómico | pending | — |
 | P4 | [T3-06] Concurrencia de dos importaciones | pending | — |
