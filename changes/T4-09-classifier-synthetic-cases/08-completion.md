@@ -30,4 +30,4 @@ Una tarea añadida al plan sin reabrir: P5 (umbrales del detector y ajustes de l
 
 ## 7. Pull request
 
-Pendiente de abrir (Dani confirma el push y el PR). Título: `feat(classifier): conjunto sintético de 32 casos [T4-09]`.
+https://github.com/ec-dani/fusuma/pull/25 · `feat(classifier): conjunto sintético de 32 casos [T4-09]`

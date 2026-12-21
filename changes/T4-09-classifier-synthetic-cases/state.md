@@ -4,7 +4,7 @@ title: "Conjunto sintético de 32 casos"
 type: feature
 level: full
 source: backlog
-phase: completion
+phase: done
 blocked: false
 blocked_reason: ""
 branch: t4-09-classifier-synthetic-cases
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T21:53:14Z
 created_at: 2026-12-21T21:42:00Z
-updated_at: 2026-12-21T22:49:56Z
+updated_at: 2026-12-21T22:52:43Z
 ---
 # Estado del cambio
 
@@ -45,6 +45,7 @@ updated_at: 2026-12-21T22:49:56Z
 | 2026-12-21T22:23:30Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-21T22:26:41Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-21T22:49:56Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-21T22:52:43Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 

@@ -8,7 +8,6 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T4-09](T4-09-classifier-synthetic-cases/state.md) | Conjunto sintético de 32 casos | feature | completion | — | — | `t4-09-classifier-synthetic-cases` |
 
 ## Cambios cerrados
 
@@ -35,6 +34,7 @@
 | [T4-02](T4-02-classifier-schema/state.md) | Esquema de salida y normalización | done | https://github.com/ec-dani/fusuma/pull/16 |
 | [T4-05](T4-05-classifier-real-logs-factory/state.md) | Clasificador real sobre AI SDK y traducción de errores | done | https://github.com/ec-dani/fusuma/pull/24 |
 | [T4-06](T4-06-classifier-retry-fake-prompt/state.md) | Política de reintentos | done | https://github.com/ec-dani/fusuma/pull/21 |
+| [T4-09](T4-09-classifier-synthetic-cases/state.md) | Conjunto sintético de 32 casos | done | https://github.com/ec-dani/fusuma/pull/25 |
 
 ## Progreso del backlog
 
