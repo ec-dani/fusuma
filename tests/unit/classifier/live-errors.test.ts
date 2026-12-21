@@ -182,14 +182,15 @@ describe("Intento real: retry-after de un 429", () => {
   });
 
   it("AT-09 una cabecera ausente, no numérica, infinita o negativa da null", async () => {
-    for (const headers of [
+    const variants: Array<Record<string, string> | undefined> = [
       undefined,
       {},
       { "retry-after": "mañana" },
       { "retry-after": "Infinity" },
       { "retry-after": "-4" },
       { "retry-after-ms": "-1" },
-    ]) {
+    ];
+    for (const headers of variants) {
       expect(await retryAfter(headers)).toMatchObject({
         error: "rate_limited",
         retryAfterMs: null,

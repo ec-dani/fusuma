@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T19:29:52Z
 created_at: 2026-12-21T19:15:59Z
-updated_at: 2026-12-21T19:44:55Z
+updated_at: 2026-12-21T20:01:15Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-21T19:44:55Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | [T4-05] Intento real: llamada, parámetros, resultado de éxito y pureza | done | #3 CHECK |
-| P2 | [T4-05] Intento real: traducción de errores a los seis códigos | pending | — |
+| P2 | [T4-05] Intento real: traducción de errores a los seis códigos | done | #7 CHECK |
 | P3 | [T4-05] Reintentos: tope de `retry-after` solo para `rate_limited` y valores no válidos | pending | — |
 | P4 | [T4-07] Reintentos: gancho `onAttempt` | pending | — |
 | P5 | [T4-07] Línea de log, línea de avisos y destino que falla | pending | — |

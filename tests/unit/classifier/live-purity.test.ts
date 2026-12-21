@@ -28,8 +28,8 @@ describe("Pureza del intento real (ARCHITECTURE §4)", () => {
     const source = readFileSync(file("provider-options.ts"), "utf8");
 
     expect(importSpecifiers(source)).toEqual([]);
-    const module =
+    const options =
       await import("../../../src/server/classifier/provider-options");
-    expect(module.PROVIDER_OPTIONS).toBeUndefined();
+    expect(options.PROVIDER_OPTIONS).toBeUndefined();
   });
 });
