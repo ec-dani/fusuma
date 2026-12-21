@@ -2,13 +2,18 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
+// Todas las extensiones de código: un fichero .js o .mts bajo src/ no puede quedar sin reglas.
+const SOURCE_EXTENSIONS = "{js,jsx,mjs,cjs,ts,tsx,mts,cts}";
+
 // SEC-06: la identidad se verifica con getClaims, nunca con getSession (ARCHITECTURE §6).
-// Detecta auth.getSession y x.auth.getSession (también con ?.), y la desestructuración de
+// Detecta auth.getSession y x.auth.getSession (también con ?. y con acceso computado), y la desestructuración de
 // getSession desde auth: directa, con alias o anidada. No ve una variable intermedia con otro
 // nombre; eso lo cubre la revisión de código (DD-2 de T1-03).
 const getSessionSelectors = [
   "MemberExpression[property.name='getSession'][object.name='auth']",
   "MemberExpression[property.name='getSession'][object.property.name='auth']",
+  "MemberExpression[computed=true][property.value='getSession'][object.name='auth']",
+  "MemberExpression[computed=true][property.value='getSession'][object.property.name='auth']",
   "VariableDeclarator[init.name='auth'] > ObjectPattern > Property[key.name='getSession']",
   "VariableDeclarator[init.property.name='auth'] > ObjectPattern > Property[key.name='getSession']",
   "Property[key.name='auth'] > ObjectPattern > Property[key.name='getSession']",
@@ -92,6 +97,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
+    // Solo extensiones que admiten JSX: el plugin react de eslint-config-next no está en .cjs, .mts ni .cts.
     files: ["**/*.{js,jsx,mjs,ts,tsx}"],
     rules: {
       // SEC-11: el cuerpo del correo se muestra como texto. eslint-config-next no activa esta regla.
@@ -100,17 +106,20 @@ const eslintConfig = defineConfig([
   },
   {
     // (a) Dominio y servicios de tickets: sin AI SDK.
-    files: ["src/domain/**/*.{ts,tsx}", "src/server/tickets/**/*.{ts,tsx}"],
+    files: [
+      `src/domain/**/*.${SOURCE_EXTENSIONS}`,
+      `src/server/tickets/**/*.${SOURCE_EXTENSIONS}`,
+    ],
     rules: boundaryRules({ ai: true, next: true }),
   },
   {
     // (b) Clasificador: es el único que puede importar AI SDK.
-    files: ["src/server/classifier/**/*.{ts,tsx}"],
+    files: [`src/server/classifier/**/*.${SOURCE_EXTENSIONS}`],
     rules: boundaryRules({ ai: false, next: true }),
   },
   {
     // (c) El resto de src/: sin AI SDK.
-    files: ["src/**/*.{ts,tsx}"],
+    files: [`src/**/*.${SOURCE_EXTENSIONS}`],
     ignores: [
       "src/domain/**",
       "src/server/tickets/**",

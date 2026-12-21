@@ -18,6 +18,8 @@ const SRC_ROOT = "src/sample.ts";
 const EVERYWHERE = [DOMAIN, TICKETS, CLASSIFIER, APP, CONFIG, SRC_ROOT];
 
 type Sample = {
+  /** Criterio de aceptación que demuestra la muestra (TP-01 CA-n). */
+  ca: string;
   fixture: string;
   /** Regla con la que debe fallar en todas las rutas de `forbidden`; `null` si no debe fallar. */
   rule: string | null;
@@ -30,11 +32,13 @@ type Sample = {
 // Única asociación entre muestras, reglas y rutas (§3 de la especificación).
 const SAMPLES: Sample[] = [
   {
+    ca: "CA-2",
     fixture: "no-danger.tsx",
     rule: "react/no-danger",
     paths: ["src/app/sample.tsx", "src/components/sample.tsx"],
   },
   {
+    ca: "CA-2",
     fixture: "text-render.tsx",
     rule: null,
     paths: ["src/app/sample.tsx", "src/components/sample.tsx"],
@@ -45,12 +49,14 @@ const SAMPLES: Sample[] = [
     "get-session-destructure.ts",
     "get-session-alias.ts",
     "get-session-nested.ts",
+    "get-session-computed.ts",
   ].map((fixture): Sample => ({
+    ca: "CA-3",
     fixture,
     rule: "no-restricted-syntax",
     paths: EVERYWHERE,
   })),
-  { fixture: "get-claims.ts", rule: null, paths: EVERYWHERE },
+  { ca: "CA-3", fixture: "get-claims.ts", rule: null, paths: EVERYWHERE },
   ...[
     ["ai-static.ts", "no-restricted-imports"],
     ["ai-subpath.ts", "no-restricted-imports"],
@@ -60,12 +66,13 @@ const SAMPLES: Sample[] = [
     ["ai-dynamic.ts", "no-restricted-syntax"],
     ["ai-require.ts", "no-restricted-syntax"],
   ].map(([fixture, rule]): Sample => ({
+    ca: "CA-4",
     fixture: fixture!,
     rule: rule!,
     paths: [DOMAIN, TICKETS, APP, CONFIG, SRC_ROOT],
     allowedPaths: [CLASSIFIER],
   })),
-  { fixture: "ai-lookalike.ts", rule: null, paths: EVERYWHERE },
+  { ca: "CA-4", fixture: "ai-lookalike.ts", rule: null, paths: EVERYWHERE },
   ...[
     ["next-static.ts", "no-restricted-imports"],
     ["next-bare.ts", "no-restricted-imports"],
@@ -76,12 +83,62 @@ const SAMPLES: Sample[] = [
     ["server-only-dynamic.ts", "no-restricted-syntax"],
     ["server-only-require.ts", "no-restricted-syntax"],
   ].map(([fixture, rule]): Sample => ({
+    ca: "CA-5",
     fixture: fixture!,
     rule: rule!,
     paths: [DOMAIN, TICKETS, CLASSIFIER],
     allowedPaths: [APP, CONFIG, SRC_ROOT],
   })),
-  { fixture: "next-lookalike.ts", rule: null, paths: EVERYWHERE },
+  { ca: "CA-5", fixture: "next-lookalike.ts", rule: null, paths: EVERYWHERE },
+  // Otras extensiones de src/ (S1 de la revisión de seguridad): sin hueco por tipo de fichero.
+  {
+    ca: "CA-3",
+    fixture: "get-session-js.mjs",
+    rule: "no-restricted-syntax",
+    paths: [
+      "src/app/sample.mjs",
+      "src/app/sample.js",
+      "src/app/sample.jsx",
+      "src/domain/sample.mjs",
+    ],
+  },
+  {
+    ca: "CA-4",
+    fixture: "ai-static-js.mjs",
+    rule: "no-restricted-imports",
+    paths: ["src/app/sample.mjs", "src/app/sample.js", "src/domain/sample.jsx"],
+    allowedPaths: ["src/server/classifier/sample.mjs"],
+  },
+  {
+    ca: "CA-4",
+    fixture: "ai-require-js.cjs",
+    rule: "no-restricted-syntax",
+    paths: ["src/app/sample.cjs"],
+    allowedPaths: ["src/server/classifier/sample.cjs"],
+  },
+  {
+    ca: "CA-4",
+    fixture: "ai-static.ts",
+    rule: "no-restricted-imports",
+    paths: ["src/domain/sample.mts", "src/app/sample.cts"],
+  },
+  {
+    ca: "CA-5",
+    fixture: "next-static-js.mjs",
+    rule: "no-restricted-imports",
+    paths: [
+      "src/domain/sample.mjs",
+      "src/server/tickets/sample.js",
+      "src/server/classifier/sample.jsx",
+    ],
+    allowedPaths: ["src/app/sample.mjs"],
+  },
+  {
+    ca: "CA-5",
+    fixture: "next-static.ts",
+    rule: "no-restricted-imports",
+    paths: ["src/domain/sample.mts", "src/server/tickets/sample.cts"],
+  },
 ];
 
 const eslint = new ESLint({ cwd: ROOT });
@@ -109,16 +166,25 @@ describe("TP-01 muestras de reglas de lint", { timeout: 60_000 }, () => {
     expect(inTable).toEqual(inFolder);
   });
 
+  it("TP-01 CA-6 npm run lint no analiza ninguna muestra", async () => {
+    for (const fixture of readdirSync(FIXTURES_DIR)) {
+      const ignored = await eslint.isPathIgnored(
+        resolve(FIXTURES_DIR, fixture),
+      );
+      expect(ignored, fixture).toBe(true);
+    }
+  });
+
   for (const sample of SAMPLES) {
     for (const path of sample.allowedPaths ?? []) {
-      it(`TP-01 ${sample.fixture} en ${path} no da errores`, async () => {
+      it(`TP-01 ${sample.ca} ${sample.fixture} en ${path} no da errores`, async () => {
         expect(await lintSample(sample.fixture, path)).toEqual([]);
       });
     }
     for (const path of sample.paths) {
       const label =
         sample.rule === null ? "no da errores" : `falla con ${sample.rule}`;
-      it(`TP-01 ${sample.fixture} en ${path} ${label}`, async () => {
+      it(`TP-01 ${sample.ca} ${sample.fixture} en ${path} ${label}`, async () => {
         const messages = await lintSample(sample.fixture, path);
         if (sample.rule === null) {
           expect(messages).toEqual([]);

@@ -56,9 +56,19 @@ P1 y P2 dejan sus ficheros nuevos ya formateados (`prettier --write` al escribir
 - **DoD:** §2
 - **Hecho cuando:** `npm run typecheck` termina con 0, `npm run test:unit` completo está en verde sin depender del orden ni de la carga, y `npm run format:check` sigue en 0.
 
+### P5 · Hallazgos de la revisión de código y de seguridad
+
+- **Depende de:** P4
+- **Ficheros:** `eslint.config.mjs`, `tests/unit/lint/architecture-rules.test.ts`, `tests/lint-fixtures/**`
+- **Pruebas:** TP-01
+- **Comando:** `npm run test:unit -- tests/unit/lint/architecture-rules.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2
+- **Hecho cuando:** el título de cada caso empieza por `TP-01 CA-n` (B1); la prueba comprueba que `npm run lint` ignora cada muestra (I1); las reglas de `src/` cubren también `.js`, `.jsx`, `.mjs`, `.cjs`, `.mts` y `.cts` (I2, S1); `auth["getSession"]` también falla (S2).
+
 ## 3. Orden y paralelismo
 
-P1, P2, P3 y P4 en ese orden. No hay paralelismo: P1 y P2 tocan los mismos ficheros y P3 reformatea lo que dejan las dos anteriores.
+P1 a P5 en ese orden. No hay paralelismo: P1 y P2 tocan los mismos ficheros y P3 reformatea lo que dejan las dos anteriores.
 
 ## 4. Riesgos del plan
 
