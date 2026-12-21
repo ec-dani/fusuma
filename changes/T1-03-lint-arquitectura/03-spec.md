@@ -46,13 +46,11 @@ No usa ni cambia ningún contrato C-xx.
 - Reglas que dependen de tipos o de flujo (comprobación de rol en cada Server Action, uso de `getClaims`): AT-33 y las pruebas de T3-10 a T3-12.
 - Imports que ESLint no puede ver (cadenas construidas en tiempo de ejecución): se aceptan; el lint se puede desactivar con un comentario y lo cubre la revisión de código.
 - Aplicar las fronteras a `scripts/` o `tests/` (DA-3).
+- Documentación del registro del proyecto: en el cierre, `README.md` recibe los comandos `format` y `format:check` y la ficha de T1-03 en TASK_BREAKDOWN se marca hecha (HARNESS_SPEC §11, zona «Registro del proyecto»).
 
 ## 7. Documentos de especificación afectados
 
-Ninguno. `README.md` recibe en el cierre los comandos `format` y `format:check` (zona «Registro del proyecto», HARNESS_SPEC §11); la ficha de T1-03 en TASK_BREAKDOWN se marca hecha también en el cierre.
-
-| Documento | Versión anterior | Versión nueva | Cambio |
-| --- | --- | --- | --- |
+Ninguno.
 
 ## 8. Decisiones abiertas
 
