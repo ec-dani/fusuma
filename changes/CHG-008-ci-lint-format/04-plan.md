@@ -4,7 +4,7 @@
 
 ## 1. Estrategia
 
-Primero una prueba de `scripts/harness/test/` (HT-29) que lee `quality.yml` y falla porque no existe; después el workflow mínimo que la pone en verde; la documentación de HARNESS_SPEC (v1.9, HT-29) ya va en la especificación. Sin dependencias nuevas: la prueba usa `node:test` y expresiones sobre el texto, como `suite.test.ts`.
+Primero una prueba de `scripts/harness/test/` (HT-29) que lee `quality.yml` y falla porque no existe; después el workflow mínimo que la pone en verde; la documentación de HARNESS_SPEC (v1.9, HT-29, HV-04) ya va en la especificación. Sin dependencias nuevas: la prueba usa `node:test` y expresiones sobre el texto, como `suite.test.ts`.
 
 ## 2. Tareas
 
@@ -15,7 +15,7 @@ Primero una prueba de `scripts/harness/test/` (HT-29) que lee `quality.yml` y fa
 - **Comando:** `node --test scripts/harness/test/ci-quality.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.7
-- **Hecho cuando:** HT-29 falla sin el fichero (RED) y pasa con él (GREEN): pasos `npm ci`, typecheck, lint y format:check en orden, `cache: npm`, `contents: read`, sin `secrets.`, disparadores como `harness.yml`.
+- **Hecho cuando:** `ci-quality.test.ts` (fichero nuevo; títulos que empiezan por «HT-29») tiene `checkQuality` y sus pruebas, escritas en este orden, cada una con su RED: (1) existe `quality.yml`; (2) orden de los `run`; (3) `cache: npm`, Node 24 y versiones de acciones iguales a `harness.yml`; (4) disparadores, `permissions: contents: read`, `timeout-minutes`, sin `continue-on-error`; (5) sin `secrets.`, `AI_GATEWAY`, `ANTHROPIC`, `OPENAI`; (6) textos defectuosos de ejemplo producen fallo; (7) `harness.yml` conserva sus dos jobs y HARNESS_SPEC §10 menciona `quality.yml`. Para deshacer el cambio basta borrar `quality.yml`.
 
 ## 3. Orden y paralelismo
 
@@ -31,4 +31,4 @@ Que `typecheck` o `format:check` fallen en CI por algo que no pasa en local: se 
 
 ## 6. Revisión previa
 
-Pendiente: `spec-reviewer`.
+`spec-reviewer` devolvió «cambios necesarios» con 8 bloqueantes (id de sección, pruebas de CA-3 y CA-5, cobertura de CA en el plan, CA-4 mezclado, patrones concretos, casos negativos, orden TDD, §7 y promesa sobre T1-06). Resueltos en esta versión: HV-04 nueva, CA-1 a CA-8, patrones y orden de pruebas en P1, DA-1 sin tocar la ficha de T1-06. Observaciones: O3 y TP-19 en DA-5; O4 (forks) sin riesgo porque no hay secretos y `contents: read`; O5 aceptada (deshacer en P1). Pendiente: segunda pasada.
