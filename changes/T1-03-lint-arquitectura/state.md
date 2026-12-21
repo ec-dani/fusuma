@@ -4,7 +4,7 @@ title: "Lint, formato y reglas de arquitectura"
 type: feature
 level: full
 source: backlog
-phase: discovery
+phase: impact
 blocked: false
 blocked_reason: ""
 branch: t1-03-lint-arquitectura
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-21T10:46:56Z
-updated_at: 2026-12-21T10:47:39Z
+updated_at: 2026-12-21T10:52:50Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-21T10:47:39Z
 | --- | --- | --- | --- | --- |
 | 2026-12-21T10:46:56Z | — | specification | Claude | Cambio creado |
 | 2026-12-21T10:47:39Z | specification | discovery | Claude | Promovido a nivel completo (promote); el contenido ligero queda en 03-spec-light.md |
+| 2026-12-21T10:52:50Z | discovery | impact | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
