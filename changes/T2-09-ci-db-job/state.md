@@ -4,18 +4,18 @@ title: "Job de CI con base de datos"
 type: harness
 level: full
 source: backlog
-phase: planning
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t2-09-ci-db-job
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: f391cf09ed6227adb0510342657bf24eced0fb5d8ccfd49b995ccfa459f5d37b
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-21T23:23:10Z
 created_at: 2026-12-21T23:11:54Z
-updated_at: 2026-12-21T23:19:42Z
+updated_at: 2026-12-21T23:38:48Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,9 @@ updated_at: 2026-12-21T23:19:42Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | `checkDb` y su fichero real `db.yml` | pending | — |
+| P2 | Casos defectuosos de `checkDb` y conservación de los otros workflows | pending | — |
+| P3 | Evidencia remota de HV-06 | pending | — |
 
 ## Historial
 
@@ -34,6 +37,8 @@ updated_at: 2026-12-21T23:19:42Z
 | 2026-12-21T23:16:46Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-21T23:17:42Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-21T23:19:42Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-21T23:23:10Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación f391cf09) |
+| 2026-12-21T23:38:48Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
