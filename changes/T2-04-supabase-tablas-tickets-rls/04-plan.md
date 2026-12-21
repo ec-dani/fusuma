@@ -73,9 +73,19 @@ Cinco tareas del plan para las tres del backlog: P1 y P2 son T2-04, P3 es T2-05,
 - **DoD:** §2, §3.1
 - **Hecho cuando:** RED: `tp-04-rls-policies.test.ts` (CA-12) falla porque no hay ninguna política y `at-31-read-isolation.test.ts` (CA-15) falla porque un responsable no ve ni sus propios tickets (con RLS activado y sin políticas, `authenticated` recibe 0 filas). GREEN: la misma migración `private_rls` crea las cuatro políticas `SELECT` con `(select auth.uid())` (DD-5), y pasan CA-12 y CA-15. La prueba «TP-04 … ninguna política» de `at-41-profiles-categories.test.ts` ya no está, porque dejaría de cumplirse con esas políticas y la sustituye CA-12; el resto de ese fichero y las pruebas de `tickets` y `ticket_events` siguen en verde.
 
+### P6 · Typecheck de la ayuda compartida de las pruebas de esquema (T2-04)
+
+- **Depende de:** P5
+- **Ficheros:** `tsconfig.json`
+- **Pruebas:** —
+- **Comando:** `npm run typecheck`
+- **TDD:** no aplica: el fallo (TS5097 al importar `./stack.ts` desde las pruebas) lo detectó el gate `typecheck` de `verify`, que es la comprobación de esta tarea; no hay comportamiento nuevo que probar.
+- **DoD:** §2
+- **Hecho cuando:** `npm run typecheck` sale con 0 con `allowImportingTsExtensions` activado (válido con `noEmit`), que es lo que permite que las pruebas `node --test` importen `./stack.ts` con su extensión, como exige Node. Es un ajuste de una línea en una configuración compartida: se justifica en `07-verification.md` §6 y se anota para T2-08 y T2-10.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5, en serie: `ticket_events` referencia a `tickets` y las políticas de T2-06 necesitan las dos tablas. Ninguna se puede paralelizar ni conviene, porque comparten el esquema y el orden de las migraciones (IMPLEMENTATION_PLAN §6.4). Los otros dos carriles activos (L2: T4-02; L3: T1-10) no crean migraciones ni tocan `tests/db/schema/`.
+P1 → P2 → P3 → P4 → P5 → P6, en serie: `ticket_events` referencia a `tickets` y las políticas de T2-06 necesitan las dos tablas. Ninguna se puede paralelizar ni conviene, porque comparten el esquema y el orden de las migraciones (IMPLEMENTATION_PLAN §6.4). Los otros dos carriles activos (L2: T4-02; L3: T1-10) no crean migraciones ni tocan `tests/db/schema/`.
 
 ## 4. Riesgos del plan
 
