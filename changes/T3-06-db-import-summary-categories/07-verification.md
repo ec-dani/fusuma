@@ -7,6 +7,19 @@
 Resultado de `node scripts/harness/cli.ts verify T3-06`. El bloque lo escribe el CLI.
 
 <!-- harness:gates:start -->
+| Gate | Comando | Resultado | Duración (s) |
+| --- | --- | --- | --- |
+| typecheck | `npm run typecheck` | ok | 39.3 |
+| lint | `npm run lint` | ok | 31.8 |
+| format | `npm run format:check` | ok | 9 |
+| unit | `npm run test:unit` | ok | 38.7 |
+| db | `npm run test:db` | ok | 353.7 |
+| e2e | `npm run test:e2e` | no aplica | 0 |
+| build | `npm run build` | ok | 30.9 |
+| audit | `npm audit --audit-level=high` | ok | 9.9 |
+| harness | `node scripts/harness/cli.ts check --change T3-06` | ok | 6.6 |
+
+Commit verificado: `7a4d16546e12` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T23:30:51Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
