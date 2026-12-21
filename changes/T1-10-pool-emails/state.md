@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t1-10-pool-emails
 security_review: not-required
-current_task: P1
+current_task: P2
 request_spec_sha256: b881dffb722957537abae8d227000e98abc0ebb7011e686d484d9180c5de2f37
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T08:53:42Z
 created_at: 2026-12-21T08:50:53Z
-updated_at: 2026-12-21T09:07:59Z
+updated_at: 2026-12-21T09:10:47Z
 ---
 # Estado del cambio
 
@@ -25,8 +25,8 @@ updated_at: 2026-12-21T09:07:59Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Esquema estricto del pool | green | #3 REFACTOR |
-| P2 | Carga estática del pool real y su hash | pending | — |
+| P1 | Esquema estricto del pool | done | #4 CHECK |
+| P2 | Carga estática del pool real y su hash | green | #7 REFACTOR |
 
 ## Historial
 
