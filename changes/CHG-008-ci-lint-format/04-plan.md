@@ -11,7 +11,7 @@ Primero una prueba de `scripts/harness/test/` (HT-29) que lee `quality.yml` y fa
 ### P1 · Prueba HT-29 y workflow quality.yml
 - **Depende de:** —
 - **Ficheros:** `scripts/harness/test/ci-quality.test.ts`, `.github/workflows/quality.yml`
-- **Pruebas:** HT-29, TP-19
+- **Pruebas:** TP-02, TP-19, HT-29
 - **Comando:** `node --test scripts/harness/test/ci-quality.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.7
@@ -20,7 +20,7 @@ Primero una prueba de `scripts/harness/test/` (HT-29) que lee `quality.yml` y fa
 ### P2 · Verificación manual HV-04 en un PR
 - **Depende de:** P1
 - **Ficheros:** `changes/CHG-008-ci-lint-format/08-completion.md`
-- **Pruebas:** HV-04
+- **Pruebas:** VER-09, HV-04
 - **Comando:** `gh pr checks`
 - **TDD:** no aplica: verificación manual en un PR de GitHub, sin código
 - **DoD:** §2

@@ -21,14 +21,14 @@ HT-29 es `scripts/harness/test/ci-quality.test.ts`: lee el texto de `quality.yml
 
 | Id | Criterio | Prueba | Nivel |
 | --- | --- | --- | --- |
-| CA-1 | Dado `quality.yml`, cuando se lee, entonces los pasos `run` son, en este orden, `npm ci`, `npm run typecheck`, `npm run lint` y `npm run format:check`. | HT-29 | U |
-| CA-2 | Dado `quality.yml`, cuando se lee, entonces `actions/setup-node` lleva `cache: npm` y `node-version: 24`, y `actions/checkout` y `actions/setup-node` usan las mismas versiones que `harness.yml`. | HT-29 | U |
-| CA-3 | Dado `quality.yml`, cuando se lee, entonces se dispara en `pull_request` y en `push` con `branches-ignore: [main]`, tiene `permissions` con solo `contents: read`, define `timeout-minutes` y no usa `continue-on-error`. | HT-29 | U |
-| CA-4 | Dado `quality.yml`, cuando se lee, entonces no contiene `secrets.`, ni `AI_GATEWAY`, `ANTHROPIC` u `OPENAI`. | HT-29 | U |
-| CA-5 | Dado un texto de workflow sin `pull_request`, con permisos más amplios, con `secrets.`, con `continue-on-error` o con los pasos desordenados, cuando se evalúa, entonces `checkQuality` devuelve un fallo para cada defecto. | HT-29 | U |
+| CA-1 | Dado `quality.yml`, cuando se lee, entonces los pasos `run` son, en este orden, `npm ci`, `npm run typecheck`, `npm run lint` y `npm run format:check`. | TP-02, HT-29 | U |
+| CA-2 | Dado `quality.yml`, cuando se lee, entonces `actions/setup-node` lleva `cache: npm` y `node-version: 24`, y `actions/checkout` y `actions/setup-node` usan las mismas versiones que `harness.yml`. | TP-02, HT-29 | U |
+| CA-3 | Dado `quality.yml`, cuando se lee, entonces se dispara en `pull_request` y en `push` con `branches-ignore: [main]`, tiene `permissions` con solo `contents: read`, define `timeout-minutes` y no usa `continue-on-error`. | TP-02, HT-29 | U |
+| CA-4 | Dado `quality.yml`, cuando se lee, entonces no contiene `secrets.`, ni `AI_GATEWAY`, `ANTHROPIC` u `OPENAI`. | TP-02, HT-29 | U |
+| CA-5 | Dado un texto de workflow sin `pull_request`, con permisos más amplios, con `secrets.`, con `continue-on-error` o con los pasos desordenados, cuando se evalúa, entonces `checkQuality` devuelve un fallo para cada defecto. | TP-02, HT-29 | U |
 | CA-6 | Dado `harness.yml`, cuando termina este cambio, entonces conserva sus jobs `harness-consistency` y `harness-ready`; y la suite completa del harness pasa. | HT-29, TP-19 | U |
-| CA-7 | Dado HARNESS_SPEC §10, cuando termina este cambio, entonces menciona `quality.yml` y el job `quality`. | HT-29 | U |
-| CA-8 | Dado un PR con un fichero sin formatear, un error de lint o un error de tipos, cuando corre `quality`, entonces el check queda en rojo, y `quality` figura en el ruleset de `main`. | HV-04 | REV |
+| CA-7 | Dado HARNESS_SPEC §10, cuando termina este cambio, entonces menciona `quality.yml` y el job `quality`. | TP-02, HT-29 | U |
+| CA-8 | Dado un PR con un fichero sin formatear, un error de lint o un error de tipos, cuando corre `quality`, entonces el check queda en rojo, y `quality` figura en el ruleset de `main`. | VER-09, HV-04 | REV |
 
 ## 4. Decisiones de diseño
 
