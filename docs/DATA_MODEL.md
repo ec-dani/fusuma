@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.2, 19/12/2026 (migraciones: un fichero por tarea y auxiliares antes de RLS, DP-02 y DP-03; `mark_ticket_seen` llamada por el administrador, DP-17) |
+| Estado | Borrador v1.3, 20/12/2026 (T2-01: RLS se activa en la migración que crea cada tabla; las políticas y privilegios siguen en el paso 3 de §8). v1.2, 19/12/2026 (migraciones: un fichero por tarea y auxiliares antes de RLS, DP-02 y DP-03; `mark_ticket_seen` llamada por el administrador, DP-17) |
 | Fuentes | Modelo orientativo del enunciado (§7); [DOMAIN_MODEL](DOMAIN_MODEL.md); `analisis/04-decisiones.md` |
 | Documentos relacionados | [ARCHITECTURE](ARCHITECTURE.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) |
 
@@ -263,8 +263,8 @@ Pasos: crear o actualizar los cinco usuarios con el email confirmado y la contra
 Ficheros en `supabase/migrations/`, con el prefijo de fecha que genera `supabase migration new`. Cada tarea de implementación crea su propio fichero y ningún fichero ya fusionado se edita: un error se corrige con una migración nueva (DP-02). El orden lógico es:
 
 1. Tipos enumerados.
-2. Tablas, restricciones, índices y triggers.
-3. Esquema `private` con sus funciones auxiliares (`is_admin()`, `current_actor()`), y después activación de RLS, políticas y privilegios de tablas. Las auxiliares van aquí y no con las demás funciones porque las políticas las llaman, y Postgres no acepta una política que llame a una función que aún no existe (DP-03).
+2. Tablas, restricciones, índices y triggers, con RLS activado en la misma migración que crea cada tabla.
+3. Esquema `private` con sus funciones auxiliares (`is_admin()`, `current_actor()`), y después políticas y privilegios de tablas. RLS se activa antes, en la misma migración que crea cada tabla (paso 2), para que ninguna tabla de `public` exista sin RLS ni siquiera entre dos cambios; sin políticas, deniega todo a `anon` y `authenticated` hasta que se crean las de §6. Las auxiliares van aquí y no con las demás funciones porque las políticas las llaman, y Postgres no acepta una política que llame a una función que aún no existe (DP-03).
 4. Comandos y operaciones de sistema, con sus privilegios.
 5. Vistas: `ticket_summary`; `model_accuracy` solo si se implementa el opcional RF-41.
 
