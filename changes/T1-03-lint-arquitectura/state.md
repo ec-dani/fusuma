@@ -4,7 +4,7 @@ title: "Lint, formato y reglas de arquitectura"
 type: feature
 level: full
 source: backlog
-phase: awaiting-approval
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t1-03-lint-arquitectura
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T11:00:32Z
 created_at: 2026-12-21T10:46:56Z
-updated_at: 2026-12-21T11:00:32Z
+updated_at: 2026-12-21T11:34:05Z
 ---
 # Estado del cambio
 
@@ -39,6 +39,7 @@ updated_at: 2026-12-21T11:00:32Z
 | 2026-12-21T10:52:59Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-21T10:53:40Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-21T11:00:32Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 339f678a) |
+| 2026-12-21T11:34:05Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
