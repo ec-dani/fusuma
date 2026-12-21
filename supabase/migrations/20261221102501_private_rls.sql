@@ -47,3 +47,21 @@ revoke all on all sequences in schema public from anon, authenticated;
 revoke all on all functions in schema public from anon, authenticated;
 
 grant select on public.profiles, public.categories, public.tickets, public.ticket_events to authenticated;
+
+-- 4. Políticas de lectura (DATA_MODEL §6, SEC-01): solo SELECT y solo authenticated; anon no tiene
+-- ni privilegios. (select auth.uid()) hace que Postgres evalúe el usuario una vez por consulta.
+create policy profiles_select_authenticated on public.profiles
+  for select to authenticated using (true);
+
+create policy categories_select_authenticated on public.categories
+  for select to authenticated using (true);
+
+-- El administrador ve todos los tickets; cada responsable, los asignados a él (RF-28, RNF-08).
+create policy tickets_select_own_or_admin on public.tickets
+  for select to authenticated
+  using (private.is_admin() or assignee_id = (select auth.uid()));
+
+-- Un evento se ve si se ve su ticket: la subconsulta aplica el RLS de quien consulta.
+create policy ticket_events_select_via_ticket on public.ticket_events
+  for select to authenticated
+  using (exists (select 1 from public.tickets where tickets.id = ticket_events.ticket_id));

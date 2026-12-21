@@ -1,6 +1,7 @@
 // Migración de profiles y categories (T2-03, CA-6 a CA-10). Contra la base local recreada con
 // `supabase db reset`: catálogo, restricciones (at-41-profiles-categories.sql), RLS y migraciones.
-// La lista de migraciones esperadas vive en at-41-migrations.test.ts (T2-04, DD-8).
+// La lista de migraciones esperadas vive en at-41-migrations.test.ts y la prueba de RLS y políticas en
+// tp-04-rls-policies.test.ts (T2-04, DD-8).
 // Se lanza con `node --test tests/db/schema/at-41-profiles-categories.test.ts`.
 // Primera versión de AT-41 y TP-04; T2-08 o T2-10 las pasan al proyecto db de Vitest.
 import { before, test } from 'node:test';
@@ -105,23 +106,4 @@ test('AT-41 categories tiene las columnas y restricciones de DATA_MODEL §3.2 y 
 test('AT-41 cada restricción de profiles y categories acepta y rechaza lo que dice DATA_MODEL', () => {
   const result = run(['db', 'query', '-f', CONSTRAINT_CASES_SQL, '--agent', 'no', '-o', 'json']);
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
-});
-
-test('TP-04 profiles y categories tienen RLS activado y ninguna política', () => {
-  const tables = query(
-    `select c.relname, c.relrowsecurity
-       from pg_catalog.pg_class c
-       join pg_catalog.pg_namespace n on n.oid = c.relnamespace
-      where n.nspname = 'public' and c.relname in ('profiles', 'categories')
-      order by c.relname`,
-  );
-  assert.deepEqual(tables, [
-    { relname: 'categories', relrowsecurity: true },
-    { relname: 'profiles', relrowsecurity: true },
-  ]);
-  const policies = query(
-    `select count(*)::int as n from pg_catalog.pg_policies
-      where schemaname = 'public' and tablename in ('profiles', 'categories')`,
-  );
-  assert.deepEqual(policies, [{ n: 0 }]);
 });
