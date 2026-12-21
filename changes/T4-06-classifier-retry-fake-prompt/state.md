@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:42:39Z
 created_at: 2026-12-21T15:34:43Z
-updated_at: 2026-12-21T16:18:42Z
+updated_at: 2026-12-21T16:33:54Z
 ---
 # Estado del cambio
 
@@ -29,7 +29,7 @@ updated_at: 2026-12-21T16:18:42Z
 | P2 | [T4-06] Reintentos: `retry-after`, acumulación y excepciones del intento | done | #8 CHECK |
 | P3 | [T4-04] Falso: clasificación por defecto determinista y pureza | done | #12 CHECK |
 | P4 | [T4-04] Falso: reglas por id de ticket, asunto y marcador, con su prioridad | done | #16 CHECK |
-| P5 | [T4-04] Falso: espía, latencia simulada y fichero de escenario | pending | — |
+| P5 | [T4-04] Falso: espía, latencia simulada y fichero de escenario | done | #20 CHECK |
 | P6 | [T4-03] Prompt: versión, mensaje de sistema literal, sin correos del pool y pureza | pending | — |
 | P7 | [T4-03] Prompt: mensaje de usuario delimitado y escapado, y `MAIL-017` | pending | — |
 | P8 | [T4-03] README: sección «Diseño del prompt y del esquema» | pending | — |

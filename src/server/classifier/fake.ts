@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { CATEGORY_CODES, type CategoryCode } from "../../domain/categories";
 import {
   CLASSIFIER_ERROR_CODES,
@@ -24,6 +25,8 @@ export type FakeScenario = {
   default?: FakeRule;
   bySubject?: Record<string, FakeRule>;
   byTicketId?: Record<string, FakeRule>;
+  /** Latencia simulada de cada llamada, en milisegundos. */
+  latencyMs?: number;
 };
 
 const NO_USAGE = { inputTokens: null, outputTokens: null } as const;
@@ -157,10 +160,91 @@ function apply(rule: Picked, input: ClassifierInput): ClassificationResult {
   );
 }
 
-export function createFakeClassifier(scenario: FakeScenario = {}): Classifier {
+export type FakeDeps = { sleep: (ms: number) => Promise<void> };
+
+export type FakeCall = [ClassifierInput, ClassifyContext];
+
+/** Clasificador falso con espía (C-07). */
+export type FakeClassifier = Classifier & {
+  readonly callCount: number;
+  readonly calls: readonly FakeCall[];
+  reset(): void;
+};
+
+const realSleep = (ms: number) =>
+  new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+export function createFakeClassifier(
+  scenario: FakeScenario = {},
+  deps: FakeDeps = { sleep: realSleep },
+): FakeClassifier {
+  let calls: FakeCall[] = [];
   return {
+    get callCount() {
+      return calls.length;
+    },
+    get calls() {
+      return calls;
+    },
+    reset() {
+      calls = [];
+    },
     async classify(input, context) {
-      return apply(pickRule(scenario, input, context), input);
+      calls.push([input, context]);
+      const latencyMs = scenario.latencyMs ?? 0;
+      if (latencyMs > 0) await deps.sleep(latencyMs);
+      const result = apply(pickRule(scenario, input, context), input);
+      return { ...result, latencyMs };
     },
   };
+}
+
+const ruleSchema = z.union([
+  z.strictObject({
+    category: z.enum(CATEGORY_CODES),
+    confidence: z.number().optional(),
+    reason: z.string().optional(),
+  }),
+  z.strictObject({
+    error: z.enum(CLASSIFIER_ERROR_CODES),
+    retryAfterMs: z.number().nonnegative().optional(),
+  }),
+]);
+
+const scenarioSchema = z.strictObject({
+  default: ruleSchema.optional(),
+  bySubject: z.record(z.string(), ruleSchema).optional(),
+  byTicketId: z.record(z.string(), ruleSchema).optional(),
+  latencyMs: z.number().nonnegative().optional(),
+});
+
+/** Escenario inválido: nombra el campo y nunca copia el texto recibido. */
+export class FakeScenarioError extends Error {
+  constructor(field: string) {
+    super(`Escenario del clasificador falso inválido: campo «${field}».`);
+    this.name = "FakeScenarioError";
+  }
+}
+
+/** Valida el texto JSON de un escenario; leer el fichero es de T4-08 (DA-5). */
+export function parseFakeScenario(text: string): FakeScenario {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    throw new FakeScenarioError("JSON");
+  }
+  const parsed = scenarioSchema.safeParse(raw);
+  if (!parsed.success) {
+    const first = parsed.error.issues[0];
+    const path = first?.path[0];
+    const field =
+      first?.code === "unrecognized_keys"
+        ? "clave desconocida"
+        : typeof path === "string"
+          ? path
+          : "escenario";
+    throw new FakeScenarioError(field);
+  }
+  return parsed.data as FakeScenario;
 }
