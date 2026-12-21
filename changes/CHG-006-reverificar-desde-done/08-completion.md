@@ -33,4 +33,4 @@ Cambio `CHG-006`, sin ficha en TASK_BREAKDOWN ni hito de IMPLEMENTATION_PLAN §3
 
 ## 7. Pull request
 
-Pendiente: se abre tras la confirmación de Dani.
+https://github.com/ec-dani/fusuma/pull/12 · `feat(harness): reverificar un cambio en done con el PR sin fusionar [CHG-006]`
