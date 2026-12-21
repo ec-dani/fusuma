@@ -4,18 +4,18 @@ title: "Política de reintentos"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t4-06-classifier-retry-fake-prompt
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 2c93339131e6782c1ac3a4f1228d5e0bb48fcaf3c718d5db6bb240f0f5c13953
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-21T15:42:39Z
 created_at: 2026-12-21T15:34:43Z
-updated_at: 2026-12-21T15:39:18Z
+updated_at: 2026-12-21T16:00:38Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,14 @@ updated_at: 2026-12-21T15:39:18Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | [T4-06] Reintentos: una llamada, esperas de 1 s y 3 s y tope de 3 intentos | pending | — |
+| P2 | [T4-06] Reintentos: `retry-after`, acumulación y excepciones del intento | pending | — |
+| P3 | [T4-04] Falso: clasificación por defecto determinista y pureza | pending | — |
+| P4 | [T4-04] Falso: reglas por id de ticket, asunto y marcador, con su prioridad | pending | — |
+| P5 | [T4-04] Falso: espía, latencia simulada y fichero de escenario | pending | — |
+| P6 | [T4-03] Prompt: versión, mensaje de sistema literal, sin correos del pool y pureza | pending | — |
+| P7 | [T4-03] Prompt: mensaje de usuario delimitado y escapado, y `MAIL-017` | pending | — |
+| P8 | [T4-03] README: sección «Diseño del prompt y del esquema» | pending | — |
 
 ## Historial
 
@@ -34,6 +42,8 @@ updated_at: 2026-12-21T15:39:18Z
 | 2026-12-21T15:36:33Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-21T15:37:41Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-21T15:39:18Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-21T15:42:39Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 2c933391) |
+| 2026-12-21T16:00:38Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
