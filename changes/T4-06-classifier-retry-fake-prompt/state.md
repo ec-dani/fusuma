@@ -4,7 +4,7 @@ title: "Política de reintentos"
 type: feature
 level: full
 source: backlog
-phase: verification
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t4-06-classifier-retry-fake-prompt
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:42:39Z
 created_at: 2026-12-21T15:34:43Z
-updated_at: 2026-12-21T16:47:41Z
+updated_at: 2026-12-21T17:05:20Z
 ---
 # Estado del cambio
 
@@ -33,6 +33,7 @@ updated_at: 2026-12-21T16:47:41Z
 | P6 | [T4-03] Prompt: versión, mensaje de sistema literal, sin correos del pool y pureza | done | #24 CHECK |
 | P7 | [T4-03] Prompt: mensaje de usuario delimitado y escapado, y `MAIL-017` | done | #28 CHECK |
 | P8 | [T4-03] README: sección «Diseño del prompt y del esquema» | done | #29 CHECK |
+| P9 | [T4-06] Revisión: imports exactos en las pruebas de pureza y marcador con confianza vacía | done | #33 CHECK |
 
 ## Historial
 
@@ -45,6 +46,7 @@ updated_at: 2026-12-21T16:47:41Z
 | 2026-12-21T15:42:39Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 2c933391) |
 | 2026-12-21T16:00:38Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-21T16:47:41Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-21T17:00:09Z | verification | implementation | Claude | Hallazgos I2 y M3 del code-reviewer: pureza con imports exactos y marcador con confianza vacía (P9) |
 
 ## Bitácora
 

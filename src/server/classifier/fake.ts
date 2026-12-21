@@ -76,6 +76,7 @@ function markerRule(subject: string): Picked {
     if (
       key === undefined ||
       value === undefined ||
+      value === "" ||
       pairs.has(key) ||
       !MARKER_KEYS.includes(key)
     ) {
