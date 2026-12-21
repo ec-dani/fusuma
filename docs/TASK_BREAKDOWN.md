@@ -1060,6 +1060,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-04, T4-07**
 
 #### T4-09 · Conjunto sintético de 32 casos
 
+**Estado:** hecha el 21/12/2026 (cambio `changes/T4-09-classifier-synthetic-cases/`).
+
 Fase F4 · Tamaño **M** · Responsable: Agente + revisión de Dani · Depende de: **T4-03** (comparten la prueba TP-13, DM-05)
 
 **Referencias:** AI_SPECIFICATION §9 · R-06 · DP-14
@@ -1068,12 +1070,12 @@ Fase F4 · Tamaño **M** · Responsable: Agente + revisión de Dani · Depende d
 
 **Criterios de aceptación:**
 
-- [ ] `tests/fixtures/classifier-cases.json`: 4 claros por categoría, 2 por regla de desempate, 2 sin información, 3 en otros idiomas y 3 inyecciones.
-- [ ] Cada caso con categoría esperada, banda de confianza (alta o baja) y regla que ejercita.
-- [ ] Ningún texto copiado o parafraseado de `emails.json` (TP-13 se amplía a este fichero).
-- [ ] Etiquetas revisadas por Dani (DP-14).
+- [x] `tests/fixtures/classifier-cases.json`: 4 claros por categoría, 2 por regla de desempate, 2 sin información, 3 en otros idiomas y 3 inyecciones.
+- [x] Cada caso con categoría esperada, banda de confianza (alta o baja) y regla que ejercita.
+- [x] Ningún texto copiado o parafraseado de `emails.json` (TP-13 se amplía a este fichero).
+- [x] Etiquetas revisadas por Dani (DP-14).
 
-**Pruebas:** TP-13
+**Pruebas:** TP-13, REV-09 (revisión de Dani de las etiquetas)
 
 **Cubre:** RF-11, SEC-10
 
