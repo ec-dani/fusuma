@@ -4,18 +4,18 @@ title: "Función de sistema `import_email_tickets`"
 type: feature
 level: full
 source: backlog
-phase: specification
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t3-06-db-import-summary-categories
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 3980ab212b219da63f742d2264a4776fc0f8bb698a05dbdccde2490ea5fb261e
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-21T21:55:50Z
 created_at: 2026-12-21T21:42:26Z
-updated_at: 2026-12-21T21:55:41Z
+updated_at: 2026-12-21T21:59:02Z
 ---
 # Estado del cambio
 
@@ -42,6 +42,9 @@ updated_at: 2026-12-21T21:55:41Z
 | 2026-12-21T21:47:56Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-21T21:52:09Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación d9b762d5) |
 | 2026-12-21T21:55:41Z | awaiting-approval | specification | Claude | Reapertura: Alinear el error invalid_input con la convención de L1 (errcode P0001, mensaje = código) |
+| 2026-12-21T21:55:43Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-21T21:55:50Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 3980ab21) |
+| 2026-12-21T21:59:02Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
