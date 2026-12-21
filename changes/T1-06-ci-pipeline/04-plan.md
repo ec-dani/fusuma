@@ -26,9 +26,18 @@ La prueba HT-29 (`scripts/harness/test/ci-quality.test.ts`, de CHG-008) ya lee `
 - **DoD:** §2
 - **Hecho cuando:** el run de `quality` en el PR de T1-06 está en verde con los siete pasos y la salida literal de `gh run view` va a `08-completion.md`; queda anotado que Dani debe marcar `quality` obligatorio en el ruleset de `main` si aún no lo está, con la confirmación de Dani cuando la dé (CA-8).
 
+### P3 · Prueba con título TP-14 para la auditoría
+- **Depende de:** P1
+- **Ficheros:** `scripts/harness/test/ci-quality.test.ts`
+- **Pruebas:** TP-14, HT-29
+- **Comando:** `node --test scripts/harness/test/ci-quality.test.ts`
+- **TDD:** no aplica: HC-08 exige una prueba cuyo título empiece por `TP-14`, y la comprobación de la auditoría ya existe en P1 y pasa; se separa en una prueba propia sin cambiar su contenido
+- **DoD:** §2
+- **Hecho cuando:** existe «TP-14 HT-29 quality.yml ejecuta `npm audit --audit-level=high` sin anularlo» que lee el fichero real y falla si el paso falta, baja el nivel o lleva `|| true`; la prueba «TP-02 HT-29 …» conserva el resto.
+
 ## 3. Orden y paralelismo
 
-P1 y después P2. Sin paralelismo: P2 necesita la rama empujada y el PR, que Dani confirma.
+P1, P3 y después P2 (P2 ya está hecha porque solo necesitaba el push). Sin paralelismo: P2 necesita la rama empujada y el PR, que Dani confirma.
 
 ## 4. Riesgos del plan
 
