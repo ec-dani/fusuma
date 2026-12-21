@@ -8,6 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
+| [T1-06](T1-06-ci-pipeline/state.md) | Pipeline de CI | harness | discovery | — | — | `t1-06-ci-pipeline` |
 
 ## Cambios cerrados
 
@@ -34,7 +35,7 @@
 
 | Fase | Tareas | Hechas | En curso |
 | --- | --- | --- | --- |
-| F1. Foundation & tooling | 11 | 8 (T1-01, T1-02, T1-03, T1-04, T1-05, T1-09, T1-10, T1-11) | 0 |
+| F1. Foundation & tooling | 11 | 8 (T1-01, T1-02, T1-03, T1-04, T1-05, T1-09, T1-10, T1-11) | 1 (T1-06) |
 | F2. Database & authentication | 14 | 6 (T2-01, T2-02, T2-03, T2-04, T2-05, T2-06) | 0 |
 | F3. Ticket domain | 12 | 1 (T3-01) | 0 |
 | F4. AI classification | 13 | 2 (T4-01, T4-02) | 0 |
