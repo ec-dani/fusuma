@@ -4,18 +4,18 @@ title: "Pipeline de CI"
 type: harness
 level: full
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t1-06-ci-pipeline
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: ee6428cd338861fc3c6e02371bc09dfb2670bdffbe830d02aaa724102cab4c5e
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-21T15:44:05Z
 created_at: 2026-12-21T15:34:32Z
-updated_at: 2026-12-21T15:41:59Z
+updated_at: 2026-12-21T15:44:05Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,8 @@ updated_at: 2026-12-21T15:41:59Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Pasos nuevos de `quality.yml`: test:unit, build y audit | pending | — |
+| P2 | Evidencia remota de HV-05, VER-09 y HV-04 | pending | — |
 
 ## Historial
 
@@ -34,6 +36,7 @@ updated_at: 2026-12-21T15:41:59Z
 | 2026-12-21T15:40:32Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-21T15:40:59Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-21T15:41:59Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-21T15:44:05Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación ee6428cd) |
 
 ## Bitácora
 
