@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T21:52:40Z
 created_at: 2026-12-21T21:42:13Z
-updated_at: 2026-12-21T23:09:10Z
+updated_at: 2026-12-21T23:10:44Z
 ---
 # Estado del cambio
 
@@ -30,7 +30,7 @@ updated_at: 2026-12-21T23:09:10Z
 | P3 | `record_classification_failure`, permisos de ambas y lista de códigos | done | #9 CHECK |
 | P4 | Servicio de clasificación: asunto y cuerpo, éxito, fallo e informe (T5-01) | done | #12 CHECK |
 | P5 | Servicio: concurrencia limitada (TP-06) | done | #15 CHECK |
-| P6 | Servicio: `config_error` detiene el lote y errores de base | pending | — |
+| P6 | Servicio: `config_error` detiene el lote y errores de base | done | #18 CHECK |
 | P7 | Servicio contra la base real con el clasificador falso | pending | — |
 
 ## Historial

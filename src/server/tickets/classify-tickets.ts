@@ -6,6 +6,7 @@
  * respuestas del modelo (SEC-13).
  */
 import {
+  stopsBatch,
   toClassifierInput,
   type Classifier,
   type ClassifierErrorCode,
@@ -52,7 +53,12 @@ export type ClassifyReport = {
   durationMs: number;
 };
 
-type Outcome = "classified" | "failed" | "alreadyClassified" | "notSaved";
+type Outcome =
+  | "classified"
+  | "failed"
+  | "alreadyClassified"
+  | "notSaved"
+  | { stopped: ClassifierErrorCode };
 
 async function classifyOne(
   deps: ClassifyDeps,
@@ -75,6 +81,9 @@ async function classifyOne(
     if (saved.error) return "notSaved";
     return saved.data === true ? "classified" : "alreadyClassified";
   }
+
+  // Un error de configuración detiene el lote y no es culpa del ticket: no se registra como fallido (DA-4).
+  if (stopsBatch(result.error)) return { stopped: result.error };
 
   const saved = await deps.db.rpc("record_classification_failure", {
     p_ticket_id: ticket.id,
@@ -103,15 +112,25 @@ export async function classifyTickets(
   // Trabajadores que toman el siguiente ticket de la lista: nunca hay más de `concurrency` en vuelo (DD-5).
   let next = 0;
   const worker = async () => {
-    while (next < tickets.length) {
+    while (report.stoppedBy === null && next < tickets.length) {
       const ticket = tickets[next];
       next += 1;
-      if (ticket) report[await classifyOne(deps, ticket)] += 1;
+      if (!ticket) continue;
+      const outcome = await classifyOne(deps, ticket);
+      if (typeof outcome === "string") report[outcome] += 1;
+      else report.stoppedBy ??= outcome.stopped;
     }
   };
   const workers = Math.max(1, Math.min(deps.concurrency, tickets.length));
   await Promise.all(Array.from({ length: workers }, worker));
 
+  // Todo lo que no se resolvió (el ticket de la detención y los que no llegaron a empezar) sigue pendiente.
+  report.notAttempted =
+    tickets.length -
+    (report.classified +
+      report.failed +
+      report.alreadyClassified +
+      report.notSaved);
   report.durationMs = now() - startedAt;
   return report;
 }
