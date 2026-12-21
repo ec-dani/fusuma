@@ -17,7 +17,7 @@ Cambio agrupado `T4-06`, con las tareas T4-06, T4-04 y T4-03 del backlog (DA-4).
 | — | Forma en código del prompt (`PROMPT_VERSION`, `SYSTEM_PROMPT`, `buildUserMessage`) | Nuevo | AI_SPECIFICATION §5 («Forma en código») |
 | C-07 | Programación del clasificador falso | Existente como propuesta, ahora definido | TEST_PLAN §7 |
 | TP-23 | Prueba complementaria del clasificador falso | Nueva (DA-3) | TEST_PLAN §3.2 |
-| DP-08 | Un PR por tarea, con la excepción de DM-10 | Modificado (nueva excepción, DA-4) | IMPLEMENTATION_PLAN DP-08 · TASK_BREAKDOWN §1 |
+| DP-08 | Un PR por tarea, con la excepción de DM-10 | Modificado (nueva excepción, DA-4) | IMPLEMENTATION_PLAN DP-08 (y la nota de TASK_BREAKDOWN §1, de registro) |
 
 ## 3. Criterios de aceptación
 
@@ -91,7 +91,6 @@ Lo de [01-discovery.md](01-discovery.md) § «Fuera de alcance»: T4-05, T4-07, 
 | `docs/AI_SPECIFICATION.md` | Borrador v3 | pendiente | §7: «Reintentos en código» (espera, variación, `retry-after`, acumulación, excepciones). §5: «Forma en código» del prompt. |
 | `docs/TEST_PLAN.md` | Borrador v1.8 | pendiente | §3.2: TP-23. §7: la propuesta de C-07 pasa a ser el contrato definitivo (cuatro mecanismos, escenario, espía, latencia). §10: TP-23 en la lista del MVP. |
 | `docs/IMPLEMENTATION_PLAN.md` | Borrador v1.3 | pendiente | DP-08: excepción del cambio agrupado `T4-06`. |
-| `docs/TASK_BREAKDOWN.md` | v1.5 | pendiente | §1: cambio agrupado del carril L2. Las fichas absorbidas se marcan en completion. |
 
 ## 8. Decisiones abiertas
 
