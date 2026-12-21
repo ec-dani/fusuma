@@ -787,3 +787,60 @@ test('TP-19 HT-28 back desde un done ya fusionado en la rama base, o sin rama ba
     r.cleanup();
   }
 });
+
+test('TP-19 HT-28 en done tras integrar main con merge, HC-09 propone back y verify y la reverificación devuelve el cambio a done', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    toCompletion(r);
+    toDone(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    mainAdvances(r);
+    r.git('merge', '--no-edit', 'main');
+    // Tras el checkout de main los finales de línea pueden cambiar: la aprobación se lee después.
+    const approval = r.read(`${dir}/05-approval.md`);
+    const check = r.cli(['check', '--change', 'T3-04']);
+    assert.match(check.stdout, /HC-09/);
+    assert.match(check.stdout, /back T3-04/);
+    assert.match(check.stdout, /verify T3-04/);
+    let o = r.cli(['back', 'T3-04']);
+    assert.equal(o.status, 0, o.stdout + o.stderr);
+    o = r.cli(['verify', 'T3-04']);
+    assert.equal(o.status, 0, o.stdout + o.stderr);
+    r.commitAll('docs(tickets): reverificación [T3-04]');
+    o = r.cli(['advance', 'T3-04']);
+    assert.equal(o.status, 0, o.stdout + o.stderr);
+    o = r.cli(['advance', 'T3-04']);
+    assert.equal(o.status, 0, o.stdout + o.stderr);
+    // El bloque registra el merge integrado: dos commits antes de HEAD (reverificación y cierre).
+    r.commitAll('chore(tickets): cambio terminado tras reverificar [T3-04]');
+    assert.match(r.read(`${dir}/state.md`), /phase: done/);
+    assert.equal(r.read(`${dir}/05-approval.md`), approval);
+    assert.match(r.read(`${dir}/07-verification.md`), new RegExp(`Commit verificado: \`${r.git('rev-parse', '--short=7', 'HEAD~2').slice(0, 7)}`));
+    assert.doesNotMatch(r.read(`${dir}/state.md`), /Reapertura/);
+    const ready = r.cli(['check', '--change', 'T3-04', '--ready']);
+    assert.doesNotMatch(ready.stdout, /HC-09|HC-01|HC-11|HC-20/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-28 en done con un commit verificado inexistente, las ayudas de HC-09 proponen back y verify', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    toCompletion(r);
+    toDone(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    const ver = r.read(`${dir}/07-verification.md`);
+    r.write(`${dir}/07-verification.md`, ver.replace(/Commit verificado: `[0-9a-f]+`/, `Commit verificado: \`${'deadbeef'.repeat(5)}\``).replace(/Árbol limpio: sí/, 'Árbol limpio: no'));
+    r.commitAll('docs(tickets): bloque de otro clon [T3-04]');
+    const check = r.cli(['check', '--change', 'T3-04']);
+    assert.match(check.stdout, /no existe/);
+    assert.match(check.stdout, /árbol sucio/);
+    assert.match(check.stdout, /back T3-04/);
+    assert.doesNotMatch(check.stdout.replace(/.*back T3-04.*/g, ''), /Vuelve a ejecutar `verify`|Confirma en git y vuelve a ejecutar|Ejecuta `node scripts\/harness\/cli\.ts verify/);
+  } finally {
+    r.cleanup();
+  }
+});
