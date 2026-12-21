@@ -4,7 +4,7 @@ title: "Esquema de salida y normalización"
 type: feature
 level: full
 source: backlog
-phase: verification
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t4-02-classifier-schema
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T08:57:23Z
 created_at: 2026-12-21T08:50:30Z
-updated_at: 2026-12-21T09:08:40Z
+updated_at: 2026-12-21T09:14:22Z
 ---
 # Estado del cambio
 
@@ -30,6 +30,7 @@ updated_at: 2026-12-21T09:08:40Z
 | P3 | Motivo recortado de 10 a 300 caracteres y estructura | done | #9 CHECK |
 | P4 | `parseClassifierOutput` sin filtrar la respuesta | done | #12 CHECK |
 | P5 | Corregir el tipado de la prueba de forma del esquema | done | #13 CHECK |
+| P6 | `parseClassifierOutput` no lanza ni con un objeto hostil | done | #17 CHECK |
 
 ## Historial
 
@@ -44,6 +45,7 @@ updated_at: 2026-12-21T09:08:40Z
 | 2026-12-21T09:05:42Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-21T09:07:34Z | verification | implementation | Claude | verify falla en typecheck y build por el tipado de schema-shape.test.ts |
 | 2026-12-21T09:08:40Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-21T09:12:51Z | verification | implementation | Claude | hallazgo S1 de la revisión de seguridad: parseClassifierOutput propaga excepciones de objetos hostiles |
 
 ## Bitácora
 
