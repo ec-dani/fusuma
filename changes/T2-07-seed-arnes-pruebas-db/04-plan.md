@@ -1,0 +1,121 @@
+# Plan · T2-07 · Script de seed
+
+> Fase 4. Tareas pequeñas en orden, cada una con sus pruebas y su comando. Tras la aprobación se puede ajustar (añadir una tarea, partirla, cambiar sus ficheros) sin reabrir, mientras no cambien los criterios de aceptación; `task start` sincroniza `state.md`. El progreso se registra en `state.md` y `06-tdd-log.md`.
+
+## 1. Estrategia
+
+Ocho tareas del plan para las tres del backlog, en el orden de la cadena de dependencias: arnés base (P1), seed (P2, que el arnés necesita), arnés completo (P3 y P4, contrato C-02), migración de las pruebas existentes a Vitest (P5) y las pruebas nuevas de T2-10 (P6 a P8). P1 es T2-08 (parte), P2 es T2-07, P3 y P4 son T2-08 y P5 a P8 son T2-10.
+
+Todas con TDD (nivel DB de Vitest contra la pila local, más una prueba unitaria en P2 y P5). En el arnés, el RED es una prueba que usa lo que aún no existe. En P6 a P8 las pruebas verifican un esquema que ya cumple lo pedido, así que el RED solo puede ser una prueba bien escrita que falla antes de acertar: se escribe con una condición equivocada a propósito (por ejemplo, esperar que `anon` lea) y se corrige a la correcta en GREEN. Si un caso se descubre que el esquema no cumple, se anota y se corrige en un cambio aparte, no aquí.
+
+No hay migraciones nuevas. El arnés usa `supabase db query` para SQL de superusuario (una sentencia por llamada) y `supabase-js` para actuar como cada rol. Las pruebas de `tests/db/schema/` se mueven con su título y su SQL (DD-6).
+
+## 2. Tareas
+
+### P1 · Arnés base: entorno local y SQL (T2-08)
+
+- **Depende de:** —
+- **Ficheros:** `tests/db/harness/env.ts`, `tests/db/harness/sql.ts`, `tests/db/harness/globalSetup.ts`, `tests/db/harness/harness.test.ts`, `vitest.config.ts`
+- **Pruebas:** TP-20
+- **Comando:** `npm run test:db -- tests/db/harness/harness.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** RED: «TP-20 el arnés recrea la base y expone el entorno local» falla porque `tests/db/harness/` no existe. GREEN: `globalSetup` arranca la pila si hace falta, hace `supabase db reset` una vez, lee URL y claves de `supabase status -o env` (nunca las imprime) y `sql.ts` ejecuta una sentencia con `supabase db query`; el proyecto `db` declara el `globalSetup`. REFACTOR: `sql.ts` toma el contenido de `tests/db/schema/stack.ts`, que aún no se borra.
+
+### P2 · Script de seed (T2-07)
+
+- **Depende de:** P1
+- **Ficheros:** `scripts/seed.ts`, `scripts/seed/seed.ts`, `package.json`, `tests/db/seed.test.ts`, `tests/unit/seed/seed-script.test.ts`
+- **Pruebas:** AT-41, AT-30
+- **Comando:** `npm run test:db -- tests/db/seed.test.ts && npm run test:unit -- tests/unit/seed/seed-script.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** RED: tres pruebas fallan porque no existe `runSeed`: «AT-41 el seed crea 5 usuarios, 5 perfiles y 4 categorías», «AT-41 una segunda ejecución con otra contraseña no duplica nada» y «AT-30 los cinco usuarios inician sesión con la contraseña demo» (más la unitaria «AT-41 el script no importa `server-only` y exige las variables»). GREEN: `runSeed` y `scripts/seed.ts` (DD-1, DD-2) y el script `seed` de `package.json` (`tsx --env-file-if-exists=.env.local`). REFACTOR: una sola función por entidad (usuarios, perfiles, categorías).
+
+### P3 · El arnés ejecuta el seed y ofrece clientes por rol (T2-08)
+
+- **Depende de:** P2
+- **Ficheros:** `tests/db/harness/globalSetup.ts`, `tests/db/harness/clients.ts`, `tests/db/harness/harness.test.ts`
+- **Pruebas:** TP-20
+- **Comando:** `npm run test:db -- tests/db/harness/harness.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** RED: «TP-20 tras el arranque están los cinco usuarios demo» y «TP-20 cada cliente actúa con su rol» fallan (sin seed en `globalSetup`, sin `clients.ts`). GREEN: `globalSetup` llama a `runSeed` (DD-4, DA-2) y `clients.ts` da `clientFor(email)`, `anonClient()` y `secretClient()`. REFACTOR: caché de sesiones por usuario dentro de la ejecución.
+
+### P4 · Factoría de tickets en cualquier estado (T2-08)
+
+- **Depende de:** P3
+- **Ficheros:** `tests/db/harness/factory.ts`, `tests/db/harness/factory.test.ts`
+- **Pruebas:** TP-20
+- **Comando:** `npm run test:db -- tests/db/harness/factory.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** RED: «TP-20 la factoría crea un ticket en cada estado con sus eventos» y «TP-20 dos ejecuciones seguidas no colisionan» fallan porque `factory.ts` no existe. GREEN: `createTicket(kind, overrides)` para pendiente, fallido, LLM con confianza, manual, Resuelto y reasignado, con eventos y `external_id` único (DD-5). REFACTOR: las filas base se comparten entre estados. Con esta tarea queda completo C-02.
+
+### P5 · Las pruebas de tests/db/schema pasan a Vitest (T2-10)
+
+- **Depende de:** P4
+- **Ficheros:** `tests/db/schema/*.test.ts`, `tests/db/schema/*.sql`, `tests/db/schema/stack.ts`, `vitest.config.ts`, `tests/unit/vitest-config.test.ts`, `tests/db/harness/sql.ts`
+- **Pruebas:** AT-41, AT-34, REV-04, TP-04, AT-31, AT-32, AT-13, AT-35
+- **Comando:** `npm run test:db`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** RED: «AT-41 el proyecto db recoge tests/db/schema y ninguna prueba importa node:test» (en `tests/unit/vitest-config.test.ts`) falla por la exclusión y por los imports de `node:test`. GREEN: se quita la exclusión, cada fichero usa `describe`/`it` y `sql.ts` en lugar de `stack.ts` (DD-6, DA-3), se borra `stack.ts` y `npm run test:db` ejecuta las 32 pruebas de partida con sus títulos. REFACTOR: los títulos y los bloques SQL no cambian (HC-13).
+
+### P6 · Aislamiento de lectura y escritura directa con clientes reales (T2-10)
+
+- **Depende de:** P5
+- **Ficheros:** `tests/db/security/at-31-read-isolation.test.ts`, `tests/db/security/at-32-direct-writes.test.ts`
+- **Pruebas:** AT-31, AT-32
+- **Comando:** `npm run test:db -- tests/db/security/at-31-read-isolation.test.ts tests/db/security/at-32-direct-writes.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** RED: «AT-31 cada responsable ve solo sus tickets y eventos» y «AT-32 INSERT, UPDATE y DELETE directos reciben 42501» se escriben con la factoría y los clientes y fallan por una condición equivocada a propósito (se comprueba que la prueba ve datos de otro responsable si se invierte la política, o que el cliente de clave secreta sí inserta). GREEN: pasan sin tocar el esquema. REFACTOR: casos en una tabla de datos.
+
+### P7 · Historial inmutable, inmutabilidad y CHECK de tickets (T2-10)
+
+- **Depende de:** P6
+- **Ficheros:** `tests/db/security/at-35-events-append-only.test.ts`, `tests/db/security/at-13-tickets-immutable.test.ts`, `tests/db/security/at-41-tickets-checks.test.ts`
+- **Pruebas:** AT-35, AT-13, AT-41
+- **Comando:** `npm run test:db -- tests/db/security`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** RED: «AT-35 el historial rechaza UPDATE, DELETE y TRUNCATE con la clave secreta», «AT-13 la clave secreta no cambia una columna inmutable» y «AT-41 cada CHECK de tickets tiene su fila válida e inválida» fallan por una condición equivocada a propósito, como en P6. GREEN: pasan sin tocar el esquema. REFACTOR: la lista de 15 `CHECK` sale de `pg_constraint`, no de una copia a mano.
+
+### P8 · Auditoría de catálogo (T2-10)
+
+- **Depende de:** P7
+- **Ficheros:** `tests/db/security/tp-04-catalog.test.ts`
+- **Pruebas:** TP-04
+- **Comando:** `npm run test:db -- tests/db/security/tp-04-catalog.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** RED: «TP-04 toda función de public y private cumple search_path, SECURITY DEFINER y EXECUTE» falla con una función de prueba sin `search_path` creada y deshecha en un bloque (se comprueba que la auditoría la detecta). GREEN: la auditoría recorre RLS, políticas, privilegios por rol, `default privileges` y funciones, y pasa en vacío para funciones futuras (CA-16, CA-17). REFACTOR: reutiliza lo de `tp-04-*.test.ts` de P5.
+
+## 3. Orden y paralelismo
+
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8, en serie: el arnés lo usan todas las siguientes, el seed lo necesita P3 y las pruebas de seguridad necesitan la factoría. Ninguna conviene paralelizarla: comparten la pila local y el proyecto `db` corre sus ficheros en serie.
+
+## 4. Riesgos del plan
+
+| Riesgo | Qué se hará |
+| --- | --- |
+| `supabase status -o env` cambia de nombres de variable o no imprime todas las claves. | Se comprueba en el primer RED de P1 y se ajusta `env.ts`; si no sirve, `reopen T2-07 --to planning` y se propone la alternativa de DA-1. |
+| `supabase db reset` tarda y la ejecución completa de `test:db` se vuelve lenta. | Se resetea una vez por ejecución (`globalSetup`), no por fichero (CA-6). |
+| El cliente `anon` o los de usuario no devuelven `42501` sino un error de PostgREST con otro código. | Se comprueba en P3 y P6 con el código real de `supabase-js` y se fija en `clients.ts`. |
+| Dos carriles usan la misma pila local a la vez y se pisan el reset. | La pila es única por máquina (README): el arnés avisa en el README y las pruebas DB las lanza un solo cambio a la vez; si hay choque, `block` y avisar a Dani. |
+| Migrar las pruebas pierde o relaja una aserción. | P5 compara el recuento de 32 antes y después y conserva títulos y SQL (HC-13). |
+| La factoría no cumple un `CHECK` o un trigger al crear un estado. | El RED de P4 lo detecta; el estado se ajusta, no el `CHECK`. |
+| Un hallazgo real del esquema aparece al escribir P6 a P8. | Se anota con `note` y se trata como cambio nuevo; no se corrige aquí. |
+| Las claves locales aparecen en un log. | `env.ts` no imprime; los errores nombran la variable, no su valor. |
+
+## 5. Definition of Done aplicable
+
+- §2 (lista común) en las ocho tareas. §2.1 «no incluye trabajo de otra tarea»: excepción de DM-10 para el cambio agrupado `T2-07`.
+- §3.3 (scripts y utilidades) en las ocho; el seed funciona desde cero y es idempotente (P2). No hay migraciones, así que §3.1 no aplica.
+- §4.1 no se usa: las tareas tienen pruebas propias.
+- Revisión de seguridad obligatoria (`security_review: required`): la clave secreta del seed y del arnés, y las pruebas de SEC críticos.
+
+## 6. Revisión previa
+
+Pendiente de `spec-reviewer`.
