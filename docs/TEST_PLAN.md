@@ -68,7 +68,7 @@ Cuando una AT tiene varios niveles, cada tarea escribe la parte de su nivel. Ent
 | AT-10 | T3-07 (DB), T5-01 (servicio), T5-04 (acción), T6-07 (E2E) |
 | AT-11 | T4-03 (U), T4-13 (EVAL), T7-04 (EVAL) |
 | AT-12 | T3-05 (DB), T5-05 (acción), T6-12 (E2E) |
-| AT-13 | T2-10 (trigger), T3-07 |
+| AT-13 | T2-04, T2-10 (trigger), T3-07 |
 | AT-14 | T3-07 |
 | AT-15 | T3-03 (DB), T6-08 (E2E) |
 | AT-16 | T3-03 (DB), T6-08 (E2E) |
@@ -86,17 +86,17 @@ Cuando una AT tiene varios niveles, cada tarea escribe la parte de su nivel. Ent
 | AT-28 | T3-09 (DB: umbral, umbral configurable y corregir), T6-09 (E2E: umbral), T3-04 (DB: confirmar), T6-13 (E2E: confirmar). El umbral configurable y corregir solo se prueban en DB (§1, regla 5). La parte de confirmar, fuera del MVP (DM-02) |
 | AT-29 | T3-02 |
 | AT-30 | T2-07 (datos), T6-02 |
-| AT-31 | T2-10, T3-08 (resumen) |
-| AT-32 | T2-10 (DML), T3-02 (funciones), T3-05 (funciones), T3-06 (sistema), T3-07 (sistema) |
+| AT-31 | T2-04, T2-10, T3-08 (resumen) |
+| AT-32 | T2-04, T2-10 (DML), T3-02 (funciones), T3-05 (funciones), T3-06 (sistema), T3-07 (sistema) |
 | AT-33 | T3-10 (acción), T6-03 (E2E) |
 | AT-34 | T2-01, T2-10 |
-| AT-35 | T2-10 |
+| AT-35 | T2-04, T2-10 |
 | AT-36 | T1-01 (gitignore), T2-14 |
 | AT-37 | T6-06 |
 | AT-38 | T4-10 (script), T4-13 |
 | AT-39 | T4-10 (script), T7-04 |
 | AT-40 | T8-07 |
-| AT-41 | T2-01, T2-02, T2-03, T2-07, T2-09 |
+| AT-41 | T2-01, T2-02, T2-03, T2-04, T2-07, T2-09 |
 | AT-42 | T4-11 |
 | AT-43 | T1-05 (config), T4-05 (modelo), T4-08 (modo) |
 
@@ -111,7 +111,7 @@ Cubren lo que las AT no cubren o lo cubren solo de forma indirecta. Los ids `TP`
 | TP-01 | U (lint) | Fallan el lint: `dangerouslySetInnerHTML`, `auth.getSession` en `src/`, imports de AI SDK fuera del clasificador y de Next en dominio y servicios. | ARCHITECTURE §4, §6 · SECURITY_SPEC §6 | T1-03 |
 | TP-02 | CI | `tsc --noEmit` con `strict: true`. | RNF-01 | T1-02, T1-06 |
 | TP-03 | E2E | Las cuatro cabeceras de seguridad en todas las rutas. | SECURITY_SPEC §7 | T1-07, T8-05 |
-| TP-04 | DB | Auditoría de catálogo: RLS activado en toda tabla de `public`; sin políticas de escritura; toda función de `public` con `SECURITY DEFINER` y `search_path` vacío; `EXECUTE` solo para el rol previsto; esquema `private` no expuesto. | SECURITY_SPEC §3.4 · DATA_MODEL §5, §6 | T2-01, T2-10, T7-02, T8-02 |
+| TP-04 | DB | Auditoría de catálogo: RLS activado en toda tabla de `public`; sin políticas de escritura; toda función de `public` con `SECURITY DEFINER` y `search_path` vacío; `EXECUTE` solo para el rol previsto; esquema `private` no expuesto. | SECURITY_SPEC §3.4 · DATA_MODEL §5, §6 | T2-01, T2-04, T2-10, T7-02, T8-02 |
 | TP-05 | U | Con asunto, cuerpo y respuesta inválida centinela, nada de eso aparece en los logs. | RNF-13 · SECURITY_SPEC §5 | T4-07 |
 | TP-06 | U | El servicio nunca supera `CLASSIFIER_CONCURRENCY` llamadas simultáneas. | AD-07 | T5-01 |
 | TP-07 | U | `data/emails.json` es idéntico al original y valida; un fichero malformado falla antes de tocar la base de datos. | RF-01 · RF-04 | T1-10 |

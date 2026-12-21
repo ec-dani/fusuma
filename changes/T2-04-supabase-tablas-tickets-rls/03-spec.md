@@ -140,9 +140,8 @@ Sentencias de CA-7:
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
 | `docs/TEST_PLAN.md` | v1.8 | pendiente | §3.1: T2-04 en las filas de AT-13, AT-31, AT-32, AT-35, AT-41 y TP-04, porque este cambio escribe una primera versión de esas pruebas (DA-1, DD-1); T2-10 las automatiza sobre C-02. |
-| `docs/TRACEABILITY_MATRIX.md` | v1.6 | pendiente | T2-04, T2-05 y T2-06 salen de la tabla de tareas sin prueba propia (DA-1) y se corrige el recuento. |
 
-DATA_MODEL no cambia: ya tiene el paso 2 de §8 con RLS al crear la tabla (cambio T2-01) y §3.3, §3.4 y §6 se implementan tal como están. DEFINITION_OF_DONE §4.1 tampoco: la excepción permite cerrar sin pruebas de comportamiento, no lo prohíbe. TASK_BREAKDOWN y el README no son documentos normativos de este cambio: se escriben en completion, que es cuando el harness permite editarlos.
+TRACEABILITY_MATRIX es un documento de registro: se actualiza en completion (T2-04, T2-05 y T2-06 salen de la tabla de tareas sin prueba propia si DA-1 se aprueba, y se corrige el recuento). DATA_MODEL no cambia: ya tiene el paso 2 de §8 con RLS al crear la tabla (cambio T2-01) y §3.3, §3.4 y §6 se implementan tal como están. DEFINITION_OF_DONE §4.1 tampoco: la excepción permite cerrar sin pruebas de comportamiento, no lo prohíbe. TASK_BREAKDOWN y el README no son documentos normativos de este cambio: se escriben en completion, que es cuando el harness permite editarlos.
 
 ## 8. Decisiones abiertas
 
