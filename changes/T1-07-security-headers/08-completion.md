@@ -30,4 +30,4 @@ Una menor: CA-2 dice «un fichero estático de `public/`» y la prueba usa `/fav
 
 ## 7. Pull request
 
-Pendiente de abrir (Dani confirma el push y el PR). Título: `feat(headers): cabeceras de seguridad en todas las rutas [T1-07]`.
+https://github.com/ec-dani/fusuma/pull/22 · `feat(headers): cabeceras de seguridad en todas las rutas [T1-07]`

@@ -4,7 +4,7 @@ title: "Cabeceras de seguridad"
 type: feature
 level: light
 source: backlog
-phase: completion
+phase: done
 blocked: false
 blocked_reason: ""
 branch: t1-07-security-headers
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T19:23:52Z
 created_at: 2026-12-21T19:17:37Z
-updated_at: 2026-12-21T20:08:03Z
+updated_at: 2026-12-21T20:21:43Z
 ---
 # Estado del cambio
 
@@ -37,6 +37,7 @@ updated_at: 2026-12-21T20:08:03Z
 | 2026-12-21T19:39:17Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-21T19:59:29Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-21T20:08:03Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-21T20:21:43Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
