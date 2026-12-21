@@ -1,15 +1,19 @@
 // TP-04 (T2-04, CA-18): las funciones de trigger de public están endurecidas (DD-9, DA-7).
 // `search_path` vacío, sin SECURITY DEFINER y sin EXECUTE para PUBLIC, anon ni authenticated.
 // Cada tarea que crea una función de trigger añade su nombre a la lista esperada.
-import { before, test } from 'node:test';
-import assert from 'node:assert/strict';
-import { query, resetDatabase } from './stack.ts';
+import { before, test } from "node:test";
+import assert from "node:assert/strict";
+import { query, resetDatabase } from "./stack.ts";
 
-const EXPECTED_FUNCTIONS = ['ticket_events_append_only', 'tickets_guard_immutable', 'tickets_set_updated_at'];
+const EXPECTED_FUNCTIONS = [
+  "ticket_events_append_only",
+  "tickets_guard_immutable",
+  "tickets_set_updated_at",
+];
 
 before(() => resetDatabase());
 
-test('TP-04 las funciones de trigger de public tienen search_path vacío y EXECUTE cerrado', () => {
+test("TP-04 las funciones de trigger de public tienen search_path vacío y EXECUTE cerrado", () => {
   const rows = query(
     `select p.proname,
             p.prosecdef,
@@ -29,13 +33,29 @@ test('TP-04 las funciones de trigger de public tienen search_path vacío y EXECU
     EXPECTED_FUNCTIONS,
   );
   for (const row of rows) {
-    assert.equal(row.prosecdef, false, `${row.proname} no debe ser SECURITY DEFINER (DD-9)`);
+    assert.equal(
+      row.prosecdef,
+      false,
+      `${row.proname} no debe ser SECURITY DEFINER (DD-9)`,
+    );
     assert.ok(
       (row.proconfig as string[]).includes('search_path=""'),
       `${row.proname} sin search_path vacío: ${JSON.stringify(row.proconfig)}`,
     );
-    assert.equal(row.public_execute, false, `${row.proname} tiene EXECUTE para PUBLIC`);
-    assert.equal(row.anon_execute, false, `${row.proname} tiene EXECUTE para anon`);
-    assert.equal(row.authenticated_execute, false, `${row.proname} tiene EXECUTE para authenticated`);
+    assert.equal(
+      row.public_execute,
+      false,
+      `${row.proname} tiene EXECUTE para PUBLIC`,
+    );
+    assert.equal(
+      row.anon_execute,
+      false,
+      `${row.proname} tiene EXECUTE para anon`,
+    );
+    assert.equal(
+      row.authenticated_execute,
+      false,
+      `${row.proname} tiene EXECUTE para authenticated`,
+    );
   }
 });
