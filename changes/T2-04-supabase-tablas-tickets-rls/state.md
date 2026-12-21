@@ -4,7 +4,7 @@ title: "Tablas tickets y ticket_events, esquema private y RLS"
 type: feature
 level: full
 source: backlog
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: t2-04-supabase-tablas-tickets-rls
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-21T08:50:44Z
-updated_at: 2026-12-21T08:57:46Z
+updated_at: 2026-12-21T09:01:39Z
 ---
 # Estado del cambio
 
@@ -33,6 +33,7 @@ updated_at: 2026-12-21T08:57:46Z
 | 2026-12-21T08:50:44Z | — | discovery | Claude | Cambio creado |
 | 2026-12-21T08:56:48Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-21T08:57:46Z | impact | specification | Claude | Criterios de salida comprobados |
+| 2026-12-21T09:01:39Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
