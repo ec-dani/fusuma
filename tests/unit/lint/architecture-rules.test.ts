@@ -51,6 +51,37 @@ const SAMPLES: Sample[] = [
     paths: EVERYWHERE,
   })),
   { fixture: "get-claims.ts", rule: null, paths: EVERYWHERE },
+  ...[
+    ["ai-static.ts", "no-restricted-imports"],
+    ["ai-subpath.ts", "no-restricted-imports"],
+    ["ai-type.ts", "no-restricted-imports"],
+    ["ai-sdk-provider.ts", "no-restricted-imports"],
+    ["ai-reexport.ts", "no-restricted-imports"],
+    ["ai-dynamic.ts", "no-restricted-syntax"],
+    ["ai-require.ts", "no-restricted-syntax"],
+  ].map(([fixture, rule]): Sample => ({
+    fixture: fixture!,
+    rule: rule!,
+    paths: [DOMAIN, TICKETS, APP, CONFIG, SRC_ROOT],
+    allowedPaths: [CLASSIFIER],
+  })),
+  { fixture: "ai-lookalike.ts", rule: null, paths: EVERYWHERE },
+  ...[
+    ["next-static.ts", "no-restricted-imports"],
+    ["next-bare.ts", "no-restricted-imports"],
+    ["next-reexport.ts", "no-restricted-imports"],
+    ["next-dynamic.ts", "no-restricted-syntax"],
+    ["next-require.ts", "no-restricted-syntax"],
+    ["server-only-static.ts", "no-restricted-imports"],
+    ["server-only-dynamic.ts", "no-restricted-syntax"],
+    ["server-only-require.ts", "no-restricted-syntax"],
+  ].map(([fixture, rule]): Sample => ({
+    fixture: fixture!,
+    rule: rule!,
+    paths: [DOMAIN, TICKETS, CLASSIFIER],
+    allowedPaths: [APP, CONFIG, SRC_ROOT],
+  })),
+  { fixture: "next-lookalike.ts", rule: null, paths: EVERYWHERE },
 ];
 
 const eslint = new ESLint({ cwd: ROOT });
@@ -78,6 +109,11 @@ describe("TP-01 muestras de reglas de lint", () => {
   });
 
   for (const sample of SAMPLES) {
+    for (const path of sample.allowedPaths ?? []) {
+      it(`TP-01 ${sample.fixture} en ${path} no da errores`, async () => {
+        expect(await lintSample(sample.fixture, path)).toEqual([]);
+      });
+    }
     for (const path of sample.paths) {
       const label =
         sample.rule === null ? "no da errores" : `falla con ${sample.rule}`;
