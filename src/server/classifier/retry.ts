@@ -17,10 +17,18 @@ export const JITTER_MS = 500;
 /** Un `retry-after` mayor que esto no se espera: no se reintenta (DA-2). */
 export const MAX_RETRY_AFTER_MS = 3000;
 
+export type AttemptInfo = {
+  attempt: number;
+  context: ClassifyContext;
+  result: ClassificationResult;
+};
+
 export type RetryDeps = {
   sleep: (ms: number) => Promise<void>;
   random: () => number;
   now: () => number;
+  /** Se llama tras cada intento (alimenta el log); si lanza, se ignora. */
+  onAttempt?: (info: AttemptInfo) => void;
 };
 
 /** `retry-after` solo cuenta con `rate_limited` y si es un número finito y no negativo. */
@@ -62,6 +70,14 @@ async function runAttempt(
   }
 }
 
+function notify(deps: RetryDeps, info: AttemptInfo): void {
+  try {
+    deps.onAttempt?.(info);
+  } catch {
+    // Un fallo del log no puede perder la clasificación.
+  }
+}
+
 export function withRetries(attempt: Classifier, deps: RetryDeps): Classifier {
   return {
     async classify(input, context) {
@@ -72,6 +88,7 @@ export function withRetries(attempt: Classifier, deps: RetryDeps): Classifier {
       for (;;) {
         const result = await runAttempt(attempt, input, context);
         calls += 1;
+        notify(deps, { attempt: calls, context, result });
         attempts += result.attempts;
         usage = addUsage(usage, result.usage);
         const policyWait =

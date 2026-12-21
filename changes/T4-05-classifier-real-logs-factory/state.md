@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T19:29:52Z
 created_at: 2026-12-21T19:15:59Z
-updated_at: 2026-12-21T20:06:28Z
+updated_at: 2026-12-21T20:13:08Z
 ---
 # Estado del cambio
 
@@ -28,7 +28,7 @@ updated_at: 2026-12-21T20:06:28Z
 | P1 | [T4-05] Intento real: llamada, parámetros, resultado de éxito y pureza | done | #3 CHECK |
 | P2 | [T4-05] Intento real: traducción de errores a los seis códigos | done | #7 CHECK |
 | P3 | [T4-05] Reintentos: tope de `retry-after` solo para `rate_limited` y valores no válidos | done | #11 CHECK |
-| P4 | [T4-07] Reintentos: gancho `onAttempt` | pending | — |
+| P4 | [T4-07] Reintentos: gancho `onAttempt` | done | #15 CHECK |
 | P5 | [T4-07] Línea de log, línea de avisos y destino que falla | pending | — |
 | P6 | [T4-08] Factoría: modo `fake`, modo `live` compuesto y log sin contenido | pending | — |
 | P7 | [T4-08] `getClassifier()`: una instancia por proceso y pureza de la factoría | pending | — |
