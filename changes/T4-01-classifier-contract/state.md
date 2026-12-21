@@ -4,7 +4,7 @@ title: "Contrato del clasificador"
 type: feature
 level: full
 source: backlog
-phase: completion
+phase: done
 blocked: false
 blocked_reason: ""
 branch: t4-01-classifier-contract
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-20T23:18:35Z
 created_at: 2026-12-20T23:10:44Z
-updated_at: 2026-12-20T23:43:01Z
+updated_at: 2026-12-21T08:35:43Z
 ---
 # Estado del cambio
 
@@ -42,6 +42,7 @@ updated_at: 2026-12-20T23:43:01Z
 | 2026-12-20T23:32:31Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-20T23:40:19Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-20T23:43:01Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-21T08:35:43Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
