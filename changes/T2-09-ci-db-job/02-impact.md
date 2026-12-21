@@ -16,7 +16,7 @@ No aplica: no cambia tablas, funciones ni RLS. El job las **ejecuta** con `supab
 
 ## Seguridad
 
-Un workflow de CI es superficie de seguridad: `permissions: contents: read`, sin `secrets.`, sin variables de entorno propias y solo las claves locales que genera `supabase status` en el runner (nunca las de producción). Acciones fijadas por versión mayor, `persist-credentials: false` en el checkout. No entra la clave secreta de producción. Revisión de seguridad: `required`, porque el cambio es `harness` y toca el pipeline (HARNESS_SPEC §3.3.1 la fija en el análisis de impacto).
+Un workflow de CI es superficie de seguridad: `permissions: contents: read`, sin `secrets.`, sin variables de entorno propias y solo las claves locales que genera `supabase status` en el runner (nunca las de producción). Acciones fijadas por versión mayor, `persist-credentials: false` en el checkout. No entra la clave secreta de producción. Revisión de seguridad: `not-required` según HARNESS_SPEC §3.3.1 (no cita un SEC crítico ni toca las rutas que la exigen); aun así, el `code-reviewer` revisará expresamente la seguridad del workflow y la DA-6 de la especificación pregunta a Dani si quiere elevarla. Riesgo residual: `supabase/setup-cli` es una acción de terceros fijada por etiqueta mayor (DA-3), acotado por los permisos mínimos y la ausencia de secretos.
 
 ## Clasificador IA
 
