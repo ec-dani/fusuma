@@ -4,7 +4,7 @@ title: "Pipeline de CI"
 type: harness
 level: full
 source: backlog
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: t1-06-ci-pipeline
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-21T15:34:32Z
-updated_at: 2026-12-21T15:40:59Z
+updated_at: 2026-12-21T15:41:59Z
 ---
 # Estado del cambio
 
@@ -33,6 +33,7 @@ updated_at: 2026-12-21T15:40:59Z
 | 2026-12-21T15:34:32Z | — | discovery | Claude | Cambio creado |
 | 2026-12-21T15:40:32Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-21T15:40:59Z | impact | specification | Claude | Criterios de salida comprobados |
+| 2026-12-21T15:41:59Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
