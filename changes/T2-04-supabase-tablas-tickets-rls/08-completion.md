@@ -48,4 +48,4 @@ TRACEABILITY_MATRIX ya listaba estas tareas en sus requisitos; solo cambia la ta
 
 ## 7. Pull request
 
-Pendiente de abrir (permiso de Dani). Título: `feat(db): tablas tickets y ticket_events, esquema private y RLS [T2-04]`, con T2-05 y T2-06 nombradas en el cuerpo (DM-10).
+PR [ec-dani/fusuma#18](https://github.com/ec-dani/fusuma/pull/18), abierto el 21/12/2026. Título: `feat(db): tablas tickets y ticket_events, esquema private y RLS [T2-04]`,, con T2-05 y T2-06 nombradas en el cuerpo (DM-10).
