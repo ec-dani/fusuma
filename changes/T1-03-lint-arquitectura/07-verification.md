@@ -9,22 +9,22 @@ Resultado de `node scripts/harness/cli.ts verify T1-03`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 7.5 |
-| lint | `npm run lint` | ok | 8 |
-| format | `npm run format:check` | ok | 3.3 |
-| unit | `npm run test:unit` | ok | 14.7 |
-| db | `npm run test:db` | ok | 2.2 |
+| typecheck | `npm run typecheck` | ok | 6.9 |
+| lint | `npm run lint` | ok | 7.5 |
+| format | `npm run format:check` | ok | 3.1 |
+| unit | `npm run test:unit` | ok | 13.2 |
+| db | `npm run test:db` | ok | 2 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 12.1 |
-| audit | `npm audit --audit-level=high` | ok | 4.1 |
-| harness | `node scripts/harness/cli.ts check --change T1-03` | ok | 1.3 |
+| build | `npm run build` | ok | 13.2 |
+| audit | `npm audit --audit-level=high` | ok | 3.8 |
+| harness | `node scripts/harness/cli.ts check --change T1-03` | ok | 1.2 |
 
-Commit verificado: `29eb82e3cd84` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T11:51:02Z
+Commit verificado: `5674aeb81b59` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T14:01:32Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
 
-Gates sobre el commit `29eb82e3cd84`. Las pruebas están en `tests/unit/lint/` (172 casos, todos con título `TP-01 CA-n …`) y pasan en el gate `unit`.
+Gates sobre el commit `5674aeb81b59` (tras integrar `main` con T2-04; antes `29eb82e3cd84`). Las pruebas están en `tests/unit/lint/` (172 casos, todos con título `TP-01 CA-n …`) y pasan en el gate `unit`.
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
@@ -65,4 +65,4 @@ Veredicto: aprobado (segunda pasada).
 
 ## 6. Ficheros fuera del alcance del plan
 
-Ninguno. Los 18 ficheros reformateados de L1 y L2 y `contract-input.test.ts` están en los `Ficheros` de P3 y P4; `changes/INDEX.md` lo genera el CLI.
+Ninguno. Los 18 ficheros reformateados de L1 y L2 y, tras integrar T2-04, los de `tests/db/schema/` (P6) y `contract-input.test.ts` están en los `Ficheros` de P3 y P4; `changes/INDEX.md` lo genera el CLI.

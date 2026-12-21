@@ -20,7 +20,7 @@ Ficha T1-03 con `**Estado:** hecha` y criterios marcados. Contribuye al hito H1 
 
 ## 5. Desviaciones
 
-Dos, ambas dentro del plan: (1) la ficha pedía «un fichero de muestra por regla»; hay 38 muestras para cubrir cada forma de importar y de leer `getSession`. (2) Se añadieron las tareas P4 (el formateo de Prettier movió las directivas `@ts-expect-error` de `contract-input.test.ts` y rompió `typecheck`) y P5 (hallazgos de las revisiones: ids `TP-01 CA-n` en los títulos, extensiones `.js`, `.cjs`, `.mts` y `.cts`, acceso computado). Ninguna cambió los criterios de aceptación.
+Dos, ambas dentro del plan: (1) la ficha pedía «un fichero de muestra por regla»; hay 38 muestras para cubrir cada forma de importar y de leer `getSession`. (2) Se añadieron las tareas P4 (el formateo de Prettier movió las directivas `@ts-expect-error` de `contract-input.test.ts` y rompió `typecheck`) y P5 (hallazgos de las revisiones: ids `TP-01 CA-n` en los títulos, extensiones `.js`, `.cjs`, `.mts` y `.cts`, acceso computado). Ninguna cambió los criterios de aceptación. (3) Tras fusionar T2-04 (PR 18) se integró `main` en la rama y se añadió P6: formato de los 10 ficheros nuevos o cambiados de `tests/db/schema/`, en un commit mecánico.
 
 ## 6. Trabajo nuevo propuesto
 
