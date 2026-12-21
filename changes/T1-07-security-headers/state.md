@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T19:23:52Z
 created_at: 2026-12-21T19:17:37Z
-updated_at: 2026-12-21T19:45:48Z
+updated_at: 2026-12-21T19:57:44Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-21T19:45:48Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Cabeceras de seguridad en `next.config.ts` | done | #4 CHECK |
-| P2 | Prueba E2E de las cabeceras sobre `next start` | pending | — |
+| P2 | Prueba E2E de las cabeceras sobre `next start` | done | #5 CHECK |
 
 ## Historial
 
@@ -39,3 +39,5 @@ updated_at: 2026-12-21T19:45:48Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-21T19:56:15Z · P2: E2E TP-03 verde sobre next start (3 pruebas). Comprobación negativa: contra un servidor sin cabeceras (E2E_BASE_URL) las 3 fallan con «Received: undefined». En local hacen falta variables de Supabase de relleno con prefijo (sb_publishable_…, sb_secret_…) y CLASSIFIER_MODE=fake; la CI aún no ejecuta E2E (T2-14). public/ solo tiene .gitkeep: el estático probado es src/app/favicon.ico (DA-2).
