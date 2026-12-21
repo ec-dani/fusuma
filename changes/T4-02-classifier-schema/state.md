@@ -1,0 +1,37 @@
+---
+id: T4-02
+title: "Esquema de salida y normalización"
+type: feature
+level: full
+source: backlog
+phase: discovery
+blocked: false
+blocked_reason: ""
+branch: t4-02-classifier-schema
+security_review: not-required
+current_task: ""
+request_spec_sha256: ""
+request_plan_sha256: ""
+request_docs_sha256: ""
+requested_at: ""
+created_at: 2026-12-21T08:50:30Z
+updated_at: 2026-12-21T08:50:30Z
+---
+# Estado del cambio
+
+> Fichero del CLI del harness (`docs/HARNESS_SPEC.md` §3.3.1). No se edita a mano.
+
+## Tareas
+
+| Tarea | Título | Estado | Último registro TDD |
+| --- | --- | --- | --- |
+
+## Historial
+
+| Fecha (UTC) | De | A | Actor | Nota |
+| --- | --- | --- | --- | --- |
+| 2026-12-21T08:50:30Z | — | discovery | Claude | Cambio creado |
+
+## Bitácora
+
+Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
