@@ -32,7 +32,7 @@ La prueba HT-30 (`scripts/harness/test/ci-db.test.ts`) sigue el patrón de HT-29
 
 - **Depende de:** P1, P2
 - **Ficheros:** `changes/T2-09-ci-db-job/07-verification.md`
-- **Pruebas:** AT-41, HV-06
+- **Pruebas:** AT-41, HV-06, VER-09
 - **Comando:** `gh run list --workflow db --branch t2-09-ci-db-job --limit 1`
 - **TDD:** no aplica: verificación en GitHub, sin código nuevo
 - **DoD:** §2
