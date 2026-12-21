@@ -35,4 +35,4 @@ Fichas T4-03, T4-04 y T4-06 de TASK_BREAKDOWN marcadas «hecha en el cambio T4-0
 
 ## 7. Pull request
 
-<!-- RELLENAR: enlace al PR y título con el formato de DP-08. -->
+PR https://github.com/ec-dani/fusuma/pull/21 · título `feat(classifier): reintentos, clasificador falso y prompt [T4-06]` (cambio agrupado, DP-08 y DA-4).
