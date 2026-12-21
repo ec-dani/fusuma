@@ -74,7 +74,7 @@ test('HT-29 existe .github/workflows/quality.yml', () => {
   assert.ok(existsSync(QUALITY), 'falta quality.yml');
 });
 
-test('HT-29 quality.yml cumple: pasos en orden, caché, versiones, disparadores, permisos y sin secretos', () => {
+test('TP-02 HT-29 quality.yml cumple: pasos en orden, caché, versiones, disparadores, permisos y sin secretos', () => {
   const real = readFileSync(QUALITY, 'utf8');
   const reference = readFileSync(HARNESS, 'utf8');
   assert.deepEqual(checkQuality(real, reference), []);
