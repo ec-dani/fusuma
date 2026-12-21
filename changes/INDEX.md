@@ -8,6 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
+| [T1-07](T1-07-security-headers/state.md) | Cabeceras de seguridad | feature | verification | — | — | `t1-07-security-headers` |
 
 ## Cambios cerrados
 
@@ -23,7 +24,6 @@
 | [T1-04](T1-04-test-infra/state.md) | Infraestructura de pruebas | done | #5 |
 | [T1-05](T1-05-config-validada/state.md) | Configuración validada y `.env.example` | done | https://github.com/ec-dani/fusuma/pull/8 |
 | [T1-06](T1-06-ci-pipeline/state.md) | Pipeline de CI | done | https://github.com/ec-dani/fusuma/pull/20 |
-| [T1-07](T1-07-security-headers/state.md) | Cabeceras de seguridad | done | https://github.com/ec-dani/fusuma/pull/22 |
 | [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | done | #1 |
 | [T1-10](T1-10-pool-emails/state.md) | Fichero del pool y su esquema | done | https://github.com/ec-dani/fusuma/pull/15 |
 | [T2-01](T2-01-supabase-local-esquema-base/state.md) | Supabase local, tipos enumerados, profiles y categories | done | https://github.com/ec-dani/fusuma/pull/11 |
