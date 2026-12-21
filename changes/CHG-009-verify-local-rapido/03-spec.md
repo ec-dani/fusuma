@@ -18,20 +18,20 @@ Que `verify` ejecute en local solo lo rápido y lo relacionado con el cambio (lo
 
 ## 3. Criterios de aceptación
 
-HT-30 vive en `scripts/harness/test/units.test.ts` y prueba una función pura `selectHarnessTests` de `scripts/harness/lib/harnesstests.ts`. HT-31 vive en `scripts/harness/test/flow.test.ts` y usa repositorios de ejemplo.
+HT-30 vive en `scripts/harness/test/units.test.ts` y prueba la función pura `selectHarnessTests(changed, testFiles, readText, full)` de `scripts/harness/lib/harnesstests.ts`: `changed` son las rutas cambiadas que ya usan los demás gates (`repo.diffNames(base)`, commits de la rama frente a la base más el árbol de trabajo), `testFiles` los ficheros de `scripts/harness/test/*.test.ts`, `readText` el lector de ficheros y `full` el indicador `--full-harness`; devuelve `{ run, omitted }`. Las ligeras son la constante `LIGHT_TESTS` (`units`, `suite`, `ci-quality`); todo otro fichero de prueba es pesado, así que uno nuevo es pesado por definición y no hace falta distinguir «añadido» de «modificado». HT-31 vive en `scripts/harness/test/flow.test.ts` y usa repositorios de ejemplo.
 
 | Id | Criterio | Prueba | Nivel |
 | --- | --- | --- | --- |
 | CA-1 | Dado un cambio solo en `scripts/harness/lib/zones.ts`, cuando se selecciona, entonces salen `units`, `suite` y `ci-quality` y ninguna pesada (`repo`, `flow`). | HT-30 | U |
 | CA-2 | Dado un cambio en `scripts/harness/lib/repo.ts`, cuando se selecciona, entonces sale además `repo.test.ts` (lo importa) y no `flow.test.ts`; y dado un cambio en `test/helpers.ts`, salen los ficheros que lo importan. | HT-30 | U |
-| CA-3 | Dado un fichero de prueba añadido o modificado en la rama, cuando se selecciona, entonces se incluye, y un fichero de prueba nuevo cuenta como pesado. | HT-30 | U |
-| CA-4 | Dados ficheros cambiados sin `scripts/harness/**` ni `.github/workflows/**`, cuando se selecciona, entonces no sale ninguno, y la selección es la misma con el mismo conjunto de ficheros en cualquier orden. | HT-30 | U |
-| CA-5 | Dado `verify` en un cambio que toca `scripts/harness/**`, cuando termina, entonces el bloque registra `harness-tests` con `node --test` sobre los ficheros seleccionados, y la salida lista las pruebas omitidas y que las ejecuta la CI; sin cambios del harness el gate queda en «no aplica». | HT-31 | U |
+| CA-3 | Dado un fichero de prueba cambiado en la rama (añadido o modificado), cuando se selecciona, entonces se incluye, y un fichero de prueba que no está en `LIGHT_TESTS` es pesado. | HT-30 | U |
+| CA-4 | Dados ficheros cambiados sin `scripts/harness/**` ni `.github/workflows/**`, cuando se selecciona, entonces no sale ninguno, y la selección es la misma con el mismo conjunto de ficheros en cualquier orden; los ficheros de prueba borrados o inexistentes no se seleccionan, y si el harness está tocado pero no existe ninguna prueba seleccionable el gate queda en «no aplica» y no se lanza `node --test` sin argumentos. | HT-30 | U |
+| CA-5 | (Nivel U: pruebas del harness con repositorios de ejemplo, como TP-19; no son la pirámide de TEST_PLAN §2.) Dado `verify` en un cambio que toca `scripts/harness/**`, cuando termina, entonces el bloque registra `harness-tests` con `node --test` sobre los ficheros seleccionados, y la salida lista las pruebas omitidas y que las ejecuta la CI; sin cambios del harness el gate queda en «no aplica»; y un bloque con `harness-tests` ausente o en «falla» en una rama que toca el harness hace fallar HC-09. | HT-31 | U |
 | CA-6 | Dado `verify <id> --full-harness`, cuando termina, entonces `harness-tests` se ejecuta sobre todos los ficheros de `scripts/harness/test/`; y un fichero seleccionado que falla deja el gate en «falla» y `verify` sale con 1. | HT-31 | U |
 | CA-7 | Dados `.github/workflows/harness.yml` y `.claude/settings.json`, cuando termina este cambio, entonces `harness-consistency` sigue ejecutando `node --test "scripts/harness/test/*.test.ts"`, y `git push` y `gh pr create` siguen en la regla `ask` (HT-19 en verde). | HT-31, HT-19 | U |
-| CA-8 | Dado el diff de la rama contra `main`, cuando se revisa, entonces no cambia `.claude/settings.json`, `.githooks/` ni las reglas HR-25 de `scripts/harness/lib/bashguard.ts` y `hooks.ts`. | HT-19, HV-06 | REV |
-| CA-9 | Dados HARNESS_SPEC §6.3, DEFINITION_OF_DONE §2.5, DEV_FLOW §8 y las skills `verification` y `dev-flow`, cuando se leen, entonces dicen: la suite completa es de la CI, no se da por verificado hasta CI en verde, si falla se itera en la misma rama con `back`, y cada push pide el permiso expreso de Dani. | HV-06 | REV |
-| CA-10 | Dado el PR de este cambio en GitHub, cuando termina, entonces `harness-consistency`, `harness-ready` y `quality` están en verde y Dani confirma el tiempo de `verify` en Windows. | HV-06 | REV |
+| CA-8 | Dado el diff de la rama contra `main`, cuando se revisa, entonces no cambia `.claude/settings.json`, `.githooks/`, `scripts/harness/lib/bashguard.ts` ni `scripts/harness/lib/hooks.ts` (las reglas HR-25 viven ahí). | HV-06 | REV |
+| CA-9 | Dados HARNESS_SPEC §6.3, DEFINITION_OF_DONE §2.5, DEV_FLOW §6 y las skills `verification` y `dev-flow`, cuando se leen, entonces dicen: la suite completa es de la CI, no se presenta como listo para fusionar hasta CI en verde, si falla se itera en la misma rama con `back`, y cada push pide el permiso expreso de Dani. | HV-03, HV-06 | REV |
+| CA-10 | Dado el PR de este cambio en GitHub, cuando el cambio llega a `done`, entonces `quality` y `harness-consistency` (tras abrir el PR) y `harness-ready` (solo tras `done`, HC-20) están en verde, con la salida de `gh pr checks` en un comentario del PR que Dani confirma (DA-8), y `07-verification.md` registra el tiempo real de `verify` de este cambio en Windows (que ejecuta las pruebas que el propio cambio modifica) para que Dani lo valore. | HV-06 | REV |
 
 ## 4. Decisiones de diseño
 
@@ -57,16 +57,24 @@ Los permisos de push y de PR; recortar `db`, `e2e`, `build` o `audit` en local; 
 | `docs/HARNESS_SPEC.md` | Borrador v1.10 | Borrador v1.11 | §6.2 gate `harness-tests`; §6.3 verificación local y CI; §6 comando `verify --full-harness`; §10; §12 HT-30, HT-31, HV-06; §15 `harnesstests.ts`. |
 | `docs/TEST_PLAN.md` | Borrador v1.8 | Borrador v1.9 | TP-19: suite entera en CI, afectadas en local. |
 | `docs/DEFINITION_OF_DONE.md` | Borrador v1.3 | Borrador v1.4 | §2.5: CI en verde antes de dar por verificado. |
-| `docs/process/DEV_FLOW.md` | Borrador v1.6 | Borrador v1.7 | §8: verificación local lenta y CI roja. |
+| `docs/process/DEV_FLOW.md` | Borrador v1.6 | Borrador v1.7 | §6: verificación local lenta y CI roja. |
 
 ## 8. Decisiones abiertas
 
-> **DA-1.** ¿Qué cuenta como «pruebas afectadas»? **Propuesta:** ligeras (`units`, `suite`, `ci-quality`) siempre que se toque el harness; pesadas (`repo`, `flow`) solo si la rama las modifica o importa lo que cambia; `--full-harness` para todo (DD-2). Alternativa: solo el grafo de imports (más estricto, pero tocar `cli.ts` no ejecutaría nada) o ninguna prueba local.
+> **DA-1.** ¿Qué cuenta como «pruebas afectadas»? **Propuesta:** ligeras (`units`, `suite`, `ci-quality`) siempre que se toque el harness; pesadas (`repo`, `flow`) solo si la rama las modifica o importa lo que cambia; `--full-harness` para todo (DD-2). Se acepta que un cambio en `verify.ts`, `checks.ts`, `cli.ts` o `hooks.ts` no ejecute `flow` en local y lo vea solo la CI (cobertura asumida). Alternativa: un mapa explícito de lib a prueba pesada (más cobertura local, más mantenimiento); o solo el grafo de imports (más estricto, pero tocar `cli.ts` no ejecutaría nada) o ninguna prueba local.
 
 > **DA-2.** ¿Se recortan también `db`, `e2e`, `build` y `audit` en local? **Propuesta:** no; no son el problema y su recorte cambiaría HC-09. Alternativa: marcarlos opcionales en local.
 
 > **DA-3.** ¿«CI en verde» se impone con una HC o con regla escrita? **Propuesta:** regla escrita en §6.3, DoD y skills, más HC-20 y `harness-ready` ya obligatorios en `main` (DD-3). Alternativa: HC que consulte `gh` (frágil y con red).
 
-> **DA-4.** ¿Qué hacer con CHG-004 y CHG-007, abiertos y con bloques sin el gate nuevo? **Propuesta:** al integrar `main` en cada uno, `back`, `verify` y `advance` (CHG-005 y CHG-006); no se hace aquí. Alternativa: que el gate solo aplique a cambios creados después.
+> **DA-4.** ¿Qué hacer con CHG-004 y CHG-007, en `completion` y con bloques sin el gate nuevo? **Propuesta:** al integrar `main` en cada uno, `back`, `verify` y `advance` (CHG-005 y CHG-006); no se hace aquí. Alternativa: que el gate solo aplique a cambios creados después.
 
 > **DA-5.** ¿Se mantiene el permiso expreso de Dani en cada push de iteración tras CI roja? **Propuesta:** sí, por la restricción de Dani («MANTENIENDO LOS PERMISOS DE PUSH»); se agrupan correcciones para empujar menos veces. Alternativa (solo si Dani lo escribe): permiso permanente por cambio.
+
+> **DA-6.** ¿Qué significa «verificado con CI en verde» dada la fase en que se abre el PR? **Propuesta:** `verify` en verde habilita pedir el push; tras abrir el PR, el cambio no se presenta como listo para fusionar hasta que `quality` y `harness-consistency` estén en verde; `harness-ready` exige HC-20 (fase `done`) y solo puede estar en verde tras `done`, así que mientras tanto se informa «PR abierto, CI pendiente» (HARNESS_SPEC §10). Alternativa: exigir también `harness-ready` antes de dar por verificado (circular por HC-20).
+
+> **DA-7.** ¿Cómo se evidencia la rapidez en este PR, si este cambio modifica `flow.test.ts` y por tanto `verify` lo ejecuta? **Propuesta:** la omisión la prueban HT-30 y HT-31 con repositorios de ejemplo; en HV-06 se mide y registra el tiempo real de `verify` de CHG-009 sin prometer omisión. Alternativa: medirla en una rama temporal con un cambio solo en `lib/zones.ts`, a decidir por Dani.
+
+> **DA-8.** ¿Dónde y cuándo se evidencia «CI en verde» de este cambio, si la salida de `gh pr checks` solo existe tras empujar y abrir el PR? **Propuesta:** la salida va en un comentario del PR (lo confirma Dani en la puerta) y `08-completion.md` recoge solo el número del PR y los checks esperados, sin un commit ni un push extra solo para eso. Alternativa: guardarla en `08-completion.md` con un push adicional (otro permiso y otra CI).
+
+> **DA-9.** ¿Dónde vive HT-31? **Propuesta:** en `flow.test.ts` y se ejecuta en local con `--test-name-pattern="HT-31"`; HT-11 y HT-19, que están dentro de otra prueba larga del mismo fichero, las cubre la CI. Alternativa: un fichero propio `verify-gate.test.ts` (pesado por defecto, hay que cambiar HT-31 y §12).
