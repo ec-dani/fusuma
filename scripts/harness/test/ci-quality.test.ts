@@ -49,6 +49,8 @@ export function checkQuality(text: string, reference: string): string[] {
   if (/^\s*env:/m.test(text)) f.push('no debe definir env: (sin variables de entorno)');
   if (!/^ {2}quality:\s*$/m.test(text)) f.push('el job debe llamarse quality');
   if (!/^\s*persist-credentials:\s*false\s*$/m.test(text)) f.push('falta persist-credentials: false');
+  const group = text.match(/^concurrency:\s*\n\s+group:\s*(.+)$/m)?.[1] ?? '';
+  if (!group.includes('github.event_name')) f.push('el grupo de concurrency debe incluir github.event_name (un run cancelado bloquea el check obligatorio)');
   if (/continue-on-error/.test(text)) f.push('continue-on-error anula el check');
   for (const bad of ['secrets.', 'AI_GATEWAY', 'ANTHROPIC', 'OPENAI']) {
     if (text.includes(bad)) f.push(`referencia ${bad}`);
@@ -64,6 +66,9 @@ on:
     branches-ignore: [main]
 permissions:
   contents: read
+concurrency:
+  group: quality-\${{ github.event_name }}-\${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -114,6 +119,7 @@ test('HT-29 checkQuality acepta el ejemplo bueno y rechaza cada defecto', () => 
     ['audit anulado', GOOD.replace('npm audit --audit-level=high', 'npm audit --audit-level=high || true')],
     ['bloque env', GOOD.replace('      - run: npm run build', '      - run: npm run build\n        env:\n          X: "1"')],
     ['timeout distinto de 15', GOOD.replace('timeout-minutes: 15', 'timeout-minutes: 10')],
+    ['grupo de concurrencia sin evento', GOOD.replace('quality-\${{ github.event_name }}-', 'quality-')],
     ['sin typecheck', GOOD.replace('      - run: npm run typecheck\n', '')],
     ['sin caché', GOOD.replace('          cache: npm\n', '')],
     ['sin pull_request', GOOD.replace('  pull_request:\n    types: [opened, synchronize]\n', '')],
