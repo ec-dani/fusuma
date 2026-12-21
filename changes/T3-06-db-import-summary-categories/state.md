@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t3-06-db-import-summary-categories
 security_review: required
-current_task: P5
+current_task: ""
 request_spec_sha256: 3980ab212b219da63f742d2264a4776fc0f8bb698a05dbdccde2490ea5fb261e
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T21:55:50Z
 created_at: 2026-12-21T21:42:26Z
-updated_at: 2026-12-21T23:18:03Z
+updated_at: 2026-12-21T23:22:17Z
 ---
 # Estado del cambio
 
@@ -29,7 +29,7 @@ updated_at: 2026-12-21T23:18:03Z
 | P2 | [T3-06] Idempotencia y duplicados dentro del lote | done | #7 CHECK |
 | P3 | [T3-06] Entrada inválida y lote atómico | done | #10 CHECK |
 | P4 | [T3-06] Concurrencia de dos importaciones | done | #11 CHECK |
-| P5 | [T3-08] Vista `ticket_summary` | green | #13 GREEN |
+| P5 | [T3-08] Vista `ticket_summary` | done | #14 CHECK |
 | P6 | [T4-11] Correspondencia de categorías (AT-42) | pending | — |
 
 ## Historial
