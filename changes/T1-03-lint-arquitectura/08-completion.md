@@ -16,7 +16,7 @@ RNF-01, SEC-06 y SEC-11 → T1-03 → TP-01 (`tests/unit/lint/`). TRACEABILITY_M
 
 ## 4. Estado del proyecto
 
-Ficha T1-03 con `**Estado:** hecha` y criterios marcados. Contribuye al hito H1 de F1 (IMPLEMENTATION_PLAN §3), que cierra a falta de T1-06, T1-07 y T1-08. `changes/INDEX.md` regenerado.
+Ficha T1-03 con `**Estado:** hecha` y criterios marcados. Contribuye al hito H1 de F1 (IMPLEMENTATION_PLAN §3: CI obligatorio en verde y esqueleto desplegado); no lo cumple por sí sola, porque faltan la CI y el despliegue. `changes/INDEX.md` regenerado.
 
 ## 5. Desviaciones
 
