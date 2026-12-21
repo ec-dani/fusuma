@@ -12,7 +12,10 @@ const EXPECTED_RUNS = ['npm ci', 'npm run typecheck', 'npm run lint', 'npm run f
 
 function actionVersions(text: string): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const m of text.matchAll(/uses:\s*(actions\/[\w-]+)@(\S+)/g)) out[m[1]] = m[2];
+  for (const m of text.matchAll(/uses:\s*(actions\/[\w-]+)@(\S+)/g)) {
+    const [, name, version] = m;
+    if (name && version) out[name] = version;
+  }
   return out;
 }
 
@@ -20,7 +23,7 @@ function actionVersions(text: string): Record<string, string> {
 // Sin parser YAML (DP-15: sin dependencias nuevas): se lee el texto.
 export function checkQuality(text: string, reference: string): string[] {
   const f: string[] = [];
-  const runs = [...text.matchAll(/^\s*-?\s*run:\s*(.+?)\s*$/gm)].map((m) => m[1]);
+  const runs = [...text.matchAll(/^\s*-?\s*run:\s*(.+?)\s*$/gm)].map((m) => m[1] ?? '');
   if (JSON.stringify(runs) !== JSON.stringify(EXPECTED_RUNS)) f.push(`pasos run: ${JSON.stringify(runs)}`);
   if (!/^\s*cache:\s*npm\s*$/m.test(text)) f.push('falta cache: npm');
   if (!/^\s*node-version:\s*24\s*$/m.test(text)) f.push('falta node-version: 24');
@@ -32,7 +35,7 @@ export function checkQuality(text: string, reference: string): string[] {
   if (!/^\s*pull_request:/m.test(text)) f.push('falta pull_request');
   if (!/^\s*push:/m.test(text) || !/branches-ignore:\s*\[main\]/.test(text)) f.push('falta push con branches-ignore: [main]');
   const perms = text.match(/^permissions:\s*\n((?:[ \t]+\S.*\n?)+)/m);
-  const permLines = perms ? perms[1].split('\n').map((l) => l.trim()).filter(Boolean) : [];
+  const permLines = perms?.[1] ? perms[1].split('\n').map((l) => l.trim()).filter(Boolean) : [];
   if (JSON.stringify(permLines) !== JSON.stringify(['contents: read'])) f.push(`permissions: ${JSON.stringify(permLines)}`);
   if (!/^\s*timeout-minutes:\s*\d+/m.test(text)) f.push('falta timeout-minutes');
   if (/continue-on-error/.test(text)) f.push('continue-on-error anula el check');
