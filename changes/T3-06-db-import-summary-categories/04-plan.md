@@ -70,7 +70,7 @@ Orden del carril: función de importación (T3-06, P1 a P4), vista (T3-08, P5) y
 
 ### P7 · [T3-06] Ajustes de la revisión de código (I1, I2, I3, M3)
 
-- **Depende de:** P1 a P6
+- **Depende de:** P6
 - **Ficheros:** `supabase/migrations/*_import_email_tickets.sql`, `tests/db/functions/import-email-tickets.test.ts`, `tests/db/functions/import-invalid.test.ts`, `tests/db/views/ticket-summary.test.ts`
 - **Pruebas:** CA-6, CA-8, CA-9
 - **Comando:** `npm run test:db -- tests/db/functions/import-email-tickets.test.ts tests/db/functions/import-invalid.test.ts tests/db/views/ticket-summary.test.ts`
