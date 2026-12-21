@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T12:22:12Z
 created_at: 2026-12-21T12:18:19Z
-updated_at: 2026-12-21T14:47:15Z
+updated_at: 2026-12-21T14:48:29Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-21T14:47:15Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Prueba HT-29 y workflow quality.yml | pending | — |
+| P1 | Prueba HT-29 y workflow quality.yml | done | #3 CHECK |
 | P2 | Verificación manual HV-04 en un PR | pending | — |
 
 ## Historial
