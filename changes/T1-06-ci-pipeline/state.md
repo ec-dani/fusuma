@@ -4,7 +4,7 @@ title: "Pipeline de CI"
 type: harness
 level: full
 source: backlog
-phase: awaiting-approval
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t1-06-ci-pipeline
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:44:05Z
 created_at: 2026-12-21T15:34:32Z
-updated_at: 2026-12-21T15:44:05Z
+updated_at: 2026-12-21T16:02:06Z
 ---
 # Estado del cambio
 
@@ -37,6 +37,7 @@ updated_at: 2026-12-21T15:44:05Z
 | 2026-12-21T15:40:59Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-21T15:41:59Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-21T15:44:05Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación ee6428cd) |
+| 2026-12-21T16:02:06Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
