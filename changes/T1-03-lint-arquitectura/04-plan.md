@@ -66,9 +66,19 @@ P1 y P2 dejan sus ficheros nuevos ya formateados (`prettier --write` al escribir
 - **DoD:** §2
 - **Hecho cuando:** el título de cada caso empieza por `TP-01 CA-n` (B1); la prueba comprueba que `npm run lint` ignora cada muestra (I1); las reglas de `src/` cubren también `.js`, `.jsx`, `.mjs`, `.cjs`, `.mts` y `.cts` (I2, S1); `auth["getSession"]` también falla (S2).
 
+### P6 · Formato de los ficheros que trajo T2-04
+
+- **Depende de:** P5
+- **Ficheros:** `tests/db/schema/*.ts`
+- **Pruebas:** TP-01
+- **Comando:** `npm run test:unit -- tests/unit/lint/format-config.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2
+- **Hecho cuando:** tras integrar `main` (T2-04, PR 18), `npm run format:check` termina con 0 y `npm run typecheck` y `npm run test:unit` siguen en verde. El RED es la propia prueba de formato de P3, que falla con los ficheros nuevos de T2-04 sin formatear.
+
 ## 3. Orden y paralelismo
 
-P1 a P5 en ese orden. No hay paralelismo: P1 y P2 tocan los mismos ficheros y P3 reformatea lo que dejan las dos anteriores.
+P1 a P6 en ese orden. No hay paralelismo: P1 y P2 tocan los mismos ficheros y P3 reformatea lo que dejan las dos anteriores.
 
 ## 4. Riesgos del plan
 
