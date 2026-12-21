@@ -21,6 +21,7 @@
 | [T1-04](T1-04-test-infra/state.md) | Infraestructura de pruebas | done | #5 |
 | [T1-05](T1-05-config-validada/state.md) | Configuración validada y `.env.example` | done | https://github.com/ec-dani/fusuma/pull/8 |
 | [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | done | #1 |
+| [T1-10](T1-10-pool-emails/state.md) | Fichero del pool y su esquema | done | https://github.com/ec-dani/fusuma/pull/15 |
 | [T2-01](T2-01-supabase-local-esquema-base/state.md) | Supabase local, tipos enumerados, profiles y categories | done | https://github.com/ec-dani/fusuma/pull/11 |
 | [T3-01](T3-01-domain-types/state.md) | Tipos y reglas puras del dominio | done | #10 |
 | [T4-01](T4-01-classifier-contract/state.md) | Contrato del clasificador | done | https://github.com/ec-dani/fusuma/pull/13 |
@@ -29,7 +30,7 @@
 
 | Fase | Tareas | Hechas | En curso |
 | --- | --- | --- | --- |
-| F1. Foundation & tooling | 11 | 6 (T1-01, T1-02, T1-04, T1-05, T1-09, T1-11) | 0 |
+| F1. Foundation & tooling | 11 | 7 (T1-01, T1-02, T1-04, T1-05, T1-09, T1-10, T1-11) | 0 |
 | F2. Database & authentication | 14 | 3 (T2-01, T2-02, T2-03) | 0 |
 | F3. Ticket domain | 12 | 1 (T3-01) | 0 |
 | F4. AI classification | 13 | 1 (T4-01) | 0 |
