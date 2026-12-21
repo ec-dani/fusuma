@@ -4,7 +4,7 @@ title: "Esquema de salida y normalización"
 type: feature
 level: full
 source: backlog
-phase: implementation
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: t4-02-classifier-schema
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T08:57:23Z
 created_at: 2026-12-21T08:50:30Z
-updated_at: 2026-12-21T09:08:07Z
+updated_at: 2026-12-21T09:08:40Z
 ---
 # Estado del cambio
 
@@ -43,6 +43,7 @@ updated_at: 2026-12-21T09:08:07Z
 | 2026-12-21T09:00:59Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-21T09:05:42Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-21T09:07:34Z | verification | implementation | Claude | verify falla en typecheck y build por el tipado de schema-shape.test.ts |
+| 2026-12-21T09:08:40Z | implementation | verification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
