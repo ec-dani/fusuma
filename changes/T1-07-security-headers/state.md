@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T19:23:52Z
 created_at: 2026-12-21T19:17:37Z
-updated_at: 2026-12-21T19:39:17Z
+updated_at: 2026-12-21T19:45:48Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-21T19:39:17Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Cabeceras de seguridad en `next.config.ts` | pending | — |
+| P1 | Cabeceras de seguridad en `next.config.ts` | done | #4 CHECK |
 | P2 | Prueba E2E de las cabeceras sobre `next start` | pending | — |
 
 ## Historial
