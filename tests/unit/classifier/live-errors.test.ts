@@ -112,6 +112,21 @@ describe("Intento real: errores del SDK y del Gateway", () => {
       named("GatewayError", { cause: apiError(401) }),
       "config_error",
     ],
+    [
+      "GatewayError con causa 429",
+      named("GatewayError", { cause: apiError(429) }),
+      "rate_limited",
+    ],
+    [
+      "GatewayError con causa 408",
+      named("GatewayError", { cause: apiError(408) }),
+      "timeout",
+    ],
+    [
+      "GatewayError con causa 500",
+      named("GatewayError", { cause: apiError(500) }),
+      "provider_error",
+    ],
     ["500", apiError(500), "provider_error"],
     ["503", apiError(503), "provider_error"],
     ["409", apiError(409), "provider_error"],

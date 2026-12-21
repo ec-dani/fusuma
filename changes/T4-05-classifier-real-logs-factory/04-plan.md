@@ -78,9 +78,21 @@ Orden del carril: intento real (T4-05, P1 y P2), ajustes de los reintentos que e
 - **DoD:** §2, §3.3
 - **Hecho cuando:** CA-22 y CA-23 en verde, y el enlace de la documentación de `ai` anotado en `07-verification.md` §6 y en el PR. RED: `index.ts` no existe.
 
+### P8 · [T4-05] Errores del Gateway con estado: la regla por nombre solo sin `statusCode`
+
+Hallazgo I1 del code-reviewer: un `GatewayError` envuelto con causa 429 o 5xx acabaría en `config_error` y detendría el lote.
+
+- **Depende de:** P2
+- **Ficheros:** `src/server/classifier/live.ts`, `tests/unit/classifier/live-errors.test.ts`
+- **Pruebas:** AT-09
+- **Comando:** `npm run test:unit -- tests/unit/classifier/live-errors.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** CA-8 en verde con un `GatewayError` de causa 429 (`rate_limited`), de causa 500 (`provider_error`) y de causa 408 (`timeout`). RED: hoy dan `config_error`.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7, en serie: dentro de un cambio va una tarea en curso a la vez, y cada tarea usa el fichero de la anterior. P3 y P4 podrían ir antes de P1 si se bloqueara el intento real, porque solo tocan `retry.ts`.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8, en serie: dentro de un cambio va una tarea en curso a la vez, y cada tarea usa el fichero de la anterior. P3 y P4 podrían ir antes de P1 si se bloqueara el intento real, porque solo tocan `retry.ts`.
 
 ## 4. Riesgos del plan
 
