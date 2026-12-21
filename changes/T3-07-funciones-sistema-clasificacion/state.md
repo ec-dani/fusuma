@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T21:52:40Z
 created_at: 2026-12-21T21:42:13Z
-updated_at: 2026-12-21T22:39:57Z
+updated_at: 2026-12-21T22:49:45Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-21T22:39:57Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | `apply_ticket_classification`: camino correcto y permisos | done | #3 CHECK |
-| P2 | `apply_ticket_classification`: argumentos y ticket inexistente | pending | — |
+| P2 | `apply_ticket_classification`: argumentos y ticket inexistente | done | #6 CHECK |
 | P3 | `record_classification_failure`, permisos de ambas y lista de códigos | pending | — |
 | P4 | Servicio de clasificación: asunto y cuerpo, éxito, fallo e informe (T5-01) | pending | — |
 | P5 | Servicio: concurrencia limitada (TP-06) | pending | — |

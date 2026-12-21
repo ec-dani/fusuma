@@ -19,7 +19,21 @@ declare
   v_owner uuid;
   v_confidence numeric(4, 3) := round(p_confidence, 3);
 begin
+  -- Orden de errores (DA-1, DD-2): argumentos, ticket, estado.
+  if p_confidence is null or p_confidence < 0 or p_confidence > 1
+     or p_reason is null or char_length(p_reason) not between 1 and 500
+     or coalesce(p_model_id, '') = ''
+     or coalesce(p_prompt_version, '') = ''
+     or p_attempts is null or p_attempts < 1
+     or p_category is null
+     or not exists (select 1 from public.categories where code = p_category) then
+    raise exception using errcode = 'P0001', message = 'invalid_input';
+  end if;
+
   select * into v_ticket from public.tickets where id = p_ticket_id for update;
+  if not found then
+    raise exception using errcode = 'P0001', message = 'ticket_not_found';
+  end if;
 
   if v_ticket.classification_status = 'classified' then
     return false;
