@@ -4,18 +4,18 @@ title: "Política de reintentos"
 type: feature
 level: full
 source: backlog
-phase: impact
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t4-06-classifier-retry-fake-prompt
-security_review: not-required
+security_review: required
 current_task: ""
 request_spec_sha256: ""
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-21T15:34:43Z
-updated_at: 2026-12-21T15:36:33Z
+updated_at: 2026-12-21T15:37:41Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-21T15:36:33Z
 | --- | --- | --- | --- | --- |
 | 2026-12-21T15:34:43Z | — | discovery | Claude | Cambio creado |
 | 2026-12-21T15:36:33Z | discovery | impact | Claude | Criterios de salida comprobados |
+| 2026-12-21T15:37:41Z | impact | specification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
