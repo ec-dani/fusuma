@@ -4,7 +4,7 @@
 
 ## 1. Estrategia
 
-Tres módulos independientes, cada uno con su fichero nuevo y sus pruebas, en el orden del carril: reintentos (T4-06, P1 y P2), clasificador falso (T4-04, P3 a P5) y prompt (T4-03, P6 a P9). Todo es unitario y sin red, con espera, azar y reloj inyectados. En cada módulo la primera tarea crea el fichero, así que su RED es real (el módulo no existe) y la prueba de pureza va ahí. Las siguientes añaden un comportamiento con un RED que falla por la aserción que falta. Los tipos de los resultados se comprueban con `npm run typecheck` en cada REFACTOR. Cada commit y el PR citan el cambio `T4-06` y nombran la tarea del backlog en el cuerpo; al cerrar, las fichas de T4-04 y T4-03 quedan «hecha en el cambio T4-06».
+Tres módulos independientes, cada uno con su fichero nuevo y sus pruebas, en el orden del carril: reintentos (T4-06, P1 y P2), clasificador falso (T4-04, P3 a P5) y prompt (T4-03, P6 a P8). Todo es unitario y sin red, con espera, azar y reloj inyectados. En cada módulo la primera tarea crea el fichero, así que su RED es real (el módulo no existe) y la prueba de pureza va ahí. Las siguientes añaden un comportamiento con un RED que falla por la aserción que falta. Los tipos de los resultados se comprueban con `npm run typecheck` en cada REFACTOR. Cada commit y el PR citan el cambio `T4-06` y nombran la tarea del backlog en el cuerpo; al cerrar, las fichas de T4-04 y T4-03 quedan «hecha en el cambio T4-06».
 
 ## 2. Tareas
 
@@ -58,56 +58,45 @@ Tres módulos independientes, cada uno con su fichero nuevo y sus pruebas, en el
 - **DoD:** §2, §3.3
 - **Hecho cuando:** CA-13, CA-14 y CA-15 en verde, con `npm run typecheck`. RED: `callCount`, `calls`, `reset` y `parseFakeScenario` no existen.
 
-### P6 · [T4-03] Prompt: versión, mensaje de sistema literal y pureza
+### P6 · [T4-03] Prompt: versión, mensaje de sistema literal, sin correos del pool y pureza
 
 - **Depende de:** P5
-- **Ficheros:** `src/server/classifier/prompt.ts`, `tests/unit/classifier/prompt-system.test.ts`, `tests/unit/classifier/prompt-purity.test.ts`
-- **Pruebas:** AT-06
-- **Comando:** `npm run test:unit -- tests/unit/classifier/prompt-system.test.ts tests/unit/classifier/prompt-purity.test.ts`
+- **Ficheros:** `src/server/classifier/prompt.ts`, `tests/unit/classifier/prompt-system.test.ts`, `tests/unit/classifier/prompt-purity.test.ts`, `tests/unit/classifier/prompt-pool.test.ts`
+- **Pruebas:** AT-06, TP-13
+- **Comando:** `npm run test:unit -- tests/unit/classifier/prompt-system.test.ts tests/unit/classifier/prompt-purity.test.ts tests/unit/classifier/prompt-pool.test.ts`
 - **TDD:** obligatorio
-- **DoD:** §2, §3.3
-- **Hecho cuando:** CA-17 y CA-22 en verde. RED: `prompt.ts` no existe.
+- **DoD:** §2, §3.3, §3.6
+- **Hecho cuando:** CA-17, CA-21 y CA-22 en verde. RED: `prompt.ts` no existe.
 
-### P7 · [T4-03] Prompt: mensaje de usuario delimitado y escapado
+### P7 · [T4-03] Prompt: mensaje de usuario delimitado y escapado, y `MAIL-017`
 
 - **Depende de:** P6
-- **Ficheros:** `src/server/classifier/prompt.ts`, `tests/unit/classifier/prompt-user-message.test.ts`
-- **Pruebas:** AT-06
-- **Comando:** `npm run test:unit -- tests/unit/classifier/prompt-user-message.test.ts`
+- **Ficheros:** `src/server/classifier/prompt.ts`, `tests/unit/classifier/prompt-user-message.test.ts`, `tests/unit/classifier/prompt-injection.test.ts`
+- **Pruebas:** AT-06, AT-11
+- **Comando:** `npm run test:unit -- tests/unit/classifier/prompt-user-message.test.ts tests/unit/classifier/prompt-injection.test.ts`
 - **TDD:** obligatorio
-- **DoD:** §2, §3.3
-- **Hecho cuando:** CA-18 y CA-19 en verde. RED: `buildUserMessage` no existe.
+- **DoD:** §2, §3.3, §3.6
+- **Hecho cuando:** CA-18, CA-19 y CA-20 en verde. RED: `buildUserMessage` no existe.
 
-### P8 · [T4-03] Prompt: `MAIL-017` dentro de los delimitadores y ningún correo del pool en el prompt
+### P8 · [T4-03] README: sección «Diseño del prompt y del esquema»
 
 - **Depende de:** P7
-- **Ficheros:** `tests/unit/classifier/prompt-pool.test.ts`
-- **Pruebas:** AT-11, TP-13
-- **Comando:** `npm run test:unit -- tests/unit/classifier/prompt-pool.test.ts`
-- **TDD:** no aplica: son pruebas de características de un código que ya existe tras P6 y P7 (CA-20 y CA-21 describen propiedades del texto que dan por buenas las tareas anteriores). Se escriben antes de cerrar la tarea y se comprueban con una mutación manual (un fragmento del pool en un `SYSTEM_PROMPT` temporal y un `<` sin escapar) anotada con `note`.
-- **DoD:** §2, §3.3
-- **Hecho cuando:** CA-20 y CA-21 en verde.
-
-### P9 · [T4-03] README: sección «Diseño del prompt y del esquema»
-
-- **Depende de:** P8
 - **Ficheros:** `README.md`
 - **Pruebas:** —
 - **Comando:** `grep -L "Pendiente (T4-03)" README.md`
 - **TDD:** no aplica: documentación; la comprobación es que el README ya no dice «Pendiente (T4-03)» y recoge lo que pide CA-23.
 - **DoD:** §2
-- **Hecho cuando:** CA-23 cumplido y registrado en `07-verification.md`.
+- **Hecho cuando:** CA-23 cumplido; en `07-verification.md` se registra un `grep -c` por cada elemento (versión, defensas, escape, pool, cambio de versión) y que ya no dice «Pendiente (T4-03)».
 
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9, en serie: dentro de un cambio va una tarea en curso a la vez y cada módulo tiene sus tareas encadenadas sobre el mismo fichero. Los módulos son independientes entre sí: si una tarea de un módulo se bloquea, las del siguiente pueden adelantarse reordenando el plan sin reabrir.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8, en serie: dentro de un cambio va una tarea en curso a la vez y cada módulo tiene sus tareas encadenadas sobre el mismo fichero. Los módulos son independientes entre sí: si una tarea de un módulo se bloquea, las del siguiente pueden adelantarse reordenando el plan sin reabrir.
 
 ## 4. Riesgos del plan
 
 | Riesgo | Qué se hará |
 | --- | --- |
-| El cambio es largo (9 tareas) y una sola revisión. | Si a mitad hay un hallazgo grande, se parte: el módulo ya hecho y revisado va en este cambio y el resto en otro, con `reopen` y nueva aprobación. |
-| P8 no tiene RED natural. | Se justifica en la tarea y se compensa con una mutación manual registrada. |
+| El cambio es largo (8 tareas) y una sola revisión. | Si a mitad hay un hallazgo grande, se parte: el módulo ya hecho y revisado va en este cambio y el resto en otro, con `reopen` y nueva aprobación. |
 | El texto de `SYSTEM_PROMPT` copiado de §5.1 se desvía. | La prueba de P6 lo compara con el bloque del documento. |
 | La prueba de TP-13 (ventanas de 40 caracteres sobre 50 correos) es lenta. | Se compara con un conjunto de ventanas; debe tardar milisegundos. |
 | `README.md` es de otra carril o cambia en paralelo. | Solo se edita la sección del prompt; un conflicto se resuelve a mano en el rebase. |
@@ -121,4 +110,4 @@ P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9, en serie: dentro de 
 
 ## 6. Revisión previa
 
-<!-- Pendiente del subagente spec-reviewer. -->
+spec-reviewer (1.ª pasada): 3 bloqueantes. R1 (listar TASK_BREAKDOWN en §7) no procede: HC-16 dice que es de registro y no se lista. R2 resuelto (ACCEPTANCE_TESTS §1 corregido y listado). R3 resuelto (P8 eliminada; CA-20 y CA-21 pasan a P7 y P6 con RED real). Observaciones O1 a O6 y O8 aplicadas en spec y plan.

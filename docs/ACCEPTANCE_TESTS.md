@@ -17,7 +17,7 @@
 | **EVAL** Evaluación | `npm run eval:classifier` | Modelo real con el conjunto sintético y con el pool | Al cambiar prompt o modelo, y antes de entregar |
 | **SMOKE** Humo | Playwright contra la URL pública, más comprobaciones manuales | Producción | Tras desplegar y antes de entregar |
 
-**Entorno de pruebas.** Cada ejecución DB y E2E parte de `supabase db reset` y `npm run seed`. El clasificador falso (`CLASSIFIER_MODE=fake`, rechazado cuando `VERCEL_ENV=production` y admitido sobre `next start` en local y en CI) devuelve respuestas o errores programados por asunto o por id externo; por defecto, una clasificación válida con confianza 0,95.
+**Entorno de pruebas.** Cada ejecución DB y E2E parte de `supabase db reset` y `npm run seed`. El clasificador falso (`CLASSIFIER_MODE=fake`, rechazado cuando `VERCEL_ENV=production` y admitido sobre `next start` en local y en CI) devuelve respuestas o errores programados por id de ticket, por asunto, por marcador del asunto o por escenario (TEST_PLAN §7); por defecto, una clasificación válida con confianza 0,95.
 
 **Formato.** Cada prueba sigue *Dado / Cuando / Entonces*.
 
