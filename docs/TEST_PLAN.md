@@ -146,6 +146,7 @@ Cubren lo que las AT no cubren o lo cubren solo de forma indirecta. Los ids `TP`
 | TP-20 | U, DB, E2E, SMOKE | Cada nivel tiene su comando y una prueba trivial en verde (`npm run test:unit`, `test:db`, `test:e2e` y `test:smoke` con `SMOKE_BASE_URL`), y la configuración cumple §2.1: Vitest no recoge `.worktrees/` ni pruebas de Playwright, rechaza `.only` y no reintenta; la configuración por defecto de Playwright solo tiene el proyecto `e2e`, lee `E2E_BASE_URL` y reintenta como máximo una vez en CI; la de humo falla sin `SMOKE_BASE_URL`. En el nivel DB, el arnés (C-02, T2-08) recrea la base, ejecuta el seed, ofrece un cliente por usuario demo, `anon` y clave secreta, y una factoría de tickets en cada estado. | §2.1 · ACCEPTANCE_TESTS §1 · MVP_SCOPE §6.1 | T1-04, T2-08 |
 | TP-21 | U | La configuración valida todas las variables de ARCHITECTURE §7 según §7.1: obligatorias, forma, rangos y valores por defecto; un solo error nombra todas las variables que fallan y nunca incluye un valor; el esquema no importa `server-only` y el envoltorio sí; `register()` no arranca con configuración inválida y no valida durante el build; `.env.example` tiene todos los nombres de §7 y ningún valor. | ARCHITECTURE §7, §7.1 · SECURITY_SPEC §4 | T1-05 |
 | TP-22 | U | Contrato del clasificador (C-06): la entrada copia solo asunto y cuerpo; los seis códigos de error de AI_SPECIFICATION §7 con su política de reintento, `config_error` como único que detiene el lote y su mensaje breve fijo; la forma de los resultados correcto y de error; el contrato no importa AI SDK, Next ni `server-only`. | AI_SPECIFICATION §1, §7 · RF-07 · RN-09 | T4-01 |
+| TP-23 | U | Clasificador falso (C-07): programable por id de ticket, por asunto, por marcador del asunto y por escenario; con prioridad id de ticket, asunto, marcador, defecto; el defecto es una clasificación válida con confianza 0,95 y categoría determinista; un marcador o una regla inválidos dan `config_error`; cuenta las llamadas y guarda sus argumentos; simula latencia; el contrato no importa AI SDK, Next ni `server-only`. | ACCEPTANCE_TESTS §1 · AD-08 | T4-04 |
 | REV-08 | Revisión | La convención de §2.1 (id al principio del título, extensiones, URL base y cómo ejecutar una sola prueba) está documentada aquí y resumida en el README con los cuatro comandos. | §1 (punto 4) · §2.1 | T1-04 |
 
 ### 3.3 Pruebas propuestas para los opcionales
@@ -224,7 +225,7 @@ Presupuesto de tiempo: el pipeline completo de CI debe quedar por debajo de 10 m
 | Referencia del pool | `tests/fixtures/pool-expected.json` (DP-06) | AT-39 |
 | Contenido hostil | Fixtures con `</cuerpo>`, HTML, `<script>` e instrucciones incrustadas | AT-06, AT-11, AT-37 |
 
-**Programación del clasificador falso (propuesta para T4-04, contrato C-07).** Tres mecanismos, por orden de prioridad: un mapa por id externo para las pruebas de importación (`MAIL-007 → timeout`); un marcador en el asunto para las altas manuales en E2E (`[fake:category=acceso;confidence=0.62]` o `[fake:error=invalid_output]`); y, sin nada de lo anterior, clasificación válida con confianza 0,95. Los marcadores solo se interpretan en modo `fake`.
+**Programación del clasificador falso (contrato C-07, T4-04).** Cuatro mecanismos, por orden de prioridad: un mapa por id de ticket (`byTicketId`) para las pruebas que conocen el uuid; un mapa por asunto exacto (`bySubject`), que sirve a las pruebas de importación (por ejemplo, el asunto de `MAIL-007` → `timeout`) porque el falso, como el modelo, no ve el id externo; un marcador en el asunto para las altas manuales en E2E (`[fake:category=acceso;confidence=0.62]` o `[fake:error=invalid_output]`); y, sin nada de lo anterior, clasificación válida con confianza 0,95 y categoría determinista según el asunto. Un fichero de escenario (`{ default, bySubject, byTicketId, latencyMs }`) lleva lo mismo a E2E: `parseFakeScenario` valida su texto y lo lee T4-08. Una regla o un marcador inválidos dan `config_error`, no se ignoran. Los marcadores solo se interpretan en modo `fake`. El falso cuenta las llamadas (`callCount`, `calls`, `reset()`) y puede simular latencia.
 
 Las pruebas nunca usan datos de producción. La prueba de humo de producción deshace el movimiento que hace (AT-40).
 
@@ -251,7 +252,7 @@ El método y los criterios están en [AI_SPECIFICATION](AI_SPECIFICATION.md) §9
 La aplicación, es decir, el MVP de [MVP_SCOPE](MVP_SCOPE.md), está lista para entregar cuando:
 
 - [ ] Las AT automáticas del MVP, las 40 salvo AT-27 y la parte de confirmar de AT-28, pasan en CI en tres ejecuciones seguidas (T7-01).
-- [ ] TP-01 a TP-18 y TP-20 a TP-22 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-08 hechas.
+- [ ] TP-01 a TP-18 y TP-20 a TP-23 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-08 hechas.
 - [ ] AT-38 ≥ 90 % con 3 de 3 inyecciones, y AT-39 ≥ 45 de 50 con `MAIL-017` en `acceso`.
 - [ ] AT-40 en verde sobre la URL pública.
 - [ ] Los controles críticos SEC-01 a SEC-11 tienen su prueba en verde o su verificación con evidencia.

@@ -94,7 +94,12 @@ Pendiente (T4-12).
 
 ## Diseño del prompt y del esquema
 
-Pendiente (T4-03).
+- **Versión.** El prompt actual es `clasificador-v1` (`src/server/classifier/prompt.ts`) y se guarda en cada ticket clasificado (`prompt_version`). El texto es el de [AI_SPECIFICATION](docs/AI_SPECIFICATION.md) §5.1, y una prueba lo compara carácter a carácter con el documento.
+- **Dónde va cada cosa.** Las instrucciones viven solo en el mensaje de sistema. El correo va solo en el mensaje de usuario, dentro de `<correo>`, `<asunto>` y `<cuerpo>`, con `<` y `>` escapados como `&lt;` y `&gt;` para que un correo no pueda cerrar las etiquetas. Al modelo llegan solo asunto y cuerpo: ni remitente, ni fecha, ni id.
+- **Defensas frente a inyección** (§6). El mensaje de sistema declara que el contenido del correo es un dato y no una instrucción; la salida es un enumerado cerrado validado con Zod; el esquema no tiene ningún campo de estado, así que un correo no puede marcarse como resuelto (el caso `MAIL-017`); y el modelo no tiene herramientas.
+- **Sin correos del pool.** Ningún correo de `data/emails.json` aparece en el prompt (riesgo R-06); la prueba TP-13 lo comprueba con fragmentos de 40 caracteres.
+- **Esquema.** `motivo` (10 a 300 caracteres) primero, `categoria` (las cuatro categorías) y `confianza` (0 a 1, redondeada a 3 decimales), sin propiedades adicionales.
+- **Cómo cambiarlo.** Cualquier cambio del texto sube la versión (`clasificador-v2`…), se anota en AI_SPECIFICATION §5 y aquí con el resultado de la evaluación sobre los casos sintéticos (AT-38); no se ajusta el prompt caso a caso contra el pool.
 
 ## Tratamiento de la baja confianza
 
