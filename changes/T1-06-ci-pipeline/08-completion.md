@@ -33,7 +33,7 @@ Una, dentro del plan: se añadió P3 (prueba con título `TP-14`, que exige HC-0
 
 ## 7. Pull request
 
-Pendiente de abrir (Dani confirma el push y el PR). Título: `ci(harness): pipeline de CI con pruebas, build y auditoría [T1-06]`.
+https://github.com/ec-dani/fusuma/pull/20 · `ci(harness): pipeline de CI con pruebas, build y auditoría [T1-06]`
 
 Evidencia de HV-05 (run 50848841215, `gh run view`):
 
