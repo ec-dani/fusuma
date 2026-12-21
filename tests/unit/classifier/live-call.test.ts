@@ -133,7 +133,7 @@ describe("Intento real: la llamada a AI SDK", () => {
     await createLiveClassifier(
       {
         model: mockModel({
-          warnings: [{ type: "unsupported", feature: "reasoning" }],
+          warnings: [{ type: "other", message: "aviso" }],
         }),
         reasoning: "low",
       },
@@ -144,6 +144,6 @@ describe("Intento real: la llamada a AI SDK", () => {
       { onWarnings },
     ).classify(HOSTILE, CONTEXT);
 
-    expect(calls).toEqual([[["unsupported"], CONTEXT]]);
+    expect(calls).toEqual([[["other"], CONTEXT]]);
   });
 });

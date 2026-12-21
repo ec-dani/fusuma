@@ -12,7 +12,7 @@ type MockOptions = {
   modelId?: string;
   inputTokens?: number;
   outputTokens?: number;
-  warnings?: Array<{ type: string; feature?: string; message?: string }>;
+  warnings?: Array<{ type: "other"; message: string }>;
 };
 
 /** Modelo simulado que devuelve una respuesta de texto con la forma de AI SDK. */
