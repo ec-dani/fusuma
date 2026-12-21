@@ -111,10 +111,16 @@ describe("CHECK de tickets con la clave secreta", () => {
       const valid = await createTicket(check.kind, resolve(check.valid));
       expect(valid.ticket.id, name).toBeDefined();
 
-      await expect(
-        createTicket(check.kind, resolve(check.invalid)),
-        name,
-      ).rejects.toThrow(new RegExp(name));
+      const rejection = await createTicket(
+        check.kind,
+        resolve(check.invalid),
+      ).then(
+        () => null,
+        (error: unknown) => error as Error & { code?: string },
+      );
+      expect(rejection, name).not.toBeNull();
+      expect(rejection?.message, name).toMatch(new RegExp(name));
+      expect(rejection?.code, name).toBe("23514");
     }
   });
 });

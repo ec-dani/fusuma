@@ -4,7 +4,7 @@ title: "Script de seed"
 type: feature
 level: full
 source: backlog
-phase: implementation
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: t2-07-seed-arnes-pruebas-db
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:45:17Z
 created_at: 2026-12-21T15:34:40Z
-updated_at: 2026-12-21T20:01:18Z
+updated_at: 2026-12-21T20:19:25Z
 ---
 # Estado del cambio
 
@@ -34,6 +34,7 @@ updated_at: 2026-12-21T20:01:18Z
 | P7 | Aislamiento de lectura y escritura directa con clientes reales (T2-10) | done | #21 CHECK |
 | P8 | Historial inmutable, inmutabilidad y CHECK de tickets (T2-10) | done | #24 CHECK |
 | P9 | Auditoría de catálogo (T2-10) | done | #27 CHECK |
+| P10 | Cierre de la revisión (T2-07) | done | #30 CHECK |
 
 ## Historial
 
@@ -47,6 +48,7 @@ updated_at: 2026-12-21T20:01:18Z
 | 2026-12-21T16:03:21Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-21T19:03:43Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-21T20:01:18Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
+| 2026-12-21T20:19:25Z | implementation | verification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 

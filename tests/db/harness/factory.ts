@@ -191,8 +191,12 @@ export async function createTicket(
     .select()
     .single();
   if (inserted.error) {
-    throw new Error(
-      `La factoría no pudo crear el ticket ${kind}: ${inserted.error.message}`,
+    // Se conserva el SQLSTATE para que las pruebas de CHECK comprueben el código (AT-41).
+    throw Object.assign(
+      new Error(
+        `La factoría no pudo crear el ticket ${kind}: ${inserted.error.message}`,
+      ),
+      { code: inserted.error.code },
     );
   }
   const ticket = inserted.data as TicketRow;
