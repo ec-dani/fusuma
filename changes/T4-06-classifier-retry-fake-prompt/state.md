@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:42:39Z
 created_at: 2026-12-21T15:34:43Z
-updated_at: 2026-12-21T17:05:20Z
+updated_at: 2026-12-21T17:05:50Z
 ---
 # Estado del cambio
 
@@ -53,3 +53,4 @@ updated_at: 2026-12-21T17:05:20Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-21T16:02:32Z · P1: la prueba de pureza esperaba ./contract, pero forbiddenImports ignora los imports ./; corregida la aserción a [].
+- 2026-12-21T17:05:50Z · Pendiente (revisión): M2 el tope de retry-after se aplica a cualquier error con retryAfterMs, no solo rate_limited; S1 normalizar retryAfterMs (finito y >=0) en T4-05; S4 usar Object.hasOwn en las reglas del falso; CA-20: MAIL-017 no contiene < ni >, el escape lo prueba el correo sintético.
