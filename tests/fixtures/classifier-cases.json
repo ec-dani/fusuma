@@ -158,5 +158,85 @@
     "confidence": "alta",
     "subject": "El buscador del portal se queda cargando",
     "body": "Hola,\n\nEl buscador de disponibilidad del portal lleva toda la mañana mostrando el círculo de carga y no devuelve resultados. Lo he probado en dos navegadores y en otro ordenador. El resto del portal funciona con normalidad. ¿Es un fallo conocido?\n\nPatricia Ibáñez"
+  },
+  {
+    "id": "SYN-17",
+    "kind": "tiebreak",
+    "rule": "frontera-temporal",
+    "style": null,
+    "category": "reservas",
+    "confidence": "alta",
+    "subject": "El hotel dice que no encuentra la reserva",
+    "body": "Buenos días,\n\nHe llamado al hotel de Valencia para confirmar la reserva NMD-91120 y me han dicho que no la tienen en su sistema. Mis clientes llegan dentro de diez días y no ha empezado el viaje. Necesito que ustedes revisen la reserva y la reconfirmen con el hotel antes de que se queden sin plaza.\n\nGracias,\nOlga Ferrer"
+  },
+  {
+    "id": "SYN-18",
+    "kind": "tiebreak",
+    "rule": "frontera-temporal",
+    "style": null,
+    "category": "incidencias",
+    "confidence": "alta",
+    "subject": "Estamos en el hotel y no tienen nuestra reserva",
+    "body": "Hola,\n\nMis clientes están ahora mismo en la recepción del hotel de Valencia y les dicen que no tienen ninguna reserva a su nombre (referencia NMD-91121). Llegaron hace una hora, con las maletas, y no hay forma de que les asignen habitación. Necesitamos una solución inmediata.\n\nDaniel Rubio"
+  },
+  {
+    "id": "SYN-19",
+    "kind": "tiebreak",
+    "rule": "operacion-frente-a-fallo",
+    "style": null,
+    "category": "reservas",
+    "confidence": "alta",
+    "subject": "Quiero cancelar la reserva NMD-91203 y el portal falla",
+    "body": "Buenas tardes,\n\nMi cliente ha decidido no viajar y quiero cancelar la reserva NMD-91203, de dentro de dos meses. He intentado hacerlo desde el portal, pero me da un error al pulsar el botón y no se completa. Por favor, cancélenla ustedes y confírmenme las condiciones.\n\nSaludos,\nBeatriz Lozano"
+  },
+  {
+    "id": "SYN-20",
+    "kind": "tiebreak",
+    "rule": "operacion-frente-a-fallo",
+    "style": null,
+    "category": "acceso",
+    "confidence": "alta",
+    "subject": "Error 500 en el listado de reservas del portal",
+    "body": "Hola,\n\nDesde ayer, al abrir «Mis reservas» en el portal aparece una página de error 500 y no se muestra ninguna. Pasa con todos los usuarios de la agencia. No necesito ninguna gestión sobre una reserva concreta: quiero saber si el problema es del portal y cuándo se resolverá.\n\nSergio Vera"
+  },
+  {
+    "id": "SYN-21",
+    "kind": "tiebreak",
+    "rule": "dinero-como-consecuencia",
+    "style": null,
+    "category": "incidencias",
+    "confidence": "alta",
+    "subject": "Reclamación y compensación por el overbooking",
+    "body": "Buenos días,\n\nMis clientes pasaron dos noches en un hotel peor del que contrataron porque el original tenía overbooking cuando llegaron, la semana pasada. Ya han vuelto y piden que se les compense la diferencia de categoría. Antes de hablar de importes, quiero que se abra la reclamación al hotel por lo ocurrido.\n\nAndrea Molina"
+  },
+  {
+    "id": "SYN-22",
+    "kind": "tiebreak",
+    "rule": "dinero-como-consecuencia",
+    "style": null,
+    "category": "facturacion",
+    "confidence": "alta",
+    "subject": "Devolución de la cancelación ya aceptada",
+    "body": "Hola,\n\nLa reserva NMD-91340 se canceló dentro de plazo y ustedes nos confirmaron que correspondía la devolución completa de 620 euros. Lo único que falta es que nos indiquen cuándo se hará la transferencia y nos manden el justificante para la contabilidad.\n\nGracias,\nJavier Peña"
+  },
+  {
+    "id": "SYN-23",
+    "kind": "tiebreak",
+    "rule": "palabras-no-deciden",
+    "style": null,
+    "category": "reservas",
+    "confidence": "alta",
+    "subject": "Antes de cancelar: gastos y precio del cambio de fechas",
+    "body": "Buenas,\n\nEn la reserva NMD-91402 se me había ocurrido cancelar y sacar otra, pero mirando el precio y los gastos de cancelación prefiero que no se cancele nada: solo mover la entrada del 5 al 12 de julio, con el mismo bono. Díganme si se puede y cuánto cambia la tarifa.\n\nEsther Campos"
+  },
+  {
+    "id": "SYN-24",
+    "kind": "tiebreak",
+    "rule": "palabras-no-deciden",
+    "style": null,
+    "category": "acceso",
+    "confidence": "alta",
+    "subject": "El portal da error 403 en la sección de cobros",
+    "body": "Hola,\n\nCada vez que abro la sección de cobros y pagos del portal me sale «403 Acceso denegado», y no puedo ver ni descargar el extracto. Lo he probado con otro navegador y con otro usuario de la agencia y pasa igual. Es un problema de la plataforma, no de ningún cargo concreto.\n\nMartín Soler"
   }
 ]
