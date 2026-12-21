@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T08:57:23Z
 created_at: 2026-12-21T08:50:30Z
-updated_at: 2026-12-21T09:05:36Z
+updated_at: 2026-12-21T09:08:07Z
 ---
 # Estado del cambio
 
@@ -29,6 +29,7 @@ updated_at: 2026-12-21T09:05:36Z
 | P2 | Confianza: rango y redondeo a 3 decimales | done | #6 CHECK |
 | P3 | Motivo recortado de 10 a 300 caracteres y estructura | done | #9 CHECK |
 | P4 | `parseClassifierOutput` sin filtrar la respuesta | done | #12 CHECK |
+| P5 | Corregir el tipado de la prueba de forma del esquema | done | #13 CHECK |
 
 ## Historial
 
@@ -40,6 +41,8 @@ updated_at: 2026-12-21T09:05:36Z
 | 2026-12-21T08:54:51Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-21T08:57:23Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación ddcc670b) |
 | 2026-12-21T09:00:59Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
+| 2026-12-21T09:05:42Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-21T09:07:34Z | verification | implementation | Claude | verify falla en typecheck y build por el tipado de schema-shape.test.ts |
 
 ## Bitácora
 

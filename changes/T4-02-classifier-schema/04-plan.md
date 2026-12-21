@@ -48,9 +48,19 @@ Todo vive en `src/server/classifier/schema.ts`, sin E/S: pruebas unitarias en `t
 - **DoD:** §2, §3.3
 - **Hecho cuando:** CA-6 y CA-7 en verde, con `npm run typecheck` en el REFACTOR. RED: `parseClassifierOutput` no existe.
 
+### P5 · Corregir el tipado de la prueba de forma del esquema
+
+- **Depende de:** P4
+- **Ficheros:** `tests/unit/classifier/schema-shape.test.ts`
+- **Pruebas:** AT-08
+- **Comando:** `npm run typecheck`
+- **TDD:** no aplica: corrige un error de tipos de una prueba que ya pasa (conversión del JSON Schema sin pasar por `unknown`), y la comprobación es el propio `typecheck`. Surgió en la verificación (`verify` falló en `typecheck` y `build`).
+- **DoD:** §2
+- **Hecho cuando:** `npm run typecheck` y `npm run test:unit -- tests/unit/classifier/schema-shape.test.ts` en verde.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4, en serie: las cuatro tocan `schema.ts`. Ninguna toca ficheros de otro carril. Los gates completos los ejecuta `verify` en la fase 7.
+P1 → P2 → P3 → P4 → P5, en serie: P1 a P4 tocan `schema.ts`. Ninguna toca ficheros de otro carril. Los gates completos los ejecuta `verify` en la fase 7.
 
 ## 4. Riesgos del plan
 

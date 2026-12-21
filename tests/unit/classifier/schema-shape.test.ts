@@ -11,7 +11,7 @@ const valid = {
 
 describe("Esquema de salida del clasificador: forma (AI_SPECIFICATION §4)", () => {
   it("AT-08 tiene motivo, categoria y confianza en ese orden, obligatorios y sin propiedades extra", () => {
-    const json = z.toJSONSchema(classifierOutputSchema) as {
+    const json = z.toJSONSchema(classifierOutputSchema) as unknown as {
       properties: Record<string, unknown>;
       required: string[];
       additionalProperties: boolean;
@@ -23,7 +23,7 @@ describe("Esquema de salida del clasificador: forma (AI_SPECIFICATION §4)", () 
   });
 
   it("AT-08 el enumerado de categoria es el de CATEGORY_CODES y rechaza otros valores", () => {
-    const json = z.toJSONSchema(classifierOutputSchema) as {
+    const json = z.toJSONSchema(classifierOutputSchema) as unknown as {
       properties: { categoria: { enum: string[] } };
     };
     expect(json.properties.categoria.enum).toEqual([...CATEGORY_CODES]);
