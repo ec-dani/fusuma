@@ -20,7 +20,7 @@ Ficha T1-06 con `**Estado:** hecha` y criterios marcados. Contribuye al hito H1 
 
 ## 5. Desviaciones
 
-Una, dentro del plan: se añadió P3 (prueba con título `TP-14`, que exige HC-08) porque la comprobación de la auditoría estaba dentro de una prueba titulada `TP-02`. Ninguna cambió los criterios de aceptación. La suite completa del harness no se pudo terminar en Windows (cada prueba de `repo.test.ts` y `flow.test.ts` tarda unos 25 s); se comprobó en el job `harness-consistency` de CI.
+Dos, dentro del plan. (1) P4: tras abrir el PR 20, el run de `push` y el de `pull_request` de `quality` compartían grupo de concurrencia con cancelación y uno quedaba `cancelled` sobre el mismo commit; con `quality` obligatorio, GitHub bloquea la fusión («Merging is blocked»). El grupo ahora incluye `github.event_name`. Se descartó limitar `push` a `main` porque HT-29 y HARNESS_SPEC §12 exigen el disparo en `push` a ramas distintas de `main` y cambiaría un criterio de CHG-008 y de esta tarea. (2) Se añadió P3 (prueba con título `TP-14`, que exige HC-08) porque la comprobación de la auditoría estaba dentro de una prueba titulada `TP-02`. Ninguna cambió los criterios de aceptación. La suite completa del harness no se pudo terminar en Windows (cada prueba de `repo.test.ts` y `flow.test.ts` tarda unos 25 s); se comprobó en el job `harness-consistency` de CI.
 
 ## 6. Trabajo nuevo propuesto
 
