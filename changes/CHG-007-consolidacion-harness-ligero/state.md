@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T08:46:12Z
 created_at: 2026-12-21T08:45:44Z
-updated_at: 2026-12-21T08:47:07Z
+updated_at: 2026-12-21T08:47:37Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-21T08:47:07Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Anotar el riesgo residual en HR-47 | pending | — |
+| P1 | Anotar el riesgo residual en HR-47 | done | #1 CHECK |
 
 ## Historial
 
