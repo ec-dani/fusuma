@@ -121,6 +121,7 @@ export function decideWrite(c: Classified, ctx: WriteContext): Decision {
   const phaseMsg = `${id} está en \`${phase}\``;
   if (phase === 'done' || phase === 'cancelled') {
     if (z === 'rest') return allow;
+    if (phase === 'done') return deny(`${phaseMsg}; el cambio está cerrado. Si su PR sigue sin fusionar y hay que reverificar tras integrar \`main\`, \`back ${id}\` lo devuelve a verification (§3.2); si no, abre otro cambio.`);
     return deny(`${phaseMsg}; el cambio está cerrado. Para seguir, abre otro cambio.`);
   }
   switch (z) {

@@ -90,7 +90,7 @@ El hook te avisará: «Dani aprobó `<id>`» (o lo verás con `status`). Entonce
 3. Para cada tarea en el orden del plan: `task start <id> <P>`, ciclo TDD (skill `tdd-workflow`), `task done <id> <P>`.
 4. Con todas las tareas en `done`: `advance` a verification y sigue las skills `verification` y `code-review`.
 5. Si la verificación falla: `back <id>`, corrige con TDD, vuelve a verificar.
-6. En completion: `08-completion.md`, ficha de TASK_BREAKDOWN con `**Estado:** hecha`, TRACEABILITY_MATRIX si hay ids nuevos, `node scripts/harness/cli.ts index`, commit, `git push -u origin <rama>`, PR con la plantilla (`gh pr create`, Dani lo confirma), enlace del PR en `08-completion.md` §7 y `advance` a done. Después, Dani revisa y fusiona.
+6. En completion: `08-completion.md`, ficha de TASK_BREAKDOWN con `**Estado:** hecha`, TRACEABILITY_MATRIX si hay ids nuevos, `node scripts/harness/cli.ts index`, commit, `git push -u origin <rama>`, PR con la plantilla (`gh pr create`, Dani lo confirma), enlace del PR en `08-completion.md` §7 y `advance` a done. `done` significa «PR abierto y listo para fusionar», no «fusionado»: HC-20 lo exige para fusionar. Después, Dani revisa y fusiona.
 
 ## Cambios de rumbo
 
@@ -98,7 +98,7 @@ El hook te avisará: «Dani aprobó `<id>`» (o lo verás con `status`). Entonce
 | --- | --- |
 | Cambian los criterios de aceptación aprobados | Para. `reopen <id> --to specification --reason "…"`, corrige, vuelve a solicitar. |
 | El plan se queda corto o hay que añadir una tarea (por ejemplo, un hallazgo del revisor) | No reabras: añade la tarea al plan (`04-plan.md` o la sección «Tareas» del ligero) y `task start` la sincroniza. Si amplía lo que prometían los criterios, es un cambio de criterios. |
-| Rebase de `main` o cambio de versión en `docs/` | No reabre nada: la aprobación solo mira los criterios. Si el cambio ya está en `completion`, HC-09 falla porque el bloque de gates no corresponde al código integrado: `back <id>` (vuelve a verification, conserva la aprobación y `08-completion.md`), `verify <id>` sobre el `HEAD` integrado, commit del bloque y `advance`. Con la rama ya empujada, integra `main` con merge, no con rebase (HR-23 prohíbe `push --force`). |
+| Rebase de `main` o cambio de versión en `docs/` | No reabre nada: la aprobación solo mira los criterios. Si el cambio ya está en `completion`, HC-09 falla porque el bloque de gates no corresponde al código integrado: `back <id>` (vuelve a verification, conserva la aprobación y `08-completion.md`), `verify <id>` sobre el `HEAD` integrado, commit del bloque y `advance`. Si ya está en `done` (PR abierto, sin fusionar), el camino es el mismo con un `advance` más: `back <id>` (de done a verification), `verify <id>`, commit del bloque, `advance` a completion y `advance` a done; `back` se niega si el cambio ya está en `done` en `origin/main` (PR fusionado), así que haz `git fetch` antes. Con la rama ya empujada, integra `main` con merge, no con rebase (HR-23 prohíbe `push --force`). |
 | Necesitas tocar un fichero que el plan no lista | Si es auxiliar y del mismo alcance, hazlo y justifícalo en `07-verification.md` §6. Si amplía lo que prometían los criterios, `reopen`. |
 | Aparece trabajo fuera de alcance | `note <id> "Fuera de alcance: …"` y, al cerrar, en `08-completion.md` §6. No lo hagas. |
 | Dependencia, credencial o decisión que no puedes resolver | `block <id> --reason "…"` y explica a Dani qué necesitas. |
