@@ -17,9 +17,18 @@ Primero una prueba de `scripts/harness/test/` (HT-29) que lee `quality.yml` y fa
 - **DoD:** §2, §3.7
 - **Hecho cuando:** `ci-quality.test.ts` (fichero nuevo; títulos que empiezan por «HT-29») tiene `checkQuality` y sus pruebas, escritas en este orden, cada una con su RED: (1) existe `quality.yml`; (2) orden de los `run`; (3) `cache: npm`, Node 24 y versiones de acciones iguales a `harness.yml`; (4) disparadores, `permissions: contents: read`, `timeout-minutes`, sin `continue-on-error`; (5) sin `secrets.`, `AI_GATEWAY`, `ANTHROPIC`, `OPENAI`; (6) textos defectuosos de ejemplo producen fallo; (7) `harness.yml` conserva sus dos jobs y HARNESS_SPEC §10 menciona `quality.yml`. Para deshacer el cambio basta borrar `quality.yml`.
 
+### P2 · Verificación manual HV-04 en un PR
+- **Depende de:** P1
+- **Ficheros:** `changes/CHG-008-ci-lint-format/08-completion.md`
+- **Pruebas:** HV-04
+- **Comando:** `gh pr checks`
+- **TDD:** no aplica: verificación manual en un PR de GitHub, sin código
+- **DoD:** §2
+- **Hecho cuando:** con T1-03 fusionado, un PR de prueba con un fichero sin formatear, uno con error de lint y otro con error de tipos deja `quality` en rojo y la rama limpia en verde; Dani confirma `quality` en el ruleset de `main`; la salida literal está en `08-completion.md`.
+
 ## 3. Orden y paralelismo
 
-Una sola tarea, P1.
+P1 y después P2 (necesita el PR abierto y T1-03 fusionado).
 
 ## 4. Riesgos del plan
 

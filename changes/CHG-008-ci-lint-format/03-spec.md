@@ -35,7 +35,7 @@ HT-29 es `scripts/harness/test/ci-quality.test.ts`: lee el texto de `quality.yml
 | Id | Decisión | Motivo | Alternativa descartada |
 | --- | --- | --- | --- |
 | DD-1 | Fichero nuevo `.github/workflows/quality.yml`, job `quality`. | DM-06 (un fichero por job) y evita editar `harness.yml` en paralelo con T1-06. | Añadir pasos a `harness.yml`: mezcla proceso y código. |
-| DD-2 | Mismos disparadores, versiones de acciones y `concurrency` que `harness.yml`, con Node 24 y `cache: npm`. | Coherencia y menor superficie. | Versiones distintas. |
+| DD-2 | Mismos disparadores y versiones de acciones que `harness.yml`, más un `concurrency` por rama como él, con Node 24 y `cache: npm`. | Coherencia y menor superficie. | Versiones distintas. |
 | DD-3 | Un solo job con los tres comandos en pasos separados. | Un único check para marcar obligatorio; pasos separados para ver cuál falla. | Tres jobs: más minutos y tres checks que proteger. |
 
 ## 5. Contratos
