@@ -495,6 +495,8 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T1-11, T2-05**
 
 #### T2-07 · Script de seed
 
+**Estado:** hecha en el cambio T2-07 el 21/12/2026 (`changes/T2-07-seed-arnes-pruebas-db/`), agrupada con T2-08 y T2-10.
+
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-05, T2-03**
 
 **Referencias:** DATA_MODEL §7 · RF-26 · RN-02
@@ -503,16 +505,18 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-05, T2-03**
 
 **Criterios de aceptación:**
 
-- [ ] `npm run seed` crea o actualiza los 5 usuarios con email confirmado y `DEMO_PASSWORD`, sus perfiles y las 4 categorías con `owner_id` y `sort_order`.
-- [ ] Dos ejecuciones seguidas dejan el mismo estado sin errores.
-- [ ] No importa módulos con `server-only`; construye su propio cliente de sistema.
-- [ ] README: credenciales demo.
+- [x] `npm run seed` crea o actualiza los 5 usuarios con email confirmado y `DEMO_PASSWORD`, sus perfiles y las 4 categorías con `owner_id` y `sort_order`.
+- [x] Dos ejecuciones seguidas dejan el mismo estado sin errores.
+- [x] No importa módulos con `server-only`; construye su propio cliente de sistema.
+- [x] README: credenciales demo.
 
 **Pruebas:** AT-30 (parte: datos), AT-41
 
 **Cubre:** RF-13, RF-26, RNF-02
 
 #### T2-08 · Arnés de pruebas de base de datos
+
+**Estado:** hecha en el cambio T2-07 el 21/12/2026 (`changes/T2-07-seed-arnes-pruebas-db/`), agrupada con T2-08 y T2-10.
 
 Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-06, T2-07**
 
@@ -522,11 +526,11 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-06, T2-07**
 
 **Criterios de aceptación:**
 
-- [ ] Antes de la suite: `supabase db reset` y seed.
-- [ ] Clientes autenticados como cada usuario demo, cliente `anon` y cliente con clave secreta.
-- [ ] Factoría de tickets en cualquier estado (pendiente, fallido, LLM con confianza X, asignación manual, Resuelto, reasignado), con sus eventos, respetando los `CHECK`.
-- [ ] Las pruebas no dependen del orden de ejecución.
-- [ ] Limpieza de datos entre pruebas: `ticket_events` es solo de inserción y `service_role` no tiene `TRUNCATE` sobre ella (cambio T2-04, DA-4); hay que usar `supabase db reset` o una conexión de superusuario, que conserva el privilegio.
+- [x] Antes de la suite: `supabase db reset` y seed.
+- [x] Clientes autenticados como cada usuario demo, cliente `anon` y cliente con clave secreta.
+- [x] Factoría de tickets en cualquier estado (pendiente, fallido, LLM con confianza X, asignación manual, Resuelto, reasignado), con sus eventos, respetando los `CHECK`.
+- [x] Las pruebas no dependen del orden de ejecución.
+- [x] Limpieza de datos entre pruebas: `ticket_events` es solo de inserción y `service_role` no tiene `TRUNCATE` sobre ella (cambio T2-04, DA-4); hay que usar `supabase db reset` o una conexión de superusuario, que conserva el privilegio.
 
 **Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
 
@@ -554,6 +558,8 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-08**
 
 #### T2-10 · Pruebas de seguridad del esquema
 
+**Estado:** hecha en el cambio T2-07 el 21/12/2026 (`changes/T2-07-seed-arnes-pruebas-db/`), agrupada con T2-08 y T2-10.
+
 Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
 
 **Referencias:** SECURITY_SPEC §1, §3 · DATA_MODEL §6 · TEST_PLAN §4
@@ -562,12 +568,12 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
 
 **Criterios de aceptación:**
 
-- [ ] AT-31, AT-32 (parte de escritura directa), AT-34, AT-35 y AT-13 (parte del trigger) en verde.
-- [ ] Una fila válida y una inválida por cada `CHECK` de `tickets` (DATA_MODEL §3.3).
-- [ ] TP-04 recorre el catálogo: RLS activado en toda tabla de `public`, sin políticas de escritura, toda función de `public` con `SECURITY DEFINER` y `search_path` vacío, y `EXECUTE` solo para el rol previsto. Pasa en vacío para funciones aún no creadas y se aplica a todas las que lleguen.
-- [ ] TP-04 comprueba también los privilegios de tabla por rol (`has_table_privilege`): `anon` sin ninguno y `authenticated` solo con `SELECT` (hallazgo S1 de la revisión de seguridad de T2-01).
-- [ ] Consecuencias del cambio T2-04: AT-31 espera «0 filas» de `anon`, pero DATA_MODEL §6 le quita todos los privilegios y recibe `42501` (DA-5); y TP-04 se lee como «`SECURITY DEFINER` solo si la función lo necesita», porque las funciones de trigger llevan `search_path` vacío y `EXECUTE` revocado sin `SECURITY DEFINER` (DA-7). Esas pruebas tienen ya una primera versión en `tests/db/schema/` (AT-13, AT-31, AT-32, AT-35 y TP-04) que se migra a Vitest con clientes reales.
-- [ ] Las pruebas `node --test` de `tests/db/schema/` (T2-01) pasan al proyecto `db` de Vitest y se quita su exclusión, si T2-08 no lo hizo antes (petición de Dani del 20/12/2026). Al migrarlas: la de claves recorre todos los ficheros versionados y usa `git check-ignore` para `.env*`, y las rutas se resuelven desde el fichero de prueba.
+- [x] AT-31, AT-32 (parte de escritura directa), AT-34, AT-35 y AT-13 (parte del trigger) en verde.
+- [x] Una fila válida y una inválida por cada `CHECK` de `tickets` (DATA_MODEL §3.3).
+- [x] TP-04 recorre el catálogo: RLS activado en toda tabla de `public`, sin políticas de escritura, toda función de `public` con `SECURITY DEFINER` y `search_path` vacío, y `EXECUTE` solo para el rol previsto. Pasa en vacío para funciones aún no creadas y se aplica a todas las que lleguen.
+- [x] TP-04 comprueba también los privilegios de tabla por rol (`has_table_privilege`): `anon` sin ninguno y `authenticated` solo con `SELECT` (hallazgo S1 de la revisión de seguridad de T2-01).
+- [x] Consecuencias del cambio T2-04: AT-31 espera «0 filas» de `anon`, pero DATA_MODEL §6 le quita todos los privilegios y recibe `42501` (DA-5); y TP-04 se lee como «`SECURITY DEFINER` solo si la función lo necesita», porque las funciones de trigger llevan `search_path` vacío y `EXECUTE` revocado sin `SECURITY DEFINER` (DA-7). Esas pruebas tienen ya una primera versión en `tests/db/schema/` (AT-13, AT-31, AT-32, AT-35 y TP-04) que se migra a Vitest con clientes reales.
+- [x] Las pruebas `node --test` de `tests/db/schema/` (T2-01) pasan al proyecto `db` de Vitest y se quita su exclusión, si T2-08 no lo hizo antes (petición de Dani del 20/12/2026). Al migrarlas: la de claves recorre todos los ficheros versionados y usa `git check-ignore` para `.env*`, y las rutas se resuelven desde el fichero de prueba.
 
 **Pruebas:** AT-31, AT-32 (parte: DML), AT-34, AT-35, AT-13 (parte: trigger), TP-04
 
