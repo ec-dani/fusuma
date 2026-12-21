@@ -32,7 +32,7 @@ T4-03 (prompt), ya fusionada con T4-06 en `main`; T3-01 (categorías de C-04), f
 
 ## Riesgos
 
-R-06 / IR-03 (sobreajuste al pool): los casos son nuevos y una prueba comprueba que no copian del pool; la paráfrasis solo se vigila con una heurística y con la revisión de Dani (DA-6). Riesgo nuevo: que las etiquetas definan mal qué es acertar y sesguen la medición; mitigación: revisión de Dani de cada etiqueta (REV-09 propuesto, DA-5). Riesgo: casos «claros» que en realidad sean ambiguos; mitigación: la revisión y el recuento por regla de desempate.
+R-06 / IR-03 (sobreajuste al pool): los casos son nuevos y una prueba comprueba que no copian del pool; la paráfrasis solo se vigila con una heurística y con la revisión de Dani (DA-6). Riesgo nuevo: que las etiquetas definan mal qué es acertar y sesguen la medición; mitigación: revisión de Dani de cada etiqueta (revisión manual nueva, propuesta en la especificación). Riesgo: casos «claros» que en realidad sean ambiguos; mitigación: la revisión y el recuento por regla de desempate.
 
 ## Skills aplicadas
 
