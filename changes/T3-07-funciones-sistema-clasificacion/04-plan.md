@@ -45,7 +45,7 @@ Nivel DB de Vitest contra la pila local, con clientes reales y la factoría de T
 ### P4 · Servicio de clasificación: asunto y cuerpo, éxito, fallo e informe (T5-01)
 
 - **Depende de:** P3
-- **Ficheros:** `src/server/tickets/classify-tickets.ts`, `tests/unit/tickets/classify-tickets.test.ts`
+- **Ficheros:** `src/server/tickets/classify-tickets.ts`, `tests/unit/tickets/doubles.ts`, `tests/unit/tickets/classify-tickets.test.ts`
 - **Pruebas:** AT-05
 - **Comando:** `npm run test:unit -- tests/unit/tickets/classify-tickets.test.ts`
 - **TDD:** obligatorio
