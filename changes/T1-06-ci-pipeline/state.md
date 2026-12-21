@@ -4,7 +4,7 @@ title: "Pipeline de CI"
 type: harness
 level: full
 source: backlog
-phase: verification
+phase: done
 blocked: false
 blocked_reason: ""
 branch: t1-06-ci-pipeline
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:44:05Z
 created_at: 2026-12-21T15:34:32Z
-updated_at: 2026-12-21T17:18:40Z
+updated_at: 2026-12-21T17:21:32Z
 ---
 # Estado del cambio
 
@@ -46,6 +46,8 @@ updated_at: 2026-12-21T17:18:40Z
 | 2026-12-21T17:16:45Z | done | verification | Claude | Vuelta a verificación desde done para reverificar tras integrar main (PR sin fusionar) |
 | 2026-12-21T17:16:46Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-21T17:18:40Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-21T17:21:30Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-21T17:21:32Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
