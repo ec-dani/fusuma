@@ -35,4 +35,4 @@ Ninguna respecto a lo aprobado. Una salvedad de evidencia: la prueba de CA-6 sob
 
 ## 7. Pull request
 
-<!-- RELLENAR: enlace al PR y título con el formato de DP-08. -->
+[PR 13](https://github.com/ec-dani/fusuma/pull/13): `feat(classifier): contrato del clasificador [T4-01]`.
