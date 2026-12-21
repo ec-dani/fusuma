@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { secretClient } from "../harness/clients";
-import { query } from "../harness/sql";
+import assert from "node:assert/strict";
+import { query, run } from "../harness/sql";
 
 export type ImportEmail = {
   external_id: string;
@@ -50,7 +51,14 @@ export function email(
 
 /** Deja la base sin tickets ni eventos; el cliente secreto no puede truncar eventos. */
 export function emptyTickets(): void {
-  query("truncate public.tickets, public.ticket_events");
+  const result = run([
+    "db",
+    "query",
+    "truncate public.tickets, public.ticket_events",
+    "--agent",
+    "no",
+  ]);
+  assert.equal(result.status, 0, `truncate falló: ${result.stderr}`);
 }
 
 export function importEmails(

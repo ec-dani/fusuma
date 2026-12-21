@@ -23,6 +23,7 @@ test("TP-04 las funciones de trigger de public tienen search_path vacío y EXECU
        from pg_catalog.pg_proc p
        join pg_catalog.pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public'
+        and p.prorettype = 'pg_catalog.trigger'::pg_catalog.regtype
         and not exists (select 1 from pg_catalog.pg_depend d where d.objid = p.oid and d.deptype = 'e')
       order by p.proname`,
   );
