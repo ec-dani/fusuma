@@ -255,6 +255,8 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-03, T1-04**
 
 #### T1-07 · Cabeceras de seguridad
 
+**Estado:** hecha el 21/12/2026 (cambio `changes/T1-07-security-headers/`).
+
 Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04**
 
 **Referencias:** SECURITY_SPEC §7
@@ -263,8 +265,8 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04**
 
 **Criterios de aceptación:**
 
-- [ ] `Content-Security-Policy: frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` y `Permissions-Policy` restrictiva.
-- [ ] TP-03 comprueba las cuatro cabeceras sobre `next start` en local.
+- [x] `Content-Security-Policy: frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` y `Permissions-Policy` restrictiva.
+- [x] TP-03 comprueba las cuatro cabeceras sobre `next start` en local.
 
 **Pruebas:** TP-03
 
