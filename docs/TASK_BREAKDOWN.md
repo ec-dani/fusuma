@@ -926,6 +926,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-01**
 
 #### T4-03 · Prompt `clasificador-v1` y construcción del mensaje
 
+**Estado:** hecha en el cambio T4-06 el 21/12/2026 (`changes/T4-06-classifier-retry-fake-prompt/`).
+
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T1-10, T4-01**
 
 **Referencias:** AI_SPECIFICATION §5, §6 · RN-03 · RN-04 · RN-10 · R-06
@@ -944,6 +946,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T1-10, T4-01**
 **Cubre:** RF-07, RF-11, SEC-10
 
 #### T4-04 · Clasificador falso
+
+**Estado:** hecha en el cambio T4-06 el 21/12/2026 (`changes/T4-06-classifier-retry-fake-prompt/`).
 
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-02**
 
@@ -983,6 +987,8 @@ Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T1-05, T4-02, T
 **Cubre:** RF-07, RF-08, RNF-03, SEC-10
 
 #### T4-06 · Política de reintentos
+
+**Estado:** hecha en el cambio T4-06 el 21/12/2026 (`changes/T4-06-classifier-retry-fake-prompt/`).
 
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-01**
 
