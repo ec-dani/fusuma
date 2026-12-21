@@ -971,6 +971,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-02**
 
 #### T4-05 · Clasificador real sobre AI SDK y traducción de errores
 
+**Estado:** hecha en el cambio T4-05 el 21/12/2026 (`changes/T4-05-classifier-real-logs-factory/`).
+
 Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T1-05, T4-02, T4-03**
 
 **Referencias:** AI_SPECIFICATION §2, §3, §3.1, §7 · AD-08 · AD-11 · R-14
@@ -1011,6 +1013,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-01**
 
 #### T4-07 · Logs estructurados del clasificador
 
+**Estado:** hecha en el cambio T4-05 el 21/12/2026 (`changes/T4-05-classifier-real-logs-factory/`).
+
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-05, T4-06**
 
 **Referencias:** AI_SPECIFICATION §10 · ARCHITECTURE §10 · SECURITY_SPEC §5 · RNF-13
@@ -1027,6 +1031,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-05, T4-06**
 **Cubre:** RNF-13, SEC-13
 
 #### T4-08 · Factoría del clasificador
+
+**Estado:** hecha en el cambio T4-05 el 21/12/2026 (`changes/T4-05-classifier-real-logs-factory/`).
 
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-04, T4-07**
 
