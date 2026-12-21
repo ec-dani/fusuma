@@ -17,18 +17,18 @@ Primero una prueba de `scripts/harness/test/` (HT-29) que lee `quality.yml` y fa
 - **DoD:** §2, §3.7
 - **Hecho cuando:** `ci-quality.test.ts` (fichero nuevo; títulos que empiezan por «HT-29») tiene `checkQuality` y sus pruebas, escritas en este orden, cada una con su RED: (1) existe `quality.yml`; (2) orden de los `run`; (3) `cache: npm`, Node 24 y versiones de acciones iguales a `harness.yml`; (4) disparadores, `permissions: contents: read`, `timeout-minutes`, sin `continue-on-error`; (5) sin `secrets.`, `AI_GATEWAY`, `ANTHROPIC`, `OPENAI`; (6) textos defectuosos de ejemplo producen fallo; (7) `harness.yml` conserva sus dos jobs y HARNESS_SPEC §10 menciona `quality.yml`. Para deshacer el cambio basta borrar `quality.yml`.
 
-### P2 · Verificación manual HV-04 en un PR
+### P2 · Evidencia de CI en la rama empujada (HV-04, VER-09)
 - **Depende de:** P1
-- **Ficheros:** `changes/CHG-008-ci-lint-format/08-completion.md`
+- **Ficheros:** `scripts/harness/test/ci-quality.test.ts`, `changes/CHG-008-ci-lint-format/08-completion.md`
 - **Pruebas:** VER-09, HV-04
-- **Comando:** `gh pr checks`
-- **TDD:** no aplica: verificación manual en un PR de GitHub, sin código
+- **Comando:** `gh run list --branch chg-008-ci-lint-format --workflow quality --limit 1`
+- **TDD:** no aplica: verificación en GitHub, sin código nuevo (solo el título TP-02 de la prueba de P1, que exige HC-08)
 - **DoD:** §2
-- **Hecho cuando:** con T1-03 fusionado, un PR de prueba con un fichero sin formatear, uno con error de lint y otro con error de tipos deja `quality` en rojo y la rama limpia en verde; Dani confirma `quality` en el ruleset de `main`; la salida literal está en `08-completion.md`.
+- **Hecho cuando:** el run de `quality` en la rama empujada (tras integrar T1-03) está en verde, la salida literal va a `08-completion.md`, los casos en rojo (formato, lint, tipos) se comprueban en local y Dani decide en DA-6 si quiere además PR de prueba remotos.
 
 ## 3. Orden y paralelismo
 
-P1 y después P2 (necesita el PR abierto y T1-03 fusionado).
+P1 y después P2. HV-04 y VER-09 se registran como evidencia en `07-verification.md` y `08-completion.md`, porque necesitan la rama empujada y el PR (ajuste del plan tras la aprobación, sin cambiar criterios).
 
 ## 4. Riesgos del plan
 
