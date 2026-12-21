@@ -15,9 +15,9 @@ Nivel DB de Vitest contra la pila local, con clientes reales y la factoría de T
 ### P1 · `apply_ticket_classification`: camino correcto y permisos
 
 - **Depende de:** —
-- **Ficheros:** `supabase/migrations/`, `tests/db/functions/at-07-apply-classification.test.ts`, `tests/db/functions/at-14-current-owner.test.ts`
+- **Ficheros:** `supabase/migrations/`, `tests/db/functions/helpers.ts`, `tests/db/functions/at-07-apply-classification.test.ts`, `tests/db/functions/at-14-current-owner.test.ts`, `tests/db/functions/at-32-system-functions.test.ts`
 - **Pruebas:** AT-07, AT-10, AT-14, AT-32
-- **Comando:** `npm run test:db -- tests/db/functions/at-07-apply-classification.test.ts tests/db/functions/at-14-current-owner.test.ts`
+- **Comando:** `npm run test:db -- tests/db/functions/at-07-apply-classification.test.ts tests/db/functions/at-14-current-owner.test.ts tests/db/functions/at-32-system-functions.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.1
 - **Hecho cuando:** RED: «AT-07 apply guarda la propuesta, asigna al responsable y registra el evento», «AT-10 apply sobre un ticket fallido lo clasifica y una segunda aplicación se ignora», «AT-10 dos apply simultáneos clasifican una sola vez», «AT-14 un ticket nuevo va al responsable vigente de la categoría» y «AT-32 apply: un usuario autenticado y anon reciben 42501» fallan porque la función no existe. GREEN: una migración nueva crea la función `SECURITY DEFINER` con `search_path` vacío, `EXECUTE` solo para `service_role`, `FOR UPDATE`, el responsable leído de `categories` en el momento, los cambios y el evento de CA-2 y CA-3, y devuelve `false` si ya estaba clasificado (CA-1 parcial, CA-2, CA-3, CA-4, CA-6).
