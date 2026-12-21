@@ -40,7 +40,7 @@ const USAGE = `Uso: node scripts/harness/cli.ts <comando> [opciones]
 
   new <id|CHG> <slug> --type <tipo> [--title "…"] [--worktree <ruta>]
   status [<id>] [--brief] [--json]
-  advance <id>                      back <id>   (verification → implementation; completion → verification)
+  advance <id>                      back <id>   (verification → implementation; completion → verification; done → verification con el PR sin fusionar)
   reopen <id> --to specification|planning --reason "…"
   promote <id>
   block <id> --reason "…"           unblock <id>
@@ -287,7 +287,13 @@ function cmdBack(repo: Repo, p: Parsed): number {
   const change = changeOrThrow(repo, need(p.positional[1], 'el id'));
   const state = loadState(change.dir);
   const from = state.fm.phase;
-  if (from !== 'verification' && from !== 'completion') throw new HarnessError('`back` solo vuelve de verification a implementation o de completion a verification (§3.2).', 'HC-01');
+  if (from !== 'verification' && from !== 'completion' && from !== 'done') throw new HarnessError('`back` solo vuelve de verification a implementation, de completion a verification o, con el PR sin fusionar, de done a verification (§3.2).', 'HC-01');
+  if (from === 'done') {
+    assertNotMerged(repo, change);
+    transition(repo, change, state, 'verification', actor(repo), flag(p, 'reason') ?? 'Vuelta a verificación desde done para reverificar tras integrar main (PR sin fusionar)');
+    console.log(`${change.id}: done → verification. La aprobación, 07-verification.md y 08-completion.md se conservan. Ejecuta \`verify ${change.id}\` sobre el código integrado, confirma el bloque y \`advance\` dos veces (a completion y a done). La comprobación de «PR sin fusionar» usa la rama base local: haz \`git fetch\` antes si dudas.`);
+    return 0;
+  }
   if (from === 'completion') {
     transition(repo, change, state, 'verification', actor(repo), flag(p, 'reason') ?? 'Vuelta a verificación para reverificar tras integrar main');
     console.log(`${change.id}: completion → verification. La aprobación y 08-completion.md se conservan. Ejecuta \`verify ${change.id}\` sobre el código integrado y \`advance\`.`);
@@ -296,6 +302,14 @@ function cmdBack(repo: Repo, p: Parsed): number {
   transition(repo, change, state, 'implementation', actor(repo), flag(p, 'reason') ?? 'Vuelta a implementación tras la verificación');
   console.log(`${change.id}: verification → implementation. La aprobación sigue valiendo mientras no cambien los criterios de aceptación.`);
   return 0;
+}
+
+/** Un cambio en done solo sale si su PR no está fusionado: su state.md en la rama base no existe o no está en done (§3.2). */
+function assertNotMerged(repo: Repo, change: ChangeRef): void {
+  const base = repo.baseRef();
+  if (!base) throw new HarnessError(`No hay rama base (origin/main ni main) para comprobar que el PR de ${change.id} no está fusionado. Ejecuta \`git fetch origin main\` y repite.`, 'HC-01');
+  const text = repo.show(base, `${change.rel}/state.md`);
+  if (text !== null && /^phase:\s*done\s*$/m.test(text)) throw new HarnessError(`${change.id} ya está en done en ${base}: su PR está fusionado y el cambio no se reabre. Si crees que no lo está, haz \`git fetch\` y repite.`, 'HC-01');
 }
 
 function cmdReopen(repo: Repo, p: Parsed): number {

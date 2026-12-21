@@ -189,6 +189,8 @@ export const TRANSITIONS: readonly Transition[] = [
   { from: 'verification', to: 'completion', command: 'advance' },
   { from: 'completion', to: 'verification', command: 'back' },
   { from: 'completion', to: 'done', command: 'advance' },
+  // Solo con el PR sin fusionar (§3.2): lo comprueba `back` contra la rama base.
+  { from: 'done', to: 'verification', command: 'back' },
   { from: 'implementation', to: 'specification', command: 'reopen' },
   { from: 'implementation', to: 'planning', command: 'reopen' },
   { from: 'verification', to: 'specification', command: 'reopen' },

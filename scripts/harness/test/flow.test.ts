@@ -1,7 +1,7 @@
 // Recorrido completo de un cambio por las ocho fases, con hooks y git hooks reales.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, toLegacyFormat, toCompletion, lightSpec, CMD } from './helpers.ts';
+import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, toLegacyFormat, toCompletion, toDone, lightSpec, CMD } from './helpers.ts';
 
 const failing = { exit: 1, files: [{ name: 'tests/unit/assign.test.ts', status: 'failed', cases: [{ title: 'AT-01 confirma la asignación', status: 'failed' }] }] };
 const passing = { exit: 0, files: [{ name: 'tests/unit/assign.test.ts', status: 'passed', cases: [{ title: 'AT-01 confirma la asignación', status: 'passed' }] }] };
@@ -717,6 +717,129 @@ test('TP-19 HT-27 con un commit verificado inexistente (clon fresco), todas las 
     assert.match(adv.stdout, /HC-09/);
     assert.match(adv.stdout, /verify T3-04/);
     assert.doesNotMatch(adv.stdout, /back T3-04/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-28 back desde done con el PR sin fusionar vuelve a verification y conserva la aprobación, 07 y 08', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    toCompletion(r);
+    toDone(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    assert.match(r.read(`${dir}/state.md`), /phase: done/);
+    const approval = r.read(`${dir}/05-approval.md`);
+    const verification = r.read(`${dir}/07-verification.md`);
+    const completion = r.read(`${dir}/08-completion.md`);
+    const request = r.read(`${dir}/state.md`).match(/^request_spec_sha256: .*$/m)?.[0];
+
+    const out = r.cli(['back', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout + out.stderr);
+    assert.match(out.stdout, /done → verification/);
+    assert.match(out.stdout, /verify T3-04/);
+    assert.match(out.stdout, /git fetch/);
+    const state = r.read(`${dir}/state.md`);
+    assert.match(state, /phase: verification/);
+    assert.match(state, /\| done \| verification \| .* \| Vuelta a verificación desde done/);
+    assert.equal(r.read(`${dir}/05-approval.md`), approval);
+    assert.equal(r.read(`${dir}/07-verification.md`), verification);
+    assert.equal(r.read(`${dir}/08-completion.md`), completion);
+    assert.equal(state.match(/^request_spec_sha256: .*$/m)?.[0], request);
+    assert.doesNotMatch(r.cli(['check', '--change', 'T3-04']).stdout, /HC-06|HC-01/);
+    assert.match(r.cli(['help']).stdout, /done → verification/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-28 back desde un done ya fusionado en la rama base, o sin rama base, falla con HC-01 y no cambia nada', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    toCompletion(r);
+    toDone(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    const before = r.read(`${dir}/state.md`);
+    // Sin rama base (ni origin/main ni main): falla en cerrado.
+    r.git('branch', '-m', 'main', 'trunk');
+    let out = r.cli(['back', 'T3-04']);
+    assert.equal(out.status, 1);
+    assert.match(out.stdout + out.stderr, /HC-01/);
+    assert.match(out.stdout + out.stderr, /git fetch/);
+    assert.equal(r.read(`${dir}/state.md`), before);
+    r.git('branch', '-m', 'trunk', 'main');
+    // Fusión squash en main: el state.md en la base está en done.
+    r.git('switch', 'main');
+    r.git('merge', '--squash', 't3-04-assign-confirm');
+    r.git('commit', '-q', '-m', 'feat(tickets): confirmar asignación [T3-04] (#12)');
+    r.git('switch', 't3-04-assign-confirm');
+    // El checkout puede reescribir los finales de línea: se compara con el fichero tras volver a la rama.
+    const merged = r.read(`${dir}/state.md`);
+    out = r.cli(['back', 'T3-04']);
+    assert.equal(out.status, 1);
+    assert.match(out.stdout + out.stderr, /HC-01/);
+    assert.match(out.stdout + out.stderr, /fusionado/);
+    assert.match(out.stdout + out.stderr, /git fetch/);
+    assert.equal(r.read(`${dir}/state.md`), merged);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-28 en done tras integrar main con merge, HC-09 propone back y verify y la reverificación devuelve el cambio a done', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    toCompletion(r);
+    toDone(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    mainAdvances(r);
+    r.git('merge', '--no-edit', 'main');
+    // Tras el checkout de main los finales de línea pueden cambiar: la aprobación se lee después.
+    const approval = r.read(`${dir}/05-approval.md`);
+    const check = r.cli(['check', '--change', 'T3-04']);
+    assert.match(check.stdout, /HC-09/);
+    assert.match(check.stdout, /back T3-04/);
+    assert.match(check.stdout, /verify T3-04/);
+    let o = r.cli(['back', 'T3-04']);
+    assert.equal(o.status, 0, o.stdout + o.stderr);
+    o = r.cli(['verify', 'T3-04']);
+    assert.equal(o.status, 0, o.stdout + o.stderr);
+    r.commitAll('docs(tickets): reverificación [T3-04]');
+    o = r.cli(['advance', 'T3-04']);
+    assert.equal(o.status, 0, o.stdout + o.stderr);
+    o = r.cli(['advance', 'T3-04']);
+    assert.equal(o.status, 0, o.stdout + o.stderr);
+    // El bloque registra el merge integrado: dos commits antes de HEAD (reverificación y cierre).
+    r.commitAll('chore(tickets): cambio terminado tras reverificar [T3-04]');
+    assert.match(r.read(`${dir}/state.md`), /phase: done/);
+    assert.equal(r.read(`${dir}/05-approval.md`), approval);
+    assert.match(r.read(`${dir}/07-verification.md`), new RegExp(`Commit verificado: \`${r.git('rev-parse', '--short=7', 'HEAD~2').slice(0, 7)}`));
+    assert.doesNotMatch(r.read(`${dir}/state.md`), /Reapertura/);
+    const ready = r.cli(['check', '--change', 'T3-04', '--ready']);
+    assert.doesNotMatch(ready.stdout, /HC-09|HC-01|HC-11|HC-20/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-28 en done con un commit verificado inexistente, las ayudas de HC-09 proponen back y verify', () => {
+  const r = TestRepo.create();
+  try {
+    toImplementation(r);
+    toCompletion(r);
+    toDone(r);
+    const dir = 'changes/T3-04-assign-confirm';
+    const ver = r.read(`${dir}/07-verification.md`);
+    r.write(`${dir}/07-verification.md`, ver.replace(/Commit verificado: `[0-9a-f]+`/, `Commit verificado: \`${'deadbeef'.repeat(5)}\``).replace(/Árbol limpio: sí/, 'Árbol limpio: no'));
+    r.commitAll('docs(tickets): bloque de otro clon [T3-04]');
+    const check = r.cli(['check', '--change', 'T3-04']);
+    assert.match(check.stdout, /no existe/);
+    assert.match(check.stdout, /árbol sucio/);
+    assert.match(check.stdout, /back T3-04/);
+    assert.doesNotMatch(check.stdout.replace(/.*back T3-04.*/g, ''), /Vuelve a ejecutar `verify`|Confirma en git y vuelve a ejecutar|Ejecuta `node scripts\/harness\/cli\.ts verify/);
   } finally {
     r.cleanup();
   }

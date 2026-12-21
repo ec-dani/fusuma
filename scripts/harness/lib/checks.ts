@@ -379,8 +379,15 @@ function testCorpus(repo: Repo, changeType: string): string[] {
 // ---------------------------------------------------------------- HC-09 y HC-10
 
 function hc09(ctx: Ctx): void {
-  // En completion `verify` no se puede ejecutar: el camino es `back` (a verification) y después `verify` (§3.2, §4.3).
-  const reverify = ctx.state.fm.phase === 'completion' ? `Vuelve a verification con \`back ${ctx.change.id}\`, ejecuta \`verify ${ctx.change.id}\` sobre el código integrado y \`advance\`.` : `Ejecuta \`node scripts/harness/cli.ts verify ${ctx.change.id}\`.`;
+  // En completion y done `verify` no se puede ejecutar: el camino es `back` (a verification) y después `verify` (§3.2, §4.3).
+  const id = ctx.change.id;
+  const phase = ctx.state.fm.phase;
+  const reverify =
+    phase === 'completion'
+      ? `Vuelve a verification con \`back ${id}\`, ejecuta \`verify ${id}\` sobre el código integrado y \`advance\`.`
+      : phase === 'done'
+        ? `Con el PR sin fusionar, vuelve a verification con \`back ${id}\`, ejecuta \`verify ${id}\` sobre el código integrado y \`advance\` dos veces (a completion y a done).`
+        : `Ejecuta \`node scripts/harness/cli.ts verify ${id}\`.`;
   const text = readTextIfExists(join(ctx.change.dir, '07-verification.md'));
   if (!text) {
     ctx.findings.push(err('HC-09', 'Falta 07-verification.md.'));
