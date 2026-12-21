@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t2-07-seed-arnes-pruebas-db
 security_review: required
-current_task: P1
+current_task: ""
 request_spec_sha256: 37a62d498da46ab77daeb8e633d23a499224968f06eb6d6cd98769ea6582b540
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:45:17Z
 created_at: 2026-12-21T15:34:40Z
-updated_at: 2026-12-21T16:04:43Z
+updated_at: 2026-12-21T16:23:39Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-21T16:04:43Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Arnés base: entorno local y SQL (T2-08) | green | #2 GREEN |
+| P1 | Arnés base: entorno local y SQL (T2-08) | done | #3 CHECK |
 | P2 | Script de seed (T2-07) | pending | — |
 | P3 | El arnés ejecuta el seed y ofrece clientes por rol (T2-08) | pending | — |
 | P4 | Factoría de tickets en cualquier estado (T2-08) | pending | — |

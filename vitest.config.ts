@@ -36,6 +36,8 @@ const config: ViteUserConfig = {
           ],
           // Recrea la base y prepara el entorno local una vez por ejecución (C-02, T2-08).
           globalSetup: ["tests/db/harness/globalSetup.ts"],
+          // Cada consulta pasa por la CLI de Supabase y puede tardar varios segundos.
+          testTimeout: 60_000,
           // Todas las pruebas DB comparten una única base de datos local.
           fileParallelism: false,
           ...strictRun,
