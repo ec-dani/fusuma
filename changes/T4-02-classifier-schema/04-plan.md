@@ -58,14 +58,25 @@ P1 → P2 → P3 → P4, en serie: las cuatro tocan `schema.ts`. Ninguna toca fi
 | --- | --- |
 | La conversión a JSON Schema de Zod 4 cambia entre versiones. | CA-1 fija el resultado con `z.toJSONSchema`; la versión de `zod` está fijada. |
 | Un `safeParse` que devuelve el error de Zod filtraría la respuesta. | CA-7 comprueba el resultado exacto `{ ok: false }` con un centinela. |
-| Redondeo de coma flotante en el límite de 3 decimales. | Los casos de CA-3 evitan los empates exactos; la regla es `Math.round(x * 1000) / 1000`. |
+| Redondeo de coma flotante en el límite de 3 decimales. | Los casos de CA-3 evitan los empates exactos; la regla es `Math.round(x * 1000) / 1000` y el rango se comprueba antes de redondear. |
 
 ## 5. Definition of Done aplicable
 
 - §2 completa. §2.1: no cambia ningún contrato; AI_SPECIFICATION §4 se actualiza con versión «pendiente» (regla de versionado por carriles).
-- §3.3: sin `next/*` ni `server-only` (CA-8); respuesta inválida fuera de resultados y logs (CA-7). No hay prompt, esquema evaluado ni modelo nuevos: no hace falta AT-38.
+- §3.3: sin `next/*` ni `server-only` (CA-8); respuesta inválida fuera de resultados y logs (CA-7).
+- §3.6 (prompt, esquema o modelo): no aplica porque T4-02 crea el esquema inicial, sin prompt ni modelo evaluados todavía; AT-38 la hará T4-13 con este esquema.
 - Revisión de seguridad obligatoria: toca `src/server/classifier/**`.
 
 ## 6. Revisión previa
 
-<!-- Pendiente del subagente spec-reviewer. -->
+`spec-reviewer` (21/12/2026): «listo para aprobación», sin bloqueantes y 7 observaciones, atendidas así:
+
+- O1: CA-3 y DD-2 fijan que el rango se valida antes de redondear (`1.0004` y `-0.0004` se rechazan, `0,9996` pasa a `1`).
+- O2: CA-7 se acota a entradas realistas, incluido `BigInt`.
+- O3: nueva DA-3 para el id de la prueba de pureza.
+- O4: §5 deja escrito por qué no aplica DEFINITION_OF_DONE §3.6.
+- O5: 02-impact alineado con CA-3.
+- O6: DD-2 cita DA-2.
+- O7: P1 mezcla forma y pureza; se acepta (tamaño S).
+
+El revisor comprobó con el Zod instalado que el recorte va antes de contar, que `overwrite` y `trim` no rompen la conversión a JSON Schema y que el orden de campos y `additionalProperties: false` se conservan.

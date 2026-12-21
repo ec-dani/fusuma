@@ -58,7 +58,7 @@ Ninguna pantalla ni comando. Las pruebas actuales (T1-04, T1-05, T3-01, T4-01) n
 | --- | --- | --- |
 | IR-12 (cambios de API en AI SDK 7 / Zod 4) | Sí, bajo | Comprobado en el instalado: `z.strictObject`, `.trim()`, `.overwrite()` y `z.toJSONSchema` conservan el orden de campos y `additionalProperties: false`. Una prueba fija la conversión a JSON Schema. |
 | Filtrar la respuesta por el error de validación | Media, impacto alto | La función pública no devuelve `ZodError` ni el valor; prueba con centinela. |
-| Redondeo de coma flotante | Baja | `Math.round(x * 1000) / 1000`; casos 0,8234 y 0,8235 en las pruebas. |
+| Redondeo de coma flotante | Baja | `Math.round(x * 1000) / 1000`; casos 0,8234 y 0,8236 en las pruebas, y el rango se valida antes de redondear. |
 
 ## Skills aplicadas
 
