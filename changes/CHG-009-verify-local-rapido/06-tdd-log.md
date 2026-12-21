@@ -8,3 +8,7 @@
 | 2 | 2026-12-21T19:04:44Z | P1 | GREEN | `node --test scripts/harness/test/units.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 71a7d7a+ |
 | 3 | 2026-12-21T19:04:56Z | P1 | REFACTOR | `node --test scripts/harness/test/units.test.ts` | exit 0 · sin informe (unknown) · typecheck ok, lint ok | ejecutor no reconocido: verde por código de salida | 71a7d7a+ |
 | 4 | 2026-12-21T19:06:21Z | P1 | CHECK | `node --test scripts/harness/test/units.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 71a7d7a+ |
+| 5 | 2026-12-21T19:08:39Z | P2 | RED | `node --test --test-name-pattern="HT-31" scripts/harness/test/flow.test.ts` | exit 1 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | e8746a3+ |
+| 6 | 2026-12-21T19:11:40Z | P2 | GREEN | `node --test --test-name-pattern="HT-31" scripts/harness/test/flow.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | e8746a3+ |
+| 7 | 2026-12-21T19:12:32Z | P2 | REFACTOR | `node --test --test-name-pattern="HT-31" scripts/harness/test/flow.test.ts` | exit 0 · sin informe (unknown) · typecheck ok, lint ok | ejecutor no reconocido: verde por código de salida | e8746a3+ |
+| 8 | 2026-12-21T19:15:49Z | P2 | CHECK | `node --test --test-name-pattern="HT-31" scripts/harness/test/flow.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | e8746a3+ |

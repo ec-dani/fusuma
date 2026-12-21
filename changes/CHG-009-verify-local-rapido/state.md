@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T18:43:43Z
 created_at: 2026-12-21T17:45:07Z
-updated_at: 2026-12-21T19:06:21Z
+updated_at: 2026-12-21T19:15:49Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-21T19:06:21Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Selección pura de pruebas del harness | done | #4 CHECK |
-| P2 | Gate harness-tests en verify | pending | — |
+| P2 | Gate harness-tests en verify | done | #8 CHECK |
 | P3 | --full-harness, fallo del gate y HC-09 | pending | — |
 | P4 | Skills y CLAUDE.md: CI en verde y permiso de push | pending | — |
 | P5 | Permisos de push intactos | pending | — |
