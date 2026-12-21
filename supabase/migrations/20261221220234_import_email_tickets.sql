@@ -11,7 +11,39 @@ as $$
 #variable_conflict use_column
 declare
   v_created text[];
+  v_item jsonb;
+  v_keys text[];
+  v_invalid boolean;
+  v_expected constant text[] :=
+    array['body', 'external_id', 'from_email', 'from_name', 'received_at', 'subject'];
 begin
+  -- Forma del lote: array de objetos con exactamente las seis claves, todas de texto, y un
+  -- received_at que se pueda convertir. Cualquier otra cosa es invalid_input (DATA_MODEL §5.2) y
+  -- no se inserta nada. Los límites de longitud y formato son los de la tabla.
+  if p_emails is null or jsonb_typeof(p_emails) <> 'array' then
+    raise exception using errcode = 'P0001', message = 'invalid_input';
+  end if;
+  for v_item in select e from jsonb_array_elements(p_emails) as t(e) loop
+    v_invalid := jsonb_typeof(v_item) <> 'object';
+    if not v_invalid then
+      select array_agg(k order by k) into v_keys from jsonb_object_keys(v_item) as k;
+      v_invalid := v_keys is distinct from v_expected
+        or exists (
+          select 1 from jsonb_each(v_item) as kv where jsonb_typeof(kv.value) <> 'string'
+        );
+    end if;
+    if not v_invalid then
+      begin
+        perform (v_item ->> 'received_at')::timestamptz;
+      exception when others then
+        v_invalid := true;
+      end;
+    end if;
+    if v_invalid then
+      raise exception using errcode = 'P0001', message = 'invalid_input';
+    end if;
+  end loop;
+
   -- Sentencia 1: inserta ordenado por (external_id, orden en el lote), con solo la primera aparición
   -- de cada external_id, y los eventos de lo realmente creado (INV-08). Los CTE que modifican datos se
   -- ejecutan siempre hasta el final. Se guardan los external_id creados.
