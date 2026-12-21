@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t2-07-seed-arnes-pruebas-db
 security_review: required
-current_task: P7
+current_task: ""
 request_spec_sha256: 37a62d498da46ab77daeb8e633d23a499224968f06eb6d6cd98769ea6582b540
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:45:17Z
 created_at: 2026-12-21T15:34:40Z
-updated_at: 2026-12-21T17:42:25Z
+updated_at: 2026-12-21T18:46:45Z
 ---
 # Estado del cambio
 
@@ -31,7 +31,7 @@ updated_at: 2026-12-21T17:42:25Z
 | P4 | Factoría de tickets en cualquier estado (T2-08) | done | #12 CHECK |
 | P5 | Pruebas AT-41 y TP-04 de tests/db/schema pasan a Vitest (T2-10) | done | #15 CHECK |
 | P6 | AT-31, AT-32, AT-34 y REV-04 de tests/db/schema pasan a Vitest (T2-10) | done | #18 CHECK |
-| P7 | Aislamiento de lectura y escritura directa con clientes reales (T2-10) | in-progress | — |
+| P7 | Aislamiento de lectura y escritura directa con clientes reales (T2-10) | done | #21 CHECK |
 | P8 | Historial inmutable, inmutabilidad y CHECK de tickets (T2-10) | pending | — |
 | P9 | Auditoría de catálogo (T2-10) | pending | — |
 
