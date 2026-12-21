@@ -29,7 +29,7 @@ HT-29 es `scripts/harness/test/ci-quality.test.ts`: lee el texto de `quality.yml
 | CA-4 | Dado `quality.yml`, cuando se lee, entonces `actions/setup-node` lleva `cache: npm` y `node-version: 24`, las versiones de `actions/checkout` y `actions/setup-node` son las de `harness.yml`, `permissions` es solo `contents: read`, el checkout lleva `persist-credentials: false`, el job se llama `quality`, hay `timeout-minutes: 15` y se dispara en `pull_request` y en `push` con `branches-ignore: [main]`. | TP-02, HT-29 | U |
 | CA-5 | Dado un texto de workflow con `env:`, con un secreto, sin `pull_request`, con permisos más amplios o con los pasos desordenados, cuando se evalúa, entonces `checkQuality` devuelve un fallo para cada defecto. | TP-02, HT-29 | U |
 | CA-6 | Dado `harness.yml`, cuando termina este cambio, entonces conserva sus jobs `harness-consistency` y `harness-ready`, y la suite completa del harness pasa. | HT-29, TP-19 | U |
-| CA-7 | Dado un PR de este cambio en GitHub, cuando corre `quality`, entonces el check termina en verde con los siete pasos. | HV-05 | REV |
+| CA-7 | Dado un PR de este cambio en GitHub, cuando corre `quality`, entonces el check termina en verde con los siete pasos. | TP-02, HV-05 | REV |
 | CA-8 | Dado el repositorio, cuando termina este cambio, entonces el check `quality` figura como obligatorio en el ruleset de `main`. | VER-09, HV-04 | REV |
 
 ## 4. Decisiones de diseño
