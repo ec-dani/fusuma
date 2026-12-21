@@ -22,7 +22,7 @@ Efectos esperados, no sorpresas: el gate `harness-tests` se inserta antes de `ha
 ### P2 · Gate harness-tests en verify
 - **Depende de:** P1
 - **Ficheros:** `scripts/harness/lib/verify.ts`, `scripts/harness/test/flow.test.ts`
-- **Pruebas:** HT-31
+- **Pruebas:** TP-19, HT-31
 - **Comando:** `node --test --test-name-pattern="HT-31" scripts/harness/test/flow.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2
@@ -31,7 +31,7 @@ Efectos esperados, no sorpresas: el gate `harness-tests` se inserta antes de `ha
 ### P3 · --full-harness, fallo del gate y HC-09
 - **Depende de:** P2
 - **Ficheros:** `scripts/harness/lib/verify.ts`, `scripts/harness/lib/checks.ts`, `scripts/harness/cli.ts`, `scripts/harness/test/flow.test.ts`
-- **Pruebas:** HT-31, HT-19
+- **Pruebas:** TP-19, HT-31, HT-19
 - **Comando:** `node --test --test-name-pattern="HT-31" scripts/harness/test/flow.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2
@@ -40,7 +40,7 @@ Efectos esperados, no sorpresas: el gate `harness-tests` se inserta antes de `ha
 ### P4 · Skills y CLAUDE.md: CI en verde y permiso de push
 - **Depende de:** P3
 - **Ficheros:** `.claude/skills/verification/SKILL.md`, `.claude/skills/dev-flow/SKILL.md`, `CLAUDE.md`
-- **Pruebas:** HV-03, HV-06
+- **Pruebas:** REV-07, HV-03, HV-06
 - **Comando:** `grep -c "test:harness" CLAUDE.md`
 - **TDD:** no aplica: documentación de proceso, sin comportamiento ejecutable
 - **DoD:** §2
@@ -49,7 +49,7 @@ Efectos esperados, no sorpresas: el gate `harness-tests` se inserta antes de `ha
 ### P5 · Permisos de push intactos
 - **Depende de:** P4
 - **Ficheros:** `.claude/settings.json`
-- **Pruebas:** HV-06
+- **Pruebas:** REV-07, HV-06
 - **Comando:** `git diff --exit-code origin/main...HEAD -- .claude/settings.json .githooks scripts/harness/lib/bashguard.ts scripts/harness/lib/hooks.ts`
 - **TDD:** no aplica: comprobación sobre el diff, sin código nuevo
 - **DoD:** §2
