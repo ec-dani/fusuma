@@ -9,3 +9,4 @@
 | 3 | 2026-12-20T23:54:37Z | P1 | CHECK | `node --test scripts/harness/test/flow.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 3b22f81 |
 | 4 | 2026-12-21T00:00:14Z | P2 | RED | `node --test scripts/harness/test/flow.test.ts` | exit 1 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | 6b46bde+ |
 | 5 | 2026-12-21T00:12:38Z | P2 | GREEN | `node --test scripts/harness/test/flow.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 6b46bde+ |
+| 6 | 2026-12-21T00:17:36Z | P2 | CHECK | `node --test scripts/harness/test/flow.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | a41b64c |
