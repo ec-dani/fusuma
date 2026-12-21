@@ -72,7 +72,9 @@ Veredicto: aprobado (segunda pasada sobre 38f44a3, sin bloqueantes). La primera 
 
 ## 5. Revisión de seguridad
 
-Veredicto del security-reviewer: aprobado, sin bloqueantes (revisó el commit 3b4fe4e, anterior a P10).
+Veredicto: aprobado
+
+security-reviewer, sin bloqueantes; revisó el commit 3b4fe4e, anterior a P10 (el cambio posterior no toca seguridad).
 
 - S1 (importante) `npm run seed` acepta cualquier URL y `updateUserById` pisa contraseñas: aceptado en `02-impact.md` (el seed también se ejecuta en producción en T8-03). Trabajo derivado: T8-03 exige DEMO_PASSWORD fuerte, confirmación de Dani (DP-16) y un VER-xx.
 - S2 (importante) `DEMO_PASSWORD` sin longitud mínima: se trata junto con S1 en T8-03.
@@ -83,7 +85,7 @@ Veredicto del security-reviewer: aprobado, sin bloqueantes (revisó el commit 3b
 - `docs/TEST_PLAN.md`: listado en la §7 de la especificación (TP-20, REV-04).
 - `package.json`: script `seed` (CA-5).
 - `tests/db/schema/stack.ts`: borrado; su contenido está en `tests/db/harness/sql.ts` (DA-3). Ninguna prueba lo importa.
-- `tests/db/schema/*.test.ts` y `rev-04-secrets.test.ts`: migración a Vitest (P5 y P6); solo cambian ejecutor e imports.
+- `tests/db/schema/*.test.ts` y `tests/db/schema/rev-04-secrets.test.ts` (REV-04 ampliado, CA-18): migración a Vitest (P5 y P6); solo cambian ejecutor e imports.
 - `tests/db/schema/at-35-events-append-only.sql` y `at-41-ticket-events.sql`: un recuento de `ticket_events` cada uno se acota a su ticket (`where ticket_id = t_main`), porque la factoría deja eventos ajenos en la base compartida.
 - `tests/db/harness/sql.ts` (`EMPTY_BASE`, que vacía tickets, categorías y perfiles dentro de la transacción revertida de cada bloque SQL) y el escáner de `factory.test.ts` (solo sentencias sobre `ticket_events`): dentro del plan (P2 y P4), ajustes necesarios por el seed y la factoría.
 - `tests/unit/seed/seed-script.test.ts`, `tests/unit/vitest-config.test.ts`, `vitest.config.ts`: proyecto `db` con `globalSetup`, `testTimeout` y sin la exclusión de `tests/db/schema/**` (P1 y P6).
