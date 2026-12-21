@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { MAX_ATTEMPTS, withRetries } from "../../../src/server/classifier/retry";
-import { CONTEXT, INPUT, failure, fakeDeps, scripted, success } from "./retry-helpers";
+import {
+  MAX_ATTEMPTS,
+  withRetries,
+} from "../../../src/server/classifier/retry";
+import {
+  CONTEXT,
+  INPUT,
+  failure,
+  fakeDeps,
+  scripted,
+  success,
+} from "./retry-helpers";
 
 describe("Política de reintentos: llamadas y esperas", () => {
   it("AT-09 un acierto a la primera hace una llamada, sin espera, con la misma entrada", async () => {
@@ -26,7 +36,12 @@ describe("Política de reintentos: llamadas y esperas", () => {
     expect(waits).toEqual([1499]);
   });
 
-  it.each(["invalid_output", "timeout", "rate_limited", "provider_error"] as const)(
+  it.each([
+    "invalid_output",
+    "timeout",
+    "rate_limited",
+    "provider_error",
+  ] as const)(
     "AT-08 AT-09 tres %s seguidos dan 3 llamadas, 2 esperas y el error con 3 intentos",
     async (code) => {
       const { attempt, calls } = scripted([

@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:42:39Z
 created_at: 2026-12-21T15:34:43Z
-updated_at: 2026-12-21T16:00:38Z
+updated_at: 2026-12-21T16:03:41Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-21T16:00:38Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | [T4-06] Reintentos: una llamada, esperas de 1 s y 3 s y tope de 3 intentos | pending | — |
+| P1 | [T4-06] Reintentos: una llamada, esperas de 1 s y 3 s y tope de 3 intentos | done | #4 CHECK |
 | P2 | [T4-06] Reintentos: `retry-after`, acumulación y excepciones del intento | pending | — |
 | P3 | [T4-04] Falso: clasificación por defecto determinista y pureza | pending | — |
 | P4 | [T4-04] Falso: reglas por id de ticket, asunto y marcador, con su prioridad | pending | — |
@@ -48,3 +48,5 @@ updated_at: 2026-12-21T16:00:38Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-21T16:02:32Z · P1: la prueba de pureza esperaba ./contract, pero forbiddenImports ignora los imports ./; corregida la aserción a [].

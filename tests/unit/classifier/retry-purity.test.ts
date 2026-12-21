@@ -8,10 +8,11 @@ const RETRY = fileURLToPath(
 );
 
 describe("Pureza de los reintentos (ARCHITECTURE §4)", () => {
-  it("AT-09 solo importa el contrato", () => {
+  it("AT-09 no importa nada fuera de la carpeta del clasificador", () => {
     const source = readFileSync(RETRY, "utf8");
 
-    expect(forbiddenImports(source).sort()).toEqual(["./contract"]);
+    // forbiddenImports ignora los `./`: no debe importar nada de fuera de la carpeta.
+    expect(forbiddenImports(source)).toEqual([]);
     expect(source).not.toMatch(/\brequire\s*\(/);
     expect(source).not.toMatch(/\bimport\s*\(/);
   });
