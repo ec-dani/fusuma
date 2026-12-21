@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T21:53:14Z
 created_at: 2026-12-21T21:42:00Z
-updated_at: 2026-12-21T22:08:37Z
+updated_at: 2026-12-21T22:11:54Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-21T22:08:37Z
 | --- | --- | --- | --- |
 | P1 | Formato del fichero y casos claros | done | #4 CHECK |
 | P2 | Casos de desempate | done | #8 CHECK |
-| P3 | Casos sin información, en otros idiomas e inyecciones | pending | — |
+| P3 | Casos sin información, en otros idiomas e inyecciones | done | #12 CHECK |
 | P4 | Detector de coincidencias con el pool | pending | — |
 
 ## Historial
