@@ -190,6 +190,8 @@ Ambas con `security_invoker = true`, de modo que aplican el RLS de quien consult
 | `ticket_summary` | Recuento de tickets por `status` (o «sin clasificar») y `assignee_id` | Resumen de la vista de administración (RF-22) |
 | `model_accuracy` | Por categoría del modelo: clasificados por el LLM, corregidos (`category_code <> model_category_code`) y porcentaje | Pantalla opcional de aciertos (RF-41) |
 
+**Forma de `ticket_summary`.** Columnas `status` (`ticket_status`; nulo = sin clasificar), `assignee_id` (`uuid`; nulo = sin clasificar) y `ticket_count` (`bigint`). Una fila por combinación existente de `(status, assignee_id)`: los tickets `pending` y `failed` van juntos en la fila de nulos, y no hay filas de cero ni totales (los arma la consulta de lectura). Con `security_invoker = true`, cada responsable cuenta solo sus tickets y no ve la fila sin clasificar. `SELECT` solo para `authenticated`.
+
 La señal de baja confianza no se materializa: se calcula en la consulta como `classification_source = 'llm' AND model_confidence < umbral AND reviewed_at IS NULL`, con el umbral de la configuración del servidor.
 
 ## 5. Funciones
@@ -219,10 +221,12 @@ Ejecutables solo por `service_role`, es decir, con la clave secreta desde el ser
 
 | Función | Efectos | Evento |
 | --- | --- | --- |
-| `import_email_tickets(p_emails jsonb)` | Inserta los correos con `ON CONFLICT (source, external_id) DO NOTHING`. Devuelve por correo si se creó o ya existía. | `created` por cada ticket nuevo |
+| `import_email_tickets(p_emails jsonb)` | Inserta los correos con `ON CONFLICT (source, external_id) DO NOTHING`. Devuelve por correo si se creó o ya existía. Forma abajo. | `created` por cada ticket nuevo |
 | `apply_ticket_classification(p_ticket_id, p_category, p_confidence, p_reason, p_model_id, p_prompt_version, p_attempts)` | **Solo si sigue sin clasificar**: guarda la propuesta del LLM, categoría vigente = propuesta, responsable vigente de la categoría, estado `new`, suma intentos y limpia el último error. Devuelve `false` si ya estaba clasificado. | `classified` |
 | `record_classification_failure(p_ticket_id, p_error_code, p_attempts)` | Solo si sigue sin clasificar: `failed`, suma intentos, guarda el error. | `classification_failed` |
 | `set_category_owner(p_category, p_owner_id)` | Opcional (RF-42); la ejecuta el administrador. Exige que el perfil tenga rol `owner`. No mueve tickets existentes. | Ninguno |
+
+**Forma de `import_email_tickets`.** `p_emails` es un array JSON de objetos con las claves de texto `external_id`, `from_name`, `from_email`, `subject`, `body` y `received_at` (ISO 8601). Devuelve `table (external_id text, ticket_id uuid, created boolean)`: una fila por correo del lote, en su orden; `created = false` y el `ticket_id` existente si el correo ya estaba (o si se repite dentro del lote). Los tickets nuevos son de origen `email`, `pending`, sin `created_by`, y su evento `created` lleva actor nulo y `details` nulo. El lote es atómico: un `p_emails` que no es un array de objetos con esas claves da el error `invalid_input`, y un correo que viola una restricción de `tickets` rechaza el lote entero sin dejar nada. Un array vacío no hace nada. Los límites de longitud y formato son los de la tabla (§3.3); la función no los duplica.
 
 ## 6. Row Level Security
 

@@ -4,18 +4,18 @@ title: "Función de sistema `import_email_tickets`"
 type: feature
 level: full
 source: backlog
-phase: impact
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t3-06-db-import-summary-categories
-security_review: not-required
+security_review: required
 current_task: ""
 request_spec_sha256: ""
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-21T21:42:26Z
-updated_at: 2026-12-21T21:47:29Z
+updated_at: 2026-12-21T21:47:35Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-21T21:47:29Z
 | --- | --- | --- | --- | --- |
 | 2026-12-21T21:42:26Z | — | discovery | Claude | Cambio creado |
 | 2026-12-21T21:47:29Z | discovery | impact | Claude | Criterios de salida comprobados |
+| 2026-12-21T21:47:35Z | impact | specification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
