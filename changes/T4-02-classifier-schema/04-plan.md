@@ -58,9 +58,19 @@ Todo vive en `src/server/classifier/schema.ts`, sin E/S: pruebas unitarias en `t
 - **DoD:** §2
 - **Hecho cuando:** `npm run typecheck` y `npm run test:unit -- tests/unit/classifier/schema-shape.test.ts` en verde.
 
+### P6 · `parseClassifierOutput` no lanza ni con un objeto hostil
+
+- **Depende de:** P5
+- **Ficheros:** `src/server/classifier/schema.ts`, `tests/unit/classifier/schema-parse.test.ts`
+- **Pruebas:** AT-08
+- **Comando:** `npm run test:unit -- tests/unit/classifier/schema-parse.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** un objeto con un getter que lanza un texto centinela y un `Proxy` que lanza dan exactamente `{ ok: false }` y la serialización no contiene el centinela (hallazgo S1 de la revisión de seguridad, que cumple CA-7 de forma más estricta). RED: la excepción se propaga.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5, en serie: P1 a P4 tocan `schema.ts`. Ninguna toca ficheros de otro carril. Los gates completos los ejecuta `verify` en la fase 7.
+P1 → P2 → P3 → P4 → P5 → P6, en serie: P1 a P4 y P6 tocan `schema.ts`. Ninguna toca ficheros de otro carril. Los gates completos los ejecuta `verify` en la fase 7.
 
 ## 4. Riesgos del plan
 

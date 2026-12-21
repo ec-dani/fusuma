@@ -22,6 +22,7 @@ describe("parseClassifierOutput (C-06, RN-09)", () => {
     });
   });
 
+  // La aserción de tipo la comprueba `npm run typecheck`; en ejecución solo fija la forma.
   it("AT-07 el valor entregado encaja en los campos de ClassificationSuccess", () => {
     const result = parseClassifierOutput({});
     if (result.ok) {
@@ -60,6 +61,33 @@ describe("parseClassifierOutput (C-06, RN-09)", () => {
 
     for (const raw of inputs) {
       expect(parseClassifierOutput(raw)).toEqual({ ok: false });
+    }
+  });
+
+  it("AT-08 no lanza ni expone el texto de la excepción con un objeto hostil", () => {
+    const withThrowingGetter = {
+      get motivo(): string {
+        throw new Error(SENTINEL);
+      },
+      categoria: "acceso",
+      confianza: 0.8,
+    };
+    const hostileProxy = new Proxy(
+      {},
+      {
+        get() {
+          throw new Error(SENTINEL);
+        },
+        ownKeys() {
+          throw new Error(SENTINEL);
+        },
+      },
+    );
+
+    for (const raw of [withThrowingGetter, hostileProxy]) {
+      const result = parseClassifierOutput(raw);
+      expect(result).toEqual({ ok: false });
+      expect(JSON.stringify(result)).not.toContain(SENTINEL);
     }
   });
 });
