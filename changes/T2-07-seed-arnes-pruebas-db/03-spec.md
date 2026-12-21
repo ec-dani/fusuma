@@ -25,26 +25,26 @@ Las pruebas de la sección DB son ficheros de `tests/db/` del proyecto `db` de V
 
 | Id | Criterio | Prueba | Nivel |
 | --- | --- | --- | --- |
-| CA-1 | Dada la base recreada y `DEMO_PASSWORD` definida, cuando se ejecuta el seed, entonces hay 5 usuarios en Auth con el email confirmado, 5 perfiles con el nombre y el rol de DATA_MODEL §7 y 4 categorías con su `owner_id` y `sort_order` 1 a 4 en el orden de la tabla. | AT-41 | DB |
+| CA-1 | Dado el estado tras el arranque del arnés (base recreada y seed ejecutado con `DEMO_PASSWORD`), cuando se consulta Auth y las tablas, entonces hay 5 usuarios en Auth con el email confirmado, 5 perfiles con el nombre y el rol de DATA_MODEL §7 y 4 categorías con su `owner_id` y `sort_order` 1 a 4 en el orden de la tabla. | AT-41 | DB |
 | CA-2 | Dado el seed ya ejecutado, cuando se ejecuta una segunda vez (también tras cambiar `DEMO_PASSWORD`), entonces termina sin error, los ids de usuario no cambian, no hay filas duplicadas y la contraseña vigente es la nueva. | AT-41 | DB |
-| CA-3 | Dado el seed ejecutado, cuando cada uno de los cinco usuarios inicia sesión con `DEMO_PASSWORD`, entonces obtiene sesión con su email; con una contraseña incorrecta, entonces el inicio falla. | AT-30 (parte: datos) | DB |
-| CA-4 | Dado el código de `scripts/seed.ts` y sus módulos, cuando se recorren sus importaciones, entonces ninguna llega a `server-only` ni a `next/*`, y el cliente de sistema lo construye el propio script; si falta `DEMO_PASSWORD` o la clave secreta, entonces termina con un mensaje que nombra la variable y no toca la base. | AT-41 | U |
+| CA-3 | Dado el seed ejecutado, cuando cada uno de los cinco usuarios inicia sesión con `DEMO_PASSWORD`, entonces obtiene sesión con su email; con una contraseña incorrecta, entonces el inicio falla. Es solo la parte de datos de AT-30; su E2E con el navegador es de T6. | AT-30 (parte: datos) | DB |
+| CA-4 | Dado el código de `scripts/seed.ts` y sus módulos, cuando la prueba carga `scripts/seed.ts` con `server-only` y `next/*` simulados para que fallen al importarse, entonces la carga termina sin error y el cliente de sistema lo construye el propio script; si falta `DEMO_PASSWORD` o la clave secreta, entonces termina con un mensaje que nombra la variable y no toca la base. | AT-41 | U |
 | CA-5 | Dado el repositorio, cuando se lee `package.json` y el README, entonces `npm run seed` existe y el README lista los cinco usuarios demo con su email y rol y dice de dónde sale la contraseña (SEC §8). | REV-04 | REV |
 
 ### T2-08 · Arnés de pruebas de base de datos (C-02)
 
 | Id | Criterio | Prueba | Nivel |
 | --- | --- | --- | --- |
-| CA-6 | Dada una ejecución de `npm run test:db`, cuando arranca, entonces el arnés ejecuta una sola vez `supabase db reset` y el seed, y expone la URL y las claves locales sin leer ningún fichero `.env*`. | TP-20 | DB |
+| CA-6 | Dada una ejecución de `npm run test:db`, cuando arranca, entonces antes de cualquier prueba hay una base recreada con los cinco usuarios sembrados en Auth, y `getEnv()` devuelve la URL y las tres claves locales obtenidas de `supabase status`, con el proceso sin ninguna variable de Supabase previa. | TP-20 | DB |
 | CA-7 | Dado el arnés, cuando se pide un cliente, entonces hay uno autenticado por cada usuario demo, uno `anon` y uno con la clave secreta; cada uno actúa con su rol (el usuario lee su perfil, `anon` recibe `42501` sobre `profiles`, la clave secreta lee todo). | TP-20 | DB |
 | CA-8 | Dada la factoría, cuando se crea un ticket en cada estado (pendiente, fallido, clasificado por LLM con confianza X, asignación manual, Resuelto, reasignado), entonces la fila cumple los `CHECK` y los triggers de la base y tiene sus eventos de `ticket_events`. | TP-20 | DB |
-| CA-9 | Dado el arnés, cuando la misma prueba o el mismo fichero se ejecutan dos veces seguidas sin `db reset` y en orden inverso, entonces siguen en verde: cada prueba crea sus datos con identificadores únicos y el arnés no borra nada de `ticket_events` (DA-4 de T2-04). | TP-20 | DB |
+| CA-9 | Dada la factoría, cuando se crea dos veces seguidas el mismo estado, entonces no hay colisión (`external_id` distinto) y ninguna función del arnés ejecuta `TRUNCATE` ni `DELETE` sobre `ticket_events` (DA-4 de T2-04, comprobado leyendo el código del arnés). La ejecución en orden inverso se comprueba en verificación con `npx vitest run --project db --sequence.shuffle`. | TP-20 | DB |
 
 ### T2-10 · Pruebas de seguridad del esquema
 
 | Id | Criterio | Prueba | Nivel |
 | --- | --- | --- | --- |
-| CA-10 | Dado el proyecto `db` de Vitest, cuando se ejecuta `npm run test:db`, entonces corren también las pruebas de `tests/db/schema/`, sin la exclusión de `vitest.config.ts`, con las 32 pruebas de partida conservando su título con id y sin importar `node:test`. | AT-41 | DB |
+| CA-10 | Dado el proyecto `db` de Vitest, cuando se ejecuta `npm run test:db`, entonces corren también las pruebas de `tests/db/schema/`, sin la exclusión de `vitest.config.ts`, con las 32 pruebas de partida (los 32 títulos con id de `tests/db/schema/*.test.ts`) conservando su título y sus aserciones, y sin importar `node:test`. | AT-41 | DB |
 | CA-11 | Dados tickets de varios responsables creados con la factoría, cuando cada usuario consulta `tickets` y `ticket_events` con su cliente, entonces el administrador ve todos, cada responsable solo los suyos y los eventos de los suyos, y `anon` recibe `42501` (DA-5 de T2-04). | AT-31 | DB |
 | CA-12 | Dados los clientes `anon` y de cada usuario, cuando intentan `INSERT`, `UPDATE` y `DELETE` directos sobre las cuatro tablas, entonces reciben `42501`; con la clave secreta, `INSERT` en `tickets` y `ticket_events` funciona. | AT-32 | DB |
 | CA-13 | Dado un evento existente, cuando se intenta `UPDATE`, `DELETE` o `TRUNCATE` con la clave secreta y con SQL, entonces se rechaza (trigger o falta de privilegio) y el evento no cambia. | AT-35 | DB |
@@ -53,7 +53,7 @@ Las pruebas de la sección DB son ficheros de `tests/db/` del proyecto `db` de V
 | CA-16 | Dada la base recreada, cuando se recorre el catálogo, entonces toda tabla de `public` tiene RLS activado y solo políticas `SELECT`; `anon` no tiene ningún privilegio de tabla y `authenticated` solo `SELECT` (`has_table_privilege`, los ocho privilegios); y los `default privileges` no abren tablas ni funciones nuevas. | TP-04 | DB |
 | CA-17 | Dada la base recreada, cuando se recorren las funciones de `public` y de `private`, entonces todas llevan `search_path` vacío, las que no devuelven `trigger` son `SECURITY DEFINER`, `EXECUTE` no lo tiene `PUBLIC` ni `anon`, y `authenticated` solo lo tiene en `private.is_admin` y en las de una lista permitida que hoy está vacía; la prueba pasa en vacío para funciones aún no creadas. | TP-04 | DB |
 | CA-18 | Dados los ficheros versionados (`git ls-files`), cuando se buscan claves o `.env*`, entonces no hay ninguno salvo `.env.example` (la prueba REV-04 de T2-01, ahora en Vitest y sobre todos los ficheros). | REV-04 | DB |
-| CA-19 | Dada la configuración local de Auth, cuando un cliente intenta registrarse con email o de forma anónima, entonces recibe `signup_disabled` y `anonymous_provider_disabled` y `auth.users` no cambia (AT-34 de T2-01, ahora con el cliente de Supabase). | AT-34 | DB |
+| CA-19 | Dada la configuración local de Auth, cuando se ejecuta AT-34 de T2-01 en Vitest, entonces sus mismas pruebas (configuración y peticiones HTTP a Auth) pasan sin cambiar aserciones; solo cambia el ejecutor (DA-4). | AT-34 | DB |
 
 ## 4. Decisiones de diseño
 
@@ -64,7 +64,7 @@ Las pruebas de la sección DB son ficheros de `tests/db/` del proyecto `db` de V
 | DD-3 | El arnés vive en `tests/db/harness/` (`globalSetup.ts`, `env.ts`, `clients.ts`, `factory.ts`, `sql.ts`). `sql.ts` conserva `supabase db query` (una sentencia por llamada) para catálogo y bloques `DO` y sustituye a `tests/db/schema/stack.ts`. No se añade `pg` (DP-15). | Las pruebas de catálogo necesitan SQL de superusuario y la CLI ya es la vía; el resto va por `supabase-js` como cada rol. | Añadir una dependencia `pg`; reescribir los bloques `DO` como llamadas a la API. |
 | DD-4 | `globalSetup` ejecuta `supabase start` si hace falta, `supabase db reset` y `runSeed` una vez por ejecución, lee las claves de `supabase status -o env` y las pone en `process.env` solo para esa ejecución, con un `DEMO_PASSWORD` local de pruebas si no está definida. Nunca imprime las claves. | CA-6 sin `.env*` (CLAUDE.md) y arranque reproducible en CI (T2-09). | Exigir un `.env.test` versionado; leer `.env.local`. |
 | DD-5 | La factoría `createTicket(kind, overrides)` inserta con el cliente de clave secreta (DA-6 de T2-04) y crea los eventos del estado; los identificadores externos son únicos por llamada (`source = 'test'`, `external_id` aleatorio). No hay limpieza: la base se recrea al empezar. | Sin `TRUNCATE` ni `DELETE` sobre `ticket_events` (DA-4), pruebas independientes del orden (CA-9). | Borrar por prefijo al final de cada prueba. |
-| DD-6 | Las pruebas migradas conservan su título, su SQL y sus aserciones; solo cambian el ejecutor (`it` de Vitest) y la ayuda (`sql.ts`). Se compara el recuento (32) antes y después. | HC-13: no relajar pruebas al migrarlas. | Reescribirlas desde cero. |
+| DD-6 | Las pruebas migradas conservan su título, su SQL y sus aserciones (incluido AT-34, que sigue con sus peticiones HTTP); solo cambian el ejecutor (`it` de Vitest) y la ayuda (`sql.ts`). Se compara el recuento (32 títulos con id) antes y después. | HC-13: no relajar pruebas al migrarlas. | Reescribirlas desde cero. |
 | DD-7 | Una prueba por rol se escribe contra clientes reales cuando la API lo permite; las que necesitan SQL (privilegios, políticas, triggers con `set local role`) siguen en bloques `DO`. | Cubre ambas caras: lo que ve cada cliente y lo que dice el catálogo. | Solo SQL; solo clientes. |
 
 ## 5. Contratos
@@ -87,7 +87,7 @@ Las pruebas de la sección DB son ficheros de `tests/db/` del proyecto `db` de V
 | --- | --- | --- | --- |
 | `docs/TEST_PLAN.md` | v1.8 | pendiente | §3.1: T2-08 en TP-20 y T2-10 en REV-04, porque las pruebas de arnés y de claves pasan a este proyecto. |
 
-TASK_BREAKDOWN y TRACEABILITY_MATRIX son documentos de registro: se actualizan en completion (T2-07, T2-08 y T2-10 «hecha en el cambio T2-07», y se corrige la tabla de tareas sin prueba propia). `README.md` (credenciales demo, CA-5) se edita en completion, que es la fase de implementación en la que el hook de registro lo permite, con su revisión REV-04.
+TASK_BREAKDOWN y TRACEABILITY_MATRIX son documentos de registro: se actualizan en completion (T2-07, T2-08 y T2-10 «hecha en el cambio T2-07», y se corrige la tabla de tareas sin prueba propia). `README.md` (credenciales demo, CA-5) se edita en completion, la única fase de ejecución en la que el hook de registro lo permite (DA-6).
 
 ## 8. Decisiones abiertas
 
@@ -97,6 +97,12 @@ TASK_BREAKDOWN y TRACEABILITY_MATRIX son documentos de registro: se actualizan e
 
 > **DA-3.** ¿Dónde acaba `tests/db/schema/stack.ts`? **Propuesta:** se mueve a `tests/db/harness/sql.ts` y se borra, con las pruebas migradas apuntando al nuevo módulo, en el mismo cambio. Alternativa: dejarlo y que el arnés lo reutilice.
 
-> **DA-4.** ¿Hay que ejecutar AT-34, que cambia la configuración de Auth, con el cliente real? **Propuesta:** sí; se prueba con `signUp` y `signInAnonymously` de `supabase-js` y se comprueba que `auth.users` no cambia, además de la configuración. Alternativa: dejar la prueba actual por HTTP.
+> **DA-4.** ¿AT-34 se migra tal cual o se reescribe con el cliente de Supabase? **Propuesta:** tal cual, con sus peticiones HTTP, para no cambiar aserciones al mover el ejecutor (DD-6). Alternativa: reescribirla con `signUp` y `signInAnonymously`.
 
 > **DA-5.** ¿Se pide la revisión de seguridad aunque el cambio no crea superficie de producción? **Propuesta:** sí (`security_review: required`), por la clave secreta del seed y de la factoría y por ser un cambio con SEC críticos (HC-21).
+
+> **DA-6.** ¿Cuándo se edita el README con las credenciales demo (CA-5)? **Propuesta:** en completion, porque el hook de registro solo permite editar el README en specification, planning y completion y antes de la aprobación solo se confirman `changes/` y `docs/`; REV-04 lo comprueba allí. Alternativa: una tarea de implementación, que exigiría permitir el README en esa fase (un cambio `harness`).
+
+> **DA-7.** ¿Se acepta que las tareas P7 a P9 (pruebas con clientes reales y auditoría de catálogo) tengan un RED provocado a propósito, porque el esquema que prueban ya cumple lo pedido? **Propuesta:** sí, con títulos distintos de los de P5 y P6 (llevan «cliente real» o «auditoría» tras el id) para no duplicar pruebas; el RED es una expectativa invertida que el CLI registra como fallo y se corrige en GREEN. Alternativa: fundirlas con P5 y P6 y no registrar RED.
+
+> **DA-8.** ¿Quién arranca la pila local? **Propuesta:** `globalSetup` ejecuta `supabase start` si `supabase status` falla y, si Docker no está disponible, aborta con un mensaje claro; en CI, T2-09 la arranca antes. Alternativa: exigir que la pila esté arrancada y fallar si no.

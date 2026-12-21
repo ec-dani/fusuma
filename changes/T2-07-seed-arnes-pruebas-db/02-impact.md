@@ -8,7 +8,7 @@
 | --- | --- |
 | RF-26, RF-13, RN-02 | Cumple: el seed crea los cinco usuarios demo, sus perfiles y las cuatro categorías con su responsable (DATA_MODEL §7). |
 | RNF-02 | Cumple: `db reset` más `npm run seed` dejan siempre el mismo estado; dos ejecuciones seguidas no cambian nada (AT-41). |
-| RF-27, SEC-05 | AT-34 pasa de `node --test` a Vitest, sin cambiar lo que comprueba. |
+| RF-27, SEC-05 | AT-34 pasa de `node --test` a Vitest tal cual, con sus mismas pruebas (DA-4). |
 | RF-04, RF-28, RF-29, RF-30, RNF-08 | Los comprueban con clientes reales de cada rol AT-31, AT-32, AT-35 y AT-13 (parte del trigger), más una fila válida y otra inválida por cada `CHECK` de `tickets`. |
 | SEC-01 a SEC-04 | TP-04 recorre el catálogo (RLS, políticas, privilegios por rol, `search_path`, `EXECUTE`). |
 | INV-01 a INV-06, INV-09, INV-11 | Los ejercitan las pruebas de `CHECK`, de los triggers y de la inmutabilidad. |
@@ -26,7 +26,7 @@ Ninguna migración ni cambio de esquema. El seed solo inserta o actualiza `profi
 ## Seguridad
 
 - **Controles:** SEC-01 a SEC-05 como objetivo de prueba; no cambia ningún control.
-- **Clave secreta:** entra en el seed y en el arnés. Solo la clave local que genera `supabase start`, nunca una real (CLAUDE.md, DP-16); el script debe negarse a ejecutarse contra una URL que no sea local salvo opción explícita (DA).
+- **Clave secreta:** entra en el seed y en el arnés. Solo la clave local que genera `supabase start`, nunca una real (CLAUDE.md, DP-16); el seed también se ejecuta contra producción en T8-03, así que no lleva guarda de URL local (DEPLOYMENT_PLAN §6).
 - **Contraseña demo:** `DEMO_PASSWORD` por entorno; no se versiona. El README documenta las credenciales demo (RF-26) con el valor de desarrollo local.
 - **Entrada externa nueva:** ninguna.
 - **Revisión de seguridad:** obligatoria. Aunque no crea superficie de producción, el seed maneja la clave secreta y crea usuarios con contraseña conocida, y T2-10 es un cambio de SEC crítico (HC-21).
