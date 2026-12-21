@@ -4,7 +4,7 @@ title: "Consolidar harness ligero: HR-47 y estado de carriles"
 type: docs
 level: light
 source: ad-hoc
-phase: implementation
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: chg-007-consolidacion-harness-ligero
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T08:46:12Z
 created_at: 2026-12-21T08:45:44Z
-updated_at: 2026-12-21T08:47:37Z
+updated_at: 2026-12-21T08:47:44Z
 ---
 # Estado del cambio
 
@@ -34,6 +34,7 @@ updated_at: 2026-12-21T08:47:37Z
 | 2026-12-21T08:45:44Z | — | specification | Claude | Cambio creado |
 | 2026-12-21T08:46:12Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 58c50431) |
 | 2026-12-21T08:47:07Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
+| 2026-12-21T08:47:44Z | implementation | verification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
