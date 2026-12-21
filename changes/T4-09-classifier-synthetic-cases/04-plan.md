@@ -42,7 +42,7 @@ El producto es un fichero de datos, así que el RED lo dan las pruebas que lo de
 
 - **Depende de:** P3
 - **Ficheros:** `tests/unit/classifier/synthetic-overlap.ts`, `tests/unit/classifier/synthetic-pool.test.ts`
-- **Pruebas:** TP-13
+- **Pruebas:** TP-13, REV-09 (la revisión de Dani se confirma en `verification`, no en esta tarea)
 - **Comando:** `npm run test:unit -- tests/unit/classifier/synthetic-pool.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
