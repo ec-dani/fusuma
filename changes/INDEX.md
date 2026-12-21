@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T1-03](T1-03-lint-arquitectura/state.md) | Lint, formato y reglas de arquitectura | feature | implementation | P4 | — | `t1-03-lint-arquitectura` |
+| [T1-03](T1-03-lint-arquitectura/state.md) | Lint, formato y reglas de arquitectura | feature | implementation | — | — | `t1-03-lint-arquitectura` |
 
 ## Cambios cerrados
 
