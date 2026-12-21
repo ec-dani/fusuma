@@ -21,12 +21,27 @@ describe("Esquema de salida del clasificador: confianza (RF-30)", () => {
   });
 
   it("AT-08 acepta 0 y 1 sin cambio", () => {
-    expect(withConfidence(0)).toMatchObject({ success: true, data: { confianza: 0 } });
-    expect(withConfidence(1)).toMatchObject({ success: true, data: { confianza: 1 } });
+    expect(withConfidence(0)).toMatchObject({
+      success: true,
+      data: { confianza: 0 },
+    });
+    expect(withConfidence(1)).toMatchObject({
+      success: true,
+      data: { confianza: 1 },
+    });
   });
 
   it("AT-08 rechaza lo que está fuera de [0, 1] antes de redondear y lo que no es un número finito", () => {
-    for (const value of [1.4, 1.0004, -0.1, -0.0004, Number.NaN, Infinity, "0.8", null]) {
+    for (const value of [
+      1.4,
+      1.0004,
+      -0.1,
+      -0.0004,
+      Number.NaN,
+      Infinity,
+      "0.8",
+      null,
+    ]) {
       expect(withConfidence(value).success).toBe(false);
     }
   });

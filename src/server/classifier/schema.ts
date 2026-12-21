@@ -9,7 +9,8 @@ import { z } from "zod";
 import { CATEGORY_CODES, type CategoryCode } from "../../domain/categories";
 
 /** A 3 decimales (AI_SPECIFICATION §4). Se aplica tras comprobar el rango. */
-const roundConfidence = (value: number): number => Math.round(value * 1000) / 1000;
+const roundConfidence = (value: number): number =>
+  Math.round(value * 1000) / 1000;
 
 export const classifierOutputSchema = z.strictObject({
   motivo: z.string().trim().min(10).max(300),
@@ -19,7 +20,10 @@ export const classifierOutputSchema = z.strictObject({
 
 /** Respuesta válida, ya normalizada y con los nombres del contrato C-06. */
 export type ParsedClassifierOutput =
-  | { ok: true; value: { reason: string; category: CategoryCode; confidence: number } }
+  | {
+      ok: true;
+      value: { reason: string; category: CategoryCode; confidence: number };
+    }
   | { ok: false };
 
 /**
@@ -31,7 +35,10 @@ export function parseClassifierOutput(raw: unknown): ParsedClassifierOutput {
     const parsed = classifierOutputSchema.safeParse(raw);
     if (!parsed.success) return { ok: false };
     const { motivo, categoria, confianza } = parsed.data;
-    return { ok: true, value: { reason: motivo, category: categoria, confidence: confianza } };
+    return {
+      ok: true,
+      value: { reason: motivo, category: categoria, confidence: confianza },
+    };
   } catch {
     // Un getter o un proxy hostil puede lanzar con texto de la respuesta: no sale.
     return { ok: false };

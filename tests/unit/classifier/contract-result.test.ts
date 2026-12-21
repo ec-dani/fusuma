@@ -72,7 +72,9 @@ describe("Contrato del clasificador: resultados e interfaz (C-06, AI_SPECIFICATI
       inputTokens: number | null;
       outputTokens: number | null;
     }>();
-    expectTypeOf<ClassifyContext>().toEqualTypeOf<{ ticketId: string | null }>();
+    expectTypeOf<ClassifyContext>().toEqualTypeOf<{
+      ticketId: string | null;
+    }>();
     expectTypeOf<ClassificationResult>().toEqualTypeOf<
       ClassificationSuccess | ClassificationFailure
     >();
@@ -80,11 +82,17 @@ describe("Contrato del clasificador: resultados e interfaz (C-06, AI_SPECIFICATI
 
   it("TP-22 Classifier.classify recibe entrada y contexto y devuelve una promesa de resultado", async () => {
     expectTypeOf<Classifier["classify"]>().toEqualTypeOf<
-      (input: ClassifierInput, context: ClassifyContext) => Promise<ClassificationResult>
+      (
+        input: ClassifierInput,
+        context: ClassifyContext,
+      ) => Promise<ClassificationResult>
     >();
 
     const echo: Classifier = { classify: async () => success };
-    const result = await echo.classify({ subject: "a", body: "b" }, { ticketId: null });
+    const result = await echo.classify(
+      { subject: "a", body: "b" },
+      { ticketId: null },
+    );
     expect(result).toBe(success);
   });
 });

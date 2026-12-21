@@ -31,7 +31,10 @@ export const CLASSIFIER_ERROR_CODES = [
 
 export type ClassifierErrorCode = (typeof CLASSIFIER_ERROR_CODES)[number];
 
-const NOT_RETRYABLE: readonly ClassifierErrorCode[] = ["refused", "config_error"];
+const NOT_RETRYABLE: readonly ClassifierErrorCode[] = [
+  "refused",
+  "config_error",
+];
 
 /** ¿Se reintenta? Todos salvo `refused` y `config_error` (§7). */
 export function isRetryableError(code: ClassifierErrorCode): boolean {
@@ -81,7 +84,8 @@ export type ClassificationFailure = {
   retryAfterMs: number | null;
 };
 
-export type ClassificationResult = ClassificationSuccess | ClassificationFailure;
+export type ClassificationResult =
+  ClassificationSuccess | ClassificationFailure;
 
 export function isClassificationSuccess(
   result: ClassificationResult,
@@ -91,7 +95,10 @@ export function isClassificationSuccess(
 
 /** Nunca rechaza la promesa: todo fallo es un resultado de error. */
 export type Classifier = {
-  classify(input: ClassifierInput, context: ClassifyContext): Promise<ClassificationResult>;
+  classify(
+    input: ClassifierInput,
+    context: ClassifyContext,
+  ): Promise<ClassificationResult>;
 };
 
 /**
@@ -104,5 +111,6 @@ export const CLASSIFIER_ERROR_MESSAGES = {
   rate_limited: "Se superó el límite de peticiones al modelo.",
   provider_error: "Error del proveedor del modelo o de la red.",
   refused: "El modelo se negó a responder por sus filtros de seguridad.",
-  config_error: "Error de configuración del clasificador: credenciales o modelo.",
+  config_error:
+    "Error de configuración del clasificador: credenciales o modelo.",
 } as const satisfies Record<ClassifierErrorCode, string>;

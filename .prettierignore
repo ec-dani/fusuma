@@ -3,6 +3,13 @@
 scripts/harness/
 changes/
 
+# DA-2 de T1-03: ficheros del harness (solo se tocan en un cambio harness) y documentación de arranque.
+.claude/
+CLAUDE.md
+AGENTS.md
+README.md
+REVISION_ARRANQUE.md
+
 # Documentación y datos de entrada: se versionan tal cual.
 docs/
 analisis/

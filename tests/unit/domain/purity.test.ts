@@ -4,7 +4,9 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { forbiddenImports } from "./forbidden-imports";
 
-const DOMAIN_DIR = fileURLToPath(new URL("../../../src/domain/", import.meta.url));
+const DOMAIN_DIR = fileURLToPath(
+  new URL("../../../src/domain/", import.meta.url),
+);
 
 describe("Pureza de src/domain (ARCHITECTURE §4, C-04)", () => {
   it("TP-11 detecta importaciones no relativas y admite las de ./", () => {
@@ -26,7 +28,9 @@ describe("Pureza de src/domain (ARCHITECTURE §4, C-04)", () => {
   });
 
   it("TP-11 ningún módulo de src/domain importa nada fuera de src/domain", () => {
-    const files = readdirSync(DOMAIN_DIR).filter((name) => name.endsWith(".ts"));
+    const files = readdirSync(DOMAIN_DIR).filter((name) =>
+      name.endsWith(".ts"),
+    );
     expect(files.length).toBeGreaterThan(0);
 
     for (const name of files) {

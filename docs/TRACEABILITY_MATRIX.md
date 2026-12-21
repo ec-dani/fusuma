@@ -31,12 +31,11 @@ Las 85 tareas tienen criterios de aceptación (309 casillas en total, al menos u
 
 La v1.3 decía 282, pero el mismo recuento sobre sus fichas daba 288; la diferencia con 299 son las fichas nuevas T3-12 y T6-13 y los criterios que CHG-001 añade o reescribe.
 
-10 tareas no escriben una prueba con id propio, todas del MVP. Es intencionado y cada caso tiene otra forma de verificarse:
+7 tareas no escriben una prueba con id propio, todas del MVP. Es intencionado y cada caso tiene otra forma de verificarse:
 
 | Tareas | Por qué no tienen prueba propia | Cómo se verifican |
 | --- | --- | --- |
 | T2-08, T4-04 | Son la infraestructura de las pruebas DB y el clasificador falso. | Las usan todas las pruebas posteriores; un fallo suyo rompe la suite. |
-| T2-04, T2-05, T2-06 | Excepción de [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) §4.1: el arnés DB aún no existe. Van juntas en el cambio agrupado `T2-04` (DM-10). | `db reset` en CI; sus pruebas llegan en T2-10, que bloquea F3. |
 | T4-01 | Solo define tipos. | Typecheck y las pruebas de T4-02 a T4-08. |
 | T1-11 | Documentación. | Revisión en el PR. |
 | T1-08, T8-01, T8-03 | Configuración de cuentas. | Evidencia según [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) §3.7 y pasos de [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) §7. |

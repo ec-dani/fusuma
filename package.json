@@ -11,6 +11,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit && tsc -p scripts/harness",
     "harness": "node scripts/harness/cli.ts",
     "test:harness": "node --test \"scripts/harness/test/*.test.ts\"",
