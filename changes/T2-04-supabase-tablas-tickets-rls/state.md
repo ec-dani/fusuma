@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t2-04-supabase-tablas-tickets-rls
 security_review: required
-current_task: P4
+current_task: ""
 request_spec_sha256: 4dcfbc4d4b08b51eb138799489247ea6ebd54ca125b248ae51257b6c7ada6fd2
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T09:11:07Z
 created_at: 2026-12-21T08:50:44Z
-updated_at: 2026-12-21T10:18:13Z
+updated_at: 2026-12-21T10:37:28Z
 ---
 # Estado del cambio
 
@@ -28,7 +28,7 @@ updated_at: 2026-12-21T10:18:13Z
 | P1 | Migración de `tickets`: tabla, restricciones e índices (T2-04) | done | #3 CHECK |
 | P2 | Triggers de `tickets`: inmutabilidad y `updated_at` (T2-04) | done | #6 CHECK |
 | P3 | Migración de `ticket_events` (T2-05) | done | #9 CHECK |
-| P4 | Esquema `private`, `is_admin()` y privilegios (T2-06) | in-progress | — |
+| P4 | Esquema `private`, `is_admin()` y privilegios (T2-06) | done | #12 CHECK |
 | P5 | Políticas de lectura (T2-06) | pending | — |
 
 ## Historial
