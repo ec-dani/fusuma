@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t4-06-classifier-retry-fake-prompt
 security_review: required
-current_task: ""
+current_task: P8
 request_spec_sha256: 2c93339131e6782c1ac3a4f1228d5e0bb48fcaf3c718d5db6bb240f0f5c13953
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:42:39Z
 created_at: 2026-12-21T15:34:43Z
-updated_at: 2026-12-21T16:45:49Z
+updated_at: 2026-12-21T16:46:17Z
 ---
 # Estado del cambio
 
@@ -32,7 +32,7 @@ updated_at: 2026-12-21T16:45:49Z
 | P5 | [T4-04] Falso: espía, latencia simulada y fichero de escenario | done | #20 CHECK |
 | P6 | [T4-03] Prompt: versión, mensaje de sistema literal, sin correos del pool y pureza | done | #24 CHECK |
 | P7 | [T4-03] Prompt: mensaje de usuario delimitado y escapado, y `MAIL-017` | done | #28 CHECK |
-| P8 | [T4-03] README: sección «Diseño del prompt y del esquema» | pending | — |
+| P8 | [T4-03] README: sección «Diseño del prompt y del esquema» | in-progress | — |
 
 ## Historial
 

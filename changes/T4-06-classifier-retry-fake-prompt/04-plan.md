@@ -83,7 +83,7 @@ Tres módulos independientes, cada uno con su fichero nuevo y sus pruebas, en el
 - **Depende de:** P7
 - **Ficheros:** `README.md`
 - **Pruebas:** —
-- **Comando:** `grep -L "Pendiente (T4-03)" README.md`
+- **Comando:** `grep -q "clasificador-v1" README.md`
 - **TDD:** no aplica: documentación; la comprobación es que el README ya no dice «Pendiente (T4-03)» y recoge lo que pide CA-23.
 - **DoD:** §2
 - **Hecho cuando:** CA-23 cumplido; en `07-verification.md` se registra un `grep -c` por cada elemento (versión, defensas, escape, pool, cambio de versión) y que ya no dice «Pendiente (T4-03)».
