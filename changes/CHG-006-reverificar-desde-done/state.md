@@ -4,7 +4,7 @@ title: "Reverificar un cambio en done con el PR sin fusionar"
 type: harness
 level: full
 source: ad-hoc
-phase: implementation
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: chg-006-reverificar-desde-done
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-20T23:31:30Z
 created_at: 2026-12-20T23:26:20Z
-updated_at: 2026-12-21T00:23:00Z
+updated_at: 2026-12-21T00:29:02Z
 ---
 # Estado del cambio
 
@@ -39,6 +39,7 @@ updated_at: 2026-12-21T00:23:00Z
 | 2026-12-20T23:29:08Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-20T23:31:30Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 548058b0) |
 | 2026-12-20T23:34:03Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
+| 2026-12-21T00:29:02Z | implementation | verification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
