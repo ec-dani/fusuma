@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T09:11:07Z
 created_at: 2026-12-21T08:50:44Z
-updated_at: 2026-12-21T09:13:38Z
+updated_at: 2026-12-21T09:33:55Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-21T09:13:38Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Migración de `tickets`: tabla, restricciones e índices (T2-04) | pending | — |
+| P1 | Migración de `tickets`: tabla, restricciones e índices (T2-04) | done | #3 CHECK |
 | P2 | Triggers de `tickets`: inmutabilidad y `updated_at` (T2-04) | pending | — |
 | P3 | Migración de `ticket_events` (T2-05) | pending | — |
 | P4 | Esquema `private`, `is_admin()` y privilegios (T2-06) | pending | — |
@@ -47,3 +47,4 @@ updated_at: 2026-12-21T09:13:38Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-21T09:13:38Z · Coordinador, al implementar: (1) DA-7: probar que un trigger que escribe en ticket_events funciona con el rol que lo dispara sin SECURITY DEFINER; ojo, authenticated no tiene INSERT en ticket_events, así que el escritor real serán las funciones de F3 (SECURITY DEFINER); decidir en P3 si se prueba con un trigger de prueba y rol con INSERT. (2) En 08-completion §6 anotar trabajo derivado: DA-3 y DA-7 contradicen TP-04, SEC-03 y la práctica de RPC; alinear docs/ y .claude/rules/database.md.
+- 2026-12-21T09:21:35Z · P1 RED: at-41-migrations espera tickets y at-41-tickets falla con 42P01 (la tabla tickets no existe); el resto de at-41-profiles-categories sigue igual.

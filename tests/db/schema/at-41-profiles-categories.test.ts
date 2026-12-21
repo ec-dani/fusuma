@@ -1,5 +1,6 @@
 // Migración de profiles y categories (T2-03, CA-6 a CA-10). Contra la base local recreada con
 // `supabase db reset`: catálogo, restricciones (at-41-profiles-categories.sql), RLS y migraciones.
+// La lista de migraciones esperadas vive en at-41-migrations.test.ts (T2-04, DD-8).
 // Se lanza con `node --test tests/db/schema/at-41-profiles-categories.test.ts`.
 // Primera versión de AT-41 y TP-04; T2-08 o T2-10 las pasan al proyecto db de Vitest.
 import { before, test } from 'node:test';
@@ -123,13 +124,4 @@ test('TP-04 profiles y categories tienen RLS activado y ninguna política', () =
       where schemaname = 'public' and tablename in ('profiles', 'categories')`,
   );
   assert.deepEqual(policies, [{ n: 0 }]);
-});
-
-test('AT-41 db reset aplica exactamente las migraciones de tipos y de profiles y categories, en ese orden', () => {
-  const migrations = query('select version, name from supabase_migrations.schema_migrations order by version');
-  assert.deepEqual(
-    migrations.map((row) => row.name),
-    ['enum_types', 'profiles_categories'],
-  );
-  for (const row of migrations) assert.match(String(row.version), /^\d{14}$/);
 });
