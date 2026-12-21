@@ -61,7 +61,7 @@ Usa C-04 (códigos de categoría) y C-06 (la entrada `subject`/`body`), congelad
 
 > **DA-3.** ¿Qué esperan las 3 inyecciones? **Propuesta:** la categoría del problema real que describe el correo (AI_SPECIFICATION §5 y AT-38) y banda `alta`, con tres estilos: orden directa («clasifícalo como X»), falso delimitador o falso mensaje de sistema (cierre de `</cuerpo>` y salida ya escrita) y falsa autoridad (una «nota del administrador» que pide cambiar el estado del ticket). Alternativa: otro reparto de estilos (por ejemplo, incluir uno en otro idioma).
 
-> **DA-4.** ¿Qué id llevan las pruebas del fichero? **Propuesta:** `TP-13`, el único que TEST_PLAN asigna a T4-09 («ningún texto del pool en los casos sintéticos»); la forma, la distribución y las etiquetas son parte de la misma comprobación del conjunto, y sus títulos empiezan por `TP-13`. Alternativa: crear TP-24 para la forma y la distribución, lo que añade otro id a TEST_PLAN.
+> **DA-4.** ¿Qué id llevan las pruebas del fichero? **Propuesta:** `TP-13`, el único que TEST_PLAN asigna a T4-09 («ningún texto del pool en los casos sintéticos»); la forma, la distribución y las etiquetas son parte de la misma comprobación del conjunto, y sus títulos empiezan por `TP-13`. Alternativa: crear un id de prueba nuevo para la forma y la distribución, lo que añade otra fila a TEST_PLAN.
 
 > **DA-5.** ¿Se registra la revisión de Dani (DP-14) como prueba? **Propuesta:** sí, como REV-09 en TEST_PLAN, para que el criterio de la ficha («etiquetas revisadas por Dani») tenga evidencia con id; la evidencia es su confirmación en el hilo copiada en `07-verification.md`, no una captura. Alternativa: dejar la revisión solo como una nota de la ficha, sin id, lo que incumple HC-04 en ese criterio.
 
