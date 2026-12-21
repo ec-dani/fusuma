@@ -872,6 +872,8 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T
 
 #### T4-01 · Contrato del clasificador
 
+**Estado:** hecha el 21/12/2026 (cambio `changes/T4-01-classifier-contract/`).
+
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T3-01**
 
 **Referencias:** AI_SPECIFICATION §1, §7 · AD-08
@@ -880,12 +882,12 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T3-01**
 
 **Criterios de aceptación:**
 
-- [ ] `classify({ subject, body })`: el tipo de entrada no admite remitente, fecha ni id.
-- [ ] Resultado correcto con categoría, confianza, motivo, modelo, versión del prompt, intentos, latencia y consumo; resultado de error con código cerrado de AI_SPECIFICATION §7 e intentos.
-- [ ] `config_error` marca que el lote debe detenerse.
-- [ ] El contrato se congela al fusionar (IMPLEMENTATION_PLAN §5).
+- [x] `classify({ subject, body })`: el tipo de entrada no admite remitente, fecha ni id.
+- [x] Resultado correcto con categoría, confianza, motivo, modelo, versión del prompt, intentos, latencia y consumo; resultado de error con código cerrado de AI_SPECIFICATION §7 e intentos.
+- [x] `config_error` marca que el lote debe detenerse.
+- [x] El contrato se congela al fusionar (IMPLEMENTATION_PLAN §5).
 
-**Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
+**Pruebas:** TP-22 (DA-1 del cambio; antes «sin prueba propia»). Las tareas que dependen de ella la ejercitan además con las suyas.
 
 **Cubre:** RF-07, RF-08
 
