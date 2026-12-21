@@ -4,18 +4,18 @@ title: "Funciones de sistema `apply_ticket_classification` y `record_classificat
 type: feature
 level: full
 source: backlog
-phase: impact
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t3-07-funciones-sistema-clasificacion
-security_review: not-required
+security_review: required
 current_task: ""
 request_spec_sha256: ""
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-21T21:42:13Z
-updated_at: 2026-12-21T21:45:14Z
+updated_at: 2026-12-21T21:46:05Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-21T21:45:14Z
 | --- | --- | --- | --- | --- |
 | 2026-12-21T21:42:13Z | — | discovery | Claude | Cambio creado |
 | 2026-12-21T21:45:14Z | discovery | impact | Claude | Criterios de salida comprobados |
+| 2026-12-21T21:46:05Z | impact | specification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 

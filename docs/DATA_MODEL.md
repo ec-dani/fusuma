@@ -196,6 +196,8 @@ La señal de baja confianza no se materializa: se calcula en la consulta como `c
 
 Todas son `SECURITY DEFINER` con `SET search_path = ''` y nombres totalmente cualificados. Bloquean la fila con `SELECT … FOR UPDATE` antes de comprobar precondiciones, así que dos llamadas simultáneas sobre el mismo ticket se serializan. Si el ticket no existe o el usuario no puede verlo, devuelven el mismo error (`ticket_not_found`) para no revelar su existencia.
 
+**Errores.** Una función rechaza una llamada con `raise exception using errcode = 'P0001', message = '<código>'`, donde `<código>` es exactamente uno del catálogo de errores de dominio (`ticket_not_found`, `invalid_input`, `forbidden`…) y no lleva más texto. Las restricciones de las tablas (`CHECK`, FK, triggers) siguen siendo la segunda defensa y dan sus propios SQLSTATE.
+
 Las funciones auxiliares (`is_admin()`, `current_actor()`) viven en un esquema `private` que la API de datos no expone.
 
 ### 5.1 Comandos de usuario
@@ -220,8 +222,8 @@ Ejecutables solo por `service_role`, es decir, con la clave secreta desde el ser
 | Función | Efectos | Evento |
 | --- | --- | --- |
 | `import_email_tickets(p_emails jsonb)` | Inserta los correos con `ON CONFLICT (source, external_id) DO NOTHING`. Devuelve por correo si se creó o ya existía. | `created` por cada ticket nuevo |
-| `apply_ticket_classification(p_ticket_id, p_category, p_confidence, p_reason, p_model_id, p_prompt_version, p_attempts)` | **Solo si sigue sin clasificar**: guarda la propuesta del LLM, categoría vigente = propuesta, responsable vigente de la categoría, estado `new`, suma intentos y limpia el último error. Devuelve `false` si ya estaba clasificado. | `classified` |
-| `record_classification_failure(p_ticket_id, p_error_code, p_attempts)` | Solo si sigue sin clasificar: `failed`, suma intentos, guarda el error. | `classification_failed` |
+| `apply_ticket_classification(p_ticket_id uuid, p_category text, p_confidence numeric, p_reason text, p_model_id text, p_prompt_version text, p_attempts integer) returns boolean` | **Solo si sigue sin clasificar** (`pending` o `failed`): clasificado por `llm`, guarda la propuesta (confianza redondeada a 3 decimales, motivo, modelo, versión del prompt, `classified_at`), categoría vigente = propuesta, responsable = `owner_id` de la categoría, estado `new`, suma `p_attempts` a los intentos y limpia el último error. Devuelve `true`, o `false` si ya estaba clasificado (sin cambios ni evento). Orden de errores: argumentos (`invalid_input`: categoría inexistente, confianza fuera de [0, 1], motivo, modelo o versión vacíos, `p_attempts` < 1), ticket (`ticket_not_found`), estado (`false`). | `classified`: actor nulo, `to_category_code`, `to_assignee_id`, `to_status = new` y detalles `{confidence, model_id, prompt_version, attempts}` |
+| `record_classification_failure(p_ticket_id uuid, p_error_code text, p_attempts integer) returns boolean` | Solo si sigue sin clasificar: `failed`, suma `p_attempts`, guarda `p_error_code` como último error. `p_error_code` es uno de los seis códigos del clasificador (`invalid_output`, `timeout`, `rate_limited`, `provider_error`, `refused`, `config_error`) y `p_attempts` ≥ 1, o `invalid_input`. Devuelve `true`, o `false` si ya estaba clasificado. Mismos errores y orden que la anterior. | `classification_failed`: actor nulo y detalles `{error_code, attempts}`, sin respuesta del modelo |
 | `set_category_owner(p_category, p_owner_id)` | Opcional (RF-42); la ejecuta el administrador. Exige que el perfil tenga rol `owner`. No mueve tickets existentes. | Ninguno |
 
 ## 6. Row Level Security
