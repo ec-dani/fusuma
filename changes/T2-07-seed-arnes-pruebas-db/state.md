@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:45:17Z
 created_at: 2026-12-21T15:34:40Z
-updated_at: 2026-12-21T16:23:39Z
+updated_at: 2026-12-21T16:44:02Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-21T16:23:39Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Arnés base: entorno local y SQL (T2-08) | done | #3 CHECK |
-| P2 | Script de seed (T2-07) | pending | — |
+| P2 | Script de seed (T2-07) | done | #6 CHECK |
 | P3 | El arnés ejecuta el seed y ofrece clientes por rol (T2-08) | pending | — |
 | P4 | Factoría de tickets en cualquier estado (T2-08) | pending | — |
 | P5 | Pruebas AT-41 y TP-04 de tests/db/schema pasan a Vitest (T2-10) | pending | — |
