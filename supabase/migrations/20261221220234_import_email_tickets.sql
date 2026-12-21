@@ -35,7 +35,8 @@ begin
     if not v_invalid then
       begin
         perform (v_item ->> 'received_at')::timestamptz;
-      exception when others then
+      exception when invalid_datetime_format or datetime_field_overflow
+                or invalid_text_representation then
         v_invalid := true;
       end;
     end if;

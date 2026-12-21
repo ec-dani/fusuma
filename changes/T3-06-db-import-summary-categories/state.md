@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T21:55:50Z
 created_at: 2026-12-21T21:42:26Z
-updated_at: 2026-12-21T23:41:54Z
+updated_at: 2026-12-21T23:47:06Z
 ---
 # Estado del cambio
 
@@ -31,6 +31,7 @@ updated_at: 2026-12-21T23:41:54Z
 | P4 | [T3-06] Concurrencia de dos importaciones | done | #11 CHECK |
 | P5 | [T3-08] Vista `ticket_summary` | done | #14 CHECK |
 | P6 | [T4-11] Correspondencia de categorías (AT-42) | done | #15 CHECK |
+| P7 | [T3-06] Ajustes de la revisión de código (I1, I2, I3, M3) | done | #16 CHECK |
 
 ## Historial
 

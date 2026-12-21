@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { anonClient, clientFor, secretClient } from "../harness/clients";
+import { anonClient, clientFor } from "../harness/clients";
 import { query } from "../harness/sql";
 import {
   countRows,
@@ -102,6 +102,5 @@ describe("import_email_tickets: inserción", () => {
       expect(error?.code).toBe("42501");
     }
     expect(countRows("tickets")).toBe(0);
-    expect(secretClient()).toBeDefined();
   });
 });

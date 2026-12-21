@@ -50,17 +50,20 @@ describe("ticket_summary: catálogo", () => {
     ]);
 
     const columns = query(
-      `select grantee, privilege_type from information_schema.column_privileges
+      `select grantee, privilege_type, column_name from information_schema.column_privileges
         where table_schema = 'public' and table_name = 'ticket_summary'
           and grantee in ('anon', 'authenticated')`,
     );
     expect(columns.filter((row) => row.grantee === "anon")).toEqual([]);
     expect(
-      columns.every(
-        (row) =>
-          row.grantee === "authenticated" && row.privilege_type === "SELECT",
-      ),
-    ).toBe(true);
+      columns
+        .map((row) => [row.grantee, row.privilege_type, row.column_name])
+        .sort(),
+    ).toEqual([
+      ["authenticated", "SELECT", "assignee_id"],
+      ["authenticated", "SELECT", "status"],
+      ["authenticated", "SELECT", "ticket_count"],
+    ]);
   });
 });
 

@@ -20,6 +20,10 @@ describe("import_email_tickets: entrada inválida", () => {
     ["un valor que no es texto", [{ ...VALID, subject: 7 }]],
     ["un valor nulo", [{ ...VALID, from_name: null }]],
     ["un received_at que no es una fecha", [{ ...VALID, received_at: "ayer" }]],
+    [
+      "un received_at con forma válida y valor imposible",
+      [{ ...VALID, received_at: "2026-13-45T00:00:00Z" }],
+    ],
   ];
 
   it.each(invalid)(
