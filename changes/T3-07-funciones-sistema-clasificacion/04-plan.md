@@ -15,32 +15,32 @@ Nivel DB de Vitest contra la pila local, con clientes reales y la factoría de T
 ### P1 · `apply_ticket_classification`: camino correcto y permisos
 
 - **Depende de:** —
-- **Ficheros:** `supabase/migrations/`, `tests/db/functions/at-07-apply-classification.test.ts`
-- **Pruebas:** AT-07, AT-10
-- **Comando:** `npm run test:db -- tests/db/functions/at-07-apply-classification.test.ts`
+- **Ficheros:** `supabase/migrations/`, `tests/db/functions/at-07-apply-classification.test.ts`, `tests/db/functions/at-14-current-owner.test.ts`
+- **Pruebas:** AT-07, AT-10, AT-14, AT-32
+- **Comando:** `npm run test:db -- tests/db/functions/at-07-apply-classification.test.ts tests/db/functions/at-14-current-owner.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.1
-- **Hecho cuando:** RED: «AT-07 apply guarda la propuesta, asigna al responsable y registra el evento» y «AT-10 apply sobre un ticket fallido lo clasifica y una segunda aplicación se ignora» fallan porque la función no existe. GREEN: una migración nueva crea la función `SECURITY DEFINER` con `search_path` vacío, `EXECUTE` solo para `service_role`, `FOR UPDATE`, los cambios y el evento de CA-2 y CA-3, y devuelve `false` si ya estaba clasificado (CA-2, CA-3).
+- **Hecho cuando:** RED: «AT-07 apply guarda la propuesta, asigna al responsable y registra el evento», «AT-10 apply sobre un ticket fallido lo clasifica y una segunda aplicación se ignora», «AT-10 dos apply simultáneos clasifican una sola vez», «AT-14 un ticket nuevo va al responsable vigente de la categoría» y «AT-32 apply: un usuario autenticado y anon reciben 42501» fallan porque la función no existe. GREEN: una migración nueva crea la función `SECURITY DEFINER` con `search_path` vacío, `EXECUTE` solo para `service_role`, `FOR UPDATE`, el responsable leído de `categories` en el momento, los cambios y el evento de CA-2 y CA-3, y devuelve `false` si ya estaba clasificado (CA-1 parcial, CA-2, CA-3, CA-4, CA-6).
 
-### P2 · `apply_ticket_classification`: argumentos, ticket inexistente, concurrencia y responsable vigente
+### P2 · `apply_ticket_classification`: argumentos y ticket inexistente
 
 - **Depende de:** P1
-- **Ficheros:** `supabase/migrations/`, `tests/db/functions/at-13-apply-validation.test.ts`, `tests/db/functions/at-14-current-owner.test.ts`
-- **Pruebas:** AT-13, AT-14, AT-10
-- **Comando:** `npm run test:db -- tests/db/functions/at-13-apply-validation.test.ts tests/db/functions/at-14-current-owner.test.ts`
+- **Ficheros:** `supabase/migrations/`, `tests/db/functions/at-13-apply-validation.test.ts`
+- **Pruebas:** AT-13
+- **Comando:** `npm run test:db -- tests/db/functions/at-13-apply-validation.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.1
-- **Hecho cuando:** RED: «AT-13 apply rechaza argumentos inválidos sin tocar el ticket», «AT-10 dos apply simultáneos clasifican una sola vez» y «AT-14 un ticket nuevo va al responsable vigente de la categoría» fallan con la versión mínima de P1 (sin validación del orden de DD-2 ni mensaje `P0001`). GREEN: validación de argumentos antes del bloqueo con `invalid_input`, `ticket_not_found`, el error con `errcode = 'P0001'` (DA-1) y el responsable leído de `categories` en el momento (CA-4, CA-5, CA-6).
+- **Hecho cuando:** RED: «AT-13 apply rechaza argumentos inválidos sin tocar el ticket» y «AT-13 apply acepta los límites válidos» fallan con la versión mínima de P1, que no valida ni lanza `P0001`. GREEN: validación de argumentos antes del bloqueo con `invalid_input`, `ticket_not_found` y el error con `errcode = 'P0001'` (DA-1, DD-2) (CA-5, CA-17).
 
 ### P3 · `record_classification_failure`, permisos de ambas y lista de códigos
 
 - **Depende de:** P2
-- **Ficheros:** `supabase/migrations/`, `tests/db/functions/at-10-record-failure.test.ts`, `tests/db/functions/at-32-system-functions.test.ts`
+- **Ficheros:** `supabase/migrations/`, `tests/db/functions/at-10-record-failure.test.ts`, `tests/db/functions/at-13-record-failure-validation.test.ts`, `tests/db/functions/at-32-system-functions.test.ts`
 - **Pruebas:** AT-10, AT-13, AT-32, TP-04
-- **Comando:** `npm run test:db -- tests/db/functions/at-10-record-failure.test.ts tests/db/functions/at-32-system-functions.test.ts tests/db/security/tp-04-catalog.test.ts`
+- **Comando:** `npm run test:db -- tests/db/functions tests/db/security/tp-04-catalog.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.1
-- **Hecho cuando:** RED: «AT-10 record_failure marca el ticket como fallido y suma intentos», «AT-13 record_failure rechaza código fuera de la lista y ticket clasificado», «AT-32 solo service_role ejecuta las funciones de sistema» y «TP-04 los códigos de error de las funciones son los del clasificador» fallan porque `record_classification_failure` no existe. GREEN: la función en la misma migración, `EXECUTE` solo para `service_role`, y `tp-04-catalog.test.ts` sigue en verde con las dos funciones (CA-1, CA-7, CA-8, CA-9).
+- **Hecho cuando:** RED: «AT-10 record_failure marca el ticket como fallido y suma intentos», «AT-13 record_failure rechaza código fuera de la lista, menos de un intento y ticket clasificado», «AT-13 record_failure acepta los seis códigos del clasificador» y «AT-32 solo service_role ejecuta las funciones de sistema» fallan porque `record_classification_failure` no existe. GREEN: la función en la misma migración y `EXECUTE` solo para `service_role`; `tp-04-catalog.test.ts` sigue en verde con las dos funciones (CA-1, CA-7, CA-8, CA-9).
 
 ### P4 · Servicio de clasificación: asunto y cuerpo, éxito, fallo e informe (T5-01)
 
@@ -50,7 +50,7 @@ Nivel DB de Vitest contra la pila local, con clientes reales y la factoría de T
 - **Comando:** `npm run test:unit -- tests/unit/tickets/classify-tickets.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
-- **Hecho cuando:** RED: «AT-05 servicio: al clasificador solo llegan asunto y cuerpo», «AT-05 servicio: un éxito llama a apply y un fallo a record_failure» y «AT-05 servicio: el informe cuenta clasificados, fallidos, ya clasificados y no guardados con la duración» fallan porque el módulo no existe. GREEN: `classifyTickets(deps, tickets)` con el puerto `SystemRpc`, el clasificador y el reloj inyectados, sin imports de Next, y el informe de CA-14 (CA-10, CA-12, CA-14).
+- **Hecho cuando:** RED: «AT-05 servicio: al clasificador solo llegan asunto y cuerpo», «AT-05 servicio: un éxito llama a apply, un fallo a record_failure y un apply que devuelve false cuenta como ya clasificado» y «AT-05 servicio: el informe cuenta clasificados, fallidos, ya clasificados y no guardados con la duración» fallan porque el módulo no existe. GREEN: `classifyTickets(deps, tickets)` con el puerto `SystemRpc`, el clasificador y el reloj inyectados, sin imports de Next, y el informe de CA-14 (CA-10, CA-12, CA-14).
 
 ### P5 · Servicio: concurrencia limitada (TP-06)
 
@@ -80,7 +80,7 @@ Nivel DB de Vitest contra la pila local, con clientes reales y la factoría de T
 - **Comando:** `npm run test:db -- tests/db/tickets/classify-tickets.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
-- **Hecho cuando:** RED (DA-6): «AT-05 servicio con la base: 50 tickets con 3 fallos quedan 47 clasificados y 3 sin clasificar» y «AT-10 servicio con la base: un ticket fallido se reclasifica y una segunda ejecución lo ignora» con expectativas invertidas a propósito fallan; GREEN: con las expectativas correctas pasan, con el cliente de la clave secreta, la factoría y el clasificador falso de T4-04 (CA-15, CA-16).
+- **Hecho cuando:** RED (DA-6): «AT-05 servicio con la base: 50 tickets con 3 fallos quedan 47 clasificados y 3 sin clasificar» «AT-05 servicio con la base: un ticket que quedó pendiente se clasifica al volver a ejecutar» (primer lote sin él, segundo con él) y «AT-10 servicio con la base: un ticket fallido se reclasifica y una segunda ejecución lo ignora» con expectativas invertidas a propósito fallan; GREEN: con las expectativas correctas pasan, con el cliente de la clave secreta, la factoría y el clasificador falso de T4-04 (CA-15, CA-16).
 
 ## 3. Orden y paralelismo
 
@@ -106,4 +106,15 @@ P1 → P2 → P3 → P4 → P5 → P6 → P7, en serie: P2 y P3 amplían la migr
 
 ## 6. Revisión previa
 
-Pendiente: se lanza `spec-reviewer` antes de solicitar la aprobación.
+Veredicto: aprobado
+
+Primera pasada: «cambios necesarios», con cuatro bloqueantes, todos resueltos en el plan y la especificación.
+
+- R1 (bloqueante) los RED de AT-14 y de la concurrencia no fallaban en P2: se movieron a P1, donde el RED es «la función no existe».
+- R2 (bloqueante) CA-15 no tenía prueba para el ticket pendiente: se añadió a P7 con primer lote sin él y segundo con él.
+- R3 (bloqueante) faltaba el límite del motivo y los límites válidos: CA-5 y DATA_MODEL §5.2 incluyen el motivo de más de 500 caracteres y se añadió CA-17 (confianza 0 y 1, motivo de 500, un intento).
+- R4 (bloqueante) CA-9 sin método: ahora llama con cada código de `CLASSIFIER_ERROR_CODES` y con un séptimo (AT-13, `at-13-record-failure-validation.test.ts`).
+- O1 a O10 (observaciones) aceptadas y aplicadas: C-05 se concreta (no se crea), cabecera huérfana quitada, CA-8 con menos de un intento, redacción de DATA_MODEL, `P0001` en los CA, nota de `config_error`, referencia de DA-6 a P7 y a DA-7 de T2-07, aserción de permiso de `apply` en P1 y título de P4 con «ya clasificado». O8 (TEST_PLAN) no aplica al usar AT-13 en CA-9.
+- Preguntas para Dani: DA-1 (convención de errores que afecta a L2) y DA-4 (ticket con `config_error` queda pendiente); ambas figuran en la puerta de aprobación.
+- Esta nueva versión no pasó por una segunda pasada del `spec-reviewer`: las correcciones son las que él propuso.
+
