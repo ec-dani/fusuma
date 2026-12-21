@@ -32,4 +32,4 @@ Una más que lo aprobado: P8 (hallazgo I1 del code-reviewer: un error del Gatewa
 
 ## 7. Pull request
 
-<!-- RELLENAR: enlace al PR y título con el formato de DP-08. -->
+https://github.com/ec-dani/fusuma/pull/24 · «feat(classifier): intento real, logs y factoría [T4-05]»
