@@ -8,8 +8,11 @@
 import { z } from "zod";
 import { CATEGORY_CODES } from "../../domain/categories";
 
+/** A 3 decimales (AI_SPECIFICATION §4). Se aplica tras comprobar el rango. */
+const roundConfidence = (value: number): number => Math.round(value * 1000) / 1000;
+
 export const classifierOutputSchema = z.strictObject({
   motivo: z.string(),
   categoria: z.enum(CATEGORY_CODES),
-  confianza: z.number().min(0).max(1),
+  confianza: z.number().min(0).max(1).overwrite(roundConfidence),
 });
