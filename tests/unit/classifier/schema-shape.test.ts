@@ -17,8 +17,16 @@ describe("Esquema de salida del clasificador: forma (AI_SPECIFICATION §4)", () 
       additionalProperties: boolean;
     };
 
-    expect(Object.keys(json.properties)).toEqual(["motivo", "categoria", "confianza"]);
-    expect([...json.required].sort()).toEqual(["categoria", "confianza", "motivo"]);
+    expect(Object.keys(json.properties)).toEqual([
+      "motivo",
+      "categoria",
+      "confianza",
+    ]);
+    expect([...json.required].sort()).toEqual([
+      "categoria",
+      "confianza",
+      "motivo",
+    ]);
     expect(json.additionalProperties).toBe(false);
   });
 
@@ -29,10 +37,14 @@ describe("Esquema de salida del clasificador: forma (AI_SPECIFICATION §4)", () 
     expect(json.properties.categoria.enum).toEqual([...CATEGORY_CODES]);
 
     for (const categoria of CATEGORY_CODES) {
-      expect(classifierOutputSchema.safeParse({ ...valid, categoria }).success).toBe(true);
+      expect(
+        classifierOutputSchema.safeParse({ ...valid, categoria }).success,
+      ).toBe(true);
     }
     for (const categoria of ["otros", "Reservas", "", null]) {
-      expect(classifierOutputSchema.safeParse({ ...valid, categoria }).success).toBe(false);
+      expect(
+        classifierOutputSchema.safeParse({ ...valid, categoria }).success,
+      ).toBe(false);
     }
   });
 });

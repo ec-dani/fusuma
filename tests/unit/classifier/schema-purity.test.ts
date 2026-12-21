@@ -11,7 +11,10 @@ describe("Pureza del esquema del clasificador (ARCHITECTURE §4)", () => {
   it("AT-08 solo importa zod y las categorías del dominio", () => {
     const source = readFileSync(SCHEMA, "utf8");
 
-    expect(forbiddenImports(source).sort()).toEqual(["../../domain/categories", "zod"]);
+    expect(forbiddenImports(source).sort()).toEqual([
+      "../../domain/categories",
+      "zod",
+    ]);
     expect(source).not.toMatch(/\brequire\s*\(/);
     expect(source).not.toMatch(/\bimport\s*\(/);
   });

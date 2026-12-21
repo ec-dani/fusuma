@@ -16,7 +16,8 @@ const EXPECTED_MESSAGES = {
   resolved_action_not_allowed:
     "Solo se puede elegir mantener o reabrir en un ticket resuelto.",
   ticket_already_classified: "El ticket ya está clasificado.",
-  not_llm_classified: "Solo se puede confirmar una categoría propuesta por el modelo.",
+  not_llm_classified:
+    "Solo se puede confirmar una categoría propuesta por el modelo.",
   invalid_input: "Revisa los datos introducidos.",
 } as const;
 

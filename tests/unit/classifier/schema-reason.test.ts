@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import { classifierOutputSchema } from "../../../src/server/classifier/schema";
 
 const withReason = (motivo: unknown) =>
-  classifierOutputSchema.safeParse({ motivo, categoria: "acceso", confianza: 0.8 });
+  classifierOutputSchema.safeParse({
+    motivo,
+    categoria: "acceso",
+    confianza: 0.8,
+  });
 
 const text = (length: number) => "a".repeat(length);
 

@@ -49,7 +49,9 @@ Comprobaciones disponibles hoy:
 | Comando | Qué hace |
 | --- | --- |
 | `npm run typecheck` | Tipos de la aplicación y del harness |
-| `npm run lint` | ESLint |
+| `npm run lint` | ESLint, con las reglas de arquitectura y seguridad de T1-03 (sin `dangerouslySetInnerHTML`, `auth.getSession`, `ai` fuera del clasificador ni Next en dominio y servicios) |
+| `npm run format:check` | Comprueba el formato con Prettier |
+| `npm run format` | Aplica el formato con Prettier |
 | `npm run build` | Build de producción, sin variables de entorno |
 | `npm run test:harness` | Pruebas del propio harness |
 | `npm run test:unit` | Pruebas unitarias (Vitest, `tests/unit/`) |
