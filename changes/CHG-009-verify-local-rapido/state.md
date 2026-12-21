@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T18:43:43Z
 created_at: 2026-12-21T17:45:07Z
-updated_at: 2026-12-21T19:15:49Z
+updated_at: 2026-12-21T19:56:47Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-21T19:15:49Z
 | --- | --- | --- | --- |
 | P1 | Selección pura de pruebas del harness | done | #4 CHECK |
 | P2 | Gate harness-tests en verify | done | #8 CHECK |
-| P3 | --full-harness, fallo del gate y HC-09 | pending | — |
+| P3 | --full-harness, fallo del gate y HC-09 | done | #12 CHECK |
 | P4 | Skills y CLAUDE.md: CI en verde y permiso de push | pending | — |
 | P5 | Permisos de push intactos | pending | — |
 
@@ -47,3 +47,4 @@ updated_at: 2026-12-21T19:15:49Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-21T19:04:54Z · P1: tras el RED ajusté el orden esperado de las aserciones (la selección va ordenada por ruta); sin relajar ninguna aserción.
+- 2026-12-21T19:33:46Z · P3: helpers.ts (baseEnv) borra NODE_TEST_CONTEXT: un node --test lanzado desde una prueba heredaba el contexto y salía siempre con 0. Fichero auxiliar fuera de los Ficheros del plan; justificar en 07 §6. Un bloque 07 sin la fila harness-tests sigue valiendo si la rama no toca el harness (checks.ts HC-09).

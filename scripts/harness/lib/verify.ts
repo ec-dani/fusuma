@@ -125,14 +125,14 @@ export function cleanOutsideChanges(repo: Repo): boolean {
   return repo.status().every((l) => /^.. "?changes\//.test(l));
 }
 
-export function verify(repo: Repo, change: ChangeRef, base: string | null, now: string): { ok: boolean; message: string } {
+export function verify(repo: Repo, change: ChangeRef, base: string | null, now: string, full = false): { ok: boolean; message: string } {
   const state = loadState(change.dir);
   if (state.fm.phase !== 'verification') throw new HarnessError(`${change.id} está en «${state.fm.phase}»; \`verify\` se ejecuta en verification.`, 'HC-09');
   const clean = cleanOutsideChanges(repo);
   const commit = repo.head();
   if (!commit) throw new HarnessError('El repositorio no tiene commits.', 'HC-09');
   const changed = base ? repo.diffNames(base).map((d) => d.path) : [];
-  const specs = gateSpecs(repo, change, changed);
+  const specs = gateSpecs(repo, change, changed, full);
   const runs = runGates(repo, change, specs);
   const p = join(change.dir, '07-verification.md');
   const text = existsSync(p) ? readText(p) : instantiate(readTemplate(repo, '07-verification.md'), change.id, state.fm.title ?? '');

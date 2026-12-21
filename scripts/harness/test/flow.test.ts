@@ -1,7 +1,8 @@
 // Recorrido completo de un cambio por las ocho fases, con hooks y git hooks reales.
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, toLegacyFormat, toCompletion, toDone, lightSpec, CMD } from './helpers.ts';
+import { TestRepo, discovery, impact, spec, plan, setOutcome, toImplementation, toLegacyFormat, toCompletion, toDone, lightSpec, CMD, KIT_ROOT } from './helpers.ts';
 
 const failing = { exit: 1, files: [{ name: 'tests/unit/assign.test.ts', status: 'failed', cases: [{ title: 'AT-01 confirma la asignación', status: 'failed' }] }] };
 const passing = { exit: 0, files: [{ name: 'tests/unit/assign.test.ts', status: 'passed', cases: [{ title: 'AT-01 confirma la asignación', status: 'passed' }] }] };
@@ -888,4 +889,38 @@ test('TP-19 HT-31 verify registra harness-tests con las pruebas afectadas y list
   } finally {
     r.cleanup();
   }
+});
+
+test('TP-19 HT-31 --full-harness ejecuta todas las pruebas, un fichero que falla deja el gate en falla y HC-09 exige el gate si la rama toca el harness', () => {
+  const r = TestRepo.create();
+  try {
+    syntheticHarnessTests(r, ['flow']);
+    toImplementation(r);
+    toCompletion(r);
+    const verPath = 'changes/T3-04-assign-confirm/07-verification.md';
+    // Sin cambios del harness, un bloque sin la fila `harness-tests` (anterior a este gate) sigue siendo válido.
+    r.write(verPath, r.read(verPath).split('\n').filter((l) => !l.startsWith('| harness-tests |')).join('\n'));
+    r.commitAll('docs(tickets): bloque anterior al gate [T3-04]');
+    assert.doesNotMatch(r.cli(['check', '--change', 'T3-04']).stdout, /Falta el gate harness-tests/);
+    // Si la rama toca el harness, el bloque sin la fila falla HC-09.
+    r.write('scripts/harness/lib/zones.ts', `${r.read('scripts/harness/lib/zones.ts')}\n// cambio de ejemplo\n`);
+    r.commitAll('refactor(tickets): cambio de ejemplo en el harness [T3-04]');
+    assert.match(r.cli(['check', '--change', 'T3-04']).stdout, /HC-09 .*Falta el gate harness-tests/);
+    // --full-harness ejecuta todos los ficheros y el que falla deja el gate en rojo.
+    toVerificationAgain(r);
+    const out = r.cli(['verify', 'T3-04', '--full-harness']);
+    assert.equal(out.status, 1, out.stdout + out.stderr + r.read(verPath));
+    assert.match(out.stdout, /harness-tests: falla/);
+    assert.match(r.read(verPath), /\| harness-tests \| `node --test [^`]*flow\.test\.ts[^`]*repo\.test\.ts[^`]*` \| falla \|/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-31 harness.yml conserva la suite completa en la CI y git push y gh pr create siguen en la regla ask', () => {
+  const root = KIT_ROOT.replace(/\\/g, '/');
+  const workflow = readFileSync(`${root}/.github/workflows/harness.yml`, 'utf8');
+  assert.ok(workflow.includes('node --test "scripts/harness/test/*.test.ts"'), 'harness-consistency ejecuta la suite completa');
+  const settings = JSON.parse(readFileSync(`${root}/.claude/settings.json`, 'utf8')) as { permissions: { ask: string[] } };
+  for (const rule of ['Bash(git push)', 'Bash(git push *)', 'Bash(gh pr create*)']) assert.ok(settings.permissions.ask.includes(rule), `${rule} sigue en ask`);
 });
