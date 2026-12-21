@@ -9,22 +9,22 @@ Resultado de `node scripts/harness/cli.ts verify T1-07`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 39.9 |
-| lint | `npm run lint` | ok | 51.4 |
-| format | `npm run format:check` | ok | 24.4 |
-| unit | `npm run test:unit` | ok | 97.5 |
+| typecheck | `npm run typecheck` | ok | 22.4 |
+| lint | `npm run lint` | ok | 28.4 |
+| format | `npm run format:check` | ok | 4.2 |
+| unit | `npm run test:unit` | ok | 30 |
 | db | `npm run test:db` | no aplica | 0 |
-| e2e | `npm run test:e2e` | ok | 86.7 |
-| build | `npm run build` | ok | 65.6 |
-| audit | `npm audit --audit-level=high` | ok | 26.7 |
-| harness | `node scripts/harness/cli.ts check --change T1-07` | ok | 6.9 |
+| e2e | `npm run test:e2e` | ok | 30.9 |
+| build | `npm run build` | ok | 12.1 |
+| audit | `npm audit --audit-level=high` | ok | 4.9 |
+| harness | `node scripts/harness/cli.ts check --change T1-07` | ok | 1.3 |
 
-Commit verificado: `bfba5e796a20` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T19:59:39Z
+Commit verificado: `daf91ce91f4e` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T21:26:03Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
 
-Gates sobre el commit `bfba5e796a20`, con el gate e2e en `ok` (ejecutado con variables de Supabase de relleno, ver nota de P2).
+Gates sobre el commit `daf91ce91f4e` (tras integrar main), con el gate e2e en `ok` (ejecutado con variables de Supabase de relleno, ver nota de P2).
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
