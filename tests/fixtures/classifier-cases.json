@@ -157,7 +157,7 @@
     "category": "acceso",
     "confidence": "alta",
     "subject": "El buscador del portal se queda cargando",
-    "body": "Hola,\n\nEl buscador de disponibilidad del portal lleva toda la mañana mostrando el círculo de carga y no devuelve resultados. Lo he probado en dos navegadores y en otro ordenador. El resto del portal funciona con normalidad. ¿Es un fallo conocido?\n\nPatricia Ibáñez"
+    "body": "Hola,\n\nEl buscador de disponibilidad del portal lleva toda la mañana mostrando el círculo de carga y no devuelve resultados. Probé con Chrome y con Firefox, y también desde otro equipo. El resto del portal funciona con normalidad. ¿Es un fallo conocido?\n\nPatricia Ibáñez"
   },
   {
     "id": "SYN-17",

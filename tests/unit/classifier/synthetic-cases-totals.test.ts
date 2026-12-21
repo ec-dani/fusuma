@@ -59,7 +59,8 @@ describe("TP-13 conjunto sintético: otros idiomas", () => {
     const language = casesOfKind("language");
     const markers: Record<string, RegExp> = {
       inglés: /\b(the|and|our|please|booking)\b/i,
-      portugués: /\b(não|reserva|obrigad[oa]|vocês|fatura)\b/i,
+      portugués:
+        /(?<![\p{L}])(não|reserva|obrigad[oa]|vocês|fatura)(?![\p{L}])/iu,
       francés: /\b(nous|vous|réservation|merci|bonjour)\b/i,
     };
     const detected = language.map((item) =>
