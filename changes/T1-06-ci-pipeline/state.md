@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:44:05Z
 created_at: 2026-12-21T15:34:32Z
-updated_at: 2026-12-21T17:16:46Z
+updated_at: 2026-12-21T17:18:27Z
 ---
 # Estado del cambio
 
@@ -28,6 +28,7 @@ updated_at: 2026-12-21T17:16:46Z
 | P1 | Pasos nuevos de `quality.yml`: test:unit, build y audit | done | #4 CHECK |
 | P2 | Evidencia remota de HV-05, VER-09 y HV-04 | done | #5 CHECK |
 | P3 | Prueba con título TP-14 para la auditoría | done | #6 CHECK |
+| P4 | Concurrencia por evento para que ningún run de `quality` quede cancelado | done | #10 CHECK |
 
 ## Historial
 
@@ -50,3 +51,4 @@ updated_at: 2026-12-21T17:16:46Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-21T16:34:45Z · Local (Windows): test:unit 387 en verde, build ok, npm audit --audit-level=high 0 vulnerabilidades, units/suite/ci-quality del harness en verde. repo.test.ts y flow.test.ts tardan ~25 s por prueba en Windows (HT-17 informativo); la suite completa de CA-6 se comprueba en el job harness-consistency de CI (Linux).
+- 2026-12-21T17:17:39Z · P4: el RED #7 se registró con un error de sintaxis de la prueba (${{ dentro de una plantilla de JS); tras corregirlo, la prueba fallaba por la razón correcta (el grupo de concurrency sin github.event_name) y pasó con el cambio de quality.yml (GREEN #8).
