@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T21:53:14Z
 created_at: 2026-12-21T21:42:00Z
-updated_at: 2026-12-21T22:00:38Z
+updated_at: 2026-12-21T22:04:40Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-21T22:00:38Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Formato del fichero y casos claros | pending | — |
+| P1 | Formato del fichero y casos claros | done | #4 CHECK |
 | P2 | Casos de desempate | pending | — |
 | P3 | Casos sin información, en otros idiomas e inyecciones | pending | — |
 | P4 | Detector de coincidencias con el pool | pending | — |
