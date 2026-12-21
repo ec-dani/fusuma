@@ -314,11 +314,13 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04** (TP-07 
 
 **Criterios de aceptación:**
 
-- [ ] `data/emails.json` idéntico al original (mismo hash) e importado de forma estática.
-- [ ] Esquema Zod estricto de los 6 campos con las longitudes de DATA_MODEL §3.3 y fecha ISO con zona.
-- [ ] TP-07: los 50 correos validan; un fichero con un campo de más o de menos falla antes de tocar la base de datos.
+- [x] `data/emails.json` idéntico al original (mismo hash) e importado de forma estática.
+- [x] Esquema Zod estricto de los 6 campos con las longitudes de DATA_MODEL §3.3 y fecha ISO con zona.
+- [x] TP-07: los 50 correos validan; un fichero con un campo de más o de menos falla antes de tocar la base de datos.
 
 **Pruebas:** TP-07
+
+**Estado:** hecha el 21/12/2026 (cambio `changes/T1-10-pool-emails/`).
 
 **Cubre:** RF-01, RF-04
 
