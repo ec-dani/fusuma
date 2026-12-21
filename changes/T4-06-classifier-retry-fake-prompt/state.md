@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:42:39Z
 created_at: 2026-12-21T15:34:43Z
-updated_at: 2026-12-21T16:03:41Z
+updated_at: 2026-12-21T16:06:50Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-21T16:03:41Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | [T4-06] Reintentos: una llamada, esperas de 1 s y 3 s y tope de 3 intentos | done | #4 CHECK |
-| P2 | [T4-06] Reintentos: `retry-after`, acumulación y excepciones del intento | pending | — |
+| P2 | [T4-06] Reintentos: `retry-after`, acumulación y excepciones del intento | done | #8 CHECK |
 | P3 | [T4-04] Falso: clasificación por defecto determinista y pureza | pending | — |
 | P4 | [T4-04] Falso: reglas por id de ticket, asunto y marcador, con su prioridad | pending | — |
 | P5 | [T4-04] Falso: espía, latencia simulada y fichero de escenario | pending | — |
