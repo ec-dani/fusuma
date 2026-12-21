@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T21:55:50Z
 created_at: 2026-12-21T21:42:26Z
-updated_at: 2026-12-21T23:02:08Z
+updated_at: 2026-12-21T23:05:38Z
 ---
 # Estado del cambio
 
@@ -28,7 +28,7 @@ updated_at: 2026-12-21T23:02:08Z
 | P1 | [T3-06] Función `import_email_tickets`: privilegios, inserción y lote vacío | done | #4 CHECK |
 | P2 | [T3-06] Idempotencia y duplicados dentro del lote | done | #7 CHECK |
 | P3 | [T3-06] Entrada inválida y lote atómico | done | #10 CHECK |
-| P4 | [T3-06] Concurrencia de dos importaciones | pending | — |
+| P4 | [T3-06] Concurrencia de dos importaciones | done | #11 CHECK |
 | P5 | [T3-08] Vista `ticket_summary` | pending | — |
 | P6 | [T4-11] Correspondencia de categorías (AT-42) | pending | — |
 
