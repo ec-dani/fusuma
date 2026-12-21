@@ -90,7 +90,7 @@ begin
     -- #1c: id crece y created_at toma now().
     begin
       select min(id) as first_id, max(id) as last_id, bool_and(created_at = now()) as all_now, count(*) as total
-        into first_event from public.ticket_events;
+        into first_event from public.ticket_events where ticket_id = t_main;
       if first_event.first_id is null or first_event.last_id <= first_event.first_id
          or first_event.all_now is not true or first_event.total < 3 then
         failures := failures || format('#1c id creciente y created_at = now(): %s', first_event);

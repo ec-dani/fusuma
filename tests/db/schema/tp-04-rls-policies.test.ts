@@ -1,12 +1,8 @@
 // RLS y políticas (T2-06, CA-12). Contra la base local recreada con `supabase db reset`. Sustituye a
 // «TP-04 profiles y categories tienen RLS activado y ninguna política» de T2-01 (DD-8 de T2-04).
-// Primera versión de TP-04; T2-10 la pasa al proyecto db de Vitest.
-// Se lanza con `node --test --test-concurrency=1 tests/db/schema/tp-04-rls-policies.test.ts`.
-import { before, test } from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
-import { query, resetDatabase } from "./stack.ts";
-
-before(() => resetDatabase());
+import { query } from "../harness/sql";
 
 test("TP-04 las cuatro tablas tienen RLS activado", () => {
   const tables = query(

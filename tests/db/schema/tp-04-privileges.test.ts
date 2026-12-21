@@ -1,11 +1,10 @@
 // Esquema private y privilegios (T2-06, CA-10, CA-11, CA-13 y CA-14). Contra la base local
 // recreada con `supabase db reset`. Primera versión de TP-04; T2-10 la pasa al proyecto db de Vitest.
-// Se lanza con `node --test --test-concurrency=1 tests/db/schema/tp-04-privileges.test.ts`.
-import { before, test } from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { query, resetDatabase, runSqlFile } from "./stack.ts";
+import { query, runSqlFile } from "../harness/sql";
 
 const DEFAULT_PRIVILEGES_SQL = fileURLToPath(
   new URL("./tp-04-default-privileges.sql", import.meta.url),
@@ -29,8 +28,6 @@ const TABLE_PRIVILEGES = [
   "TRIGGER",
   "MAINTAIN",
 ];
-
-before(() => resetDatabase());
 
 test("TP-04 private.is_admin() es SECURITY DEFINER, STABLE, con search_path vacío y EXECUTE solo para authenticated", () => {
   const [fn] = query(

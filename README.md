@@ -74,19 +74,21 @@ supabase stop       # para la pila
 
 Hay una sola pila local por máquina (`project_id = "fusuma"`), compartida por todos los worktrees: un `supabase db reset` en uno borra la base de datos de los demás. La base de datos local usa Postgres 17.
 
-Las pruebas del esquema base (`tests/db/schema/`) usan `node --test` y se ejecutan en serie, porque cada fichero hace `supabase db reset`:
+Las pruebas de `tests/db/` (incluidas las de `tests/db/schema/`, ya migradas) corren con Vitest en serie: `npm run test:db` recrea la base, siembra y ejecuta todo.
 
-```bash
-node --test --test-concurrency=1 tests/db/schema/at-34-local-auth.test.ts tests/db/schema/at-41-enum-types.test.ts tests/db/schema/at-41-profiles-categories.test.ts
-```
-
-Quedan fuera de `npm run test:db` hasta que pasen a Vitest (T2-08 o T2-10).
-
-Seed: pendiente (T2-07).
+Seed: `npm run seed` crea o actualiza los cinco usuarios demo, sus perfiles y las cuatro categorías (idempotente). Necesita `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY` y `DEMO_PASSWORD` en `.env.local`; no tiene contraseña por defecto. `npm run test:db` recrea la base y siembra con una contraseña local propia del arnés, sin tocar `.env.local`.
 
 ## Credenciales demo
 
-Pendiente (T2-07).
+Todos comparten la contraseña de `DEMO_PASSWORD` (en local, la que pongas en `.env.local` antes de `npm run seed`). No se versiona ninguna.
+
+| Email | Rol |
+| --- | --- |
+| `admin@nomadia.example` | Administrador |
+| `lucia.ferrer@nomadia.example` | Responsable |
+| `marc.oliver@nomadia.example` | Responsable |
+| `irene.salas@nomadia.example` | Responsable |
+| `dani.pons@nomadia.example` | Responsable |
 
 ## Modelo elegido y motivo
 

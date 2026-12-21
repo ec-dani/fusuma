@@ -1,17 +1,15 @@
 // TP-04 (T2-04, CA-18): las funciones de trigger de public están endurecidas (DD-9, DA-7).
 // `search_path` vacío, sin SECURITY DEFINER y sin EXECUTE para PUBLIC, anon ni authenticated.
 // Cada tarea que crea una función de trigger añade su nombre a la lista esperada.
-import { before, test } from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
-import { query, resetDatabase } from "./stack.ts";
+import { query } from "../harness/sql";
 
 const EXPECTED_FUNCTIONS = [
   "ticket_events_append_only",
   "tickets_guard_immutable",
   "tickets_set_updated_at",
 ];
-
-before(() => resetDatabase());
 
 test("TP-04 las funciones de trigger de public tienen search_path vacío y EXECUTE cerrado", () => {
   const rows = query(
