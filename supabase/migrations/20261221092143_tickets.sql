@@ -79,3 +79,64 @@ alter table public.tickets enable row level security;
 -- El tablero filtra por responsable y estado; la bandeja ordena por llegada.
 create index tickets_board_idx on public.tickets (assignee_id, status);
 create index tickets_received_idx on public.tickets (received_at desc);
+
+-- Triggers (DATA_MODEL §3.3). Funciones de trigger endurecidas (DD-9 de T2-04): search_path vacío,
+-- sin SECURITY DEFINER (corren con los privilegios de quien escribe y solo comparan OLD y NEW) y sin
+-- EXECUTE para nadie: Postgres no lo exige para disparar un trigger, solo al crearlo.
+
+-- Defensa adicional: los usuarios no hacen UPDATE directo (T2-06), pero la clave secreta sí podría.
+-- IS DISTINCT FROM trata los nulos como valores: pasar de nulo a valor también es un cambio.
+create function public.tickets_guard_immutable() returns trigger
+language plpgsql
+set search_path = ''
+as $$
+declare
+  changed text;
+begin
+  select column_name into changed
+    from (values
+      ('source', old.source is distinct from new.source),
+      ('external_id', old.external_id is distinct from new.external_id),
+      ('from_name', old.from_name is distinct from new.from_name),
+      ('from_email', old.from_email is distinct from new.from_email),
+      ('subject', old.subject is distinct from new.subject),
+      ('body', old.body is distinct from new.body),
+      ('received_at', old.received_at is distinct from new.received_at),
+      ('created_by', old.created_by is distinct from new.created_by),
+      -- INV-03: la propuesta del modelo no cambia una vez fijada, ni siquiera a nulo.
+      ('model_category_code',
+       old.model_category_code is not null and old.model_category_code is distinct from new.model_category_code)
+    ) as columns_changed(column_name, was_changed)
+   where was_changed
+   limit 1;
+  if changed is not null then
+    raise exception using
+      errcode = 'integrity_constraint_violation',
+      message = 'tickets_immutable_column: ' || changed;
+  end if;
+  return new;
+end
+$$;
+
+revoke execute on function public.tickets_guard_immutable() from public, anon, authenticated;
+
+create trigger tickets_guard_immutable
+  before update on public.tickets
+  for each row execute function public.tickets_guard_immutable();
+
+-- updated_at lo mantiene la base, no quien escribe (DD-6): un valor enviado a mano se ignora.
+create function public.tickets_set_updated_at() returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.updated_at := now();
+  return new;
+end
+$$;
+
+revoke execute on function public.tickets_set_updated_at() from public, anon, authenticated;
+
+create trigger tickets_set_updated_at
+  before update on public.tickets
+  for each row execute function public.tickets_set_updated_at();

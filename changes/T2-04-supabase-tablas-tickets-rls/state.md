@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T09:11:07Z
 created_at: 2026-12-21T08:50:44Z
-updated_at: 2026-12-21T09:33:55Z
+updated_at: 2026-12-21T09:52:53Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-21T09:33:55Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Migración de `tickets`: tabla, restricciones e índices (T2-04) | done | #3 CHECK |
-| P2 | Triggers de `tickets`: inmutabilidad y `updated_at` (T2-04) | pending | — |
+| P2 | Triggers de `tickets`: inmutabilidad y `updated_at` (T2-04) | done | #6 CHECK |
 | P3 | Migración de `ticket_events` (T2-05) | pending | — |
 | P4 | Esquema `private`, `is_admin()` y privilegios (T2-06) | pending | — |
 | P5 | Políticas de lectura (T2-06) | pending | — |

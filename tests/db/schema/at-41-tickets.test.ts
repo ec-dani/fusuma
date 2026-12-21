@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { columns, constraintDefinition, constraints, indexes, resetDatabase, runSqlFile } from './stack.ts';
 
 const CONSTRAINT_CASES_SQL = fileURLToPath(new URL('./at-41-tickets.sql', import.meta.url));
+const IMMUTABLE_CASES_SQL = fileURLToPath(new URL('./at-13-tickets-immutable.sql', import.meta.url));
 
 before(() => resetDatabase());
 
@@ -94,4 +95,8 @@ test('AT-41 tickets tiene exactamente la PK y los tres índices de DATA_MODEL §
 
 test('AT-41 cada restricción de tickets acepta y rechaza lo que dice DATA_MODEL', () => {
   runSqlFile(CONSTRAINT_CASES_SQL);
+});
+
+test('AT-13 los triggers de tickets rechazan cambiar lo inmutable y mantienen updated_at', () => {
+  runSqlFile(IMMUTABLE_CASES_SQL);
 });
