@@ -14,7 +14,7 @@ Que las violaciones más probables de la arquitectura y de la seguridad fallen e
 
 ## Problema que resuelve
 
-Hoy `npm run lint` solo trae las reglas de la plantilla de Next: nada impide que una sesión importe `next/*` en el dominio, `ai` en un servicio o `dangerouslySetInnerHTML` en una pantalla, y los tres carriles trabajan a la vez sin otra red que la revisión. Tampoco existe `npm run format:check`, así que el gate `format` de `verify` figura «no disponible» y 17 ficheros de código y pruebas de los carriles L1 y L2 ya no están formateados.
+Hoy `npm run lint` solo trae las reglas de la plantilla de Next: nada impide que una sesión importe `next/*` en el dominio, `ai` en un servicio o `dangerouslySetInnerHTML` en una pantalla, y los tres carriles trabajan a la vez sin otra red que la revisión. Tampoco existe `npm run format:check`, así que el gate `format` de `verify` figura «no disponible» y 18 ficheros de código y pruebas de los carriles L1 y L2 ya no están formateados.
 
 ## Origen
 

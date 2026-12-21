@@ -12,7 +12,7 @@
 
 - Aplica ARCHITECTURE §4 (los módulos de `domain/`, `server/tickets/` y `server/classifier/` no importan Next) y AI_SPECIFICATION §1 (solo el clasificador importa AI SDK).
 - Importa `server-only` también queda prohibido en esas tres carpetas (ARCHITECTURE §4, IR-05: debe poder usarse desde scripts).
-- No cambia carpetas ni contratos. La configuración usa solo reglas nativas de ESLint (`no-restricted-imports`, `no-restricted-syntax`) y `react/no-danger`, que ya trae el plugin de `eslint-config-next`. Un plugin de fronteras (`eslint-plugin-boundaries`) sería una dependencia nueva fuera de un cambio `deps` (DP-15).
+- No cambia carpetas ni contratos. La configuración usa solo reglas nativas de ESLint (`no-restricted-imports`, `no-restricted-syntax`) y `react/no-danger`. El plugin `react` ya está registrado por `eslint-config-next`, pero esa regla no está activa (solo lo está `react/no-danger-with-children`), así que hay que activarla de forma explícita. Un plugin de fronteras (`eslint-plugin-boundaries`) sería una dependencia nueva fuera de un cambio `deps` (DP-15).
 - Efecto práctico: ESLint solo permite una configuración por regla y fichero, así que las restricciones se declaran en tres bloques disjuntos de rutas, con las rutas excluidas explícitas.
 
 ## Modelo de datos
@@ -22,7 +22,7 @@ No aplica: no toca tablas, funciones, RLS ni migraciones.
 ## Seguridad
 
 - Controles: SEC-06 y SEC-11 (críticos, SECURITY_SPEC §10). No entra la clave secreta, ni una entrada externa, ni una superficie nueva: es configuración de herramientas de desarrollo.
-- Revisión de seguridad: **no obligatoria**. El cambio no modifica código de ejecución, solo añade guardas. Aun así el cambio es de nivel completo por cubrir SEC críticos (HC-21).
+- Revisión de seguridad: **obligatoria** (`security_review: required` en `state.md`, porque el cambio cubre SEC-06 y SEC-11 críticos; además P3 reformatea `src/server/classifier/**`). El revisor comprueba que las muestras de SEC-06 y SEC-11 sean exhaustivas y que los selectores no dejen huecos evidentes.
 - Límite que se documenta: el lint se puede desactivar con un comentario (`eslint-disable`); por eso HC-13 a HC-18 y la revisión de código siguen existiendo (HARNESS_SPEC, nota tras HC-18).
 
 ## Clasificador IA
@@ -37,7 +37,7 @@ Ninguna pantalla ni comando. Pruebas existentes: ninguna debe romperse. El forma
 
 - T1-02 fusionada. `eslint` 10.17.0, `eslint-config-next` 16.5.3 y `prettier` 3.10.3 instalados.
 - Sin contratos C-xx usados ni cambiados.
-- Choques posibles (IMPLEMENTATION_PLAN §6.4): `package.json` (`scripts`), una línea por tarea; si choca al rebasar, se conservan las dos. Reformatear 17 ficheros de L1 y L2 puede chocar con sus ramas abiertas (DA-1).
+- Choques posibles (IMPLEMENTATION_PLAN §6.4): `package.json` (`scripts`), una línea por tarea; si choca al rebasar, se conservan las dos. Reformatear 18 ficheros de L1 y L2 puede chocar con sus ramas abiertas (DA-1).
 
 ## Riesgos
 
