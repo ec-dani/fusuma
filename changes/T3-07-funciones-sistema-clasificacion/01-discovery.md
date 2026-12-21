@@ -28,7 +28,6 @@ Fichas T3-07 (funciones de sistema, M, depende de T2-10, hecha) y T5-01 (servici
 
 ## Preguntas abiertas
 
-<!-- RELLENAR: una fila por pregunta que la documentación no responde. Si no hay, escribe «Ninguna.» -->
 
 | # | Pregunta | Dónde se buscó | Qué pasa con ella |
 | --- | --- | --- | --- |
