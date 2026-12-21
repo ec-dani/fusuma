@@ -99,7 +99,8 @@ async function lintSample(fixture: string, virtualPath: string) {
   return result.messages;
 }
 
-describe("TP-01 muestras de reglas de lint", () => {
+// La primera llamada carga la configuración de ESLint y, con toda la suite en paralelo, pasa de 5 s.
+describe("TP-01 muestras de reglas de lint", { timeout: 60_000 }, () => {
   it("TP-01 CA-6 cada muestra de tests/lint-fixtures está en la tabla y cada fila tiene su fichero", () => {
     const inFolder = readdirSync(FIXTURES_DIR).sort();
     const inTable = [

@@ -46,9 +46,19 @@ P1 y P2 dejan sus ficheros nuevos ya formateados (`prettier --write` al escribir
 - **DoD:** §2
 - **Hecho cuando:** `package.json` tiene `format` y `format:check`, `.prettierignore` excluye lo de DA-2, `npm run format:check` termina con 0 y `npm run test:unit` completo sigue en verde tras el reformateo (CA-1 completo).
 
+### P4 · Directivas de TypeScript y tiempo de espera tras el formateo
+
+- **Depende de:** P3
+- **Ficheros:** `tests/unit/classifier/contract-input.test.ts`, `tests/unit/lint/architecture-rules.test.ts`
+- **Pruebas:** TP-01
+- **Comando:** `npm run test:unit -- tests/unit/lint/architecture-rules.test.ts`
+- **TDD:** no aplica: corrige dos defectos que dejó el cambio (Prettier movió las directivas `@ts-expect-error` de `contract-input.test.ts` fuera de la línea que fallaba y rompió `typecheck`; la primera prueba de `architecture-rules.test.ts` pasa de 5 s con la suite entera en paralelo). Se comprueban con `npm run typecheck` y con `npm run test:unit` completo.
+- **DoD:** §2
+- **Hecho cuando:** `npm run typecheck` termina con 0, `npm run test:unit` completo está en verde sin depender del orden ni de la carga, y `npm run format:check` sigue en 0.
+
 ## 3. Orden y paralelismo
 
-P1, P2 y P3 en ese orden. No hay paralelismo: P1 y P2 tocan los mismos ficheros y P3 reformatea lo que dejan las dos anteriores.
+P1, P2, P3 y P4 en ese orden. No hay paralelismo: P1 y P2 tocan los mismos ficheros y P3 reformatea lo que dejan las dos anteriores.
 
 ## 4. Riesgos del plan
 

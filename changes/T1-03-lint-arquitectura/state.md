@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t1-03-lint-arquitectura
 security_review: required
-current_task: ""
+current_task: P4
 request_spec_sha256: 339f678aad01a95429862018a5e4041f6238e467619e4ef199af73fc50ee2b42
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T11:00:32Z
 created_at: 2026-12-21T10:46:56Z
-updated_at: 2026-12-21T11:40:53Z
+updated_at: 2026-12-21T11:41:30Z
 ---
 # Estado del cambio
 
@@ -28,6 +28,7 @@ updated_at: 2026-12-21T11:40:53Z
 | P1 | Reglas `react/no-danger` y `getSession` en el lint | done | #4 CHECK |
 | P2 | Fronteras de importación de `ai`, Next y `server-only` | done | #10 CHECK |
 | P3 | Prettier: scripts, exclusiones y formato del repositorio | done | #13 CHECK |
+| P4 | Directivas de TypeScript y tiempo de espera tras el formateo | in-progress | — |
 
 ## Historial
 
@@ -40,6 +41,8 @@ updated_at: 2026-12-21T11:40:53Z
 | 2026-12-21T10:53:40Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-21T11:00:32Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 339f678a) |
 | 2026-12-21T11:34:05Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
+| 2026-12-21T11:40:58Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-21T11:41:29Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 
 ## Bitácora
 
