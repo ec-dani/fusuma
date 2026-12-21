@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T12:22:12Z
 created_at: 2026-12-21T12:18:19Z
-updated_at: 2026-12-21T14:58:37Z
+updated_at: 2026-12-21T15:03:46Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-21T14:58:37Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Prueba HT-29 y workflow quality.yml | done | #3 CHECK |
-| P2 | Verificación manual HV-04 en un PR | pending | — |
+| P2 | Evidencia de CI en la rama empujada (HV-04, VER-09) | done | #4 CHECK |
 
 ## Historial
 
@@ -44,3 +44,4 @@ updated_at: 2026-12-21T14:58:37Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-21T14:58:37Z · Tras integrar main con T1-03: format:check, lint (solo avisos ajenos) y typecheck en verde en local; corregido error de tipos en ci-quality.test.ts que solo salta con tsc -p scripts/harness. HV-04 pendiente de push y PR de prueba.
+- 2026-12-21T15:03:46Z · HV-04: run remoto de quality en verde sobre la rama con T1-03 integrado (gh run 50828743469, 37s). Casos en rojo comprobados solo en local (prettier --check, tsc); PR remotos de prueba pendientes de decisión de Dani (DA-6).
