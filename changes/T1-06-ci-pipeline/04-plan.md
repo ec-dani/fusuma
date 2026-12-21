@@ -11,7 +11,7 @@ La prueba HT-29 (`scripts/harness/test/ci-quality.test.ts`, de CHG-008) ya lee `
 ### P1 · Pasos nuevos de `quality.yml`: test:unit, build y audit
 - **Depende de:** —
 - **Ficheros:** `scripts/harness/test/ci-quality.test.ts`, `.github/workflows/quality.yml`
-- **Pruebas:** TP-02, TP-14, HT-29
+- **Pruebas:** TP-02, TP-14, TP-19, HT-29
 - **Comando:** `node --test scripts/harness/test/ci-quality.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.7
