@@ -11,7 +11,7 @@ Dejar escrito en HARNESS_SPEC HR-47 el riesgo residual que Dani aceptó en CHG-0
 | Id | Criterio | Prueba | Nivel |
 | --- | --- | --- | --- |
 | CA-1 | Dado HARNESS_SPEC, cuando se lee HR-47, entonces dice que editar el plan tras la aprobación puede cambiar el flag `TDD:` o el `Comando` de una tarea, que Dani lo aceptó como riesgo residual (CHG-004) y que lo compensan `code-reviewer`, la revisión de Dani en el PR y HC-08. | REV-03 | REV |
-| CA-2 | Dada la línea `Estado` de HARNESS_SPEC, cuando se lee, entonces sube a v1.8 con la fecha y este cambio, y `check` no da HC-16. | `node scripts/harness/cli.ts check` | REV |
+| CA-2 | Dada la línea `Estado` de HARNESS_SPEC, cuando se lee, entonces sube a v1.8 con la fecha y este cambio, y `check` no da HC-16. | REV-03 | REV |
 
 ## 3. Tareas
 
@@ -21,7 +21,7 @@ Dejar escrito en HARNESS_SPEC HR-47 el riesgo residual que Dani aceptó en CHG-0
 - **Ficheros:** `docs/HARNESS_SPEC.md`
 - **Pruebas:** REV-03
 - **Comando:** `node scripts/harness/cli.ts check`
-- **TDD:** no aplica — cambio solo de documentación normativa
+- **TDD:** no aplica: cambio solo de documentación normativa
 - **DoD:** §2.1
 - **Hecho cuando:** HR-47 recoge el riesgo, la versión sube a v1.8 y `check` pasa
 
