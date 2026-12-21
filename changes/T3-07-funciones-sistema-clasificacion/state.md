@@ -4,18 +4,18 @@ title: "Funciones de sistema `apply_ticket_classification` y `record_classificat
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t3-07-funciones-sistema-clasificacion
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: d18689cd4bca43044b787ef0b9c50041b1becab452b827b89d2697b499792c74
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-21T21:52:40Z
 created_at: 2026-12-21T21:42:13Z
-updated_at: 2026-12-21T21:48:20Z
+updated_at: 2026-12-21T21:57:41Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,13 @@ updated_at: 2026-12-21T21:48:20Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | `apply_ticket_classification`: camino correcto y permisos | pending | — |
+| P2 | `apply_ticket_classification`: argumentos y ticket inexistente | pending | — |
+| P3 | `record_classification_failure`, permisos de ambas y lista de códigos | pending | — |
+| P4 | Servicio de clasificación: asunto y cuerpo, éxito, fallo e informe (T5-01) | pending | — |
+| P5 | Servicio: concurrencia limitada (TP-06) | pending | — |
+| P6 | Servicio: `config_error` detiene el lote y errores de base | pending | — |
+| P7 | Servicio contra la base real con el clasificador falso | pending | — |
 
 ## Historial
 
@@ -34,6 +41,8 @@ updated_at: 2026-12-21T21:48:20Z
 | 2026-12-21T21:45:14Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-21T21:46:05Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-21T21:48:20Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-21T21:52:40Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación d18689cd) |
+| 2026-12-21T21:57:41Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
