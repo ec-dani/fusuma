@@ -66,7 +66,9 @@ describe("TP-13 detector de coincidencias con el pool", () => {
   });
 
   it("TP-13 señala una secuencia de 7 palabras del pool con otra puntuación y otras mayúsculas", () => {
-    const run = SOURCE_WORDS.slice(2, 2 + WORD_RUN).join(" , ").toUpperCase();
+    const run = SOURCE_WORDS.slice(2, 2 + WORD_RUN)
+      .join(" , ")
+      .toUpperCase();
 
     const found = findPoolOverlaps(
       [caseWith({ body: `Texto previo propio; ${run}; texto final propio.` })],
