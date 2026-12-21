@@ -12,7 +12,7 @@ import { CATEGORY_CODES } from "../../domain/categories";
 const roundConfidence = (value: number): number => Math.round(value * 1000) / 1000;
 
 export const classifierOutputSchema = z.strictObject({
-  motivo: z.string(),
+  motivo: z.string().trim().min(10).max(300),
   categoria: z.enum(CATEGORY_CODES),
   confianza: z.number().min(0).max(1).overwrite(roundConfidence),
 });
