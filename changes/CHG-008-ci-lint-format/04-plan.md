@@ -24,11 +24,20 @@ Primero una prueba de `scripts/harness/test/` (HT-29) que lee `quality.yml` y fa
 - **Comando:** `gh run list --branch chg-008-ci-lint-format --workflow quality --limit 1`
 - **TDD:** no aplica: verificación en GitHub, sin código nuevo (solo el título TP-02 de la prueba de P1, que exige HC-08)
 - **DoD:** §2
-- **Hecho cuando:** el run de `quality` en la rama empujada (tras integrar T1-03) está en verde, la salida literal va a `08-completion.md`, los casos en rojo (formato, lint, tipos) se comprueban en local y Dani decide en DA-6 si quiere además PR de prueba remotos.
+- **Hecho cuando:** el run de `quality` en la rama empujada (tras integrar T1-03) está en verde, la salida literal va a `08-completion.md`, queda registrada solo evidencia parcial de HV-04 (verde remoto y rojo en local). El cierre de CA-8, con los PR de prueba remotos y el ruleset, queda pendiente de la decisión de Dani en DA-6 y se anota en `07-verification.md` y `08-completion.md`.
+
+### P3 · Ajustes de la revisión de código
+- **Depende de:** P1
+- **Ficheros:** `scripts/harness/test/ci-quality.test.ts`, `.github/workflows/quality.yml`
+- **Pruebas:** TP-02, HT-29
+- **Comando:** `node --test scripts/harness/test/ci-quality.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.7
+- **Hecho cuando:** HT-29 exige que el job se llame `quality` y que `actions/checkout` lleve `persist-credentials: false`; falla antes (RED) y pasa tras ajustar `quality.yml` (GREEN).
 
 ## 3. Orden y paralelismo
 
-P1 y después P2. HV-04 y VER-09 se registran como evidencia en `07-verification.md` y `08-completion.md`, porque necesitan la rama empujada y el PR (ajuste del plan tras la aprobación, sin cambiar criterios).
+P1, P2 y P3. HV-04 y VER-09 se registran como evidencia en `07-verification.md` y `08-completion.md`, porque necesitan la rama empujada y el PR (ajuste del plan tras la aprobación, sin cambiar criterios).
 
 ## 4. Riesgos del plan
 

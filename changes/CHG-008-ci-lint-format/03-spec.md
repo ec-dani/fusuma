@@ -63,3 +63,5 @@ Ninguno.
 > **DA-4.** ¿Quién marca `quality` como check obligatorio en `main`? **Propuesta:** Dani, a mano, tras la fusión (VER-09, HV-04); queda en `08-completion.md`. Alternativa: nada, solo informativo.
 
 > **DA-5.** Si `format:check` falla en `main` por `changes/` o `docs/`, ¿se corrige aquí o en T1-03? **Propuesta:** en T1-03 (su `.prettierignore`), porque es suyo el script; CHG-008 no se fusiona hasta que `format:check` pase en `main`. Alternativa: ignorar esas rutas en este cambio. Además, TEST_PLAN TP-19 (rango «HT-01 a HT-21») queda desactualizado y no se toca aquí.
+
+> **DA-6.** ¿Se hacen PR de prueba remotos (formato, lint y tipos rotos) para cerrar CA-8 y HV-04, y quién marca `quality` en el ruleset de `main`? **Propuesta:** sí, tras fusionar CHG-008, con ramas desechables que Dani autoriza una a una y salida literal en `08-completion.md`; Dani marca el ruleset. Mientras tanto CA-8 consta como **pendiente**, con evidencia parcial (run verde remoto, rojo en local). Alternativa: aceptar la evidencia parcial y rebajar CA-8 (`reopen`).

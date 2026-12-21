@@ -4,7 +4,7 @@ title: "CI: lint, format:check y typecheck en cada push y PR"
 type: harness
 level: full
 source: ad-hoc
-phase: verification
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: chg-008-ci-lint-format
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T12:22:12Z
 created_at: 2026-12-21T12:18:19Z
-updated_at: 2026-12-21T15:05:59Z
+updated_at: 2026-12-21T15:16:27Z
 ---
 # Estado del cambio
 
@@ -39,6 +39,7 @@ updated_at: 2026-12-21T15:05:59Z
 | 2026-12-21T12:22:12Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación d175652e) |
 | 2026-12-21T14:47:15Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-21T15:03:50Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-21T15:16:27Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 
 ## Bitácora
 
