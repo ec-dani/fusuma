@@ -5,7 +5,7 @@ import { before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { query, resetDatabase } from './stack.ts';
 
-const EXPECTED_MIGRATIONS = ['enum_types', 'profiles_categories', 'tickets'];
+const EXPECTED_MIGRATIONS = ['enum_types', 'profiles_categories', 'tickets', 'ticket_events'];
 
 before(() => resetDatabase());
 

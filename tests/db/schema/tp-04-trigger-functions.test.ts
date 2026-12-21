@@ -5,7 +5,7 @@ import { before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { query, resetDatabase } from './stack.ts';
 
-const EXPECTED_FUNCTIONS = ['tickets_guard_immutable', 'tickets_set_updated_at'];
+const EXPECTED_FUNCTIONS = ['ticket_events_append_only', 'tickets_guard_immutable', 'tickets_set_updated_at'];
 
 before(() => resetDatabase());
 
