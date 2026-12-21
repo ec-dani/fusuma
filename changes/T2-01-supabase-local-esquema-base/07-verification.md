@@ -9,17 +9,17 @@ Resultado de `node scripts/harness/cli.ts verify T2-01`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 16.2 |
-| lint | `npm run lint` | ok | 22.6 |
+| typecheck | `npm run typecheck` | ok | 8.7 |
+| lint | `npm run lint` | ok | 9.5 |
 | format | `npm run format:check` | no disponible | 0 |
-| unit | `npm run test:unit` | ok | 9.9 |
-| db | `npm run test:db` | ok | 8 |
+| unit | `npm run test:unit` | ok | 4.9 |
+| db | `npm run test:db` | ok | 2.4 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 33.4 |
-| audit | `npm audit --audit-level=high` | ok | 7.1 |
-| harness | `node scripts/harness/cli.ts check --change T2-01` | falla | 4.2 |
+| build | `npm run build` | ok | 10 |
+| audit | `npm audit --audit-level=high` | ok | 4.3 |
+| harness | `node scripts/harness/cli.ts check --change T2-01` | ok | 1.3 |
 
-Commit verificado: `1355fb470fc2` · Árbol limpio: sí · Fecha (UTC): 2026-12-20T23:31:01Z
+Commit verificado: `3acf727353b0` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T00:57:09Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
@@ -51,6 +51,8 @@ $ node --test --test-concurrency=1 tests/db/schema/at-34-local-auth.test.ts test
 La prueba de CA-8 decide por el código de salida de `supabase db query -f`, sin marca de éxito (el riesgo 2 del plan §4 la mencionaba): el RED #9 demuestra que un `RAISE EXCEPTION` sale con código distinto de 0, y DD-7, tras el segundo `reopen`, ya lo describe así.
 
 Tras integrar main con CHG-004 y CHG-005 (commit `89ad5f2`), la misma orden da `ℹ tests 12`, `ℹ pass 12`, `ℹ fail 0` (21/12/2026). El código del cambio no varió en la integración; las revisiones de §4 y §5 siguen valiendo.
+
+Tras integrar T3-01 (PR 10) y CHG-006 con el PR 11 abierto (commit `3acf727`), la misma orden da otra vez `ℹ tests 12`, `ℹ pass 12`, `ℹ fail 0` (21/12/2026). El código del cambio no varió; las revisiones de §4 y §5 siguen valiendo.
 
 Las pruebas se ejecutan en serie (`--test-concurrency=1`): cada fichero hace `supabase db reset` y, en paralelo, los reinicios de la base se pisan (lo comprobé: con la concurrencia por defecto fallan las pruebas de pila de dos ficheros). Se documenta así en el README. Estas pruebas no corren en el gate `db` de §1: T1-04 excluye `tests/db/schema/**` del proyecto `db` de Vitest (TEST_PLAN §2.1) hasta que T2-08 o T2-10 las migren.
 
