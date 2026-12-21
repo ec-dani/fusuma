@@ -9,22 +9,22 @@ Resultado de `node scripts/harness/cli.ts verify T1-10`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 15.5 |
-| lint | `npm run lint` | ok | 14.8 |
+| typecheck | `npm run typecheck` | ok | 21 |
+| lint | `npm run lint` | ok | 19.4 |
 | format | `npm run format:check` | no disponible | 0 |
-| unit | `npm run test:unit` | ok | 8.6 |
-| db | `npm run test:db` | ok | 3.7 |
+| unit | `npm run test:unit` | ok | 11.8 |
+| db | `npm run test:db` | ok | 4.7 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 25.8 |
-| audit | `npm audit --audit-level=high` | ok | 12.8 |
-| harness | `node scripts/harness/cli.ts check --change T1-10` | ok | 1.7 |
+| build | `npm run build` | ok | 27.6 |
+| audit | `npm audit --audit-level=high` | ok | 10.7 |
+| harness | `node scripts/harness/cli.ts check --change T1-10` | ok | 2.7 |
 
-Commit verificado: `d5fbf6b7f19b` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T09:11:58Z
+Commit verificado: `5bf2abaee86e` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T09:44:16Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
 
-Gates sobre el commit `d5fbf6b7f19b`. Las pruebas están en `tests/unit/email-pool/` (52 casos, todos con título `TP-07 …`) y pasan en el gate `unit`.
+Gates sobre el commit `5bf2abaee86e` (tras integrar `main`; antes `d5fbf6b7f19b`). Las pruebas están en `tests/unit/email-pool/` (52 casos, todos con título `TP-07 …`) y pasan en el gate `unit`.
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
