@@ -91,6 +91,7 @@ Los tres son obligatorios y no se admiten propiedades adicionales.
 - **Orden.** El motivo va primero para que el modelo argumente antes de decidir, no después.
 - **Validación.** Las restricciones que el proveedor no aplique de forma nativa (rangos, longitudes) las valida Zod al recibir la respuesta. Cualquier fallo es una salida inválida (sección 7), y la base de datos las vuelve a comprobar con `CHECK` y FK.
 - **Normalización.** La confianza se redondea a 3 decimales y el motivo se recorta de espacios.
+- **Forma en código.** `src/server/classifier/schema.ts` exporta `classifierOutputSchema` (objeto estricto de Zod con los tres campos en este orden, que T4-05 pasa a `Output.object`) y `parseClassifierOutput(raw)`, que valida y normaliza una respuesta ya recibida. Devuelve `{ ok: true, value: { reason, category, confidence } }`, con los nombres de campo del contrato C-06, o `{ ok: false }`. El fallo no lleva detalle: ni el error de Zod ni el valor recibido (RN-09, SEC-13). El motivo se recorta antes de comprobar su longitud.
 - **Correspondencia.** Los códigos del enumerado coinciden con `categories.code`. Una prueba comprueba que el enumerado del código y la tabla tienen los mismos cuatro valores.
 
 ## 5. Prompt

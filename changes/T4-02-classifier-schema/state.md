@@ -4,18 +4,18 @@ title: "Esquema de salida y normalización"
 type: feature
 level: full
 source: backlog
-phase: impact
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t4-02-classifier-schema
-security_review: not-required
+security_review: required
 current_task: ""
 request_spec_sha256: ""
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-21T08:50:30Z
-updated_at: 2026-12-21T08:53:26Z
+updated_at: 2026-12-21T08:54:10Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-21T08:53:26Z
 | --- | --- | --- | --- | --- |
 | 2026-12-21T08:50:30Z | — | discovery | Claude | Cambio creado |
 | 2026-12-21T08:53:26Z | discovery | impact | Claude | Criterios de salida comprobados |
+| 2026-12-21T08:54:10Z | impact | specification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
