@@ -4,7 +4,7 @@ title: "Fichero del pool y su esquema"
 type: feature
 level: light
 source: backlog
-phase: awaiting-approval
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t1-10-pool-emails
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T08:53:42Z
 created_at: 2026-12-21T08:50:53Z
-updated_at: 2026-12-21T08:53:42Z
+updated_at: 2026-12-21T09:06:11Z
 ---
 # Estado del cambio
 
@@ -34,6 +34,7 @@ updated_at: 2026-12-21T08:53:42Z
 | --- | --- | --- | --- | --- |
 | 2026-12-21T08:50:53Z | — | specification | Claude | Cambio creado |
 | 2026-12-21T08:53:42Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación b881dffb) |
+| 2026-12-21T09:06:11Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
