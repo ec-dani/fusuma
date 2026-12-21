@@ -4,18 +4,18 @@ title: "Clasificador real sobre AI SDK y traducción de errores"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t4-05-classifier-real-logs-factory
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 3f4060d0a4d8c62395e2fddc8ef7ce18dfe3e632849c89303aac871900a2f691
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-21T19:29:52Z
 created_at: 2026-12-21T19:15:59Z
-updated_at: 2026-12-21T19:22:24Z
+updated_at: 2026-12-21T19:37:33Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,13 @@ updated_at: 2026-12-21T19:22:24Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | [T4-05] Intento real: llamada, parámetros, resultado de éxito y pureza | pending | — |
+| P2 | [T4-05] Intento real: traducción de errores a los seis códigos | pending | — |
+| P3 | [T4-05] Reintentos: tope de `retry-after` solo para `rate_limited` y valores no válidos | pending | — |
+| P4 | [T4-07] Reintentos: gancho `onAttempt` | pending | — |
+| P5 | [T4-07] Línea de log, línea de avisos y destino que falla | pending | — |
+| P6 | [T4-08] Factoría: modo `fake`, modo `live` compuesto y log sin contenido | pending | — |
+| P7 | [T4-08] `getClassifier()`: una instancia por proceso y pureza de la factoría | pending | — |
 
 ## Historial
 
@@ -34,6 +41,8 @@ updated_at: 2026-12-21T19:22:24Z
 | 2026-12-21T19:17:07Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-21T19:18:16Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-21T19:22:24Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-21T19:29:52Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 3f4060d0) |
+| 2026-12-21T19:37:33Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
