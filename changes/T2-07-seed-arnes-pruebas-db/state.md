@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t2-07-seed-arnes-pruebas-db
 security_review: required
-current_task: ""
+current_task: P7
 request_spec_sha256: 37a62d498da46ab77daeb8e633d23a499224968f06eb6d6cd98769ea6582b540
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T15:45:17Z
 created_at: 2026-12-21T15:34:40Z
-updated_at: 2026-12-21T17:26:51Z
+updated_at: 2026-12-21T17:42:25Z
 ---
 # Estado del cambio
 
@@ -30,8 +30,8 @@ updated_at: 2026-12-21T17:26:51Z
 | P3 | El arnés ejecuta el seed y ofrece clientes por rol (T2-08) | done | #9 CHECK |
 | P4 | Factoría de tickets en cualquier estado (T2-08) | done | #12 CHECK |
 | P5 | Pruebas AT-41 y TP-04 de tests/db/schema pasan a Vitest (T2-10) | done | #15 CHECK |
-| P6 | AT-31, AT-32, AT-34 y REV-04 de tests/db/schema pasan a Vitest (T2-10) | pending | — |
-| P7 | Aislamiento de lectura y escritura directa con clientes reales (T2-10) | pending | — |
+| P6 | AT-31, AT-32, AT-34 y REV-04 de tests/db/schema pasan a Vitest (T2-10) | done | #18 CHECK |
+| P7 | Aislamiento de lectura y escritura directa con clientes reales (T2-10) | in-progress | — |
 | P8 | Historial inmutable, inmutabilidad y CHECK de tickets (T2-10) | pending | — |
 | P9 | Auditoría de catálogo (T2-10) | pending | — |
 
@@ -51,3 +51,4 @@ updated_at: 2026-12-21T17:26:51Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-21T16:04:15Z · Observación del coordinador (16:03Z): el DEMO_PASSWORD por defecto de DA-2 solo vive en globalSetup del arnés; el seed (scripts/seed.ts) falla si falta DEMO_PASSWORD (parseSeedConfig), nunca usa un valor por defecto. Revisar para T8-03.
+- 2026-12-21T17:42:25Z · stack.ts queda como reenvío a tests/db/harness/sql.ts: HC-13 exige justificar su borrado en 07-verification.md §6, que aún no existe. Borrarlo en la verificación (back a implementation si hace falta) y justificarlo en 07 §6.

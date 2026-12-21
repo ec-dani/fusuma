@@ -45,10 +45,17 @@ export function query(sql: string): Row[] {
 }
 
 // El seed deja perfiles y categorías en la base. Los casos de los bloques DO insertan los suyos con
-// identificadores fijos y deben partir de una base sin ellos; el borrado va dentro del subbloque que
+// identificadores fijos y deben partir de una base sin ellos (ni los tickets de la factoría); el borrado va dentro del subbloque que
 // cada fichero deshace al final con una excepción controlada, así que nunca se confirma.
-const EMPTY_BASE =
-  "  begin\n    delete from public.categories;\n    delete from public.profiles;";
+const EMPTY_BASE = [
+  "  begin",
+  // Sin comprobar claves ajenas, para vaciar tickets sin tocar el historial, que es de solo inserción.
+  "    set local session_replication_role = replica;",
+  "    delete from public.tickets;",
+  "    delete from public.categories;",
+  "    delete from public.profiles;",
+  "    set local session_replication_role = origin;",
+].join("\n");
 
 /** Ejecuta un fichero SQL de un único bloque DO, que falla con la lista de discrepancias. */
 export function runSqlFile(path: string): void {
