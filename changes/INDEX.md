@@ -8,7 +8,6 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T1-03](T1-03-lint-arquitectura/state.md) | Lint, formato y reglas de arquitectura | feature | completion | — | — | `t1-03-lint-arquitectura` |
 
 ## Cambios cerrados
 
@@ -19,6 +18,7 @@
 | [CHG-005](CHG-005-reverificar-tras-main/state.md) | Reverificar un cambio en completion tras integrar main | done | https://github.com/ec-dani/fusuma/pull/9 |
 | [CHG-006](CHG-006-reverificar-desde-done/state.md) | Reverificar un cambio en done con el PR sin fusionar | done | https://github.com/ec-dani/fusuma/pull/12 |
 | [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | done | #2 |
+| [T1-03](T1-03-lint-arquitectura/state.md) | Lint, formato y reglas de arquitectura | done | https://github.com/ec-dani/fusuma/pull/17 |
 | [T1-04](T1-04-test-infra/state.md) | Infraestructura de pruebas | done | #5 |
 | [T1-05](T1-05-config-validada/state.md) | Configuración validada y `.env.example` | done | https://github.com/ec-dani/fusuma/pull/8 |
 | [T1-09](T1-09-harness-kit/state.md) | Guía para agentes en el repositorio | done | #1 |

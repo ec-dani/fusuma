@@ -32,4 +32,4 @@ Dos, ambas dentro del plan: (1) la ficha pedía «un fichero de muestra por regl
 
 ## 7. Pull request
 
-Pendiente de abrir (Dani confirma el push y el PR). Título: `feat(lint): reglas de arquitectura y formato [T1-03]`.
+https://github.com/ec-dani/fusuma/pull/17 · `feat(lint): reglas de arquitectura y formato [T1-03]`
