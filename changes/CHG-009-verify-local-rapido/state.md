@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T18:43:43Z
 created_at: 2026-12-21T17:45:07Z
-updated_at: 2026-12-21T19:02:56Z
+updated_at: 2026-12-21T19:06:21Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-21T19:02:56Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Selección pura de pruebas del harness | pending | — |
+| P1 | Selección pura de pruebas del harness | done | #4 CHECK |
 | P2 | Gate harness-tests en verify | pending | — |
 | P3 | --full-harness, fallo del gate y HC-09 | pending | — |
 | P4 | Skills y CLAUDE.md: CI en verde y permiso de push | pending | — |
@@ -45,3 +45,5 @@ updated_at: 2026-12-21T19:02:56Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-21T19:04:54Z · P1: tras el RED ajusté el orden esperado de las aserciones (la selección va ordenada por ruta); sin relajar ninguna aserción.
