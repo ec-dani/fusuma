@@ -41,7 +41,7 @@ No aplica: no toca el contrato, el prompt, el esquema ni el modelo.
 - R-B: se normaliza no mirar la CI. Mitigación: regla escrita «no verificado hasta CI en verde» en HARNESS_SPEC §6.3, DoD §2.5 y en las skills; HC-20 y `harness-ready` siguen siendo obligatorios en `main` (§10).
 - R-C: tentación de relajar permisos de push para iterar más rápido. Mitigación: fuera de alcance y comprobado en CA-8; cada iteración pide su permiso.
 - R-D: una CI roja en un cambio ya en `done` obliga a `back`, `verify`, dos `advance` y un push más (cada uno con su permiso). Coste asumido: es el camino de CHG-006.
-- Medición: `suite` 8 s, `ci-quality` 7 s y `units` 8 s en la máquina de Dani; `repo` y `flow` son las pesadas (el encargo cifra unos 25 s por prueba). La cifra de `repo` y `flow` se completa en la verificación (HV-06).
+- Medición: `suite` 8 s, `ci-quality` 7 s y `units` 8 s en la máquina de Dani; `repo` y `flow` son las pesadas (el encargo cifra unos 25 s por prueba). La cifra de `repo` y `flow` se completa en la verificación.
 
 ## Skills aplicadas
 
