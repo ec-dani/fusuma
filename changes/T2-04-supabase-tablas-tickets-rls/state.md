@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T09:11:07Z
 created_at: 2026-12-21T08:50:44Z
-updated_at: 2026-12-21T12:19:32Z
+updated_at: 2026-12-21T12:20:43Z
 ---
 # Estado del cambio
 
@@ -30,6 +30,7 @@ updated_at: 2026-12-21T12:19:32Z
 | P3 | Migración de `ticket_events` (T2-05) | done | #9 CHECK |
 | P4 | Esquema `private`, `is_admin()` y privilegios (T2-06) | done | #12 CHECK |
 | P5 | Políticas de lectura (T2-06) | done | #15 CHECK |
+| P6 | Typecheck de la ayuda compartida de las pruebas de esquema (T2-04) | done | #16 CHECK |
 
 ## Historial
 
