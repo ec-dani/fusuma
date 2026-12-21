@@ -4,18 +4,18 @@ title: "CI: lint, format:check y typecheck en cada push y PR"
 type: harness
 level: full
 source: ad-hoc
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: chg-008-ci-lint-format
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: d175652ecd3d9d0a43db63a685e4e178de8e9a38d64455dbe5c3aca9ca539592
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-21T12:22:12Z
 created_at: 2026-12-21T12:18:19Z
-updated_at: 2026-12-21T12:20:04Z
+updated_at: 2026-12-21T12:22:12Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,8 @@ updated_at: 2026-12-21T12:20:04Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Prueba HT-29 y workflow quality.yml | pending | — |
+| P2 | Verificación manual HV-04 en un PR | pending | — |
 
 ## Historial
 
@@ -34,6 +36,7 @@ updated_at: 2026-12-21T12:20:04Z
 | 2026-12-21T12:19:26Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-21T12:19:39Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-21T12:20:04Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-21T12:22:12Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación d175652e) |
 
 ## Bitácora
 
