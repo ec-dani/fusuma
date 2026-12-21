@@ -4,18 +4,18 @@ title: "Esquema de salida y normalización"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t4-02-classifier-schema
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: ddcc670b9f431a7674f14c75ee5506ec09b3aca66168399385c1542dbd156e28
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-21T08:57:23Z
 created_at: 2026-12-21T08:50:30Z
-updated_at: 2026-12-21T08:54:51Z
+updated_at: 2026-12-21T09:00:59Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,10 @@ updated_at: 2026-12-21T08:54:51Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Esquema estricto, orden, enumerado y pureza | pending | — |
+| P2 | Confianza: rango y redondeo a 3 decimales | pending | — |
+| P3 | Motivo recortado de 10 a 300 caracteres y estructura | pending | — |
+| P4 | `parseClassifierOutput` sin filtrar la respuesta | pending | — |
 
 ## Historial
 
@@ -34,6 +38,8 @@ updated_at: 2026-12-21T08:54:51Z
 | 2026-12-21T08:53:26Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-21T08:54:10Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-21T08:54:51Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-21T08:57:23Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación ddcc670b) |
+| 2026-12-21T09:00:59Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
