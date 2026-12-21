@@ -4,18 +4,18 @@ title: "Lint, formato y reglas de arquitectura"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t1-03-lint-arquitectura
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 339f678aad01a95429862018a5e4041f6238e467619e4ef199af73fc50ee2b42
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-21T11:00:32Z
 created_at: 2026-12-21T10:46:56Z
-updated_at: 2026-12-21T10:53:40Z
+updated_at: 2026-12-21T11:00:32Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,9 @@ updated_at: 2026-12-21T10:53:40Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Reglas `react/no-danger` y `getSession` en el lint | pending | — |
+| P2 | Fronteras de importación de `ai`, Next y `server-only` | pending | — |
+| P3 | Prettier: scripts, exclusiones y formato del repositorio | pending | — |
 
 ## Historial
 
@@ -35,6 +38,7 @@ updated_at: 2026-12-21T10:53:40Z
 | 2026-12-21T10:52:50Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-21T10:52:59Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-21T10:53:40Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-21T11:00:32Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 339f678a) |
 
 ## Bitácora
 
