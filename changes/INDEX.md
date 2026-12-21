@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T4-09](T4-09-classifier-synthetic-cases/state.md) | Conjunto sintético de 32 casos | feature | impact | — | — | `t4-09-classifier-synthetic-cases` |
+| [T4-09](T4-09-classifier-synthetic-cases/state.md) | Conjunto sintético de 32 casos | feature | specification | — | — | `t4-09-classifier-synthetic-cases` |
 
 ## Cambios cerrados
 

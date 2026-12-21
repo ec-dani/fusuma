@@ -148,6 +148,7 @@ Cubren lo que las AT no cubren o lo cubren solo de forma indirecta. Los ids `TP`
 | TP-22 | U | Contrato del clasificador (C-06): la entrada copia solo asunto y cuerpo; los seis códigos de error de AI_SPECIFICATION §7 con su política de reintento, `config_error` como único que detiene el lote y su mensaje breve fijo; la forma de los resultados correcto y de error; el contrato no importa AI SDK, Next ni `server-only`. | AI_SPECIFICATION §1, §7 · RF-07 · RN-09 | T4-01 |
 | TP-23 | U | Clasificador falso (C-07): programable por id de ticket, por asunto, por marcador del asunto y por escenario; con prioridad id de ticket, asunto, marcador, defecto; el defecto es una clasificación válida con confianza 0,95 y categoría determinista; un marcador o una regla inválidos dan `config_error`; cuenta las llamadas y guarda sus argumentos; simula latencia; el contrato no importa AI SDK, Next ni `server-only`. | ACCEPTANCE_TESTS §1 · AD-08 | T4-04 |
 | REV-08 | Revisión | La convención de §2.1 (id al principio del título, extensiones, URL base y cómo ejecutar una sola prueba) está documentada aquí y resumida en el README con los cuatro comandos. | §1 (punto 4) · §2.1 | T1-04 |
+| REV-09 | Revisión | Dani ha revisado las etiquetas de los 32 casos sintéticos de `tests/fixtures/classifier-cases.json` (categoría, banda de confianza y regla de cada caso) y las da por buenas antes de T4-13; la evidencia es su confirmación copiada en `07-verification.md`. | AI_SPECIFICATION §9 · DP-14 · R-06 | T4-09 |
 
 ### 3.3 Pruebas propuestas para los opcionales
 
@@ -252,7 +253,7 @@ El método y los criterios están en [AI_SPECIFICATION](AI_SPECIFICATION.md) §9
 La aplicación, es decir, el MVP de [MVP_SCOPE](MVP_SCOPE.md), está lista para entregar cuando:
 
 - [ ] Las AT automáticas del MVP, las 40 salvo AT-27 y la parte de confirmar de AT-28, pasan en CI en tres ejecuciones seguidas (T7-01).
-- [ ] TP-01 a TP-18 y TP-20 a TP-23 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-08 hechas.
+- [ ] TP-01 a TP-18 y TP-20 a TP-23 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-09 hechas.
 - [ ] AT-38 ≥ 90 % con 3 de 3 inyecciones, y AT-39 ≥ 45 de 50 con `MAIL-017` en `acceso`.
 - [ ] AT-40 en verde sobre la URL pública.
 - [ ] Los controles críticos SEC-01 a SEC-11 tienen su prueba en verde o su verificación con evidencia.
