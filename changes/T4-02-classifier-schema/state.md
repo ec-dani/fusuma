@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T08:57:23Z
 created_at: 2026-12-21T08:50:30Z
-updated_at: 2026-12-21T09:03:40Z
+updated_at: 2026-12-21T09:04:40Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-21T09:03:40Z
 | --- | --- | --- | --- |
 | P1 | Esquema estricto, orden, enumerado y pureza | done | #3 CHECK |
 | P2 | Confianza: rango y redondeo a 3 decimales | done | #6 CHECK |
-| P3 | Motivo recortado de 10 a 300 caracteres y estructura | pending | — |
+| P3 | Motivo recortado de 10 a 300 caracteres y estructura | done | #9 CHECK |
 | P4 | `parseClassifierOutput` sin filtrar la respuesta | pending | — |
 
 ## Historial
