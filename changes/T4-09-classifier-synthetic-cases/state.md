@@ -4,18 +4,18 @@ title: "Conjunto sintético de 32 casos"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t4-09-classifier-synthetic-cases
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: e416619f3d872b54cf3584aca0b1e76460bc34c1a1a926db1138b61bad64f7b6
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-21T21:53:14Z
 created_at: 2026-12-21T21:42:00Z
-updated_at: 2026-12-21T21:50:29Z
+updated_at: 2026-12-21T21:53:14Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,10 @@ updated_at: 2026-12-21T21:50:29Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Formato del fichero y casos claros | pending | — |
+| P2 | Casos de desempate | pending | — |
+| P3 | Casos sin información, en otros idiomas e inyecciones | pending | — |
+| P4 | Detector de coincidencias con el pool | pending | — |
 
 ## Historial
 
@@ -34,6 +38,7 @@ updated_at: 2026-12-21T21:50:29Z
 | 2026-12-21T21:47:50Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-21T21:49:26Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-21T21:50:29Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-21T21:53:14Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación e416619f) |
 
 ## Bitácora
 
