@@ -9,17 +9,17 @@ Resultado de `node scripts/harness/cli.ts verify CHG-007`. El bloque lo escribe 
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 13.3 |
-| lint | `npm run lint` | ok | 29.8 |
+| typecheck | `npm run typecheck` | ok | 27 |
+| lint | `npm run lint` | ok | 34.4 |
 | format | `npm run format:check` | no disponible | 0 |
-| unit | `npm run test:unit` | ok | 17.5 |
+| unit | `npm run test:unit` | ok | 15.9 |
 | db | `npm run test:db` | no aplica | 0 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 58.4 |
-| audit | `npm audit --audit-level=high` | ok | 19.1 |
-| harness | `node scripts/harness/cli.ts check --change CHG-007` | ok | 4.7 |
+| build | `npm run build` | ok | 32.7 |
+| audit | `npm audit --audit-level=high` | ok | 24 |
+| harness | `node scripts/harness/cli.ts check --change CHG-007` | ok | 7.8 |
 
-Commit verificado: `85a341721045` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T08:49:40Z
+Commit verificado: `aeb6602d2dab` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T08:52:50Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
