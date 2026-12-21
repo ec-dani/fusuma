@@ -4,7 +4,7 @@ title: "Función de sistema `import_email_tickets`"
 type: feature
 level: full
 source: backlog
-phase: implementation
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: t3-06-db-import-summary-categories
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T21:55:50Z
 created_at: 2026-12-21T21:42:26Z
-updated_at: 2026-12-21T23:22:17Z
+updated_at: 2026-12-21T23:29:13Z
 ---
 # Estado del cambio
 
@@ -30,7 +30,7 @@ updated_at: 2026-12-21T23:22:17Z
 | P3 | [T3-06] Entrada inválida y lote atómico | done | #10 CHECK |
 | P4 | [T3-06] Concurrencia de dos importaciones | done | #11 CHECK |
 | P5 | [T3-08] Vista `ticket_summary` | done | #14 CHECK |
-| P6 | [T4-11] Correspondencia de categorías (AT-42) | pending | — |
+| P6 | [T4-11] Correspondencia de categorías (AT-42) | done | #15 CHECK |
 
 ## Historial
 
@@ -45,6 +45,7 @@ updated_at: 2026-12-21T23:22:17Z
 | 2026-12-21T21:55:43Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-21T21:55:50Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 3980ab21) |
 | 2026-12-21T21:59:02Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
+| 2026-12-21T23:29:13Z | implementation | verification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
