@@ -4,18 +4,18 @@ title: "Tablas tickets y ticket_events, esquema private y RLS"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t2-04-supabase-tablas-tickets-rls
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 4dcfbc4d4b08b51eb138799489247ea6ebd54ca125b248ae51257b6c7ada6fd2
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-21T09:11:07Z
 created_at: 2026-12-21T08:50:44Z
-updated_at: 2026-12-21T09:01:39Z
+updated_at: 2026-12-21T09:12:23Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,11 @@ updated_at: 2026-12-21T09:01:39Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Migración de `tickets`: tabla, restricciones e índices (T2-04) | pending | — |
+| P2 | Triggers de `tickets`: inmutabilidad y `updated_at` (T2-04) | pending | — |
+| P3 | Migración de `ticket_events` (T2-05) | pending | — |
+| P4 | Esquema `private`, `is_admin()` y privilegios (T2-06) | pending | — |
+| P5 | Políticas de lectura (T2-06) | pending | — |
 
 ## Historial
 
@@ -34,6 +39,8 @@ updated_at: 2026-12-21T09:01:39Z
 | 2026-12-21T08:56:48Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-21T08:57:46Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-21T09:01:39Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-21T09:11:07Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 4dcfbc4d) |
+| 2026-12-21T09:12:23Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
