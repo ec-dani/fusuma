@@ -74,7 +74,7 @@ Después se pasa una vez la validación de la sección 9 con ese modelo. No es u
 
 Los avisos que devuelve el SDK (`warnings`: ajuste no admitido o redondeado a otro nivel) se registran en el log y aparecen en el informe de la validación.
 
-**Forma en código.** `src/server/classifier/live.ts` exporta `createLiveClassifier({ model, reasoning }, deps)`, un `Classifier` de **un** intento (los reintentos son de `retry.ts`). Llama a `generateText` con el mensaje de sistema `SYSTEM_PROMPT`, el mensaje de usuario `buildUserMessage`, `Output.object({ schema: classifierOutputSchema })`, `maxOutputTokens` 2.000, `timeout` 30 s, `maxRetries` 0, el `reasoning` recibido, sin parámetros de muestreo ni herramientas, y `providerOptions` de `src/server/classifier/provider-options.ts` (vacío por defecto, el único lugar para §3.1). El resultado pasa otra vez por `parseClassifierOutput`; `modelId` es el de la respuesta (`response.modelId`) y los tokens salen de `usage`. `deps` trae `now` (reloj), `generate` (`generateText`, para pruebas) y `onWarnings`, que recibe los tipos de los avisos del SDK.
+**Forma en código.** `src/server/classifier/live.ts` exporta `createLiveClassifier({ model, reasoning }, deps)`, un `Classifier` de **un** intento (los reintentos son de `retry.ts`). Llama a `generateText` con el mensaje de sistema `SYSTEM_PROMPT`, el mensaje de usuario `buildUserMessage`, `Output.object({ schema: classifierOutputSchema })`, `maxOutputTokens` 2.000, `timeout` 30 s, `maxRetries` 0, el `reasoning` recibido, sin parámetros de muestreo ni herramientas, y `providerOptions` de `src/server/classifier/provider-options.ts` (vacío por defecto, el único lugar para §3.1). El resultado pasa otra vez por `parseClassifierOutput`; `modelId` es el de la respuesta (`response.modelId`) y los tokens salen de `usage`. `deps` trae `now` (reloj), `generate` (`generateText`, para pruebas) y `onWarnings(tipos, contexto)`, que recibe los tipos de los avisos de `result.warnings` y el contexto de la llamada. No se pasa `onWarning` a AI SDK. `model` es un `LanguageModel` de AI SDK (una cadena `creador/modelo` o un modelo simulado) y `reasoning` es `ClassifierReasoning` de la configuración.
 
 ### 3.1 Opciones propias del modelo
 
@@ -191,14 +191,17 @@ Riesgo residual: un correo podría sesgar la categoría sin una orden explícita
 
 La traducción de errores a códigos usa los tipos y la `finishReason` de AI SDK, no los de un proveedor, así que no cambia al cambiar de modelo. Orden de decisión de `live.ts` (`translateError`), sin copiar nunca el mensaje del error ni el texto del modelo:
 
-1. `NoObjectGeneratedError`: `finishReason` `content-filter` → `refused`; cualquier otra (incluida `length`) → `invalid_output`.
-2. Un error con `name` `TimeoutError` o `AbortError`, el `GatewayTimeoutError` del Gateway o un estado HTTP 408 → `timeout`.
-3. Estado HTTP 429 → `rate_limited`, con `retryAfterMs` leído de la cabecera `retry-after-ms` o `retry-after` (segundos) si es un número finito y no negativo; si no, `null`.
-4. `LoadAPIKeyError`, `NoSuchModelError` o cualquier otro estado 4xx (401, 403, 404, 400…) menos 408, 409 y 429 → `config_error`.
-5. Estado 409, 5xx, error de red o cualquier otro error → `provider_error`.
-6. Una respuesta sin error con `finishReason` `content-filter` → `refused`, con `length` → `invalid_output`; una salida que no pasa `parseClassifierOutput` → `invalid_output`.
+Se evalúa en este orden y la primera regla que cumple decide. Antes de leer `result.output` se comprueba `result.finishReason`, porque una respuesta cortada o filtrada con texto vacío no lanza `NoObjectGeneratedError` y leer `output` lanzaría `NoOutputGeneratedError`:
 
-El estado HTTP se lee de la propiedad `statusCode` del error (la tienen `APICallError` y los errores del Gateway).
+1. Respuesta sin error: `finishReason` `content-filter` → `refused`; `length` → `invalid_output`; una salida que no pasa `parseClassifierOutput` → `invalid_output`.
+2. `NoObjectGeneratedError`: `finishReason` `content-filter` → `refused`; cualquier otra (incluida `length`) → `invalid_output`. Los tokens del error (`usage`) se conservan.
+3. `name` `GatewayAuthenticationError` o `GatewayError`: AI SDK convierte un fallo de credenciales del Gateway en un error con ese nombre y sin `statusCode` (en producción lo envuelve como `GatewayError`); → `config_error`. También `LoadAPIKeyError` y `NoSuchModelError`.
+4. `name` `TimeoutError`, `AbortError` o `GatewayTimeoutError`, o estado 408 → `timeout`.
+5. Estado 429 → `rate_limited`. `retryAfterMs` sale de las cabeceras en minúsculas `retry-after-ms` (milisegundos) o `retry-after` (segundos), leídas de `error.responseHeaders` y, si no están, de `error.cause.responseHeaders` (los errores del Gateway llevan la `APICallError` original en `cause`); es `null` si falta o no es un número finito y no negativo.
+6. Cualquier otro estado 4xx, menos 408, 409 y 429 → `config_error`. Incluye 402, 422 y 424 del Gateway (DA-7).
+7. Estado 409, 5xx, error de red o cualquier otro error → `provider_error`.
+
+El estado HTTP se lee de `statusCode` del error y, si no lo tiene, de `error.cause.statusCode`.
 
 **Política:** hasta 3 intentos por ticket con esperas de 1 s y 3 s más una variación aleatoria. El peor caso de un ticket ronda los 94 s.
 
@@ -228,8 +231,8 @@ Si el pool no llega a 45 de 50, se analizan los errores por tipo, se corrige la 
 - Cada ticket guarda `model_id` (el modelo que respondió, según la respuesta), `prompt_version`, `classified_at` y `classification_attempts`.
 - Cada llamada deja en el log del servidor: ticket, modelo, versión del prompt, intento, latencia, tokens, resultado y código de error. Nunca el asunto, el cuerpo ni la respuesta.
 - Cualquier cambio en el prompt, el esquema, el modelo configurado o sus opciones sube la versión y se anota en el README con el resultado de la validación.
-- **Forma en código.** `src/server/classifier/log.ts` exporta `createAttemptLogger({ modelId, promptVersion }, sink)`, que da una función para `onAttempt`. Escribe una línea JSON con exactamente estos campos: `event` (`classifier.call`), `ticketId`, `modelId` (el de la respuesta si acertó; si no, el configurado), `promptVersion`, `attempt`, `latencyMs`, `inputTokens`, `outputTokens`, `result` (`ok` o `error`) y `errorCode` (`null` si acertó). Los avisos del SDK dan otra línea (`classifier.warning`) con `ticketId`, `modelId` y los tipos de aviso. La línea se construye con campos explícitos, nunca con el resultado ni con el error. El destino es un `sink` (por defecto `console.info`); si el destino falla, la clasificación no.
-- **Factoría.** `src/server/classifier/factory.ts` exporta `createClassifier(config, deps)`: en modo `live` compone `createLiveClassifier` con `withRetries` y el log; en modo `fake`, `createFakeClassifier` sin reintentos ni esperas. `src/server/classifier/index.ts` exporta `getClassifier()`, que lee `getConfig().classifier`, construye una instancia por proceso y la reutiliza, y `resetClassifierForTests()`.
+- **Forma en código.** `src/server/classifier/log.ts` exporta `createAttemptLogger({ modelId, promptVersion }, sink)`, que da una función para `onAttempt`. Escribe una línea JSON con exactamente estos campos: `event` (`classifier.call`), `ticketId`, `modelId` (el de la respuesta si acertó; si no, el configurado), `promptVersion`, `attempt`, `latencyMs`, `inputTokens`, `outputTokens`, `result` (`ok` o `error`) y `errorCode` (`null` si acertó). `log.ts` exporta también `createWarningLogger({ modelId }, sink)`, que da la función para `onWarnings` y escribe otra línea (`classifier.warning`) con `ticketId`, `modelId` y los tipos de aviso. La línea se construye con campos explícitos, nunca con el resultado ni con el error. El destino es un `sink` (por defecto `console.info`); si el destino falla, la clasificación no.
+- **Factoría.** `src/server/classifier/factory.ts` exporta `createClassifier(config, deps)`: en modo `live` compone `createLiveClassifier` con `withRetries` y el log; en modo `fake`, `createFakeClassifier` sin reintentos ni esperas. `deps` es opcional y solo sirve a las pruebas: `model` (sustituye al modelo configurado), `generate`, `sleep`, `random`, `now` y `sink`. `src/server/classifier/index.ts` exporta `getClassifier()`, que lee `getConfig().classifier`, construye una instancia por proceso y la reutiliza, y `resetClassifierForTests()`.
 
 ## 11. Extensiones previstas
 

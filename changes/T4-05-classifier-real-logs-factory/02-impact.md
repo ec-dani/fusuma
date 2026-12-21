@@ -41,7 +41,7 @@ No aplica. `model_id` y `classification_attempts` los guarda T3-06/T3-07 con lo 
 3. **Prompt, esquema, modelo, `reasoning`, `providerOptions` o parámetros:** el prompt y el esquema no cambian de texto ni de versión (`clasificador-v1`). Se **añade** la configuración de la llamada de §3 (`reasoning`, `maxOutputTokens` 2.000, `timeout` 30 s, `maxRetries` 0, sin muestreo, `providerOptions` vacío en un único módulo). Es la primera llamada real, no cambia un comportamiento ya medido; AT-38 la hará T4-13.
 4. **Defensas de §6:** sin herramientas y salida cerrada; el resto ya lo da T4-03.
 5. **Logs:** se añade el log de §10 (nunca contenido).
-6. **Modelo real en CI:** no; modelo simulado de AI SDK (`MockLanguageModelV3`) y el falso.
+6. **Modelo real en CI:** no; modelo simulado de AI SDK (`MockLanguageModelV4`) y el falso.
 
 ## Funcionalidades afectadas
 

@@ -33,7 +33,7 @@ Orden del carril: intento real (T4-05, P1 y P2), ajustes de los reintentos que e
 - **Depende de:** P2
 - **Ficheros:** `src/server/classifier/retry.ts`, `tests/unit/classifier/retry-limits.test.ts`
 - **Pruebas:** AT-09
-- **Comando:** `npm run test:unit -- tests/unit/classifier/retry-limits.test.ts tests/unit/classifier/retry-accumulation.test.ts tests/unit/classifier/retry-schedule.test.ts`
+- **Comando:** `npm run test:unit -- tests/unit/classifier/retry-limits.test.ts tests/unit/classifier/retry-accumulation.test.ts tests/unit/classifier/retry-schedule.test.ts tests/unit/classifier/retry-purity.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
 - **Hecho cuando:** CA-11 y CA-12 en verde, y las pruebas de T4-06 de reintentos siguen verdes. RED: un `timeout` con `retryAfterMs` de 5000 no se reintenta y un `NaN` rompe la espera.
@@ -43,30 +43,30 @@ Orden del carril: intento real (T4-05, P1 y P2), ajustes de los reintentos que e
 - **Depende de:** P3
 - **Ficheros:** `src/server/classifier/retry.ts`, `tests/unit/classifier/retry-on-attempt.test.ts`
 - **Pruebas:** AT-08
-- **Comando:** `npm run test:unit -- tests/unit/classifier/retry-on-attempt.test.ts`
+- **Comando:** `npm run test:unit -- tests/unit/classifier/retry-on-attempt.test.ts tests/unit/classifier/retry-purity.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
 - **Hecho cuando:** CA-13 en verde. RED: `onAttempt` no se llama.
 
-### P5 · [T4-07] Log de cada llamada sin contenido
+### P5 · [T4-07] Línea de log, línea de avisos y destino que falla
 
 - **Depende de:** P4
-- **Ficheros:** `src/server/classifier/log.ts`, `tests/unit/classifier/log-line.test.ts`, `tests/unit/classifier/log-content.test.ts`, `tests/unit/classifier/log-purity.test.ts`
-- **Pruebas:** TP-05, AT-08
-- **Comando:** `npm run test:unit -- tests/unit/classifier/log-line.test.ts tests/unit/classifier/log-content.test.ts tests/unit/classifier/log-purity.test.ts`
+- **Ficheros:** `src/server/classifier/log.ts`, `tests/unit/classifier/log-line.test.ts`, `tests/unit/classifier/log-purity.test.ts`
+- **Pruebas:** TP-05
+- **Comando:** `npm run test:unit -- tests/unit/classifier/log-line.test.ts tests/unit/classifier/log-purity.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
-- **Hecho cuando:** CA-14, CA-15, CA-16, CA-17, CA-18 y CA-19 en verde. RED: `log.ts` no existe.
+- **Hecho cuando:** CA-14, CA-17, CA-18 y CA-19 en verde. RED: `log.ts` no existe.
 
-### P6 · [T4-08] Factoría: modo `fake` y modo `live` compuesto
+### P6 · [T4-08] Factoría: modo `fake`, modo `live` compuesto y log sin contenido
 
 - **Depende de:** P5
-- **Ficheros:** `src/server/classifier/factory.ts`, `tests/unit/classifier/factory-modes.test.ts`
-- **Pruebas:** AT-43
-- **Comando:** `npm run test:unit -- tests/unit/classifier/factory-modes.test.ts`
+- **Ficheros:** `src/server/classifier/factory.ts`, `tests/unit/classifier/factory-modes.test.ts`, `tests/unit/classifier/factory-logs.test.ts`
+- **Pruebas:** AT-43, TP-05, AT-08
+- **Comando:** `npm run test:unit -- tests/unit/classifier/factory-modes.test.ts tests/unit/classifier/factory-logs.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
-- **Hecho cuando:** CA-20 y CA-21 en verde. RED: `factory.ts` no existe.
+- **Hecho cuando:** CA-15, CA-16, CA-20 y CA-21 en verde. RED: `factory.ts` no existe.
 
 ### P7 · [T4-08] `getClassifier()`: una instancia por proceso y pureza de la factoría
 
@@ -76,7 +76,7 @@ Orden del carril: intento real (T4-05, P1 y P2), ajustes de los reintentos que e
 - **Comando:** `npm run test:unit -- tests/unit/classifier/factory-singleton.test.ts tests/unit/classifier/factory-purity.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
-- **Hecho cuando:** CA-22 y CA-23 en verde, y CA-24 registrado en `07-verification.md`. RED: `index.ts` no existe.
+- **Hecho cuando:** CA-22 y CA-23 en verde, y el enlace de la documentación de `ai` anotado en `07-verification.md` §6 y en el PR. RED: `index.ts` no existe.
 
 ## 3. Orden y paralelismo
 
@@ -89,7 +89,7 @@ P1 → P2 → P3 → P4 → P5 → P6 → P7, en serie: dentro de un cambio va u
 | Los errores reales del Gateway no coinciden con los simulados. | Los casos de CA-6 a CA-8 construyen objetos con `statusCode`, `name` y `responseHeaders` como los de `APICallError` y `GatewayError` de la versión instalada; se enlaza su documentación en el PR (CA-24). La evaluación con el modelo real (T4-13) lo confirma. |
 | `MockLanguageModelV4` cambia su forma en otra versión de `ai`. | `ai` va fijada en 7.1.15; si cambia, es un cambio `deps`. |
 | `index.ts` importa `server-only` vía `../config`. | La prueba de `getClassifier` simula `../config` con `vi.mock`; la lógica de composición vive en `factory.ts`, que no lo importa. |
-| El cambio es largo (7 tareas, 24 criterios). | Si a mitad hay un hallazgo grande, se parte: lo hecho y revisado va en este cambio y el resto en otro, con `reopen`. |
+| El cambio es largo (7 tareas, 23 criterios). | Si a mitad hay un hallazgo grande, se parte: lo hecho y revisado va en este cambio y el resto en otro, con `reopen`. |
 
 ## 5. Definition of Done aplicable
 
@@ -100,4 +100,4 @@ P1 → P2 → P3 → P4 → P5 → P6 → P7, en serie: dentro de un cambio va u
 
 ## 6. Revisión previa
 
-<!-- Pendiente del subagente spec-reviewer. -->
+spec-reviewer (1.ª pasada): 7 bloqueantes (errores del Gateway sin `statusCode`, cabeceras en `cause`, orden de `finishReason`, API de avisos, AT-06 completa, id de CA-24, asignación del fichero de escenarios) y observaciones, todos aplicados en spec, plan y AI_SPECIFICATION; DA-4 y DA-7 quedan para Dani.
