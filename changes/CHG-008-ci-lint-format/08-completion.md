@@ -30,4 +30,4 @@ Sin ficha propia en TASK_BREAKDOWN. **T1-06 sigue pendiente** y completa: este c
 
 ## 7. Pull request
 
-<!-- RELLENAR tras abrir el PR -->
+[ec-dani/fusuma#19](https://github.com/ec-dani/fusuma/pull/19) · `ci(harness): workflow de calidad con typecheck, lint y format:check [CHG-008]`
