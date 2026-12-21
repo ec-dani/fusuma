@@ -23,6 +23,13 @@ export type RetryDeps = {
   now: () => number;
 };
 
+/** `retry-after` solo cuenta con `rate_limited` y si es un número finito y no negativo. */
+function usableRetryAfter(result: ClassificationResult): number | null {
+  if (result.ok || result.error !== "rate_limited") return null;
+  const value = result.retryAfterMs;
+  return value !== null && Number.isFinite(value) && value >= 0 ? value : null;
+}
+
 function addCounter(a: number | null, b: number | null): number | null {
   return a === null || b === null ? null : a + b;
 }
@@ -70,7 +77,7 @@ export function withRetries(attempt: Classifier, deps: RetryDeps): Classifier {
         const policyWait =
           (BASE_WAITS_MS[Math.min(calls, MAX_ATTEMPTS) - 1] ?? 0) +
           Math.floor(deps.random() * JITTER_MS);
-        const retryAfter = result.ok ? null : result.retryAfterMs;
+        const retryAfter = usableRetryAfter(result);
         const done =
           result.ok ||
           !isRetryableError(result.error) ||
