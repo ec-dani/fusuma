@@ -68,9 +68,19 @@ Orden del carril: función de importación (T3-06, P1 a P4), vista (T3-08, P5) y
 - **DoD:** §2
 - **Hecho cuando:** CA-12 en verde y la mutación registrada.
 
+### P7 · [T3-06] Ajustes de la revisión de código (I1, I2, I3, M3)
+
+- **Depende de:** P1 a P6
+- **Ficheros:** `supabase/migrations/*_import_email_tickets.sql`, `tests/db/functions/import-email-tickets.test.ts`, `tests/db/functions/import-invalid.test.ts`, `tests/db/views/ticket-summary.test.ts`
+- **Pruebas:** CA-6, CA-8, CA-9
+- **Comando:** `npm run test:db -- tests/db/functions/import-email-tickets.test.ts tests/db/functions/import-invalid.test.ts tests/db/views/ticket-summary.test.ts`
+- **TDD:** no aplica: endurece aserciones débiles (I2, I3), añade un caso límite que ya pasa (M3) y acota el `exception when others` de la conversión de fecha a las tres condiciones de formato (I1) sin cambiar el comportamiento observable, que ya cubren las pruebas de P3
+- **DoD:** §2
+- **Hecho cuando:** las tres pruebas en verde y el hallazgo I1 resuelto.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6, en serie: dentro de un cambio va una tarea en curso a la vez. P5 y P6 no dependen de P1 a P4 y podrían ir antes si la función se bloqueara; P2 y P3 amplían la misma migración que crea P1 (un solo fichero para la función, escrito en pasos mientras esté sin fusionar; DP-02 prohíbe editarla ya fusionada).
+P1 → P2 → P3 → P4 → P5 → P6 → P7, en serie: dentro de un cambio va una tarea en curso a la vez. P5 y P6 no dependen de P1 a P4 y podrían ir antes si la función se bloqueara; P2 y P3 amplían la misma migración que crea P1 (un solo fichero para la función, escrito en pasos mientras esté sin fusionar; DP-02 prohíbe editarla ya fusionada).
 
 ## 4. Riesgos del plan
 
