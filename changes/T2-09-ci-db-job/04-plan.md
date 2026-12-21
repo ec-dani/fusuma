@@ -39,9 +39,19 @@ La prueba HT-30 (`scripts/harness/test/ci-db.test.ts`) sigue el patrón de HT-29
 - **Hecho cuando:** tras el push de la rama (que Dani confirma), el run de `db` está en verde con los cuatro pasos y la salida literal de `gh run view`, con la duración y sin claves en el log, se anota con `note` y en `07-verification.md`. El ruleset de `main` (CA-7, VER-09) lo añade Dani tras el primer run en verde y su confirmación va a `08-completion.md` en `completion`.
 
 
+### P4 · Endurecer `checkDb` (hallazgo I2 del code-reviewer)
+
+- **Depende de:** P2
+- **Ficheros:** `scripts/harness/test/ci-db.test.ts`
+- **Pruebas:** HT-30
+- **Comando:** `node --test scripts/harness/test/ci-db.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.7
+- **Hecho cuando:** `checkDb` rechaza (cada uno con su RED) `pull_request_target`, cualquier `uses:` que no sea `actions/checkout`, `actions/setup-node` o `supabase/setup-cli`, y un segundo bloque `permissions:` anidado; `db.yml` real sigue cumpliendo.
+
 ## 3. Orden y paralelismo
 
-P1, P2 y después P3. Sin paralelismo: P2 amplía el mismo fichero de pruebas que P1 y P3 necesita la rama empujada y el PR.
+P1, P2, P3 y P4 (P4 nace de la revisión). Sin paralelismo: P2 amplía el mismo fichero de pruebas que P1 y P3 necesita la rama empujada y el PR.
 
 ## 4. Riesgos del plan
 

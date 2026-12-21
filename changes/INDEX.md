@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T2-09](T2-09-ci-db-job/state.md) | Job de CI con base de datos | harness | verification | — | — | `t2-09-ci-db-job` |
+| [T2-09](T2-09-ci-db-job/state.md) | Job de CI con base de datos | harness | implementation | — | — | `t2-09-ci-db-job` |
 
 ## Cambios cerrados
 
