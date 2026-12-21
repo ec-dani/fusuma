@@ -28,6 +28,7 @@ Dos reglas de [MVP_SCOPE](MVP_SCOPE.md) cambian cómo se abren algunos cambios:
 
 - **Cambios de tipo `harness` (DM-06).** T1-06, T2-09, T2-14 y T6-03 escriben en `.github/workflows/`, que es zona harness (HARNESS_SPEC §11), así que se crean con `--type harness`, con un fichero de workflow por job.
 - **Cambios agrupados (DM-10).** T2-01, T2-02 y T2-03 se hacen en un solo cambio, `T2-01`; T2-04, T2-05 y T2-06, en otro, `T2-04`. El plan del cambio tiene una tarea P por cada tarea del backlog, con su TDD y su propia migración (DP-02). Los commits y el PR citan el id del cambio y nombran las demás en el cuerpo. Al cerrar, las fichas absorbidas quedan con «**Estado:** hecha en el cambio T2-01» (o T2-04).
+- **Cambio agrupado del carril L2 (21/12/2026).** Por petición de Dani, T4-06, T4-04 y T4-03 se hacen en un solo cambio, `T4-06`, con las mismas reglas que DM-10: una tarea P por cada tarea del backlog, commits y PR que citan el id del cambio y nombran las demás, y fichas absorbidas con «**Estado:** hecha en el cambio T4-06».
 
 ## 2. Índice
 
@@ -927,6 +928,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-01**
 
 #### T4-03 · Prompt `clasificador-v1` y construcción del mensaje
 
+**Estado:** hecha en el cambio T4-06 el 21/12/2026 (`changes/T4-06-classifier-retry-fake-prompt/`).
+
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T1-10, T4-01**
 
 **Referencias:** AI_SPECIFICATION §5, §6 · RN-03 · RN-04 · RN-10 · R-06
@@ -945,6 +948,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T1-10, T4-01**
 **Cubre:** RF-07, RF-11, SEC-10
 
 #### T4-04 · Clasificador falso
+
+**Estado:** hecha en el cambio T4-06 el 21/12/2026 (`changes/T4-06-classifier-retry-fake-prompt/`).
 
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-02**
 
@@ -984,6 +989,8 @@ Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T1-05, T4-02, T
 **Cubre:** RF-07, RF-08, RNF-03, SEC-10
 
 #### T4-06 · Política de reintentos
+
+**Estado:** hecha en el cambio T4-06 el 21/12/2026 (`changes/T4-06-classifier-retry-fake-prompt/`).
 
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-01**
 

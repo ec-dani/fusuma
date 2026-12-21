@@ -148,6 +148,8 @@ En una o dos frases en español, como máximo 300 caracteres: qué pide el clien
 
 Antes de insertarlos, en el asunto y el cuerpo se sustituyen `<` por `&lt;` y `>` por `&gt;`, para que un correo no pueda cerrar las etiquetas y simular instrucciones fuera de ellas. No se recorta el texto: la base de datos ya limita el cuerpo a 10.000 caracteres.
 
+**Forma en código.** `src/server/classifier/prompt.ts` exporta `PROMPT_VERSION`, `SYSTEM_PROMPT` (el texto de 5.1, sin cambios) y `buildUserMessage(entrada)`, que produce el mensaje de 5.2 a partir de asunto y cuerpo solamente. Solo se escapan `<` y `>`; el texto no se recorta.
+
 ### 5.3 Decisiones de diseño del prompt
 
 - **Definiciones literales del enunciado.** Las categorías copian la tabla del §2. Solo se añade, desde el §1, que el proveedor puede ser de hoteles, traslados o actividades.
@@ -182,6 +184,8 @@ Riesgo residual: un correo podría sesgar la categoría sin una orden explícita
 | `provider_error` | HTTP 5xx, error de red u otro error que AI SDK marca como reintentable (`isRetryable`) | Sí | Error del proveedor del modelo o de la red. |
 | `refused` | El modelo bloquea la respuesta con sus filtros (`finishReason` `content-filter`) | No | El modelo se negó a responder por sus filtros de seguridad. |
 | `config_error` | Credenciales del Gateway inválidas, modelo que no existe en el Gateway u otro 4xx | No. Además detiene el lote: no tiene sentido hacer 50 llamadas que fallarán igual | Error de configuración del clasificador: credenciales o modelo. |
+
+**Reintentos en código.** `src/server/classifier/retry.ts` exporta `withRetries(intento, deps)`, que recibe un `Classifier` de un intento y devuelve otro `Classifier`. Hasta 3 llamadas (`MAX_ATTEMPTS`). Antes del 2.º intento espera 1 s y antes del 3.º, 3 s, más una variación aleatoria de 0 a 499 ms. Con `rate_limited`, si el error trae `retryAfterMs` y es de 3 s o menos, espera lo mayor entre la espera de la política y `retryAfterMs`; si es mayor de 3 s, no reintenta y devuelve el error (el peor caso no crece sin límite). Los códigos que no se reintentan (`refused`, `config_error`) y los que agotan los intentos devuelven el último error. El resultado acumula `attempts` y `usage` de todos los intentos, y `latencyMs` es el tiempo total con las esperas (§1.1). La espera, el azar y el reloj entran por parámetro; si el intento lanza, el resultado es `provider_error`, sin copiar su mensaje.
 
 La traducción de errores a códigos usa los tipos y la `finishReason` de AI SDK, no los de un proveedor, así que no cambia al cambiar de modelo.
 
