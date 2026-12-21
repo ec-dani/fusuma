@@ -4,7 +4,7 @@ title: "Función de sistema `import_email_tickets`"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t3-06-db-import-summary-categories
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-21T21:42:26Z
-updated_at: 2026-12-21T21:47:56Z
+updated_at: 2026-12-21T21:55:41Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,12 @@ updated_at: 2026-12-21T21:47:56Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | [T3-06] Función `import_email_tickets`: privilegios, inserción y lote vacío | pending | — |
+| P2 | [T3-06] Idempotencia y duplicados dentro del lote | pending | — |
+| P3 | [T3-06] Entrada inválida y lote atómico | pending | — |
+| P4 | [T3-06] Concurrencia de dos importaciones | pending | — |
+| P5 | [T3-08] Vista `ticket_summary` | pending | — |
+| P6 | [T4-11] Correspondencia de categorías (AT-42) | pending | — |
 
 ## Historial
 
@@ -34,6 +40,8 @@ updated_at: 2026-12-21T21:47:56Z
 | 2026-12-21T21:47:29Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-21T21:47:35Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-21T21:47:56Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-21T21:52:09Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación d9b762d5) |
+| 2026-12-21T21:55:41Z | awaiting-approval | specification | Claude | Reapertura: Alinear el error invalid_input con la convención de L1 (errcode P0001, mensaje = código) |
 
 ## Bitácora
 
