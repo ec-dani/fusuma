@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T09:11:07Z
 created_at: 2026-12-21T08:50:44Z
-updated_at: 2026-12-21T09:12:23Z
+updated_at: 2026-12-21T09:13:38Z
 ---
 # Estado del cambio
 
@@ -45,3 +45,5 @@ updated_at: 2026-12-21T09:12:23Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-21T09:13:38Z · Coordinador, al implementar: (1) DA-7: probar que un trigger que escribe en ticket_events funciona con el rol que lo dispara sin SECURITY DEFINER; ojo, authenticated no tiene INSERT en ticket_events, así que el escritor real serán las funciones de F3 (SECURITY DEFINER); decidir en P3 si se prueba con un trigger de prueba y rol con INSERT. (2) En 08-completion §6 anotar trabajo derivado: DA-3 y DA-7 contradicen TP-04, SEC-03 y la práctica de RPC; alinear docs/ y .claude/rules/database.md.
