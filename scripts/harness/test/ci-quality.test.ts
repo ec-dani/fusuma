@@ -38,6 +38,8 @@ export function checkQuality(text: string, reference: string): string[] {
   const permLines = perms?.[1] ? perms[1].split('\n').map((l) => l.trim()).filter(Boolean) : [];
   if (JSON.stringify(permLines) !== JSON.stringify(['contents: read'])) f.push(`permissions: ${JSON.stringify(permLines)}`);
   if (!/^\s*timeout-minutes:\s*\d+/m.test(text)) f.push('falta timeout-minutes');
+  if (!/^ {2}quality:\s*$/m.test(text)) f.push('el job debe llamarse quality');
+  if (!/^\s*persist-credentials:\s*false\s*$/m.test(text)) f.push('falta persist-credentials: false');
   if (/continue-on-error/.test(text)) f.push('continue-on-error anula el check');
   for (const bad of ['secrets.', 'AI_GATEWAY', 'ANTHROPIC', 'OPENAI']) {
     if (text.includes(bad)) f.push(`referencia ${bad}`);
@@ -59,6 +61,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -93,6 +97,8 @@ test('HT-29 checkQuality acepta el ejemplo bueno y rechaza cada defecto', () => 
     ['sin timeout', GOOD.replace('    timeout-minutes: 10\n', '')],
     ['continue-on-error', GOOD.replace('      - run: npm run lint', '      - run: npm run lint\n        continue-on-error: true')],
     ['secreto', GOOD.replace('      - run: npm ci', '      - run: npm ci\n        env: { T: "${{ secrets.X }}" }')],
+    ['job con otro nombre', GOOD.replace('  quality:\n', '  checks:\n')],
+    ['credenciales persistentes', GOOD.replace('          persist-credentials: false\n', '')],
     ['versión distinta', GOOD.replace('checkout@v7', 'checkout@v6')],
   ];
   for (const [name, text] of defects) assert.notDeepEqual(checkQuality(text, REF), [], name);
