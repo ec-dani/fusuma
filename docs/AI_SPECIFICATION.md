@@ -74,6 +74,8 @@ Después se pasa una vez la validación de la sección 9 con ese modelo. No es u
 
 Los avisos que devuelve el SDK (`warnings`: ajuste no admitido o redondeado a otro nivel) se registran en el log y aparecen en el informe de la validación.
 
+**Forma en código.** `src/server/classifier/live.ts` exporta `createLiveClassifier({ model, reasoning }, deps)`, un `Classifier` de **un** intento (los reintentos son de `retry.ts`). Llama a `generateText` con el mensaje de sistema `SYSTEM_PROMPT`, el mensaje de usuario `buildUserMessage`, `Output.object({ schema: classifierOutputSchema })`, `maxOutputTokens` 2.000, `timeout` 30 s, `maxRetries` 0, el `reasoning` recibido, sin parámetros de muestreo ni herramientas, y `providerOptions` de `src/server/classifier/provider-options.ts` (vacío por defecto, el único lugar para §3.1). El resultado pasa otra vez por `parseClassifierOutput`; `modelId` es el de la respuesta (`response.modelId`) y los tokens salen de `usage`. `deps` trae `now` (reloj), `generate` (`generateText`, para pruebas) y `onWarnings`, que recibe los tipos de los avisos del SDK.
+
 ### 3.1 Opciones propias del modelo
 
 Si el modelo elegido necesita opciones propias (por ejemplo, temperatura 0 o un presupuesto de razonamiento en tokens), van en `providerOptions` dentro de un único módulo. Por defecto no hay ninguna. Cambiarlas cuenta como cambio de modelo y obliga a repetir la validación.
@@ -185,9 +187,18 @@ Riesgo residual: un correo podría sesgar la categoría sin una orden explícita
 | `refused` | El modelo bloquea la respuesta con sus filtros (`finishReason` `content-filter`) | No | El modelo se negó a responder por sus filtros de seguridad. |
 | `config_error` | Credenciales del Gateway inválidas, modelo que no existe en el Gateway u otro 4xx | No. Además detiene el lote: no tiene sentido hacer 50 llamadas que fallarán igual | Error de configuración del clasificador: credenciales o modelo. |
 
-**Reintentos en código.** `src/server/classifier/retry.ts` exporta `withRetries(intento, deps)`, que recibe un `Classifier` de un intento y devuelve otro `Classifier`. Hasta 3 llamadas (`MAX_ATTEMPTS`). Antes del 2.º intento espera 1 s y antes del 3.º, 3 s, más una variación aleatoria de 0 a 499 ms. Con `rate_limited`, si el error trae `retryAfterMs` y es de 3 s o menos, espera lo mayor entre la espera de la política y `retryAfterMs`; si es mayor de 3 s, no reintenta y devuelve el error (el peor caso no crece sin límite). Los códigos que no se reintentan (`refused`, `config_error`) y los que agotan los intentos devuelven el último error. El resultado acumula `attempts` y `usage` de todos los intentos, y `latencyMs` es el tiempo total con las esperas (§1.1). La espera, el azar y el reloj entran por parámetro; si el intento lanza, el resultado es `provider_error`, sin copiar su mensaje.
+**Reintentos en código.** `src/server/classifier/retry.ts` exporta `withRetries(intento, deps)`, que recibe un `Classifier` de un intento y devuelve otro `Classifier`. Hasta 3 llamadas (`MAX_ATTEMPTS`). Antes del 2.º intento espera 1 s y antes del 3.º, 3 s, más una variación aleatoria de 0 a 499 ms. Con `rate_limited` (solo con este código), si el error trae `retryAfterMs` finito y no negativo y es de 3 s o menos, espera lo mayor entre la espera de la política y `retryAfterMs`; si es mayor de 3 s, no reintenta y devuelve el error (el peor caso no crece sin límite). Los códigos que no se reintentan (`refused`, `config_error`) y los que agotan los intentos devuelven el último error. El resultado acumula `attempts` y `usage` de todos los intentos, y `latencyMs` es el tiempo total con las esperas (§1.1). La espera, el azar y el reloj entran por parámetro; si el intento lanza, el resultado es `provider_error`, sin copiar su mensaje. `RetryDeps.onAttempt` (opcional) se llama tras cada intento con el número de intento, el contexto y su resultado; es lo que alimenta el log (§10).
 
-La traducción de errores a códigos usa los tipos y la `finishReason` de AI SDK, no los de un proveedor, así que no cambia al cambiar de modelo.
+La traducción de errores a códigos usa los tipos y la `finishReason` de AI SDK, no los de un proveedor, así que no cambia al cambiar de modelo. Orden de decisión de `live.ts` (`translateError`), sin copiar nunca el mensaje del error ni el texto del modelo:
+
+1. `NoObjectGeneratedError`: `finishReason` `content-filter` → `refused`; cualquier otra (incluida `length`) → `invalid_output`.
+2. Un error con `name` `TimeoutError` o `AbortError`, el `GatewayTimeoutError` del Gateway o un estado HTTP 408 → `timeout`.
+3. Estado HTTP 429 → `rate_limited`, con `retryAfterMs` leído de la cabecera `retry-after-ms` o `retry-after` (segundos) si es un número finito y no negativo; si no, `null`.
+4. `LoadAPIKeyError`, `NoSuchModelError` o cualquier otro estado 4xx (401, 403, 404, 400…) menos 408, 409 y 429 → `config_error`.
+5. Estado 409, 5xx, error de red o cualquier otro error → `provider_error`.
+6. Una respuesta sin error con `finishReason` `content-filter` → `refused`, con `length` → `invalid_output`; una salida que no pasa `parseClassifierOutput` → `invalid_output`.
+
+El estado HTTP se lee de la propiedad `statusCode` del error (la tienen `APICallError` y los errores del Gateway).
 
 **Política:** hasta 3 intentos por ticket con esperas de 1 s y 3 s más una variación aleatoria. El peor caso de un ticket ronda los 94 s.
 
@@ -217,6 +228,8 @@ Si el pool no llega a 45 de 50, se analizan los errores por tipo, se corrige la 
 - Cada ticket guarda `model_id` (el modelo que respondió, según la respuesta), `prompt_version`, `classified_at` y `classification_attempts`.
 - Cada llamada deja en el log del servidor: ticket, modelo, versión del prompt, intento, latencia, tokens, resultado y código de error. Nunca el asunto, el cuerpo ni la respuesta.
 - Cualquier cambio en el prompt, el esquema, el modelo configurado o sus opciones sube la versión y se anota en el README con el resultado de la validación.
+- **Forma en código.** `src/server/classifier/log.ts` exporta `createAttemptLogger({ modelId, promptVersion }, sink)`, que da una función para `onAttempt`. Escribe una línea JSON con exactamente estos campos: `event` (`classifier.call`), `ticketId`, `modelId` (el de la respuesta si acertó; si no, el configurado), `promptVersion`, `attempt`, `latencyMs`, `inputTokens`, `outputTokens`, `result` (`ok` o `error`) y `errorCode` (`null` si acertó). Los avisos del SDK dan otra línea (`classifier.warning`) con `ticketId`, `modelId` y los tipos de aviso. La línea se construye con campos explícitos, nunca con el resultado ni con el error. El destino es un `sink` (por defecto `console.info`); si el destino falla, la clasificación no.
+- **Factoría.** `src/server/classifier/factory.ts` exporta `createClassifier(config, deps)`: en modo `live` compone `createLiveClassifier` con `withRetries` y el log; en modo `fake`, `createFakeClassifier` sin reintentos ni esperas. `src/server/classifier/index.ts` exporta `getClassifier()`, que lee `getConfig().classifier`, construye una instancia por proceso y la reutiliza, y `resetClassifierForTests()`.
 
 ## 11. Extensiones previstas
 
