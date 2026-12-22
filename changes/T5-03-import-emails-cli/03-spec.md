@@ -65,10 +65,9 @@
 
 ## 5. Documentos de especificación afectados
 
-Ninguno. El README se actualiza dentro de P3; no es un documento de `docs/` y no lleva versión.
+Ninguno.
 
-| Documento | Versión anterior | Versión nueva | Cambio |
-| --- | --- | --- | --- |
+El README se actualiza dentro de P3; no es un documento de `docs/` y no lleva versión.
 
 ## 6. Decisiones abiertas
 
