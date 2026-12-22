@@ -14,6 +14,7 @@ const EXPECTED_MIGRATIONS = [
   "classification_functions",
   "import_email_tickets",
   "ticket_summary",
+  "user_functions",
 ];
 
 test("AT-41 db reset aplica exactamente las migraciones esperadas, en orden y con prefijo de fecha", () => {
