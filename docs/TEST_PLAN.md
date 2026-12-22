@@ -74,14 +74,14 @@ Cuando una AT tiene varios niveles, cada tarea escribe la parte de su nivel. Ent
 | AT-15 | T3-03 (DB), T6-08 (E2E) |
 | AT-16 | T3-03 (DB), T6-08 (E2E) |
 | AT-17 | T3-03 |
-| AT-18 | T3-02 (DB), T3-03 (DB), T6-04 (E2E), T6-06 (E2E) |
-| AT-19 | T3-09 (DB; U: forma de la tarjeta), T6-04 |
+| AT-18 | T3-02 (DB), T3-03 (DB), T6-04 (U: marca de la tarjeta; E2E: marca), T6-06 (E2E) |
+| AT-19 | T3-09 (DB; U: forma de la tarjeta), T6-04 (U: guarda de rol y vista; E2E) |
 | AT-20 | T3-02 (DB), T6-05 (E2E) |
 | AT-21 | T6-05 |
-| AT-22 | T3-09 (DB: detalle e historial), T6-04 (tarjeta), T6-06 |
-| AT-23 | T6-09 |
-| AT-24 | T3-09 (DB; U: validación de filtros y errores de lectura), T6-09 (E2E) |
-| AT-25 | T3-08 (DB), T3-09 (DB: lectura del resumen), T6-10 (E2E) |
+| AT-22 | T3-09 (DB: detalle e historial), T6-04 (tarjeta: U y E2E), T6-06 |
+| AT-23 | T6-09 (U: guarda de rol, tabla y huecos; E2E) |
+| AT-24 | T3-09 (DB; U: validación de filtros y errores de lectura), T6-09 (U: formulario, `parseAdminFilters` y aviso de la combinación vacía; E2E) |
+| AT-25 | T3-08 (DB), T3-09 (DB: lectura del resumen), T6-10 (U: tabla; E2E) |
 | AT-26 | T5-05 (U), T6-12 (E2E) |
 | AT-27 | T3-04 (DB), T6-13 (E2E); fuera del MVP (DM-02) |
 | AT-28 | T3-09 (DB: umbral, umbral configurable y corregir), T6-09 (E2E: umbral), T3-04 (DB: confirmar), T6-13 (E2E: confirmar). El umbral configurable y corregir solo se prueban en DB (§1, regla 5). La parte de confirmar, fuera del MVP (DM-02) |

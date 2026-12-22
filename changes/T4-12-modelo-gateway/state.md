@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T16:57:30Z
 created_at: 2026-12-22T16:46:43Z
-updated_at: 2026-12-22T19:03:41Z
+updated_at: 2026-12-22T19:11:52Z
 ---
 # Estado del cambio
 
@@ -49,3 +49,5 @@ updated_at: 2026-12-22T19:03:41Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-22T19:11:52Z · 22/12/2026 Dani confirma en el hilo: tiene la clave del AI Gateway y el límite de gasto es de 5 USD (VER-03 cumplido; falta anotarlo en la ficha al integrar).
