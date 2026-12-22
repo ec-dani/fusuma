@@ -208,7 +208,7 @@ Las acciones de comando de usuario (`moveTicket`, `markTicketSeen`, `correctTick
 | `correctTicketCategory` | `{ ticketId, category, resolvedAction? }` | `correct_ticket_category` | Administrador | `ActionResult<boolean>` |
 | `createManualTicket` | `(previous, formData)` con nombre, email, asunto y cuerpo, sin categoría | `create_manual_ticket` y después el servicio de clasificación | Administrador | `ActionResult<{ ticketId, classification }>` con `classification` `classified` o `unclassified` |
 
-`ActionResult<T>` (`src/domain/action-result.ts`) es `{ ok: true, data: T }` o `{ ok: false, code, message, fieldErrors? }`, con `code` del catálogo de errores de dominio y `message` genérico (SEC-14); `fieldErrors` solo lo rellena el alta. En el alta, el cliente de sistema se crea después de que la función devuelva el id y solo clasifica ese ticket; si la clasificación falla, el ticket se conserva «Sin clasificar» y la acción lo informa como éxito parcial (`unclassified`).
+`ActionResult<T>` (`src/domain/action-result.ts`) es `{ ok: true, data: T }` o `{ ok: false, error, message, fieldErrors? }`, con la misma forma de fallo que las acciones de ingesta de §5.1: `error` es un código del catálogo de errores de dominio o `internal_error`, y `message` es genérico (SEC-14); `fieldErrors` solo lo rellena el alta. En el alta, el cliente de sistema se crea después de que la función devuelva el id y solo clasifica ese ticket; si la clasificación falla, el ticket se conserva «Sin clasificar» y la acción lo informa como éxito parcial (`unclassified`).
 
 ## 6. Autenticación y sesión
 

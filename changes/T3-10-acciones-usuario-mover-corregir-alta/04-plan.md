@@ -18,7 +18,7 @@ Orden: primero el tipo `ActionResult` y la traducción de errores (puro, base de
 - **Comando:** `npm run test:unit -- tests/unit/domain/action-result.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.2
-- **Hecho cuando:** RED: «AT-33 un error con código del catálogo da ese código y su mensaje», «AT-33 un código desconocido o un mensaje crudo da el mensaje genérico sin copiar el texto original», «TP-10 el éxito y el fallo con errores por campo tienen la forma de ActionResult»; GREEN con `ActionResult`, `succeed`, `fail` y `fromRpcError`, y todo en verde.
+- **Hecho cuando:** RED: «AT-33 un error con código del catálogo da ese código y su mensaje», «AT-33 un código desconocido o un mensaje crudo da error internal_error y el mensaje genérico sin copiar el texto original», «TP-10 el éxito y el fallo con errores por campo tienen la forma de ActionResult»; GREEN con `ActionResult`, `succeed`, `fail` y `fromRpcError`, y todo en verde.
 
 ### P2 · `moveTicket`: llamada, errores y revalidación
 
@@ -28,7 +28,7 @@ Orden: primero el tipo `ActionResult` y la traducción de errores (puro, base de
 - **Comando:** `npm run test:unit -- tests/unit/actions/move-ticket.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.2
-- **Hecho cuando:** RED: «AT-33 moveTicket llama a move_ticket con el cliente de usuario y revalida», «AT-33 moveTicket traduce un error de la base de datos al catálogo, sin el mensaje crudo y sin revalidar», «AT-33 un código fuera del catálogo da el mensaje genérico y el detalle va al log sin el id del ticket»; GREEN con código mínimo (sin guarda ni Zod) y todo en verde (CA-3, CA-4).
+- **Hecho cuando:** RED: «AT-33 moveTicket llama a move_ticket con el cliente de usuario y revalida», «AT-33 moveTicket traduce un error de la base de datos al catálogo, sin el mensaje crudo y sin revalidar», «AT-33 un código fuera del catálogo da internal_error con el mensaje genérico y el detalle va a console.error con el formato [actions] moveTicket falló sin el id del ticket»; GREEN con código mínimo (sin guarda ni Zod) y todo en verde (CA-3, CA-4).
 
 ### P3 · `moveTicket`: sesión y entrada
 
@@ -126,5 +126,7 @@ P1 → P2 → P3 → P4, P1 → P5 → P6 y P1 → P7 → P8 → P9 → P10, en 
 DEFINITION_OF_DONE §2 (común) y §3.2 (Server Actions). Sin excepciones de §4. Revisión de seguridad obligatoria (`security_review: required`).
 
 ## 6. Revisión previa
+
+Ajuste posterior (22/12/2026, antes de la aprobación): la forma del fallo pasa a `{ ok: false, error, message, fieldErrors? }` con `internal_error`, igual que las acciones de ingesta de T5-02 (el coordinador lo propone para no obligar a L1 a repetir `verify`); el log usa el formato `[actions] <acción> falló: <código>`. No cambia el alcance ni las tareas. T3-10 no depende del código de T5-02: define su propio tipo con la misma forma de fallo.
 
 Veredicto de `spec-reviewer`: cambios necesarios, sin bloqueantes. Importantes resueltos: I-1 (CA-16 sin prueba real: ahora TP-10 en P10 que lee el código fuente), I-2 (clasificador sin inyección: DD-8, módulos doblados en P9), I-3 (mecanismo del log: DD-7 con `console.error` y payload fijo, prueba con valores centinela), I-4 (nombres de campo `fromName`, `fromEmail`, `subject`, `body` y esquema del alta no estricto: CA-10, CA-11, §5) e I-5 (P7 partida en P7, P8 y P9). Nits resueltos: RF-31 en §2, título de P4, motivo de DA-4, `.email()` de Zod frente al `CHECK`, y la referencia de C-09 anotada para la consolidación. Pregunta para Dani, sin cambiar la propuesta: DA-2 (`createManualTicket` devuelve éxito con `classification: "unclassified"` si falla la clasificación; condiciona a T6-12 y T5-04).

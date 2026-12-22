@@ -4,18 +4,18 @@ title: "Server Actions de mover y marcar como visto"
 type: feature
 level: full
 source: backlog
-phase: awaiting-approval
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t3-10-acciones-usuario-mover-corregir-alta
 security_review: required
 current_task: ""
-request_spec_sha256: a6291b03501190863b16f68529870936cd3b0aad33e88c0f7025958a927f19ae
+request_spec_sha256: ""
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: 2026-12-22T10:46:40Z
+requested_at: ""
 created_at: 2026-12-22T10:38:15Z
-updated_at: 2026-12-22T10:46:40Z
+updated_at: 2026-12-22T10:47:53Z
 ---
 # Estado del cambio
 
@@ -45,6 +45,7 @@ updated_at: 2026-12-22T10:46:40Z
 | 2026-12-22T10:40:02Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-22T10:42:31Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-22T10:46:40Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación a6291b03) |
+| 2026-12-22T10:47:53Z | awaiting-approval | specification | Claude | Reapertura: Alinear la forma del fallo con las acciones de ingesta de T5-02 (error, message, internal_error) antes de la aprobación |
 
 ## Bitácora
 
