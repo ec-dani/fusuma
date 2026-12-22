@@ -209,8 +209,8 @@ describe("signOut", () => {
       getConfig: () => ({
         supabase: {
           url: "http://127.0.0.1:54321",
-          publishableKey: "sb_publishable_valor-de-prueba",
-          secretKey: "sb_secret_valor-de-prueba",
+          publishableKey: "sb_publishable_test123",
+          secretKey: "sb_secret_test123",
         },
       }),
     }));

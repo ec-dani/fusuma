@@ -6,8 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // cookies de la petición; el de sistema con la clave secreta, sin sesión y `server-only`.
 const SUPABASE = {
   url: "http://127.0.0.1:54321",
-  publishableKey: "sb_publishable_valor-de-prueba",
-  secretKey: "sb_secret_valor-de-prueba",
+  publishableKey: "sb_publishable_test123",
+  secretKey: "sb_secret_test123",
 };
 
 const createServerClient = vi.fn(() => ({ kind: "user-client" }));

@@ -5,8 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // no decide por rol ni consulta profiles (DP-05).
 const ENV = {
   NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
-  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_valor-de-prueba",
-  SUPABASE_SECRET_KEY: "sb_secret_valor-de-prueba",
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test123",
+  SUPABASE_SECRET_KEY: "sb_secret_test123",
 };
 const CACHE_HEADERS = {
   "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0",
