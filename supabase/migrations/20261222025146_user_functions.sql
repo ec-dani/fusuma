@@ -57,3 +57,41 @@ $$;
 
 revoke execute on function public.move_ticket(uuid, public.ticket_status) from public, anon;
 grant execute on function public.move_ticket(uuid, public.ticket_status) to authenticated;
+
+create function public.mark_ticket_seen(
+  p_ticket_id uuid
+) returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_uid uuid := (select auth.uid());
+  v_ticket public.tickets;
+begin
+  if v_uid is null then
+    raise exception using errcode = 'P0001', message = 'forbidden';
+  end if;
+
+  if p_ticket_id is null then
+    raise exception using errcode = 'P0001', message = 'invalid_input';
+  end if;
+
+  select * into v_ticket from public.tickets where id = p_ticket_id for update;
+
+  if not found or not (private.is_admin() or coalesce(v_ticket.assignee_id = v_uid, false)) then
+    raise exception using errcode = 'P0001', message = 'ticket_not_found';
+  end if;
+
+  -- La marca es un aviso para el responsable: solo él la quita y no genera evento (DP-17).
+  if v_ticket.assignee_id is distinct from v_uid or not v_ticket.reassigned_unseen then
+    return false;
+  end if;
+
+  update public.tickets set reassigned_unseen = false where id = p_ticket_id;
+  return true;
+end
+$$;
+
+revoke execute on function public.mark_ticket_seen(uuid) from public, anon;
+grant execute on function public.mark_ticket_seen(uuid) to authenticated;

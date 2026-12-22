@@ -16,6 +16,11 @@ const USER_FUNCTIONS = [
       p_status: "in_progress",
     }),
   },
+  {
+    signature: "public.mark_ticket_seen(uuid)",
+    name: "mark_ticket_seen",
+    args: (ticketId: string) => ({ p_ticket_id: ticketId }),
+  },
 ];
 
 describe("EXECUTE de las funciones de usuario", () => {
