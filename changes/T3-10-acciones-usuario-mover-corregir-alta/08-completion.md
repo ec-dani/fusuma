@@ -16,7 +16,7 @@ RF-18 → T3-10 → AT-33 (acción), TP-10; RF-24, RF-31, RF-33 y RF-34 → T3-1
 
 ## 4. Estado del proyecto
 
-Fichas T3-10, T3-11 y T5-05 de TASK_BREAKDOWN marcadas como hechas. Contribuyen al hito H3 (dominio de tickets, acciones de usuario); T6-05, T6-06, T6-08 y T6-12 ya pueden usar el contrato C-09 al fusionarse este cambio. `changes/INDEX.md` regenerado con `index`.
+Fichas T3-10, T3-11 y T5-05 de TASK_BREAKDOWN marcadas como hechas. Pertenecen a la fase F3 (Server Actions de usuario); no cierran el hito H3, que se mide con las funciones de base de datos. T6-05, T6-06, T6-08 y T6-12 ya pueden usar el contrato C-09 al fusionarse este cambio. `changes/INDEX.md` regenerado con `index`.
 
 ## 5. Desviaciones
 
