@@ -95,7 +95,7 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 │   ├── domain/                     Tipos, enumerados y reglas puras
 │   ├── server/
 │   │   ├── actions/                Server Actions: validan y delegan
-│   │   ├── tickets/                Importar, crear, clasificar pendientes
+│   │   ├── tickets/                Importar, crear, clasificar pendientes y lecturas (read/, C-08)
 │   │   ├── classifier/             Prompt, esquema, llamada al modelo, reintentos
 │   │   ├── config/                 Esquema de configuración (C-03) y envoltorio server-only
 │   │   └── supabase/               Cliente de usuario y cliente de sistema
