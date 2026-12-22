@@ -21,7 +21,7 @@ export function Notice({
   children,
 }: {
   kind: NoticeKind;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   return (
     <div

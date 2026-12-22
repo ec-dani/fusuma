@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t6-01-layout-autenticado-y-login
 security_review: required
-current_task: ""
+current_task: P4
 request_spec_sha256: c8295f70bbfd3a8d0f5e99dc8a0c3011b06497076bc1a081dbaea9e984b8843d
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:27:46Z
 created_at: 2026-12-22T12:39:07Z
-updated_at: 2026-12-22T14:55:59Z
+updated_at: 2026-12-22T14:56:11Z
 ---
 # Estado del cambio
 
@@ -28,7 +28,7 @@ updated_at: 2026-12-22T14:55:59Z
 | P1 | Formato de fechas en Europe/Madrid | done | #3 CHECK |
 | P2 | Componente de aviso | done | #6 CHECK |
 | P3 | `getCurrentUser` | done | #9 CHECK |
-| P4 | Formulario de login | pending | — |
+| P4 | Formulario de login | in-progress | — |
 | P5 | Página `/` | pending | — |
 | P6 | Página `/login` | pending | — |
 | P7 | Cabecera | pending | — |
