@@ -24,7 +24,7 @@ No aplica: el script no toca la base de datos ni Supabase; lee `tests/fixtures/c
 
 - **Superficie:** un proceso local de línea de comandos que usa `AI_GATEWAY_API_KEY` (o la credencial del Gateway) del entorno de Dani. No entra la clave secreta de Supabase, ni red entrante, ni sesión. No se lee `.env*` salvo lo que haga `tsx --env-file-if-exists` al ejecutarlo Dani.
 - **SEC-17 / IR-14 (coste y claves):** el script nunca se ejecuta en CI ni por Claude sin que Dani lo pida en ese momento. Las pruebas del cambio usan el clasificador falso o un modelo simulado: ninguna llama al modelo real. Una prueba de que el script no está en ningún workflow ni en `package.json` bajo `test:*`.
-- **Criticidad:** baja. No hay revisión de seguridad obligatoria por rutas (`src/server/classifier/**` sí es nivel completo por la regla del harness, pero el estado `security_review` lo fija el CLI; el `code-reviewer` mira SEC-13 y SEC-17 igualmente).
+- **Criticidad:** SEC-13 alto y SEC-17 medio, ninguno crítico. El plan toca `src/server/classifier/**`, así que el CLI fija `security_review: required` y habrá revisión del `security-reviewer` además de la del `code-reviewer`.
 - **Informe sin contenido de correos** (SEC-13): se comprueba con una prueba.
 
 ## Clasificador IA

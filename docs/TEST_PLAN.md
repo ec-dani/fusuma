@@ -223,8 +223,7 @@ Presupuesto de tiempo: el pipeline completo de CI debe quedar por debajo de 10 m
 | Pool de 50 correos | `data/emails.json` (T1-10) | AT-01 a AT-05, AT-39, ensayo general |
 | Respuestas del modelo | Clasificador falso (T4-04) | U, DB y E2E |
 | Casos sintéticos | `tests/fixtures/classifier-cases.json` (T4-09) | AT-38 |
-| Etiquetado esperado del pool | `tests/fixtures/pool-expected.json` (T4-10, DP-06), generado desde `analisis/06-revision-emails.md`; solo para la medición final | AT-39 |
-| Referencia del pool | `tests/fixtures/pool-expected.json` (DP-06) | AT-39 |
+| Referencia del pool | `tests/fixtures/pool-expected.json` (T4-10, DP-06), generado desde `analisis/06-revision-emails.md`; solo para la medición final | AT-39 |
 | Contenido hostil | Fixtures con `</cuerpo>`, HTML, `<script>` e instrucciones incrustadas | AT-06, AT-11, AT-37 |
 
 **Programación del clasificador falso (contrato C-07, T4-04).** Cuatro mecanismos, por orden de prioridad: un mapa por id de ticket (`byTicketId`) para las pruebas que conocen el uuid; un mapa por asunto exacto (`bySubject`), que sirve a las pruebas de importación (por ejemplo, el asunto de `MAIL-007` → `timeout`) porque el falso, como el modelo, no ve el id externo; un marcador en el asunto para las altas manuales en E2E (`[fake:category=acceso;confidence=0.62]` o `[fake:error=invalid_output]`); y, sin nada de lo anterior, clasificación válida con confianza 0,95 y categoría determinista según el asunto. Un fichero de escenario (`{ default, bySubject, byTicketId, latencyMs }`) lleva lo mismo a E2E: `parseFakeScenario` valida su texto y lo lee la tarea de E2E que lo necesite (T4-05 DA-4). Una regla o un marcador inválidos dan `config_error`, no se ignoran. Los marcadores solo se interpretan en modo `fake`. El falso cuenta las llamadas (`callCount`, `calls`, `reset()`) y puede simular latencia.
