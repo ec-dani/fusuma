@@ -24,7 +24,7 @@ HT-31 vive en `scripts/harness/test/ci-quality.test.ts` y lee el texto de los wo
 | CA-2 | Dado un texto de ejemplo con el grupo solo por rama o sin `cancel-in-progress`, cuando se evalúa, entonces `checkHarnessConcurrency` devuelve un fallo por cada defecto. | TP-19, HT-31 | U |
 | CA-3 | Dado `harness.yml`, cuando termina este cambio, entonces conserva los jobs `harness-consistency` y `harness-ready` y el comando `node --test "scripts/harness/test/*.test.ts"`; y `quality.yml` y `db.yml` conservan el evento en su grupo. | TP-19, HT-31 | U |
 | CA-4 | Dado HARNESS_SPEC §10, cuando termina este cambio, entonces contiene la cadena del grupo `harness-${{ github.event_name }}-${{ github.head_ref \|\| github.ref_name }}` y remite a HT-31. | TP-19, HT-31 | U |
-| CA-5 | Dado el PR de este cambio, cuando se empuja la rama y se abre el PR, entonces ningún run de `push` ni de `pull_request` de `harness` queda con conclusión `cancelled` y `harness-consistency` termina en verde (`harness-ready` puede estar en rojo hasta `done`, §10). | HV-07 | Manual |
+| CA-5 | Dado el PR de este cambio, cuando se empuja la rama y se abre el PR, entonces ningún run de `push` ni de `pull_request` de `harness` queda con conclusión `cancelled` y `harness-consistency` termina en verde (`harness-ready` puede estar en rojo hasta `done`, §10). | REV-03, HV-07 | REV |
 
 ## 4. Decisiones de diseño
 
