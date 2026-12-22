@@ -4,7 +4,7 @@
 
 ## Qué se quiere cambiar
 
-Que un responsable pueda mover sus tickets de estado y que el administrador pueda mover cualquiera, corregir la categoría de un ticket clasificado (con reasignación y, si estaba Resuelto, con la opción de reabrirlo) y dar de alta un ticket a mano, todo con las precondiciones, el bloqueo de fila y el evento dentro de la misma transacción. Cambio agrupado (DM-10): **T3-02** (`move_ticket` y `mark_ticket_seen`), **T3-03** (`correct_ticket_category`) y **T3-05** (`create_manual_ticket`). Las tres dependen solo de T2-10 (fusionada), tocan la misma carpeta de migraciones y comparten convención de errores y de pruebas.
+Que un responsable pueda mover sus tickets de estado y que el administrador pueda mover cualquiera, corregir la categoría de un ticket clasificado (con reasignación y, si estaba Resuelto, con la opción de reabrirlo) y dar de alta un ticket a mano, todo con las precondiciones, el bloqueo de fila y el evento dentro de la misma transacción. Cambio agrupado por petición de dani (DA-5 de la especificación): **T3-02** (`move_ticket` y `mark_ticket_seen`), **T3-03** (`correct_ticket_category`) y **T3-05** (`create_manual_ticket`). Las tres dependen solo de T2-10 (fusionada), tocan la misma carpeta de migraciones y comparten convención de errores y de pruebas.
 
 ## Por qué
 
