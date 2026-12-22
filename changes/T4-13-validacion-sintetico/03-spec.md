@@ -44,7 +44,9 @@ AT-39 con el pool de 50 correos (T7-04 y T7-05, en una sola ejecución después)
 
 ## 7. Documentos de especificación afectados
 
-Ninguno. El resultado se anota en el README, que es de registro. Si hubiera que corregir el prompt, se reabre la especificación para añadir `docs/AI_SPECIFICATION.md` §5 con su versión «pendiente».
+Ninguno.
+
+El resultado se anota en el README, que es de registro. Si hubiera que corregir el prompt, se reabre la especificación para añadir `docs/AI_SPECIFICATION.md` §5 con su versión «pendiente».
 
 ## 8. Decisiones abiertas
 
