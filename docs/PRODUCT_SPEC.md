@@ -118,7 +118,7 @@ Resumen; el detalle está en `analisis/04-decisiones.md`.
 | D-03 | El administrador puede asignar a mano la categoría de un ticket «Sin clasificar». |
 | D-04 | Corregir la categoría conserva el estado. En «Resuelto», un modal permite mantenerlo o reabrirlo en «En curso» o «Nuevo». La tarjeta reasignada muestra «Reasignado». |
 | D-05 | El administrador puede mover estados y corregir categorías. |
-| D-07 | Vercel AI SDK a través de Vercel AI Gateway. El modelo se elegirá más adelante según disponibilidad, sin comparar candidatos, y se configura por variable de entorno. |
+| D-07 | Vercel AI SDK a través de Vercel AI Gateway. El modelo elegido es `openai/gpt-5-mini` (22/12/2026), sin comparar candidatos, y se configura por variable de entorno. |
 
 ## 9. Restricciones
 

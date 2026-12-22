@@ -78,7 +78,7 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 | AD-08 | El clasificador está detrás de una interfaz propia, con una implementación sobre AI SDK y otra falsa para pruebas. Modelo (id de Vercel AI Gateway) y nivel de razonamiento por variable de entorno; las opciones propias del modelo, si hacen falta, en un único módulo. | Pruebas deterministas sin red; cambiar de modelo sin tocar código. | Llamar al SDK desde las acciones: imposible de probar sin coste. |
 | AD-09 | Sin tiempo real. Tras cada comando se revalida la ruta, y el kanban aplica el cambio de forma optimista y lo revierte si el servidor lo rechaza. | Cumple el requisito con menos piezas. El tiempo real es opcional (RF-44). | Supabase Realtime: más complejidad con RLS. |
 | AD-10 | Validación en tres capas: Zod en la entrada de las acciones, Zod en la salida del LLM y `CHECK`/FK en la base de datos. | Ningún dato inválido llega a la base de datos por ningún camino. | Validar solo en un punto. |
-| AD-11 | El LLM se usa a través de Vercel AI Gateway; el modelo se elige más adelante según disponibilidad (D-07). | Cambiar de modelo, incluso de proveedor, es cambiar una variable. En Vercel se autentica con OIDC, sin clave guardada. | Paquete directo de un proveedor: obliga a elegir proveedor ya y a guardar su clave. |
+| AD-11 | El LLM se usa a través de Vercel AI Gateway; el modelo es `openai/gpt-5-mini`, elegido el 22/12/2026 (D-07). | Cambiar de modelo, incluso de proveedor, es cambiar una variable. En Vercel se autentica con OIDC, sin clave guardada. | Paquete directo de un proveedor: obliga a elegir proveedor ya y a guardar su clave. |
 
 ## 4. Estructura del repositorio
 
@@ -99,7 +99,7 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 │   │   ├── classifier/             Prompt, esquema, llamada al modelo, reintentos
 │   │   ├── config/                 Esquema de configuración (C-03) y envoltorio server-only
 │   │   └── supabase/               Cliente de usuario y cliente de sistema
-│   └── components/                 Cabecera, aviso y formulario de login; kanban (`board/`), tablas, filtros y resumen (`admin/`), modal
+│   └── components/                 Cabecera, aviso y formulario de login; detalle del ticket, historial y corrección de categoría con su modal; kanban (`board/`), tablas, filtros y resumen (`admin/`), modal
 ├── supabase/
 │   ├── migrations/                 Esquema, funciones y políticas
 │   └── config.toml                 Entorno local
@@ -234,7 +234,7 @@ Detalle en [SECURITY_SPEC](SECURITY_SPEC.md).
 | `SUPABASE_SECRET_KEY` | **No** | Clave secreta (`sb_secret_…`) para el cliente de sistema y los scripts | |
 | `AI_GATEWAY_API_KEY` | **No** | Acceso a Vercel AI Gateway en local y en los scripts. En Vercel no hace falta: se usa OIDC | |
 | `CLASSIFIER_MODE` | No | `live` (AI SDK) o `fake` (solo pruebas). La aplicación no arranca con `fake` cuando `VERCEL_ENV` es `production`. Se usa `VERCEL_ENV` y no `NODE_ENV` porque las pruebas E2E corren sobre `next start`, que fija `NODE_ENV=production` (DP-04) | `live` |
-| `CLASSIFIER_MODEL` | No | Id del modelo en Vercel AI Gateway, con la forma `creador/modelo` ([AI_SPECIFICATION](AI_SPECIFICATION.md) §2.1). Obligatoria en modo `live` | Ninguno (D-07) |
+| `CLASSIFIER_MODEL` | No | Id del modelo en Vercel AI Gateway, con la forma `creador/modelo` ([AI_SPECIFICATION](AI_SPECIFICATION.md) §2.1). Obligatoria en modo `live` | Ninguno; en despliegue, `openai/gpt-5-mini` (D-07) |
 | `CLASSIFIER_REASONING` | No | Nivel de razonamiento portable de AI SDK: `provider-default`, `none`, `minimal`, `low`, `medium`, `high`, `xhigh` o `max` | `low` |
 | `CLASSIFIER_CONCURRENCY` | No | Clasificaciones en paralelo; entero de 1 a 20 | `5` |
 | `LOW_CONFIDENCE_THRESHOLD` | No | Umbral de baja confianza; número mayor que 0 y menor que 1 | `0.70` |
