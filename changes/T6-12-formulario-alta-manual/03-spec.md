@@ -58,13 +58,13 @@ Estado de las dependencias: T5-05 (acción) y T6-03 (arnés E2E) están en `main
 
 ### P4 · Enlace «Nuevo ticket» en la pantalla de administración
 
-- **Depende de:** P2, y de que la pantalla de administración de T6-04 esté en `main`
+- **Depende de:** P2
 - **Ficheros:** `src/components/admin-view.tsx`, `tests/unit/components/admin-view.test.ts`, `tests/e2e-db/manual-ticket.spec.ts`
 - **Pruebas:** AT-12
 - **Comando:** `npm run test:unit -- tests/unit/components/admin-view.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
-- **Hecho cuando:** `AdminView` (o el componente que T6-04 deje como vista de `/admin`) muestra el enlace «Nuevo ticket» a `/admin/tickets/new` y la prueba E2E de P3 parte de `/admin` pulsando ese enlace (CA-9).
+- **Hecho cuando:** con la vista de `/admin` de T6-04 ya en `main`, `AdminView` (o el componente que T6-04 deje como vista de `/admin`) muestra el enlace «Nuevo ticket» a `/admin/tickets/new` y la prueba E2E de P3 parte de `/admin` pulsando ese enlace (CA-9).
 
 ## 4. Fuera de alcance
 
