@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T19:58:43Z
 created_at: 2026-12-22T19:54:36Z
-updated_at: 2026-12-22T20:05:59Z
+updated_at: 2026-12-22T20:21:53Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-22T20:05:59Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Lógica pura del movimiento optimista | done | #3 CHECK |
-| P2 | Menú «Mover a…» de la tarjeta | pending | — |
+| P2 | Menú «Mover a…» de la tarjeta | done | #6 CHECK |
 | P3 | Tablero interactivo, cableado en la página y E2E | pending | — |
 
 ## Historial
