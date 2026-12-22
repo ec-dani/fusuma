@@ -24,7 +24,7 @@ Tres. (1) P3 pasó de «TDD obligatorio» a «no aplica»: el parseo de `--full-
 
 ## 6. Trabajo nuevo propuesto
 
-1) Cerrar los huecos del disparador del gate `db` (I1 de la revisión): `src/domain/**` y los ficheros de configuración no son disparadores y `--full-db` sin disparador no ejecuta nada; exige tocar CA-5 y la tabla de §6.2, así que es un cambio aparte si Dani lo quiere. 2) Prueba de integración en `flow.test.ts` de que `verify` usa `readFileIfFile` (M6). 3) HC-09 relajado (DA-4) e `INDEX.md` solo en `main` (DA-5), como cambios aparte. 4) Antes de fusionar: `db` ya es check obligatorio del ruleset; `harness-consistency` lo hizo obligatorio Dani con CHG-009.
+1) Cerrar los huecos del disparador del gate `db` (I1 de la revisión): `src/domain/**` y los ficheros de configuración no son disparadores y `--full-db` sin disparador no ejecuta nada; exige tocar CA-5 y la tabla de §6.2, así que es un cambio aparte si Dani lo quiere. 2) Prueba de integración en `flow.test.ts` de que `verify` usa `readFileIfFile` (M6). 3) HC-09 relajado (DA-4) e `INDEX.md` solo en `main` (DA-5), como cambios aparte. 4) Requisito de Dani: `db` ya es check obligatorio del ruleset (verificado el 22/12/2026); confirmar que `harness-consistency` también lo es tras CHG-009 (DA-8).
 
 ## 7. Pull request
 
