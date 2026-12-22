@@ -60,7 +60,7 @@ Cuatro comportamientos con TDD y modelo simulado: P1 fija `only` en `PROVIDER_OP
 
 ## 3. Orden y paralelismo
 
-P1, P2, P3, P4 y P5 en serie (una tarea en curso). P4 depende de P3. P5 solo con el visto bueno de Dani. La importación real del pool a 4 por minuto la hacen T7-04 y T7-05 después. **Choque:** T5-06 (CHG-013, L4) toca `scripts/import-emails.ts` y su test; CHG-014 es más pequeño, así que propongo fusionarlo antes y que T5-06 rebase.
+P1, P2, P3, P4 y P5 en serie (una tarea en curso). P4 depende de P3. P5 solo con el visto bueno de Dani. La importación real del pool a 4 por minuto la hacen T7-04 y T7-05 después. **Choque:** la tarea nueva de importación de CHG-013 (L4) toca `scripts/import-emails.ts` y su test; CHG-014 es más pequeño, así que propongo fusionarlo antes y que T5-06 rebase.
 
 ## 4. Riesgos del plan
 
