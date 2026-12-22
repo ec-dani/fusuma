@@ -4,18 +4,18 @@
 
 ## 1. Estrategia
 
-Paso 0, antes de cualquier tarea: comprobar que CHG-009 está en `main` (`git merge-base --is-ancestor <commit de la fusión de CHG-009> origin/main`) e integrar `main`; si no lo está, no se empieza. Después, primero la selección pura (P1), que es lo único con lógica y se prueba rápido en `units.test.ts`; luego la aplicabilidad y el comando del gate `db` (P2), la opción `--full-db` con HC-09 y los permisos (P3), y la documentación del flujo (P4). P1 generaliza `selectHarnessTests` de CHG-009 sin cambiar su comportamiento con imports con `.ts`.
+Paso 0: CHG-009 ya está fusionado (PR 33) ; el primer paso tras la aprobación es integrar `main` con merge (el commit de integración con código de `main` solo lo admite el hook desde implementation) y resolver los conflictos de versión de docs/ (HARNESS_SPEC v1.15, TEST_PLAN v1.11, DoD v1.5, después de las que reserve T6-03). Después, primero la selección pura (P1), que es lo único con lógica y se prueba rápido en `units.test.ts`; luego la aplicabilidad y el comando del gate `db` (P2), la opción `--full-db` con HC-09 y los permisos (P3), y la documentación del flujo (P4). P1 generaliza `selectHarnessTests` de CHG-009 sin cambiar su comportamiento con imports con `.ts`.
 
 ## 2. Tareas
 
 ### P1 · Selección de pruebas de base de datos
 
 - **Depende de:** —
-- **Ficheros:** `scripts/harness/lib/harnesstests.ts`, `scripts/harness/test/units.test.ts`
+- **Ficheros:** `scripts/harness/lib/harnesstests.ts`, `scripts/harness/test/units.test.ts` (incluida la aserción de HT-32 sobre `LIGHT_TESTS`)
 - **Pruebas:** TP-19, HT-36
 - **Comando:** `node --test --test-name-pattern="HT-36" scripts/harness/test/units.test.ts`
 - **TDD:** obligatorio
-- **Ciclo:** RED: las pruebas de CA-1 a CA-4 llaman a `selectDbTests(changed, testFiles, readText, full)` por espacio de nombres (`import * as ht`), de modo que un export inexistente falla solo HT-36 y no todo `units.test.ts`; GREEN: resolución de imports sin extensión (`.ts`, `.tsx`, `/index.ts`) y del alias `@/` a `src/`, cierre hacia atrás desde cualquier fichero cambiado y casos de suite completa; REFACTOR: extraer el cierre de imports común con `selectHarnessTests`
+- **Ciclo:** RED: las pruebas de CA-1 a CA-4 llaman a `selectDbTests(changed, testFiles, readText, full)` por espacio de nombres (`import * as ht`), de modo que un export inexistente falla solo HT-36 y no todo `units.test.ts`; GREEN: resolución de imports sin extensión (`.ts`, `.tsx`, `/index.ts`) y del alias `@/` a `src/`, cierre hacia atrás desde cualquier fichero cambiado y casos de suite completa; REFACTOR: extraer el cierre de imports común con `selectHarnessTests`; además, `ci-db.test.ts` entra en `LIGHT_TESTS` (DD-5) y la aserción de HT-32 que lista las ligeras se actualiza en el mismo ciclo
 - **DoD:** §2 y §3 (harness)
 - **Hecho cuando:** (con CHG-009 fusionado, paso 0) `selectDbTests` es pura, devuelve `{ run, omitted }` ordenado, las pruebas de selección de CHG-009 siguen pasando sin tocarlas y las de HT-36 cubren fichero propio, auxiliar sin extensión, transitividad, ciclo, `src/` por ruta relativa y por alias, suite completa por cada disparador, `full`, orden, ficheros borrados y un `paths` con una clave nueva.
 

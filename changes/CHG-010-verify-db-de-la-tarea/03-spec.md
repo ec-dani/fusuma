@@ -41,6 +41,7 @@ HT-36 vive en `scripts/harness/test/units.test.ts` y prueba una función pura (l
 | DD-1 | La selección es el cierre hacia atrás por imports estáticos, con extensión opcional (`.ts`, `.tsx`, `/index.ts`) y el alias `@/` resuelto a `src/` (`tsconfig.json`). | Sin dependencias nuevas (DP-15), determinista y sin leer git dentro de la función; los imports de `tests/db/**` no llevan extensión. | Marcar cada prueba con la tarea a la que pertenece: se desfasa. |
 | DD-2 | Los casos con radio de efecto amplio (migraciones, seed, arnés, configuración) ejecutan la suite completa en local. | Un fallo ahí puede salir en pruebas ajenas a la tarea y la CI no debe ser la primera en verlo. | Seleccionar siempre solo lo cambiado: más rápido, pero un cambio del arnés rompería pruebas que nadie ejecutó. |
 | DD-3 | El candado `.worktrees/.db-lock` se mantiene, con tandas más cortas. | Sigue habiendo una sola base local compartida. | Una base por carril: se estudia si las E2E se atascan. |
+| DD-5 | `ci-db.test.ts` pasa a `LIGHT_TESTS` de CHG-009 (hallazgo del `code-reviewer` de CHG-009: se omitía como pesada siendo una prueba de texto de workflow). | Es ligera y la CI la ejecuta igual; hoy `verify` no la corre aunque el cambio toque `db.yml`. | Dejarla omitida: cobertura asumida sin motivo. |
 | DD-4 | `gateSpecs` recibe un objeto de opciones (`{ full, fullDb }`) en lugar de un booleano por flag. | CHG-009 ya pasa `full`; un segundo booleano posicional se confunde. | Parámetros posicionales. |
 
 ## 5. Contratos
