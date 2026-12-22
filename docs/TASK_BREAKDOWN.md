@@ -648,6 +648,8 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11**
 
 #### T2-14 · Prueba de no filtración de secretos en el bundle
 
+**Estado:** hecha en el cambio T6-03 el 22/12/2026 (`changes/T6-03-ci-e2e-y-bundle/`).
+
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-11**
 
 **Cambio:** de tipo `harness`, con un fichero de workflow por job (DM-06).
@@ -1211,6 +1213,8 @@ Fase F5 · Tamaño **M** · Responsable: Agente · Depende de: **T3-07, T4-04, T
 
 #### T5-02 · Servicio de importación
 
+**Estado:** hecha en el cambio T5-02 el 22/12/2026 (`changes/T5-02-servicio-importacion-acciones/`); el cambio agrupa T5-02 y T5-04.
+
 Fase F5 · Tamaño **M** · Responsable: Agente · Depende de: **T1-10, T3-06, T5-01**
 
 **Referencias:** ARCHITECTURE §5.1 · RF-37 · A-15 · DP-10
@@ -1219,10 +1223,10 @@ Fase F5 · Tamaño **M** · Responsable: Agente · Depende de: **T1-10, T3-06, T
 
 **Criterios de aceptación:**
 
-- [ ] Valida el fichero, llama a `import_email_tickets` con el cliente de sistema y clasifica los tickets `pending` de origen `email`, incluidos los de un corte anterior.
-- [ ] No reclasifica tickets clasificados ni fallidos (A-15).
-- [ ] Informe de RF-37 más la duración en milisegundos (DP-10).
-- [ ] Pruebas DB: AT-01 (DB), AT-02, AT-03 a nivel de servicio y AT-05.
+- [x] Valida el fichero, llama a `import_email_tickets` con el cliente de sistema y clasifica los tickets `pending` de origen `email`, incluidos los de un corte anterior.
+- [x] No reclasifica tickets clasificados ni fallidos (A-15).
+- [x] Informe de RF-37 más la duración en milisegundos (DP-10).
+- [x] Pruebas DB: AT-01 (DB), AT-02, AT-03 a nivel de servicio y AT-05.
 
 **Pruebas:** AT-01 (DB), AT-02, AT-03 (parte: servicio), AT-05
 
@@ -1249,6 +1253,8 @@ Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T5-02**
 
 #### T5-04 · Server Actions de importar y reintentar
 
+**Estado:** hecha en el cambio T5-02 el 22/12/2026 (`changes/T5-02-servicio-importacion-acciones/`); el cambio agrupa T5-02 y T5-04. Queda pendiente el criterio de `maxDuration = 300`, que pasa a T6-11 (DA-3 del cambio): aquí se exporta la constante `INGEST_MAX_DURATION_SECONDS` y se prueba.
+
 Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T5-02**
 
 **Referencias:** SECURITY_SPEC §3.3 · RF-02 · RF-25 · ARCHITECTURE §9
@@ -1257,10 +1263,10 @@ Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T5-02**
 
 **Criterios de aceptación:**
 
-- [ ] `requireAdmin` antes de crear el cliente de sistema o el clasificador.
-- [ ] Importar devuelve el informe; reintentar solo acepta tickets sin clasificar (`pending` o `failed`) y usa T5-01.
-- [ ] `maxDuration = 300` en las rutas que alojan estas acciones.
-- [ ] Pruebas U: un responsable recibe «no autorizado» y el espía del clasificador registra 0 llamadas (AT-04).
+- [x] `requireAdmin` antes de crear el cliente de sistema o el clasificador.
+- [x] Importar devuelve el informe; reintentar solo acepta tickets sin clasificar (`pending` o `failed`) y usa T5-01.
+- [ ] `maxDuration = 300` en las rutas que alojan estas acciones (movido a T6-11; la constante está en `src/server/actions/ingest-config.ts`).
+- [x] Pruebas U: un responsable recibe «no autorizado» y el espía del clasificador registra 0 llamadas (AT-04).
 
 **Pruebas:** AT-04 (U), AT-10 (parte: acción), TP-10
 
@@ -1327,6 +1333,8 @@ Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T6-01, T6-03**
 **Cubre:** RF-26, RF-27, RF-39, SEC-14, SEC-19
 
 #### T6-03 · Arnés E2E y job de CI
+
+**Estado:** hecha en el cambio T6-03 el 22/12/2026 (`changes/T6-03-ci-e2e-y-bundle/`).
 
 Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T2-09, T2-13, T4-04**
 
@@ -1495,6 +1503,7 @@ Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T5-04, T6-09**
 - [ ] Botón «Importar correos» deshabilitado mientras su petición está en curso.
 - [ ] Muestra el informe de RF-37 con la duración; explica un `config_error`.
 - [ ] AT-01 y AT-04 (un responsable no ve el botón y la acción le responde «no autorizado») en E2E.
+- [ ] `export const maxDuration = 300` (literal: Next solo acepta valores estáticos) en la ruta que aloja las acciones de importar y reintentar, con una prueba que lo compara con `INGEST_MAX_DURATION_SECONDS` de `src/server/actions/ingest-config.ts` (criterio que T5-04 no pudo cumplir sin esta pantalla).
 
 **Pruebas:** AT-01 (E2E), AT-04 (E2E)
 
