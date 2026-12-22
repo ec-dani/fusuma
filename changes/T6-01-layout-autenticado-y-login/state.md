@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:27:46Z
 created_at: 2026-12-22T12:39:07Z
-updated_at: 2026-12-22T15:00:18Z
+updated_at: 2026-12-22T15:01:39Z
 ---
 # Estado del cambio
 
@@ -29,7 +29,7 @@ updated_at: 2026-12-22T15:00:18Z
 | P2 | Componente de aviso | done | #6 CHECK |
 | P3 | `getCurrentUser` | done | #9 CHECK |
 | P4 | Formulario de login | done | #12 CHECK |
-| P5 | Página `/` | pending | — |
+| P5 | Página `/` | done | #15 CHECK |
 | P6 | Página `/login` | pending | — |
 | P7 | Cabecera | pending | — |
 | P8 | Estructura de las pantallas autenticadas | pending | — |
