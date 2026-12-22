@@ -4,18 +4,18 @@ title: "Script de evaluación `eval:classifier`"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t4-10-eval-classifier
-security_review: not-required
+security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: b2abf5b0a73a99a1b5c1c4ef69c5e561c571133153db950230012bb3eb07f233
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T03:03:27Z
 created_at: 2026-12-22T02:55:56Z
-updated_at: 2026-12-22T03:00:05Z
+updated_at: 2026-12-22T03:03:27Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,13 @@ updated_at: 2026-12-22T03:00:05Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Referencia del pool `pool-expected.json` | pending | — |
+| P2 | Métricas del informe | pending | — |
+| P3 | Criterios de AI_SPECIFICATION §9 | pending | — |
+| P4 | Ejecución de la evaluación | pending | — |
+| P5 | Informe impreso sin contenido | pending | — |
+| P6 | Carga y validación de los conjuntos | pending | — |
+| P7 | Comando `eval:classifier` | pending | — |
 
 ## Historial
 
@@ -34,6 +41,7 @@ updated_at: 2026-12-22T03:00:05Z
 | 2026-12-22T02:57:04Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:58:02Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-22T03:00:05Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-22T03:03:27Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación b2abf5b0) |
 
 ## Bitácora
 
