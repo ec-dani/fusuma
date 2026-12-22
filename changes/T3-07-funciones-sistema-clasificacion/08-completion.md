@@ -38,4 +38,4 @@ Dos funciones de Postgres, `apply_ticket_classification` y `record_classificatio
 
 ## 7. Pull request
 
-Pendiente: se abrirá con permiso de Dani, título `feat(db): funciones de sistema de clasificación y servicio de clasificación [T3-07]`.
+[PR 28](https://github.com/ec-dani/fusuma/pull/28) · `feat(db): funciones de sistema de clasificación y servicio de clasificación [T3-07]`
