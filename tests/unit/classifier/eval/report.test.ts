@@ -94,6 +94,28 @@ describe("renderReport", () => {
     expect(text).toContain("Coste estimado: 0,048 USD");
   });
 
+  it("AT-38 el coste avisa de que es parcial cuando hay llamadas sin tokens informados", () => {
+    const outcomes = syntheticOutcomes();
+    outcomes[0] = outcome(
+      "SYN-1",
+      "acceso",
+      success("acceso", { usage: { inputTokens: null, outputTokens: null } }),
+      "clear",
+    );
+
+    const text = render({
+      metrics: computeMetrics(outcomes, {
+        ...OPTIONS,
+        priceInPerMillion: 1,
+        priceOutPerMillion: 5,
+      }),
+    });
+
+    expect(text).toMatch(
+      /Coste estimado: [\d,]+ USD \(parcial: 1 llamadas? sin tokens\)/,
+    );
+  });
+
   it("AT-38 los avisos del SDK salen por tipo", () => {
     const text = render({ warnings: { other: 2, unsupported: 1 } });
 

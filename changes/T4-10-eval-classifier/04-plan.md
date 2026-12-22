@@ -78,9 +78,19 @@ Todo son pruebas unitarias (Vitest, proyecto `unit`) sin red, sin base de datos 
 - **DoD:** §2, §3.3
 - **Hecho cuando:** CA-12, CA-13 y CA-15 en verde. El comando usa `parseClassifierConfig` y `createClassifier`; una prueba lo ejecuta con `tsx` y un `--set` inválido y comprueba salida 2 sin error de `server-only`; el README documenta cómo ejecutarlo (lo lanza Dani) sin resultados.
 
+### P8 · Hallazgos de la revisión (M1 y M2)
+
+- **Depende de:** P5, P7
+- **Ficheros:** `scripts/eval-classifier.ts`, `src/server/classifier/eval/report.ts`, `tests/unit/classifier/eval/report.test.ts`, `tests/unit/classifier/eval/cli.test.ts`
+- **Pruebas:** AT-38
+- **Comando:** `npm run test:unit -- tests/unit/classifier/eval/report.test.ts tests/unit/classifier/eval/cli.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** un error inesperado sale por stderr solo con su nombre y no con su mensaje (SEC-13, M1 del code-reviewer y S3 del security-reviewer); la línea de coste avisa de que es parcial cuando hay llamadas sin tokens informados (M2).
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7, en serie (una tarea en curso por cambio). P1 y P2 no dependen entre sí; P3 y P4 solo dependen de P2 y podrían ir en cualquier orden, pero comparten el directorio y se hacen seguidas.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8, en serie (una tarea en curso por cambio). P1 y P2 no dependen entre sí; P3 y P4 solo dependen de P2 y podrían ir en cualquier orden, pero comparten el directorio y se hacen seguidas.
 
 ## 4. Riesgos del plan
 

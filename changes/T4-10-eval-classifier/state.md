@@ -4,18 +4,18 @@ title: "Script de evaluación `eval:classifier`"
 type: feature
 level: full
 source: backlog
-phase: verification
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t4-10-eval-classifier
 security_review: required
-current_task: ""
+current_task: P8
 request_spec_sha256: b2abf5b0a73a99a1b5c1c4ef69c5e561c571133153db950230012bb3eb07f233
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T03:03:27Z
 created_at: 2026-12-22T02:55:56Z
-updated_at: 2026-12-22T03:28:22Z
+updated_at: 2026-12-22T04:00:07Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-22T03:28:22Z
 | P5 | Informe impreso sin contenido | done | #15 CHECK |
 | P6 | Carga y validación de los conjuntos | done | #18 CHECK |
 | P7 | Comando `eval:classifier` | done | #22 CHECK |
+| P8 | Hallazgos de la revisión (M1 y M2) | red | #23 RED |
 
 ## Historial
 
@@ -44,6 +45,7 @@ updated_at: 2026-12-22T03:28:22Z
 | 2026-12-22T03:03:27Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación b2abf5b0) |
 | 2026-12-22T03:05:22Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-22T03:28:22Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-22T03:59:20Z | verification | implementation | Claude | Revisión: M1/S3 (el error inesperado no imprime su mensaje) y M2 (coste parcial); P8. |
 
 ## Bitácora
 

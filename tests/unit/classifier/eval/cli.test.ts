@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { main } from "../../../../scripts/eval-classifier";
+import { fatalMessage, main } from "../../../../scripts/eval-classifier";
 import type {
   ClassificationResult,
   Classifier,
@@ -186,5 +186,19 @@ describe("eval-classifier: ejecución", () => {
       expect(run.stdout()).not.toContain(item.subject);
       expect(run.stdout()).not.toContain(item.body.slice(0, 40));
     }
+  });
+});
+
+describe("eval-classifier: error inesperado", () => {
+  it("AT-38 el mensaje de un error inesperado no se imprime, solo su nombre", () => {
+    const error = new TypeError("TEXTO-DEL-PROVEEDOR");
+
+    const text = fatalMessage(error);
+
+    expect(text).toContain("TypeError");
+    expect(text).not.toContain("TEXTO-DEL-PROVEEDOR");
+    expect(fatalMessage("TEXTO-DEL-PROVEEDOR")).not.toContain(
+      "TEXTO-DEL-PROVEEDOR",
+    );
   });
 });
