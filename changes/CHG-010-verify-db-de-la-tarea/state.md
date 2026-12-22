@@ -4,7 +4,7 @@ title: "Verificación local: solo las pruebas de base de datos de la tarea, la s
 type: harness
 level: full
 source: ad-hoc
-phase: awaiting-approval
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: chg-010-verify-db-de-la-tarea
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:27:25Z
 created_at: 2026-12-22T02:33:31Z
-updated_at: 2026-12-22T10:27:25Z
+updated_at: 2026-12-22T12:15:18Z
 ---
 # Estado del cambio
 
@@ -39,6 +39,7 @@ updated_at: 2026-12-22T10:27:25Z
 | 2026-12-22T10:22:22Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-22T10:23:22Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-22T10:27:25Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 929becc0) |
+| 2026-12-22T12:15:18Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
