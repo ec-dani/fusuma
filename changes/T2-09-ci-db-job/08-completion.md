@@ -32,4 +32,4 @@ Una tarea más que en el plan aprobado: P4 (endurecer `checkDb`: `pull_request_t
 
 ## 7. Pull request
 
-<!-- RELLENAR: enlace al PR y título con el formato de DP-08. -->
+https://github.com/ec-dani/fusuma/pull/26 · «feat(harness): job de CI con base de datos [T2-09]»
