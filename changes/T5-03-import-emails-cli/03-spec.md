@@ -55,6 +55,16 @@
 - **DoD:** §2, §3.5
 - **Hecho cuando:** RED: «AT-04 CLI: package.json define import:emails y el README documenta su uso, variables y códigos de salida». GREEN con la línea del script en `package.json` y una sección en el README.
 
+### P4 · Destino antes de escribir (hallazgo de la revisión de seguridad)
+
+- **Depende de:** P1, P3
+- **Ficheros:** `scripts/import-emails.ts`, `tests/unit/scripts/import-emails.test.ts`, `README.md`
+- **Pruebas:** AT-04
+- **Comando:** `npm run test:unit -- tests/unit/scripts/import-emails.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.5
+- **Hecho cuando:** RED: «AT-04 CLI: el destino se imprime antes de llamar al servicio y solo con su origen, sin credenciales de la URL» y «AT-04 CLI: un argumento de más sale con 2». GREEN con `Destino: <origen>` impreso justo tras validar la configuración, antes de crear el cliente, y con el README corregido. No cambia ningún criterio: aclara CA-1 (revisión de seguridad S1 y S3; hallazgo del revisor de código M1).
+
 ## 4. Fuera de alcance
 
 - La pantalla de importación y el informe en la interfaz (T6-11).
@@ -80,3 +90,5 @@ El README se actualiza dentro de P3; no es un documento de `docs/` y no lleva ve
 > **DA-4.** ¿Nivel ligero o completo? **Propuesta:** ligero: no toca `supabase/**`, `src/server/supabase/**`, `src/server/actions/**`, `src/proxy.ts` ni el clasificador, y no es una tarea `T2-xx` ni `T4-xx`. El script usa la clave secreta, pero AD-05 la permite en los scripts y la guarda no aplica. Si prefieres revisión de seguridad con `security-reviewer`, se promueve a completo.
 
 > **DA-5.** ¿Quién lo hace, si L2 lo tenía previsto en su carril? **Propuesta:** el carril L1 lo prepara y lo implementa ahora porque depende solo de T5-02 y L2 está en T6-04; si L2 ya lo ha empezado, se cancela este cambio.
+
+> **DA-6.** Con `CLASSIFIER_MODE=fake` y una URL que no es local, el script escribe clasificaciones falsas en esa base: la guarda de SEC-18 (`VERCEL_ENV`) no se activa en una máquina local (hallazgo S2 de la revisión de seguridad). **Propuesta:** no cambiarlo ahora, porque añadiría un criterio (un nuevo caso de salida 2) y reabriría la aprobación; con P4 el destino se ve antes de escribir y el README avisa. Si prefieres la guarda (rechazar `fake` si el origen no es `localhost`/`127.0.0.1`), se promueve a un cambio aparte o se reabre este.
