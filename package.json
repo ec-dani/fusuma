@@ -16,6 +16,7 @@
     "typecheck": "next typegen && tsc --noEmit && tsc -p scripts/harness",
     "harness": "node scripts/harness/cli.ts",
     "seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
+    "eval:classifier": "tsx --env-file-if-exists=.env.local scripts/eval-classifier.ts",
     "test:harness": "node --test \"scripts/harness/test/*.test.ts\"",
     "test:unit": "vitest run --project unit",
     "test:db": "vitest run --project db",

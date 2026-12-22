@@ -90,7 +90,7 @@ El hook te avisará: «Dani aprobó `<id>`» (o lo verás con `status`). Entonce
 3. Para cada tarea en el orden del plan: `task start <id> <P>`, ciclo TDD (skill `tdd-workflow`), `task done <id> <P>`.
 4. Con todas las tareas en `done`: `advance` a verification y sigue las skills `verification` y `code-review`.
 5. Si la verificación falla: `back <id>`, corrige con TDD, vuelve a verificar.
-6. En completion: `08-completion.md`, ficha de TASK_BREAKDOWN con `**Estado:** hecha`, TRACEABILITY_MATRIX si hay ids nuevos, `node scripts/harness/cli.ts index`, commit, `git push -u origin <rama>`, PR con la plantilla (`gh pr create`, Dani lo confirma), enlace del PR en `08-completion.md` §7 y `advance` a done. `done` significa «PR abierto y listo para fusionar», no «fusionado»: HC-20 lo exige para fusionar. Después, Dani revisa y fusiona.
+6. En completion: `08-completion.md`, ficha de TASK_BREAKDOWN con `**Estado:** hecha`, TRACEABILITY_MATRIX si hay ids nuevos, `node scripts/harness/cli.ts index`, commit, `git push -u origin <rama>`, PR con la plantilla (`gh pr create`, Dani lo confirma), enlace del PR en `08-completion.md` §7 y `advance` a done. `done` significa «PR abierto y listo para fusionar», no «fusionado»: HC-20 lo exige para fusionar. Después, Dani revisa y fusiona. La verificación no se da por buena hasta que la CI del PR esté en verde (`quality` y `harness-consistency`, y `harness-ready` tras `done`); si falla, misma rama: `back`, TDD, `verify` y un push por iteración con el permiso expreso de Dani (HARNESS_SPEC §6.3).
 
 ## Cambios de rumbo
 
@@ -109,7 +109,7 @@ El hook te avisará: «Dani aprobó `<id>`» (o lo verás con `status`). Entonce
 
 - Cada cambio, de cualquier tipo, va en su rama `<id>-<slug>`, creada con `new` desde `main`. Nunca trabajes, confirmes ni empujes en `main`.
 - Antes de la aprobación solo confirmas `changes/<carpeta>/`, `changes/INDEX.md` y los `docs/` de la §7. Tras `APRUEBO`, el primer commit es la aprobación sola.
-- `git push` solo a partir de `implementation`, con aprobación válida, de la rama del cambio y sin forzar. Dani confirma cada push.
+- `git push` solo a partir de `implementation`, con aprobación válida, de la rama del cambio y sin forzar. Dani confirma cada push, también los de iteración tras una CI en rojo.
 - El PR se abre en `completion` (`gh pr create` con la plantilla), nunca antes. Dani lo confirma y es el único que fusiona. Tú no fusionas ni apruebas PR por ninguna vía.
 - Cada cambio va en su worktree, siempre en `.worktrees/<id>` con el id en minúsculas: `new <id> <slug> --type <tipo> --worktree .worktrees/<id>`, `npm ci` dentro (sin él, el build falla) y una sesión de Claude Code en ese worktree. Antes de crearlo y después de cada fusión, `git -C <raíz> pull --ff-only origin main` si la raíz está en `main` y sin cambios; si no, no toques la raíz y avisa a Dani (DEV_FLOW §8). En una misma sesión, un solo cambio; dentro de un cambio, una sola tarea en curso. Los subagentes revisan e investigan; no implementan tareas en paralelo.
 

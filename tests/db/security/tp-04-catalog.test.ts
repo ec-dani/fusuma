@@ -100,8 +100,16 @@ describe("Auditoría de catálogo", () => {
   });
 
   it("TP-04 auditoría: el catálogo real de public y private cumple CA-16 y CA-17", () => {
-    // Pasa en vacío para las funciones que aún no existen: solo hay funciones de trigger e is_admin.
-    expect(auditFunctions(readFunctions(), ["private.is_admin"])).toEqual([]);
+    // Funciones que `authenticated` puede ejecutar: is_admin y los comandos de usuario (T3-02).
+    expect(
+      auditFunctions(readFunctions(), [
+        "private.is_admin",
+        "public.move_ticket",
+        "public.mark_ticket_seen",
+        "public.correct_ticket_category",
+        "public.create_manual_ticket",
+      ]),
+    ).toEqual([]);
     const tables = readTables();
     expect(tables.map((table) => table.name).sort()).toEqual([
       "categories",
