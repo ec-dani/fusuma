@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:27:46Z
 created_at: 2026-12-22T12:39:07Z
-updated_at: 2026-12-22T15:05:31Z
+updated_at: 2026-12-22T15:07:43Z
 ---
 # Estado del cambio
 
@@ -33,7 +33,7 @@ updated_at: 2026-12-22T15:05:31Z
 | P6 | Página `/login` | done | #18 CHECK |
 | P7 | Cabecera | done | #21 CHECK |
 | P8 | Estructura de las pantallas autenticadas | done | #24 CHECK |
-| P9 | Páginas de error y de «no encontrado» | pending | — |
+| P9 | Páginas de error y de «no encontrado» | done | #27 CHECK |
 | P10 | AT-30 en E2E | pending | — |
 
 ## Historial
@@ -53,3 +53,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 
 - 2026-12-22T15:00:17Z · P4: la prueba de que no existe ruta de registro pasó de entrada (ninguna carpeta lo es); queda como regresión de CA-4. Corregida una expresión del test del botón deshabilitado que coincidía con la clase disabled:opacity-60.
 - 2026-12-22T15:02:58Z · P6: la prueba de sesión sin perfil válido pasó de entrada junto con la de sin sesión (ambas dobles dan getCurrentUser null); queda como regresión de DD-3. Se elimina src/app/login/.gitkeep al crearse la página.
+- 2026-12-22T15:07:42Z · P9: error.tsx usa retry (recomendado por Next 16.5, docs error.md) y cae a reset si no existe; así CA-10 (reset) se cumple en la prueba y la app usa retry en ejecución.
