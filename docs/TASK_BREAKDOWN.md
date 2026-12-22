@@ -789,15 +789,18 @@ Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
 
 **Criterios de aceptación:**
 
-- [ ] `EXECUTE` solo para `service_role`; bloqueo de fila; `apply` devuelve `false` si el ticket ya estaba clasificado.
-- [ ] `apply`: propuesta del modelo, categoría vigente = propuesta, responsable vigente, estado `new`, suma intentos, limpia el error, evento `classified`.
-- [ ] `record_failure`: estado `failed`, suma intentos, guarda el código (≤ 500), evento `classification_failed` sin la respuesta del modelo.
-- [ ] Confianza fuera de [0, 1] o categoría inexistente: falla sin modificar el ticket.
-- [ ] Pruebas DB: AT-10 (segunda clasificación ignorada), AT-13, AT-14 y AT-32 (sistema).
+- [x] `EXECUTE` solo para `service_role`; bloqueo de fila; `apply` devuelve `false` si el ticket ya estaba clasificado.
+- [x] `apply`: propuesta del modelo, categoría vigente = propuesta, responsable vigente, estado `new`, suma intentos, limpia el error, evento `classified`.
+- [x] `record_failure`: estado `failed`, suma intentos, guarda el código (≤ 500), evento `classification_failed` sin la respuesta del modelo.
+- [x] Confianza fuera de [0, 1] o categoría inexistente: falla sin modificar el ticket.
+- [x] Pruebas DB: AT-10 (segunda clasificación ignorada), AT-13, AT-14 y AT-32 (sistema).
 
 **Pruebas:** AT-07 (DB), AT-10 (DB), AT-13, AT-14, AT-32 (parte: sistema)
 
 **Cubre:** RF-09, RF-10, RF-13, RF-14, RF-29, RF-30, SEC-03
+
+**Estado:** hecha en el cambio T3-07 el 22/12/2026 (`changes/T3-07-funciones-sistema-clasificacion/`); el cambio agrupa T3-07 y T5-01.
+
 
 #### T3-08 · Vista `ticket_summary`
 
@@ -1166,15 +1169,18 @@ Fase F5 · Tamaño **M** · Responsable: Agente · Depende de: **T3-07, T4-04, T
 
 **Criterios de aceptación:**
 
-- [ ] En `src/server/tickets/` sin imports de Next; recibe cliente de sistema y clasificador por inyección.
-- [ ] Al clasificador solo llegan asunto y cuerpo.
-- [ ] Concurrencia limitada por `CLASSIFIER_CONCURRENCY` (TP-06).
-- [ ] Éxito → `apply_ticket_classification`; fallo → `record_classification_failure`; `config_error` detiene el lote y deja el resto pendiente.
-- [ ] Devuelve recuentos y duración; pruebas U con dobles y DB con el clasificador falso (AT-05 parte de fallos, AT-10 parte de servicio).
+- [x] En `src/server/tickets/` sin imports de Next; recibe cliente de sistema y clasificador por inyección.
+- [x] Al clasificador solo llegan asunto y cuerpo.
+- [x] Concurrencia limitada por `CLASSIFIER_CONCURRENCY` (TP-06).
+- [x] Éxito → `apply_ticket_classification`; fallo → `record_classification_failure`; `config_error` detiene el lote y deja el resto pendiente.
+- [x] Devuelve recuentos y duración; pruebas U con dobles y DB con el clasificador falso (AT-05 parte de fallos, AT-10 parte de servicio).
 
 **Pruebas:** AT-05 (parte: servicio), AT-10 (parte: servicio), TP-06
 
 **Cubre:** RF-10, RF-14, RF-38, RNF-10
+
+**Estado:** hecha en el cambio T3-07 el 22/12/2026 (`changes/T3-07-funciones-sistema-clasificacion/`).
+
 
 #### T5-02 · Servicio de importación
 
