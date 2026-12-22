@@ -16,7 +16,7 @@ No cambia tablas, funciones ni RLS. Lee `profiles` (`role`, política `profiles_
 
 ## Seguridad
 
-SEC-06 (crítico): identidad con `getClaims()` y rol desde `profiles`, nunca `user_metadata` ni `getSession()`; SEC-07 (crítico): el cliente de sistema es `server-only` y las guardas se ejecutan antes de crearlo; SEC-14: el mismo mensaje ante usuario inexistente y contraseña incorrecta; SEC-19: `signOut` invalida la sesión y limpia las cookies; SEC-13 (sin datos personales ni claves en logs). Revisión de seguridad: `required`, porque cita SEC-06 y SEC-07 críticos y toca `src/server/supabase/`, `src/server/actions/` y `src/proxy.ts`.
+SEC-06 (crítico): identidad con `getClaims()` y rol desde `profiles`, nunca `user_metadata` ni `getSession()`; SEC-07 (crítico): el cliente de sistema es `server-only` y las guardas se ejecutan antes de crearlo; SEC-14: el mismo mensaje ante usuario inexistente y contraseña incorrecta; SEC-19: `signOut` invalida la sesión y limpia las cookies; Revisión de seguridad: `required`, porque cita SEC-06 y SEC-07 críticos y toca `src/server/supabase/`, `src/server/actions/` y `src/proxy.ts`.
 
 ## Clasificador IA
 

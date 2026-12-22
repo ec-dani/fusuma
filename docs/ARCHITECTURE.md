@@ -233,6 +233,7 @@ Las variables se validan al arrancar con un esquema Zod; si falta una obligatori
 | `src/server/config/schema.ts` | No: puro, solo Zod, sin `next/*` | `scripts/` y el resto de los módulos de esta tabla |
 | `src/server/config/index.ts` | Sí | Código de servidor de la aplicación |
 | `src/instrumentation.ts` | — | Next, al arrancar el servidor |
+| `src/proxy.ts` | — (regla 9) | Next, en cada petición no estática |
 
 **Exportaciones de `schema.ts`.** Cada función recibe un objeto de entorno (`process.env` u otro, en las pruebas), devuelve la configuración tipada y lanza `ConfigError` si algo no es válido:
 
