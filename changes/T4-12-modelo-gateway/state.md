@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t4-12-modelo-gateway
 security_review: required
-current_task: P1
+current_task: ""
 request_spec_sha256: 815f4dcf985412b546acf70ddc30dfc2da92d13812c87115c89572ab903a11ef
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T16:57:30Z
 created_at: 2026-12-22T16:46:43Z
-updated_at: 2026-12-22T18:07:36Z
+updated_at: 2026-12-22T18:09:18Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-22T18:07:36Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Opción del Gateway fija y enviada en cada llamada | green | #2 GREEN |
+| P1 | Opción del Gateway fija y enviada en cada llamada | done | #3 CHECK |
 
 ## Historial
 
