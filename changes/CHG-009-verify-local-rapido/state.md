@@ -4,18 +4,18 @@ title: "Verificación local rápida: la suite completa del harness pasa a la CI"
 type: harness
 level: full
 source: ad-hoc
-phase: specification
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: chg-009-verify-local-rapido
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: da4e3c52ddd8bd0529be0712b13f2babffd058ef4eb7c6b595af26999b23556b
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T10:20:29Z
 created_at: 2026-12-21T17:45:07Z
-updated_at: 2026-12-22T10:20:07Z
+updated_at: 2026-12-22T10:20:29Z
 ---
 # Estado del cambio
 
@@ -31,6 +31,7 @@ updated_at: 2026-12-22T10:20:07Z
 | P4 | Skills y CLAUDE.md: CI en verde y permiso de push | done | #13 CHECK |
 | P5 | Permisos de push intactos | done | #14 CHECK |
 | P6 | Ajustes de la revisión de código | done | #15 CHECK |
+| P7 | Renumerar los ids de prueba tras integrar main | pending | — |
 
 ## Historial
 
@@ -46,6 +47,8 @@ updated_at: 2026-12-22T10:20:07Z
 | 2026-12-21T22:04:52Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-21T22:05:39Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-22T10:19:39Z | verification | specification | Claude | Reapertura: Al integrar main (CHG-011, T2-09) los ids HT-30, HT-31 y HV-06 ya existen con otro significado: se renumeran a HT-32, HT-33 y HV-08 en los criterios, el plan y las pruebas. Los criterios de aceptación no cambian de contenido. |
+| 2026-12-22T10:20:23Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-22T10:20:29Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación da4e3c52) |
 
 ## Bitácora
 
