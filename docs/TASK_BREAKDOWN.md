@@ -1234,6 +1234,8 @@ Fase F5 · Tamaño **M** · Responsable: Agente · Depende de: **T1-10, T3-06, T
 
 #### T5-03 · CLI `import:emails`
 
+**Estado:** hecha en el cambio T5-03 el 22/12/2026 (`changes/T5-03-import-emails-cli/`). El script imprime `Destino: <origen>` antes de escribir; la guarda contra `fake` en destinos no locales queda como DA-6 de ese cambio.
+
 Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T5-02**
 
 **Referencias:** ARCHITECTURE §1 (scripts), §5.1 · RF-02
@@ -1242,10 +1244,10 @@ Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T5-02**
 
 **Criterios de aceptación:**
 
-- [ ] Construye su propio cliente de sistema, sin `server-only`.
-- [ ] Imprime el informe; código de salida distinto de 0 si hubo `config_error`.
-- [ ] Prueba: sobre base vacía deja el mismo resultado que el servicio usado por la acción (AT-04, parte CLI).
-- [ ] README: uso del script.
+- [x] Construye su propio cliente de sistema, sin `server-only`.
+- [x] Imprime el informe; código de salida distinto de 0 si hubo `config_error`.
+- [x] Prueba: sobre base vacía deja el mismo resultado que el servicio usado por la acción (AT-04, parte CLI).
+- [x] README: uso del script.
 
 **Pruebas:** AT-04 (CLI)
 
@@ -1361,6 +1363,8 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T2-09, T2-13, T
 
 #### T6-04 · Tablero de solo lectura
 
+**Estado:** hecha el 22/12/2026 en el cambio T6-04 (`changes/T6-04-pantallas-lectura/`).
+
 Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T6-01, T6-03**
 
 **Referencias:** RF-16 · RF-17 · RF-19 · RF-36 · PRODUCT_SPEC §6
@@ -1459,6 +1463,8 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-11, T6-06**
 
 #### T6-09 · Lista de administración con filtros
 
+**Estado:** hecha el 22/12/2026 en el cambio T6-04 (`changes/T6-04-pantallas-lectura/`).
+
 Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T6-01, T6-03**
 
 **Referencias:** RF-20 · RF-21 · PRODUCT_SPEC §6
@@ -1478,6 +1484,8 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T6-01, T
 **Cubre:** RF-20, RF-21, RF-31
 
 #### T6-10 · Resumen estado × responsable
+
+**Estado:** hecha el 22/12/2026 en el cambio T6-04 (`changes/T6-04-pantallas-lectura/`).
 
 Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T6-09**
 

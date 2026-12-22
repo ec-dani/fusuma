@@ -20,6 +20,9 @@ function webServerEnv(): Record<string, string> {
 
 const config: PlaywrightTestConfig = {
   forbidOnly: true,
+  // Un solo trabajador: todas las suites comparten la misma base de datos y cada una la vacía al empezar
+  // (`resetData`); con varios trabajadores se pisarían los datos entre sí.
+  workers: 1,
   // Como máximo un reintento en CI, y solo en E2E (TEST_PLAN §9).
   retries: isCI ? 1 : 0,
   globalSetup: "./tests/e2e-db/harness/global-setup.ts",
