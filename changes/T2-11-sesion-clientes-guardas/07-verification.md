@@ -24,8 +24,6 @@ Commit verificado: `b99c22dca706` · Árbol limpio: sí · Fecha (UTC): 2026-12-
 
 ## 2. Criterios de aceptación
 
-<!-- RELLENAR: cada CA de la especificación, la prueba que lo demuestra y su resultado en la última ejecución (gate y commit). -->
-
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
 | CA-1 | TP-10 (`tests/unit/supabase/clients.test.ts`) | cumple | gate unit en `b99c22d`: URL y clave publicable, nunca la secreta; `setAll` que lanza se ignora; cliente de sistema con la clave secreta, sin sesión, ambos con `server-only` |
