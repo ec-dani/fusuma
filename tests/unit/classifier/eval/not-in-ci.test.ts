@@ -44,5 +44,5 @@ describe("eval:classifier fuera de CI", () => {
     expect(result.status).toBe(2);
     expect(result.stderr).toContain("Uso:");
     expect(result.stderr).not.toContain("server-only");
-  });
+  }, 60_000);
 });

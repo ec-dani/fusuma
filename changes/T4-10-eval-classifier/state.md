@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T03:03:27Z
 created_at: 2026-12-22T02:55:56Z
-updated_at: 2026-12-22T03:22:06Z
+updated_at: 2026-12-22T03:24:22Z
 ---
 # Estado del cambio
 
@@ -31,7 +31,7 @@ updated_at: 2026-12-22T03:22:06Z
 | P4 | Ejecución de la evaluación | done | #12 CHECK |
 | P5 | Informe impreso sin contenido | done | #15 CHECK |
 | P6 | Carga y validación de los conjuntos | done | #18 CHECK |
-| P7 | Comando `eval:classifier` | red | #19 RED |
+| P7 | Comando `eval:classifier` | green | #20 GREEN |
 
 ## Historial
 
@@ -47,3 +47,5 @@ updated_at: 2026-12-22T03:22:06Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-22T03:24:20Z · P7: el primer GREEN falló por el tiempo de la prueba que ejecuta tsx en un proceso aparte (límite de 5 s por defecto, con la máquina cargada). Se sube el límite de esa prueba a 60 s; la aserción no cambia.
