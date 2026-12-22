@@ -22,6 +22,7 @@ Estado de las dependencias: T5-05 (acción) y T6-03 (arnés E2E) están en `main
 | CA-6 | Dada la página `/admin/tickets/new`, cuando la pide un responsable, entonces redirige a su tablero (`/board`) sin renderizar el formulario; sin sesión redirige a `/login` y un administrador ve el título «Nuevo ticket» y el formulario. | AT-12 (parte U) | U |
 | CA-7 | Dada la página que aloja la acción, cuando se lee su código, entonces declara `export const maxDuration` como literal numérico igual a `INGEST_MAX_DURATION_SECONDS` (la clasificación puede tardar), porque Next solo acepta un literal. | AT-12 (parte U) | U |
 | CA-8 | Dado el formulario, cuando el envío está en curso, entonces el botón queda deshabilitado; y todo el formulario se puede completar y enviar solo con teclado, con foco visible. | AT-26 (U), RNF-11 | U |
+| CA-9 | Dada la pantalla de administración (`/admin`) de un administrador, cuando se renderiza, entonces muestra un enlace «Nuevo ticket» a `/admin/tickets/new`, accesible con teclado; y desde ese enlace el administrador llega al formulario. | AT-12 (parte U), AT-12 (E2E) | U, E2E |
 
 ## 3. Tareas
 
@@ -55,10 +56,20 @@ Estado de las dependencias: T5-05 (acción) y T6-03 (arnés E2E) están en `main
 - **DoD:** §2, §3.4
 - **Hecho cuando:** con el candado de la base tomado, el administrador crea un ticket válido y acaba en `/tickets/<id>`; la base de datos tiene ese ticket con `manual_entry`, `created_by` del administrador, clasificado por el clasificador falso y en «Nuevo» del responsable (CA-4), y los envíos inválidos de CA-3 no crean ningún ticket (recuento antes y después) y dejan la URL.
 
+### P4 · Enlace «Nuevo ticket» en la pantalla de administración
+
+- **Depende de:** P2, y de que la pantalla de administración de T6-04 esté en `main`
+- **Ficheros:** `src/components/admin-view.tsx`, `tests/unit/components/admin-view.test.ts`, `tests/e2e-db/manual-ticket.spec.ts`
+- **Pruebas:** AT-12
+- **Comando:** `npm run test:unit -- tests/unit/components/admin-view.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.4
+- **Hecho cuando:** `AdminView` (o el componente que T6-04 deje como vista de `/admin`) muestra el enlace «Nuevo ticket» a `/admin/tickets/new` y la prueba E2E de P3 parte de `/admin` pulsando ese enlace (CA-9).
+
 ## 4. Fuera de alcance
 
 - El detalle del ticket (`/tickets/<id>`, T6-06): este cambio solo lleva a esa ruta. Hasta que T6-06 exista, el E2E comprueba la URL y la base de datos, no el contenido del detalle.
-- Un enlace a `/admin/tickets/new` desde `/admin`: la pantalla de administración es de T6-11 y siguientes.
+- El resto de la pantalla de administración (importación, resumen y demás): este cambio solo añade el enlace «Nuevo ticket» (CA-9, DA-5).
 - Cambios en la acción `createManualTicket`, en las funciones de Postgres o en el clasificador (C-05, C-06, C-09 congelados).
 - Comprobar en E2E que el clasificador no recibe llamadas ante un alta inválida (AT-26): el servidor E2E ejecuta el clasificador falso en otro proceso y no se puede contar desde la prueba. Lo cubre la prueba unitaria de la acción (T5-05) y aquí se comprueba que no se crea ningún ticket.
 
@@ -78,3 +89,5 @@ Ninguno.
 > **DA-3.** ¿Se mantiene lo escrito en los campos tras un error de validación (CA-2)? **Propuesta:** sí, con `defaultValue` tomado del último `FormData` enviado, para que el administrador no reescriba un cuerpo largo. Alternativa: formulario vacío tras cada error (más simple, peor uso).
 
 > **DA-4.** ¿Quién fija `maxDuration` en la ruta (CA-7)? **Propuesta:** la página `/admin/tickets/new` exporta un literal `300`, y una prueba unitaria comprueba que coincide con `INGEST_MAX_DURATION_SECONDS`, porque Next no admite una constante importada. Alternativa: ninguna `maxDuration`, con el riesgo de cortar una clasificación lenta con el valor por defecto de la plataforma.
+
+> **DA-5.** ¿Quién añade el enlace «Nuevo ticket» a la pantalla de administración? L2 ha comprobado que ni T6-04 ni T6-11 lo incluyen, así que lo asume este cambio (CA-9, P4), a propuesta de la coordinación. **Propuesta:** añadirlo aquí con su prueba unitaria y el E2E, y ordenar este cambio después de T6-04 (que crea la vista de `/admin`). Al redactar esto no he encontrado `AdminView` en `main` ni en las ramas locales que puedo leer, por lo que el nombre y el fichero de P4 (`src/components/admin-view.tsx`) son una suposición: se ajustan al componente real de T6-04 antes de implementar. Alternativa: un cambio propio de una línea cuando T6-04 esté fusionado.
