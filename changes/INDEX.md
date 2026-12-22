@@ -8,7 +8,6 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T3-09](T3-09-consultas-lectura/state.md) | Consultas de lectura | feature | completion | — | — | `t3-09-consultas-lectura` |
 
 ## Cambios cerrados
 
@@ -36,6 +35,7 @@
 | [T3-01](T3-01-domain-types/state.md) | Tipos y reglas puras del dominio | done | #10 |
 | [T3-06](T3-06-db-import-summary-categories/state.md) | Función de sistema `import_email_tickets` | done | https://github.com/ec-dani/fusuma/pull/27 |
 | [T3-07](T3-07-funciones-sistema-clasificacion/state.md) | Funciones de sistema `apply_ticket_classification` y `record_classification_failure` | done | https://github.com/ec-dani/fusuma/pull/28 |
+| [T3-09](T3-09-consultas-lectura/state.md) | Consultas de lectura | done | https://github.com/ec-dani/fusuma/pull/35 |
 | [T4-01](T4-01-classifier-contract/state.md) | Contrato del clasificador | done | https://github.com/ec-dani/fusuma/pull/13 |
 | [T4-02](T4-02-classifier-schema/state.md) | Esquema de salida y normalización | done | https://github.com/ec-dani/fusuma/pull/16 |
 | [T4-05](T4-05-classifier-real-logs-factory/state.md) | Clasificador real sobre AI SDK y traducción de errores | done | https://github.com/ec-dani/fusuma/pull/24 |
