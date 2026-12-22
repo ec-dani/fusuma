@@ -4,7 +4,7 @@ title: "Arnés E2E y job de CI"
 type: harness
 level: full
 source: backlog
-phase: awaiting-approval
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t6-03-ci-e2e-y-bundle
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:21:20Z
 created_at: 2026-12-22T10:02:12Z
-updated_at: 2026-12-22T10:21:20Z
+updated_at: 2026-12-22T10:43:45Z
 ---
 # Estado del cambio
 
@@ -49,6 +49,7 @@ updated_at: 2026-12-22T10:21:20Z
 | 2026-12-22T10:20:57Z | awaiting-approval | specification | Claude | Reapertura: Renumerar ids por choque con CHG-009: HARNESS_SPEC v1.14, HT-34, HT-35, HV-09 |
 | 2026-12-22T10:21:18Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-22T10:21:20Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 6485b14b) |
+| 2026-12-22T10:43:45Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 

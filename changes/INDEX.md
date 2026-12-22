@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T6-03](T6-03-ci-e2e-y-bundle/state.md) | Arnés E2E y job de CI | harness | awaiting-approval | — | — | `t6-03-ci-e2e-y-bundle` |
+| [T6-03](T6-03-ci-e2e-y-bundle/state.md) | Arnés E2E y job de CI | harness | implementation | — | — | `t6-03-ci-e2e-y-bundle` |
 
 ## Cambios cerrados
 
