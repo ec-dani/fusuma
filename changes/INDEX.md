@@ -8,7 +8,6 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T5-03](T5-03-import-emails-cli/state.md) | CLI `import:emails` | feature | completion | — | — | `t5-03-import-emails-cli` |
 
 ## Cambios cerrados
 
@@ -48,6 +47,7 @@
 | [T4-09](T4-09-classifier-synthetic-cases/state.md) | Conjunto sintético de 32 casos | done | https://github.com/ec-dani/fusuma/pull/25 |
 | [T4-10](T4-10-eval-classifier/state.md) | Script de evaluación `eval:classifier` | done | https://github.com/ec-dani/fusuma/pull/32 |
 | [T5-02](T5-02-servicio-importacion-acciones/state.md) | Servicio de importación | done | https://github.com/ec-dani/fusuma/pull/37 |
+| [T5-03](T5-03-import-emails-cli/state.md) | CLI `import:emails` | done | https://github.com/ec-dani/fusuma/pull/40 |
 | [T6-01](T6-01-layout-autenticado-y-login/state.md) | Layout autenticado y utilidades de presentación | done | https://github.com/ec-dani/fusuma/pull/39 |
 | [T6-03](T6-03-ci-e2e-y-bundle/state.md) | Arnés E2E y job de CI | done | https://github.com/ec-dani/fusuma/pull/36 |
 
