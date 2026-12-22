@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T20:36:45Z
 created_at: 2026-12-22T20:26:23Z
-updated_at: 2026-12-22T20:47:25Z
+updated_at: 2026-12-22T20:51:03Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-22T20:47:25Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Aplicar DM-11 en los documentos | pending | — |
+| P1 | Aplicar DM-11 en los documentos | done | #1 CHECK |
 
 ## Historial
 
