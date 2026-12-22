@@ -88,9 +88,19 @@ Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los work
 - **DoD:** §2, §3.4
 - **Hecho cuando:** con el candado de la base tomado, sin sesión `/board`, `/admin` y `/tickets/<id>` acaban en `/login` (CA-7, parcial por DA-4) y con la sesión de un responsable y la de un administrador creadas por API `/` no acaba en `/login` (CA-8); `test-infra.spec.ts` y `security-headers.spec.ts` siguen en verde con `npm run test:e2e` (regresión de CA-14).
 
+### P10 · Hallazgos de la revisión: pila solo local y nombres exactos (T6-03)
+
+- **Depende de:** P4, P5
+- **Ficheros:** `tests/e2e-db/harness/supabase-env.ts`, `tests/unit/e2e-harness/supabase-env.test.ts`, `scripts/check-bundle-secrets.ts`, `tests/unit/scripts/check-bundle-secrets.test.ts`
+- **Pruebas:** TP-20, AT-36
+- **Comando:** `npx vitest run tests/unit/e2e-harness/supabase-env.test.ts tests/unit/scripts/check-bundle-secrets.test.ts`
+- **TDD:** obligatorio. RED: con `NEXT_PUBLIC_SUPABASE_URL` no local `resolveStackEnv` lanza un error sin el valor; `findPublicSecretNames` marca `NEXT_PUBLIC_X_PUBLISHABLE_KEY` y solo exime las dos variables de Supabase.
+- **DoD:** §2, §3.4
+- **Hecho cuando:** el arnés E2E con base de datos nunca siembra ni usa una URL que no sea `127.0.0.1`, `localhost` o `[::1]` (hallazgo S1 de la revisión de seguridad, SEC-07/SEC-08) y el escáner solo exime `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (hallazgo M2). No cambia ningún criterio de aceptación.
+
 ### P8 · Evidencia remota de HV-09 (T6-03 y T2-14)
 
-- **Depende de:** P1, P2, P3, P4, P5, P6, P7, P9
+- **Depende de:** P1, P2, P3, P4, P5, P6, P7, P9, P10
 - **Ficheros:** `changes/T6-03-ci-e2e-y-bundle/07-verification.md`
 - **Pruebas:** HV-09, VER-09
 - **Comando:** `gh run list --branch t6-03-ci-e2e-y-bundle --limit 4`
@@ -100,7 +110,7 @@ Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los work
 
 ## 3. Orden y paralelismo
 
-P1 a P7, P9 y P8, en ese orden. Sin paralelismo: P1 y P2 son pares de pruebas con el mismo patrón, P3 y P4 amplían el mismo fichero, P5 a P7 comparten `playwright.config.ts` y el arnés, y P6 y P7 necesitan el candado de la base. Los subagentes solo revisan.
+P1 a P7, P9, P10 y P8, en ese orden. Sin paralelismo: P1 y P2 son pares de pruebas con el mismo patrón, P3 y P4 amplían el mismo fichero, P5 a P7 comparten `playwright.config.ts` y el arnés, y P6 y P7 necesitan el candado de la base. Los subagentes solo revisan.
 
 ## 4. Riesgos del plan
 

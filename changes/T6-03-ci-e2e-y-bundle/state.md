@@ -4,7 +4,7 @@ title: "Arnés E2E y job de CI"
 type: harness
 level: full
 source: backlog
-phase: verification
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t6-03-ci-e2e-y-bundle
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:21:20Z
 created_at: 2026-12-22T10:02:12Z
-updated_at: 2026-12-22T12:09:30Z
+updated_at: 2026-12-22T12:27:24Z
 ---
 # Estado del cambio
 
@@ -52,6 +52,7 @@ updated_at: 2026-12-22T12:09:30Z
 | 2026-12-22T10:21:20Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 6485b14b) |
 | 2026-12-22T10:43:45Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-22T12:09:30Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-22T12:25:39Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 
 ## Bitácora
 
@@ -60,3 +61,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-22T11:10:51Z · P6 partida: P6 (cookies, vitest) y P9 (AT-33 E2E con candado) porque tdd solo registra el RED de comandos con un único runner; sin cambio de criterios.
 - 2026-12-22T11:43:44Z · P9 sin RED: AT-33 caracteriza el proxy de T2-11 (6 pruebas en verde al primer intento, 32.8 s); P9 pasa a TDD no aplica con motivo; las sesiones por API tuvieron su RED en P6.
 - 2026-12-22T12:09:07Z · HV-09 (parte del agente) en el push 0ed5971: run bundle 51052917478 en verde en 32 s (pasos: npm ci, centinela de la clave secreta, centinela del gateway, compilar, comprobar; salida «Ningún secreto llega al bundle del cliente.»); run e2e 51052916089 en verde en 2m28s (Supabase start, db reset, Chromium, test:e2e 5 pruebas en 7.4 s, test:e2e:db 8 pruebas en 6.7 s; el paso de subida de trazas se omite sin fallo). quality y harness en verde; db en curso. Falta, de Dani: fallo provocado y ruleset.
+- 2026-12-22T12:27:24Z · Revisión: security-reviewer y code-reviewer sin bloqueantes. Se añade P10 (S1: el arnés E2E rechaza una URL de Supabase no local; M2: el escáner solo exime la variable publicable de Supabase) sin cambiar criterios. Además: README (I1), TEST_PLAN TP-19 HT-01 a HT-35 (M1), título de la última prueba de AT-33 (M5), y rellenar 07-verification. Tras P10 hay que repetir verify y la evidencia de CI de P8.
