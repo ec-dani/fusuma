@@ -49,7 +49,8 @@ describe("Configuración de Vitest, proyecto unit", () => {
   it("TP-20 Vitest resuelve el alias @/ del tsconfig", async () => {
     expect(config.resolve?.tsconfigPaths).toBe(true);
 
-    const page = await import("@/app/page");
+    // Un módulo de `src/app` sin `server-only`: la página `/` ya importa módulos de servidor (T6-01).
+    const page = await import("@/app/not-found");
 
     expect(typeof page.default).toBe("function");
   });
