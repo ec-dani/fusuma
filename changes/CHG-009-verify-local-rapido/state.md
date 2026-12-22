@@ -4,7 +4,7 @@ title: "Verificación local rápida: la suite completa del harness pasa a la CI"
 type: harness
 level: full
 source: ad-hoc
-phase: completion
+phase: done
 blocked: false
 blocked_reason: ""
 branch: chg-009-verify-local-rapido
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:20:29Z
 created_at: 2026-12-21T17:45:07Z
-updated_at: 2026-12-22T11:45:16Z
+updated_at: 2026-12-22T11:45:53Z
 ---
 # Estado del cambio
 
@@ -52,6 +52,7 @@ updated_at: 2026-12-22T11:45:16Z
 | 2026-12-22T10:29:46Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-22T10:37:04Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-22T11:45:16Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-22T11:45:53Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
