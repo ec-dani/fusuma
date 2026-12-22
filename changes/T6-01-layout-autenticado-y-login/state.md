@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:27:46Z
 created_at: 2026-12-22T12:39:07Z
-updated_at: 2026-12-22T15:02:59Z
+updated_at: 2026-12-22T15:03:57Z
 ---
 # Estado del cambio
 
@@ -31,7 +31,7 @@ updated_at: 2026-12-22T15:02:59Z
 | P4 | Formulario de login | done | #12 CHECK |
 | P5 | Página `/` | done | #15 CHECK |
 | P6 | Página `/login` | done | #18 CHECK |
-| P7 | Cabecera | pending | — |
+| P7 | Cabecera | done | #21 CHECK |
 | P8 | Estructura de las pantallas autenticadas | pending | — |
 | P9 | Páginas de error y de «no encontrado» | pending | — |
 | P10 | AT-30 en E2E | pending | — |
