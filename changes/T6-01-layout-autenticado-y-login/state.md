@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:27:46Z
 created_at: 2026-12-22T12:39:07Z
-updated_at: 2026-12-22T14:53:08Z
+updated_at: 2026-12-22T14:55:59Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-22T14:53:08Z
 | --- | --- | --- | --- |
 | P1 | Formato de fechas en Europe/Madrid | done | #3 CHECK |
 | P2 | Componente de aviso | done | #6 CHECK |
-| P3 | `getCurrentUser` | pending | — |
+| P3 | `getCurrentUser` | done | #9 CHECK |
 | P4 | Formulario de login | pending | — |
 | P5 | Página `/` | pending | — |
 | P6 | Página `/login` | pending | — |

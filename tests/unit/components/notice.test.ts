@@ -7,7 +7,7 @@ import { Notice } from "@/components/notice";
 // Aviso accesible (RNF-11, T6-01): el rol lo anuncia a los lectores de pantalla y el prefijo de
 // texto evita depender solo del color.
 function render(kind: "error" | "info" | "success", text: string): string {
-  return renderToStaticMarkup(createElement(Notice, { kind }, text));
+  return renderToStaticMarkup(createElement(Notice, { kind, children: text }));
 }
 
 describe("Notice", () => {
