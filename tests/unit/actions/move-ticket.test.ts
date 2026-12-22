@@ -109,4 +109,54 @@ describe("moveTicket", () => {
     expect(result).toMatchObject({ ok: false, error: "internal_error" });
     expect(d.revalidatePath).not.toHaveBeenCalled();
   });
+
+  it("TP-10 moveTicket sin sesión devuelve forbidden sin validar, sin crear el cliente y sin llamar a la base de datos", async () => {
+    const d = installDoubles({ who: "none" });
+    const { moveTicket } = await load();
+
+    // Entrada inválida a propósito: sin sesión no se llega a validar.
+    for (const input of [
+      { ticketId: TICKET_ID, status: "in_progress" },
+      { ticketId: "no-es-uuid", status: "otro" },
+    ]) {
+      const result = await moveTicket(input as never);
+      expect(result).toEqual({
+        ok: false,
+        error: "forbidden",
+        message: domainErrorMessage("forbidden"),
+      });
+    }
+
+    expect(d.createUserClient).not.toHaveBeenCalled();
+    expect(d.rpc).not.toHaveBeenCalled();
+    expect(d.revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it("TP-10 moveTicket con un id que no es UUID, un estado desconocido, un campo de menos o de más devuelve invalid_input sin llamar a la base de datos", async () => {
+    const d = installDoubles({ who: "owner" });
+    const { moveTicket } = await load();
+    const invalid: unknown[] = [
+      { ticketId: "123", status: "new" },
+      { ticketId: TICKET_ID, status: "done" },
+      { ticketId: TICKET_ID },
+      { status: "new" },
+      { ticketId: TICKET_ID, status: "new", extra: true },
+      null,
+      undefined,
+      "texto",
+    ];
+
+    for (const input of invalid) {
+      const result = await moveTicket(input as never);
+      expect(result).toEqual({
+        ok: false,
+        error: "invalid_input",
+        message: domainErrorMessage("invalid_input"),
+      });
+    }
+
+    expect(d.createUserClient).not.toHaveBeenCalled();
+    expect(d.rpc).not.toHaveBeenCalled();
+    expect(d.revalidatePath).not.toHaveBeenCalled();
+  });
 });
