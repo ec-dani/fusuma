@@ -8,6 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
+| [T6-03](T6-03-ci-e2e-y-bundle/state.md) | Arnés E2E y job de CI | harness | discovery | — | — | `t6-03-ci-e2e-y-bundle` |
 
 ## Cambios cerrados
 
@@ -50,7 +51,7 @@
 | F3. Ticket domain | 12 | 4 (T3-01, T3-06, T3-07, T3-08) | 0 |
 | F4. AI classification | 13 | 10 (T4-01, T4-02, T4-03, T4-04, T4-05, T4-06, T4-07, T4-08, T4-09, T4-11) | 0 |
 | F5. Email import pipeline | 5 | 1 (T5-01) | 0 |
-| F6. Frontend | 13 | 0 | 0 |
+| F6. Frontend | 13 | 0 | 1 (T6-03) |
 | F7. Integration & quality | 5 | 0 | 0 |
 | F8. Production deployment | 9 | 0 | 0 |
 | F9. Opcionales (C) | 3 | 0 | 0 |
