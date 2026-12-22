@@ -24,7 +24,11 @@ begin
     raise exception using errcode = 'P0001', message = 'invalid_input';
   end if;
 
-  select * into v_ticket from public.tickets where id = p_ticket_id for update;
+  -- La visibilidad va en el WHERE para no bloquear un ticket ajeno: un responsable no debe poder
+  -- retener filas de otros ni notar su existencia por la espera.
+  select * into v_ticket from public.tickets
+   where id = p_ticket_id and (private.is_admin() or assignee_id = v_uid)
+     for update;
 
   -- SECURITY DEFINER no pasa por RLS: la visibilidad se reproduce a mano (DD-2). «No existe» y
   -- «no es tuyo» dan el mismo error (SEC-14).
@@ -77,7 +81,9 @@ begin
     raise exception using errcode = 'P0001', message = 'invalid_input';
   end if;
 
-  select * into v_ticket from public.tickets where id = p_ticket_id for update;
+  select * into v_ticket from public.tickets
+   where id = p_ticket_id and (private.is_admin() or assignee_id = v_uid)
+     for update;
 
   if not found or not (private.is_admin() or coalesce(v_ticket.assignee_id = v_uid, false)) then
     raise exception using errcode = 'P0001', message = 'ticket_not_found';

@@ -62,6 +62,16 @@ describe("move_ticket", () => {
     expect((await readTicket(ticket.id)).reassigned_unseen).toBe(false);
   });
 
+  it("AT-18 mover un ticket reasignado a su estado actual no quita la marca Reasignado", async () => {
+    const { ticket } = await createTicket("reassigned"); // de Marc, en «Nuevo»
+
+    const result = await moveTicket("marc", ticket.id, "new");
+
+    expect(result.data).toBe(false);
+    expect((await readTicket(ticket.id)).reassigned_unseen).toBe(true);
+    expect(await readEvents(ticket.id, "status_changed")).toHaveLength(0);
+  });
+
   it("AT-20 dos movimientos simultáneos al mismo estado generan un solo evento", async () => {
     const { ticket } = await createTicket("llm");
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { secretClient } from "../harness/clients";
 import { createTicket } from "../harness/factory";
 import { readEvents, readTicket } from "./helpers";
 import { as } from "./user-helpers";
@@ -37,12 +38,17 @@ describe("mark_ticket_seen", () => {
 
     expect(result.error).toBeNull();
     expect(result.data).toBe(false);
+    const noUser = await secretClient().rpc("mark_ticket_seen", {
+      p_ticket_id: ticket.id,
+    });
+    expect(noUser.error).toMatchObject({ code: "P0001", message: "forbidden" });
+
     expect((await readTicket(ticket.id)).reassigned_unseen).toBe(true);
   });
 });
 
 describe("mark_ticket_seen: errores", () => {
-  it("AT-32 mark_ticket_seen: un ticket ajeno o inexistente da ticket_not_found, un id nulo invalid_input y anon recibe 42501", async () => {
+  it("AT-32 mark_ticket_seen: un ticket ajeno o inexistente da ticket_not_found, un id nulo invalid_input y la clave secreta sin usuario forbidden", async () => {
     const { ticket } = await createTicket("reassigned"); // de Marc
     const { ticket: pending } = await createTicket("pending");
 

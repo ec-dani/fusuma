@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:39:39Z
 created_at: 2026-12-22T02:29:27Z
-updated_at: 2026-12-22T06:45:31Z
+updated_at: 2026-12-22T06:47:25Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-22T06:45:31Z
 | P5 | `correct_ticket_category`: reapertura de un Resuelto y misma categoría | done | #15 CHECK |
 | P6 | `correct_ticket_category`: errores, mismo responsable, marca y concurrencia | done | #18 CHECK |
 | P7 | `create_manual_ticket` | done | #21 CHECK |
+| P8 | Endurecimiento por la revisión: visibilidad antes del bloqueo y pruebas que faltaban | done | #22 CHECK |
 
 ## Historial
 

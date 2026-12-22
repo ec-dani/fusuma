@@ -40,6 +40,8 @@ describe("create_manual_ticket", () => {
     const result = await create("admin", {
       p_from_name: "  Ana Pérez \n",
       p_subject: "\tNo puedo acceder a mi cuenta  ",
+      p_from_email: " ana.perez@example.com\t",
+      p_body: "\n Desde ayer no consigo iniciar sesión.  \n",
     });
 
     const after = nowIso();
