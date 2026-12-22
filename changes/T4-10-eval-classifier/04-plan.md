@@ -21,7 +21,7 @@ Todo son pruebas unitarias (Vitest, proyecto `unit`) sin red, sin base de datos 
 ### P2 · Métricas del informe
 
 - **Depende de:** —
-- **Ficheros:** `src/server/classifier/eval/types.ts`, `src/server/classifier/eval/metrics.ts`, `tests/unit/classifier/eval/metrics.test.ts`
+- **Ficheros:** `src/server/classifier/eval/types.ts`, `src/server/classifier/eval/metrics.ts`, `tests/unit/classifier/eval/helpers.ts`, `tests/unit/classifier/eval/metrics.test.ts`
 - **Pruebas:** AT-38
 - **Comando:** `npm run test:unit -- tests/unit/classifier/eval/metrics.test.ts`
 - **TDD:** obligatorio
