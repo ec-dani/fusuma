@@ -44,12 +44,7 @@ AT-39 con el pool de 50 correos (T7-04 y T7-05, en una sola ejecución después)
 
 ## 7. Documentos de especificación afectados
 
-Si hubiera que corregir el prompt, `docs/AI_SPECIFICATION.md` §5 con su versión nueva «pendiente». El resultado se anota en el README, que es de registro.
-
-| Documento | Versión anterior | Versión nueva | Cambio |
-| --- | --- | --- | --- |
-| `docs/AI_SPECIFICATION.md` (solo si se corrige el prompt) | — | pendiente | §5 con `clasificador-v2` y motivo |
-
+Ninguno. El resultado se anota en el README, que es de registro. Si hubiera que corregir el prompt, se reabre la especificación para añadir `docs/AI_SPECIFICATION.md` §5 con su versión «pendiente».
 
 ## 8. Decisiones abiertas
 
