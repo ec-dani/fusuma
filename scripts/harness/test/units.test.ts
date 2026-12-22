@@ -15,6 +15,7 @@ import { NEXT_ACTION, branchToId, isValidTransition, defaultLevel, levelOf, next
 import { parseVitest, parsePlaywright, evaluate, type Outcome } from '../lib/tdd.ts';
 import { spec, plan, lightSpec } from './helpers.ts';
 import { selectHarnessTests } from '../lib/harnesstests.ts';
+import * as ht from '../lib/harnesstests.ts';
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
@@ -534,17 +535,18 @@ test('TP-19 HT-25 NEXT_ACTION describe el recorrido del nivel y no dice que cual
 
 // HT-32 · selección de pruebas del harness para `verify` (HARNESS_SPEC §6.3).
 const T = 'scripts/harness/test/';
-const ALL_TESTS = ['units', 'suite', 'ci-quality', 'repo', 'flow'].map((n) => `${T}${n}.test.ts`);
+const ALL_TESTS = ['units', 'suite', 'ci-quality', 'ci-db', 'repo', 'flow'].map((n) => `${T}${n}.test.ts`);
 const SOURCES: Record<string, string> = {
   [`${T}units.test.ts`]: "import { classify } from '../lib/zones.ts';\nimport { guardBash } from '../lib/bashguard.ts';\n",
   [`${T}suite.test.ts`]: "import { test } from 'node:test';\n",
   [`${T}ci-quality.test.ts`]: "import { readFileSync } from 'node:fs';\n",
+  [`${T}ci-db.test.ts`]: "import { readFileSync } from 'node:fs';\n",
   [`${T}repo.test.ts`]: "import { TestRepo } from './helpers.ts';\nimport { Repo } from '../lib/repo.ts';\n",
   [`${T}flow.test.ts`]: "import { TestRepo } from './helpers.ts';\n",
   [`${T}helpers.ts`]: "import { sha256 } from '../lib/util.ts';\n",
 };
 const reader = (p: string): string | null => SOURCES[p] ?? null;
-const light = [`${T}ci-quality.test.ts`, `${T}suite.test.ts`, `${T}units.test.ts`];
+const light = [`${T}ci-db.test.ts`, `${T}ci-quality.test.ts`, `${T}suite.test.ts`, `${T}units.test.ts`];
 
 test('HT-32 un cambio solo en lib/zones.ts selecciona las ligeras y ninguna pesada', () => {
   const r = selectHarnessTests(['scripts/harness/lib/zones.ts'], ALL_TESTS, reader);
@@ -606,6 +608,7 @@ test('HT-32 la selección sigue imports transitivos y no se queda en bucle con u
     [`${T}units.test.ts`]: '',
     [`${T}suite.test.ts`]: '',
     [`${T}ci-quality.test.ts`]: '',
+    [`${T}ci-db.test.ts`]: '',
     [`${T}a.test.ts`]: "import { h } from './helpers.ts';\n",
     [`${T}b.test.ts`]: "import { c } from './cycle-c.ts';\n",
     [`${T}helpers.ts`]: "import { x } from '../lib/x.ts';\n",
@@ -617,4 +620,91 @@ test('HT-32 la selección sigue imports transitivos y no se queda en bucle con u
   const r = selectHarnessTests(['scripts/harness/lib/x.ts'], tests, (p) => sources[p] ?? null);
   assert.deepEqual(r.run, [...light, `${T}a.test.ts`].sort());
   assert.deepEqual(r.omitted, [`${T}b.test.ts`]);
+});
+
+// HT-36 · selección de pruebas de base de datos para `verify` (HARNESS_SPEC §6.2).
+const DBT = 'tests/db/';
+const DB_SOURCES: Record<string, string> = {
+  [`${DBT}functions/import.test.ts`]: 'import { a } from "./import-helpers";\nimport { sql } from "../harness/sql";\n',
+  [`${DBT}functions/move.test.ts`]: 'import { a } from "./import-helpers";\nimport { fake } from "@/server/classifier/fake";\n',
+  [`${DBT}functions/import-helpers.ts`]: 'import { sql } from "../harness/sql";\n',
+  [`${DBT}tickets/list.test.ts`]: 'import { x } from "../../../src/server/tickets/list";\nimport { y } from "./local";\n',
+  [`${DBT}tickets/local.ts`]: '',
+  [`${DBT}views/cyc-a.test.ts`]: 'import { b } from "./cyc-b";\n',
+  [`${DBT}views/cyc-b.ts`]: 'import { a } from "./cyc-a.test";\n',
+  [`${DBT}harness/sql.ts`]: '',
+  'src/server/classifier/fake.ts': '',
+  'src/server/tickets/list.ts': '',
+  'src/server/tickets/other.ts': '',
+};
+const DB_TESTS = [`${DBT}functions/import.test.ts`, `${DBT}functions/move.test.ts`, `${DBT}tickets/list.test.ts`, `${DBT}views/cyc-a.test.ts`];
+const dbReader = (p: string): string | null => DB_SOURCES[p] ?? null;
+
+test('HT-36 un fichero de prueba DB cambiado se selecciona solo', () => {
+  const r = ht.selectDbTests([`${DBT}functions/import.test.ts`], DB_TESTS, dbReader);
+  assert.deepEqual(r.run, [`${DBT}functions/import.test.ts`]);
+  assert.deepEqual(r.omitted, [`${DBT}functions/move.test.ts`, `${DBT}tickets/list.test.ts`, `${DBT}views/cyc-a.test.ts`]);
+});
+
+test('HT-36 un auxiliar importado sin extensión selecciona los ficheros que lo importan, también por import transitivo', () => {
+  const r = ht.selectDbTests([`${DBT}functions/import-helpers.ts`], DB_TESTS, dbReader);
+  assert.deepEqual(r.run, [`${DBT}functions/import.test.ts`, `${DBT}functions/move.test.ts`]);
+  const t = ht.selectDbTests([`${DBT}tickets/local.ts`], DB_TESTS, dbReader);
+  assert.deepEqual(t.run, [`${DBT}tickets/list.test.ts`]);
+});
+
+test('HT-36 un import circular no deja la selección en bucle', () => {
+  const r = ht.selectDbTests([`${DBT}views/cyc-b.ts`], DB_TESTS, dbReader);
+  assert.deepEqual(r.run, [`${DBT}views/cyc-a.test.ts`]);
+});
+
+test('HT-36 un fichero de src importado por ruta relativa o por el alias @/ selecciona las pruebas que lo importan', () => {
+  const alias = ht.selectDbTests(['src/server/classifier/fake.ts'], DB_TESTS, dbReader);
+  assert.deepEqual(alias.run, [`${DBT}functions/move.test.ts`]);
+  const rel = ht.selectDbTests(['src/server/tickets/list.ts'], DB_TESTS, dbReader);
+  assert.deepEqual(rel.run, [`${DBT}tickets/list.test.ts`]);
+});
+
+test('HT-36 un cambio en src que ninguna prueba importa da una selección vacía', () => {
+  const r = ht.selectDbTests(['src/server/tickets/other.ts'], DB_TESTS, dbReader);
+  assert.deepEqual(r.run, []);
+  assert.deepEqual(r.omitted, [...DB_TESTS].sort());
+});
+
+test('HT-36 los cambios de supabase, del arnés, del seed y de la configuración seleccionan la suite completa', () => {
+  for (const c of [
+    'supabase/migrations/20260101_x.sql',
+    'tests/db/harness/globalSetup.ts',
+    'scripts/seed.ts',
+    'scripts/seed/seed.ts',
+    'vitest.config.ts',
+    'package.json',
+    'package-lock.json',
+    'tsconfig.json',
+  ]) {
+    const r = ht.selectDbTests([c], DB_TESTS, dbReader);
+    assert.deepEqual(r.run, [...DB_TESTS].sort(), c);
+    assert.deepEqual(r.omitted, [], c);
+  }
+});
+
+test('HT-36 el indicador full selecciona la suite completa', () => {
+  const r = ht.selectDbTests([], DB_TESTS, dbReader, true);
+  assert.deepEqual(r.run, [...DB_TESTS].sort());
+});
+
+test('HT-36 la selección no depende del orden de entrada ni incluye ficheros borrados', () => {
+  const borrado = `${DBT}functions/old.test.ts`;
+  const changed = [`${DBT}functions/import-helpers.ts`, `${DBT}tickets/local.ts`, borrado];
+  const a = ht.selectDbTests(changed, [...DB_TESTS, borrado], dbReader);
+  const b = ht.selectDbTests([...changed].reverse(), [...DB_TESTS, borrado].reverse(), dbReader);
+  assert.deepEqual(a, b);
+  assert.equal(a.run.includes(borrado), false);
+  assert.equal(a.omitted.includes(borrado), false);
+  assert.deepEqual([...a.run], [...a.run].sort());
+});
+
+test('HT-36 tsconfig.json declara una sola clave en paths: la que resuelve la selección', () => {
+  const ts = JSON.parse(readFileSync(new URL('../../../tsconfig.json', import.meta.url), 'utf8')) as { compilerOptions: { paths: Record<string, string[]> } };
+  assert.deepEqual(Object.keys(ts.compilerOptions.paths), ['@/*']);
 });

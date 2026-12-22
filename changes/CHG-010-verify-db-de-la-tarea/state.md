@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:27:25Z
 created_at: 2026-12-22T02:33:31Z
-updated_at: 2026-12-22T12:15:18Z
+updated_at: 2026-12-22T12:21:59Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-22T12:15:18Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Selección de pruebas de base de datos | pending | — |
+| P1 | Selección de pruebas de base de datos | done | #3 CHECK |
 | P2 | Aplicabilidad y comando del gate `db` | pending | — |
 | P3 | `--full-db`, HC-09 y permisos | pending | — |
 | P4 | Skills, guía del flujo y documentos | pending | — |

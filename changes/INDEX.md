@@ -58,4 +58,3 @@
 | F7. Integration & quality | 5 | 0 | 0 |
 | F8. Production deployment | 9 | 0 | 0 |
 | F9. Opcionales (C) | 3 | 0 | 0 |
-

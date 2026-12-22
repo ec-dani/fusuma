@@ -3,7 +3,7 @@
 import { matchesAny } from './util.ts';
 
 /** Pruebas ligeras: no lanzan el CLI por caso y corren siempre que la rama toca el harness. */
-export const LIGHT_TESTS: readonly string[] = ['units.test.ts', 'suite.test.ts', 'ci-quality.test.ts'];
+export const LIGHT_TESTS: readonly string[] = ['units.test.ts', 'suite.test.ts', 'ci-quality.test.ts', 'ci-db.test.ts'];
 
 /** Rutas que activan el gate: el harness y los workflows que sus pruebas leen. */
 export const HARNESS_TRIGGERS: readonly string[] = ['scripts/harness/**', '.github/workflows/**'];
@@ -15,9 +15,13 @@ export interface HarnessSelection {
   omitted: string[];
 }
 
-const IMPORT_RE = /(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+)['"]/g;
+const IMPORT_RE = /(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+|@\/[^'"]+)['"]/g;
+
+/** Extensiones y ficheros índice que se prueban cuando el import no lleva extensión (`tests/db/**`, alias `@/`). */
+const CANDIDATES: readonly string[] = ['', '.ts', '.tsx', '/index.ts', '/index.tsx'];
 
 function resolveRelative(from: string, spec: string): string {
+  if (spec.startsWith('@/')) return `src/${spec.slice(2)}`; // único alias de tsconfig.json (`@/*` → `src/*`)
   const parts = from.split('/').slice(0, -1);
   for (const seg of spec.split('/')) {
     if (seg === '.' || seg === '') continue;
@@ -29,6 +33,7 @@ function resolveRelative(from: string, spec: string): string {
 
 /** Ficheros que importa `file`, directa o transitivamente, por rutas relativas. */
 function dependencies(file: string, readText: (path: string) => string | null): Set<string> {
+  const resolveExisting = (base: string): string => CANDIDATES.map((c) => base + c).find((p) => readText(p) !== null) ?? base;
   const seen = new Set<string>();
   const queue = [file];
   while (queue.length) {
@@ -36,7 +41,7 @@ function dependencies(file: string, readText: (path: string) => string | null): 
     const text = readText(current);
     if (text === null) continue;
     for (const m of text.matchAll(IMPORT_RE)) {
-      const dep = resolveRelative(current, m[1] as string);
+      const dep = resolveExisting(resolveRelative(current, m[1] as string));
       if (!seen.has(dep)) {
         seen.add(dep);
         queue.push(dep);
@@ -61,6 +66,40 @@ export function selectHarnessTests(
   for (const file of existing) {
     const name = file.split('/').pop() as string;
     const affected = LIGHT_TESTS.includes(name) || changedSet.has(file) || [...dependencies(file, readText)].some((d) => changedSet.has(d));
+    (affected ? run : omitted).push(file);
+  }
+  return { run, omitted };
+}
+
+/** Rutas que activan la suite completa de base de datos: un fallo ahí puede salir en pruebas ajenas a la tarea. */
+export const DB_FULL_TRIGGERS: readonly string[] = [
+  'supabase/**',
+  'tests/db/harness/**',
+  'scripts/seed.ts',
+  'scripts/seed/**',
+  'vitest.config.ts',
+  'package.json',
+  'package-lock.json',
+  'tsconfig.json',
+];
+
+/**
+ * Pruebas de base de datos que `verify` ejecuta en local (HARNESS_SPEC §6.2): cierre hacia atrás por imports
+ * desde cualquier fichero cambiado, o la suite completa si se toca `DB_FULL_TRIGGERS` o se pide `full`.
+ */
+export function selectDbTests(
+  changed: readonly string[],
+  testFiles: readonly string[],
+  readText: (path: string) => string | null,
+  full = false,
+): HarnessSelection {
+  const existing = [...new Set(testFiles)].filter((p) => readText(p) !== null).sort();
+  if (full || changed.some((p) => matchesAny(p, DB_FULL_TRIGGERS))) return { run: existing, omitted: [] };
+  const changedSet = new Set(changed);
+  const run: string[] = [];
+  const omitted: string[] = [];
+  for (const file of existing) {
+    const affected = changedSet.has(file) || [...dependencies(file, readText)].some((d) => changedSet.has(d));
     (affected ? run : omitted).push(file);
   }
   return { run, omitted };
