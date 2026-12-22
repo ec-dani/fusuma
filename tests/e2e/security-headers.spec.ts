@@ -9,14 +9,16 @@ const EXPECTED_HEADERS = {
     "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
 };
 
-// `/` es provisional y cambiará; el 404 y el icono estático no dependen de las pantallas.
+// Con el proxy (T2-11), sin sesión `/` y cualquier ruta que pase el `matcher` responden 307 a
+// `/login`; las cabeceras de seguridad deben llevarlas también esas redirecciones. El icono
+// estático queda fuera del `matcher`.
 // `public/` solo tiene `.gitkeep`: el estático que sirve Next es `src/app/favicon.ico` (DA-2).
 const ROUTES = [
-  { name: "la página principal", path: "/", status: 200 },
+  { name: "la página principal (redirige a /login)", path: "/", status: 307 },
   {
-    name: "una ruta que no existe (404)",
+    name: "una ruta que no existe (redirige a /login)",
     path: "/ruta-que-no-existe",
-    status: 404,
+    status: 307,
   },
   { name: "un fichero estático", path: "/favicon.ico", status: 200 },
 ];
@@ -25,7 +27,7 @@ for (const route of ROUTES) {
   test(`TP-03 CA-2 ${route.name} lleva las cuatro cabeceras de seguridad`, async ({
     request,
   }) => {
-    const response = await request.get(route.path);
+    const response = await request.get(route.path, { maxRedirects: 0 });
 
     expect(response.status()).toBe(route.status);
     const headers = response.headers();

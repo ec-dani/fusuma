@@ -7,6 +7,19 @@
 Resultado de `node scripts/harness/cli.ts verify T2-11`. El bloque lo escribe el CLI.
 
 <!-- harness:gates:start -->
+| Gate | Comando | Resultado | Duración (s) |
+| --- | --- | --- | --- |
+| typecheck | `npm run typecheck` | ok | 27.2 |
+| lint | `npm run lint` | ok | 27.8 |
+| format | `npm run format:check` | ok | 9.6 |
+| unit | `npm run test:unit` | ok | 69.8 |
+| db | `npm run test:db` | falla | 440 |
+| e2e | `npm run test:e2e` | falla | 306.2 |
+| build | `npm run build` | ok | 28.2 |
+| audit | `npm audit --audit-level=high` | ok | 12.4 |
+| harness | `node scripts/harness/cli.ts check --change T2-11` | ok | 4.6 |
+
+Commit verificado: `6c20e2c2251b` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T04:47:15Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
