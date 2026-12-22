@@ -11,16 +11,16 @@ Cambio agrupado (DM-10) con una tarea P por comportamiento visible, de lo puro a
 ### P1 · Lectura de los filtros de la URL
 
 - **Depende de:** —
-- **Ficheros:** `src/components/admin/parse-filters.ts`, `tests/unit/components/admin/parse-filters.test.ts`
+- **Ficheros:** `src/app/admin/parse-filters.ts`, `tests/unit/app/admin/parse-filters.test.ts`
 - **Pruebas:** AT-24 (CA-8)
-- **Comando:** `npm run test:unit -- tests/unit/components/admin/parse-filters.test.ts`
+- **Comando:** `npm run test:unit -- tests/unit/app/admin/parse-filters.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
-- **Hecho cuando:** RED: «AT-24 los valores válidos dan el TicketFilters equivalente», «AT-24 un estado o categoría fuera de lista, un responsable que no es uuid o un valor repetido se ignoran y se devuelven en ignored», «AT-24 sin parámetros devuelve un objeto vacío». GREEN: función pura sin Next que valida clave a clave llamando a `parseFilters({ clave: valor })` de `src/server/tickets/read/filters.ts` y capturando `ReadError` (sin tocar ese módulo congelado); un valor repetido (lista) o una casilla distinta de `on` se ignoran; la prueba pasa.
+- **Hecho cuando:** RED: «AT-24 parseAdminFilters: los valores válidos dan el TicketFilters equivalente», «AT-24 un estado o categoría fuera de lista, un responsable que no es uuid o un valor repetido se ignoran y se devuelven en ignored», «AT-24 sin parámetros devuelve un objeto vacío». GREEN: exporta `parseAdminFilters(searchParams): { filters, ignored }`, función sin Next que valida clave a clave llamando a `parseFilters({ clave: valor })` de `src/server/tickets/read/filters.ts` y capturando `ReadError` (sin tocar ese módulo congelado); un valor repetido (lista) o una casilla distinta de `on` se ignoran; la prueba pasa.
 
 ### P2 · Tarjeta y tablero (vista pura)
 
-- **Depende de:** —
+- **Depende de:** — (externa: T6-01)
 - **Ficheros:** `src/components/board/ticket-card.tsx`, `src/components/board/board-view.tsx`, `tests/unit/components/board/board-view.test.ts`
 - **Pruebas:** AT-19 (CA-2), AT-22 (CA-3), AT-18 (CA-4)
 - **Comando:** `npm run test:unit -- tests/unit/components/board/board-view.test.ts`
@@ -30,7 +30,7 @@ Cambio agrupado (DM-10) con una tarea P por comportamiento visible, de lo puro a
 
 ### P3 · Página del tablero con guarda de rol
 
-- **Depende de:** P2
+- **Depende de:** P2 (externa: T6-01)
 - **Ficheros:** `src/app/board/load-board.ts`, `src/app/board/page.tsx`, `tests/unit/app/board/load-board.test.ts`
 - **Pruebas:** AT-19 (CA-1), SEC-14 (CA-12)
 - **Comando:** `npm run test:unit -- tests/unit/app/board/load-board.test.ts`
@@ -40,7 +40,7 @@ Cambio agrupado (DM-10) con una tarea P por comportamiento visible, de lo puro a
 
 ### P4 · Tabla de la lista de administración
 
-- **Depende de:** —
+- **Depende de:** — (externa: T6-01)
 - **Ficheros:** `src/components/admin/ticket-table.tsx`, `tests/unit/components/admin/ticket-table.test.ts`
 - **Pruebas:** AT-23 (CA-6)
 - **Comando:** `npm run test:unit -- tests/unit/components/admin/ticket-table.test.ts`
@@ -70,7 +70,7 @@ Cambio agrupado (DM-10) con una tarea P por comportamiento visible, de lo puro a
 
 ### P7 · Vista y página de administración
 
-- **Depende de:** P4, P5, P6
+- **Depende de:** P4, P5, P6 (externa: T6-01)
 - **Ficheros:** `src/components/admin/admin-view.tsx`, `src/app/admin/load-admin.ts`, `src/app/admin/page.tsx`, `tests/unit/app/admin/load-admin.test.ts`
 - **Pruebas:** AT-23 (CA-5, CA-13), AT-24 (CA-9, CA-10, CA-18), SEC-14 (CA-12)
 - **Comando:** `npm run test:unit -- tests/unit/app/admin/load-admin.test.ts`
@@ -114,4 +114,4 @@ P2 → P3; P1 → P5; P4, P5 y P6 → P7; P3 → P8; P7 y P8 → P9. P1, P2, P4 
 
 ## 6. Revisión previa
 
-Primera pasada del `spec-reviewer`: cambios necesarios, con seis bloqueantes (R1 a R6) y varias observaciones. Aplicado: CA-10 amplía a «Baja confianza» (R1); nuevo CA-18 para el aviso de filtros ignorados (R2); P1 valida clave a clave con `parseFilters` sin tocar el módulo congelado (R3); dependencias y estrategia corregidas, con P2, P3, P4 y P7 sujetas a T6-01 (R4); DA-6 y P8/P9 reescritos como desviación explícita sin código de producción (R5); DD-7 con el origen de los datos de los E2E y el SQL de referencia (R6); AT-28 fuera de P7 y de §7 (O1); `getCurrentUser` como única fuente del rol (O2); aclarado que CA-2 no verifica los sin clasificar (O3, O4); lógica de página movida a `src/app/*/load-*.ts` (O5); P2 y P7 revisadas contra los CA (O6); dependencia del límite de error de T6-01 anotada (O9). Pendiente la segunda pasada.
+Primera pasada del `spec-reviewer`: cambios necesarios, con seis bloqueantes (R1 a R6) y varias observaciones. Aplicado: CA-10 amplía a «Baja confianza» (R1); nuevo CA-18 para el aviso de filtros ignorados (R2); P1 valida clave a clave con `parseFilters` sin tocar el módulo congelado (R3); dependencias y estrategia corregidas, con P2, P3, P4 y P7 sujetas a T6-01 (R4); DA-6 y P8/P9 reescritos como desviación explícita sin código de producción (R5); DD-7 con el origen de los datos de los E2E y el SQL de referencia (R6); AT-28 fuera de P7 y de §7 (O1); `getCurrentUser` como única fuente del rol (O2); aclarado que CA-2 no verifica los sin clasificar (O3, O4); lógica de página movida a `src/app/*/load-*.ts` (O5); P2 y P7 revisadas contra los CA (O6); dependencia del límite de error de T6-01 anotada (O9). Segunda pasada: listo para aprobación, sin bloqueantes; aplicadas sus observaciones (`parseAdminFilters` nombrada y movida a `src/app/admin/`, dependencia externa de T6-01 anotada en P2, P3, P4 y P7).
