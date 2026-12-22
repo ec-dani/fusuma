@@ -16,7 +16,7 @@ No aplica: sin migraciones ni cambios de políticas. Solo se leen `tickets`, `ti
 
 ## Seguridad
 
-SEC-14 (errores genéricos: una `ReadError` se muestra con el mensaje genérico, nunca el del proveedor) y SEC-19 (textos escapados: asunto, remitente y nombres se renderizan como texto, nunca como HTML). Autorización: `/board` solo responsables y `/admin` solo administrador con `requireUser` y `requireAdmin` en la página; el administrador que pida `/board` es redirigido antes de llamar a `getBoard`. No entra la clave secreta ni entrada externa nueva salvo `searchParams`, que se validan con la misma lista cerrada de T3-09. Revisión de seguridad: obligatoria por la guarda de rol (SEC-03 y SEC-14 críticos, HC-21), aunque la superficie sea de lectura.
+SEC-14 (errores genéricos: una `ReadError` se muestra con el mensaje genérico, nunca el del proveedor) y SEC-19 (textos escapados: asunto, remitente y nombres se renderizan como texto, nunca como HTML). Autorización: `/board` solo responsables y `/admin` solo administrador con `getCurrentUser` de T6-01 en la función de carga de la página (falla cerrado ante cualquier error); el administrador que pida `/board` es redirigido antes de llamar a `getBoard`. No entra la clave secreta ni entrada externa nueva salvo `searchParams`, que se validan con la misma lista cerrada de T3-09. Revisión de seguridad: obligatoria por la guarda de rol (SEC-03 y SEC-14 críticos, HC-21), aunque la superficie sea de lectura.
 
 ## Clasificador IA
 
