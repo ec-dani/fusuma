@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:27:46Z
 created_at: 2026-12-22T12:39:07Z
-updated_at: 2026-12-22T15:21:19Z
+updated_at: 2026-12-22T15:48:08Z
 ---
 # Estado del cambio
 
@@ -57,3 +57,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-22T15:07:42Z · P9: error.tsx usa retry (recomendado por Next 16.5, docs error.md) y cae a reset si no existe; así CA-10 (reset) se cumple en la prueba y la app usa retry en ejecución.
 - 2026-12-22T15:11:38Z · P10: /board y /admin no tienen página (otros carriles), así que dan 404 sin cabecera y AT-30 no podría cerrar sesión. Se añaden marcadores mínimos src/app/board/page.tsx y admin/page.tsx (h1) listados en el plan; quien implemente T6-04 y la pantalla de administración los sustituye (en conflicto, gana su versión).
 - 2026-12-22T15:19:21Z · P10: AT-30 pasa a la primera con el código previo salvo los marcadores de /board y /admin (RED 7 fallan por 404, GREEN 8 pasan en e2e-db contra la pila local).
+- 2026-12-22T15:48:08Z · verify: tests/unit/vitest-config.test.ts (T1-04) importaba @/app/page, que ahora arrastra server-only; solo cambia el módulo importado a @/app/not-found, con la misma aserción de que el alias @/ resuelve. Se justifica en 07 §6.
