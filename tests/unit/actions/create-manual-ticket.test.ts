@@ -33,6 +33,131 @@ export function validForm(overrides: Record<string, string> = {}): FormData {
   return form;
 }
 
+describe("createManualTicket: rol y validación", () => {
+  it("TP-10 createManualTicket sin sesión o con un responsable devuelve forbidden sin validar, sin crear ningún cliente ni llamar al clasificador", async () => {
+    for (const who of ["none", "owner"] as const) {
+      const d = installDoubles({ who });
+      const { createManualTicket } = await load();
+
+      // Formulario inválido a propósito: sin permiso no se llega a validar.
+      for (const form of [validForm(), validForm({ fromEmail: "mal" })]) {
+        const result = await createManualTicket(null, form);
+        expect(result).toEqual({
+          ok: false,
+          error: "forbidden",
+          message: domainErrorMessage("forbidden"),
+        });
+      }
+
+      expect(d.createUserClient).not.toHaveBeenCalled();
+      expect(d.rpc).not.toHaveBeenCalled();
+      expect(createSystemClient).not.toHaveBeenCalled();
+      expect(d.revalidatePath).not.toHaveBeenCalled();
+      resetDoubles();
+    }
+  });
+
+  it("AT-26 createManualTicket con nombre, email, asunto o cuerpo fuera de límites devuelve invalid_input con fieldErrors fromName, fromEmail, subject y body, sin ticket y sin clasificador", async () => {
+    const d = installDoubles({ who: "admin" });
+    const { createManualTicket } = await load();
+    const cases: Array<[string, Record<string, string>, string]> = [
+      ["nombre vacío", { fromName: "" }, "fromName"],
+      ["nombre de espacios", { fromName: "   " }, "fromName"],
+      ["nombre de 121", { fromName: "a".repeat(121) }, "fromName"],
+      ["email sin formato", { fromEmail: "no-es-un-email" }, "fromEmail"],
+      [
+        "email de 255",
+        { fromEmail: `${"a".repeat(243)}@example.com` },
+        "fromEmail",
+      ],
+      ["asunto vacío", { subject: "" }, "subject"],
+      ["asunto de tabuladores", { subject: "\t\t" }, "subject"],
+      ["asunto de 201", { subject: "a".repeat(201) }, "subject"],
+      ["cuerpo vacío", { body: "" }, "body"],
+      ["cuerpo de saltos de línea", { body: "\n\n" }, "body"],
+      ["cuerpo de 10001", { body: "a".repeat(10001) }, "body"],
+    ];
+
+    for (const [label, overrides, field] of cases) {
+      const result = await createManualTicket(null, validForm(overrides));
+      expect(result, label).toMatchObject({
+        ok: false,
+        error: "invalid_input",
+        message: domainErrorMessage("invalid_input"),
+      });
+      if (!result.ok) {
+        expect(Object.keys(result.fieldErrors ?? {}), label).toEqual([field]);
+      }
+    }
+
+    const missing = new FormData();
+    const result = await createManualTicket(null, missing);
+    expect(result).toMatchObject({ ok: false, error: "invalid_input" });
+    if (!result.ok) {
+      expect(Object.keys(result.fieldErrors ?? {}).sort()).toEqual([
+        "body",
+        "fromEmail",
+        "fromName",
+        "subject",
+      ]);
+    }
+
+    expect(d.createUserClient).not.toHaveBeenCalled();
+    expect(d.rpc).not.toHaveBeenCalled();
+    expect(createSystemClient).not.toHaveBeenCalled();
+  });
+
+  it("AT-26 un campo category y los $ACTION_ del formulario se ignoran y no llegan a la función", async () => {
+    const d = installDoubles({
+      who: "admin",
+      rpcResult: { data: NEW_ID, error: null },
+    });
+    const { createManualTicket } = await load();
+    const form = validForm({
+      category: "facturacion",
+      $ACTION_ID_abc: "x",
+      $ACTION_REF_1: "y",
+    });
+
+    const result = await createManualTicket(null, form);
+
+    expect(result).toMatchObject({ ok: true });
+    expect(d.rpc).toHaveBeenCalledTimes(1);
+    const [, args] = d.rpc.mock.calls[0] as [string, Record<string, unknown>];
+    expect(Object.keys(args).sort()).toEqual([
+      "p_body",
+      "p_from_email",
+      "p_from_name",
+      "p_subject",
+    ]);
+  });
+
+  it("AT-26 createManualTicket pasa a la función los valores recortados", async () => {
+    const d = installDoubles({
+      who: "admin",
+      rpcResult: { data: NEW_ID, error: null },
+    });
+    const { createManualTicket } = await load();
+
+    await createManualTicket(
+      null,
+      validForm({
+        fromName: "  Ana Pérez \n",
+        fromEmail: " ana.perez@example.com\t",
+        subject: "\tAsunto  ",
+        body: "\n Cuerpo  \n",
+      }),
+    );
+
+    expect(d.rpc).toHaveBeenCalledWith("create_manual_ticket", {
+      p_from_name: "Ana Pérez",
+      p_from_email: "ana.perez@example.com",
+      p_subject: "Asunto",
+      p_body: "Cuerpo",
+    });
+  });
+});
+
 describe("createManualTicket: creación", () => {
   it("AT-12 createManualTicket llama a create_manual_ticket con el cliente de usuario y devuelve el id", async () => {
     const d = installDoubles({
