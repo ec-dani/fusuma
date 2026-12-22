@@ -39,7 +39,7 @@ type Dependencies = {
   stderr: (text: string) => void;
 };
 
-const defaults: Dependencies = {
+export const defaultDependencies: Dependencies = {
   createDb: ({ url, secretKey }) =>
     createImportDb(
       createClient(url, secretKey, {
@@ -74,7 +74,7 @@ function renderReport(target: string, report: ImportReport): string {
 export async function main(
   argv: readonly string[],
   env: Env,
-  deps: Dependencies = defaults,
+  deps: Dependencies = defaultDependencies,
 ): Promise<number> {
   if (argv.length > 0) {
     deps.stderr(
