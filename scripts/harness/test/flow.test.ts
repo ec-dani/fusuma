@@ -847,11 +847,11 @@ test('TP-19 HT-28 en done con un commit verificado inexistente, las ayudas de HC
 });
 
 // HT-33 · gate `harness-tests` de `verify` (HARNESS_SPEC §6.2 y §6.3).
-const SYNTHETIC_TESTS = ['units', 'suite', 'ci-quality', 'repo', 'flow'];
+const SYNTHETIC_TESTS = ['units', 'suite', 'ci-quality', 'ci-db', 'repo', 'flow'];
 
 /** Sustituye en el repositorio de ejemplo las pruebas reales del harness por unas sintéticas y rápidas. */
 function syntheticHarnessTests(r: TestRepo, failing: string[] = []): void {
-  for (const name of ['units', 'suite', 'ci-quality', 'repo', 'flow', 'helpers']) r.remove(`scripts/harness/test/${name}.test.ts`);
+  for (const name of ['units', 'suite', 'ci-quality', 'ci-db', 'repo', 'flow', 'helpers']) r.remove(`scripts/harness/test/${name}.test.ts`);
   r.remove('scripts/harness/test/helpers.ts');
   for (const name of SYNTHETIC_TESTS) {
     const body = failing.includes(name) ? "throw new Error('rojo a propósito');\n" : '';
@@ -923,4 +923,104 @@ test('TP-19 HT-33 harness.yml conserva la suite completa en la CI y git push y g
   assert.ok(workflow.includes('node --test "scripts/harness/test/*.test.ts"'), 'harness-consistency ejecuta la suite completa');
   const settings = JSON.parse(readFileSync(`${root}/.claude/settings.json`, 'utf8')) as { permissions: { ask: string[] } };
   for (const rule of ['Bash(git push)', 'Bash(git push *)', 'Bash(gh pr create*)']) assert.ok(settings.permissions.ask.includes(rule), `${rule} sigue en ask`);
+});
+
+// HT-37 · gate `db` de `verify` (HARNESS_SPEC §6.2, pruebas de base de datos).
+/** Repositorio de ejemplo con un `test:db` que anota sus argumentos y falla si recibe `bad.test.ts`. */
+function dbExample(r: TestRepo): void {
+  r.write('package.json', `${JSON.stringify({ name: 'ejemplo', scripts: { 'test:db': 'node db-runner.mjs' } }, null, 2)}\n`);
+  r.write(
+    'db-runner.mjs',
+    "import { readdirSync, writeFileSync } from 'node:fs';\nconst given = process.argv.slice(2);\nconst args = given.length ? given : readdirSync('tests/db').map((n) => `tests/db/${n}`);\nwriteFileSync('db-args.txt', given.join(' '));\nprocess.exit(args.some((a) => a.endsWith('bad.test.ts')) ? 1 : 0);\n",
+  );
+  r.write('.gitignore', `${r.exists('.gitignore') ? r.read('.gitignore') : ''}db-args.txt\n`);
+  r.write('tests/db/a.test.ts', "import { h } from './helpers';\n");
+  r.write('tests/db/b.test.ts', '\n');
+  r.write('tests/db/helpers.ts', '\n');
+  r.commitAll('chore(repo): pruebas de base de datos de ejemplo [T3-04]');
+  syntheticHarnessTests(r); // un cambio en scripts/harness no debe lanzar las pruebas reales del harness dentro del ejemplo
+}
+
+const VER = 'changes/T3-04-assign-confirm/07-verification.md';
+
+test('TP-19 HT-37 verify ejecuta solo las pruebas DB relacionadas y lista las omitidas', () => {
+  const r = TestRepo.create();
+  try {
+    dbExample(r);
+    toImplementation(r);
+    toCompletion(r);
+    toVerificationAgain(r);
+    // Un auxiliar cambiado selecciona solo las pruebas que lo importan.
+    r.write('tests/db/helpers.ts', 'export const h = 1;\n');
+    r.commitAll('test(tickets): cambio de ejemplo en un auxiliar DB [T3-04]');
+    const out = r.cli(['verify', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout + out.stderr);
+    assert.match(r.read(VER), /\| db \| `npm run test:db -- tests\/db\/a\.test\.ts` \| ok \|/);
+    assert.equal(r.read('db-args.txt'), 'tests/db/a.test.ts');
+    assert.match(out.stdout, /omitidas en local.*tests\/db\/b\.test\.ts/);
+    assert.match(out.stdout, /las ejecuta el job `db` de la CI/);
+    // HC-09: con el gate aplicable y en verde el cambio avanza a completion; un bloque sin la fila db falla.
+    r.write(VER, r.read(VER).replace(/## 6\. Ficheros fuera del alcance del plan[\s\S]*$/, '## 6. Ficheros fuera del alcance del plan\n\n`tests/db/helpers.ts`: auxiliar de ejemplo.\n'));
+    r.commitAll('docs(tickets): bloque de gates [T3-04]');
+    const adv = r.cli(['advance', 'T3-04']);
+    assert.equal(adv.status, 0, adv.stdout + adv.stderr);
+    r.write(VER, r.read(VER).split('\n').filter((l) => !l.startsWith('| db |')).join('\n'));
+    r.commitAll('docs(tickets): bloque sin la fila db [T3-04]');
+    assert.match(r.cli(['check', '--change', 'T3-04']).stdout, /HC-09 .*Falta el gate db/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-37 un cambio solo en scripts/harness o en scripts/eval-classifier.ts deja db en no aplica', () => {
+  const cases: Array<[string, (r: TestRepo) => void]> = [
+    ['scripts/harness/lib/zones.ts', (r) => r.write('scripts/harness/lib/zones.ts', `${r.read('scripts/harness/lib/zones.ts')}\n// cambio de ejemplo\n`)],
+    ['scripts/eval-classifier.ts', (r) => r.write('scripts/eval-classifier.ts', '// cambio de ejemplo\n')],
+  ];
+  for (const [nombre, cambia] of cases) {
+    const r = TestRepo.create();
+    try {
+      dbExample(r);
+      toImplementation(r);
+      toCompletion(r);
+      toVerificationAgain(r);
+      cambia(r);
+      r.commitAll('test(tickets): cambio de ejemplo [T3-04]');
+      const out = r.cli(['verify', 'T3-04']);
+      assert.equal(out.status, 0, nombre + out.stdout + out.stderr);
+      assert.match(r.read(VER), /\| db \| `[^`]*` \| no aplica \|/, nombre);
+    } finally {
+      r.cleanup();
+    }
+  }
+});
+
+test('TP-19 HT-37 --full-db ejecuta la suite completa, un fichero que falla deja db en falla y HC-09 exige la fila si aplica', () => {
+  const r = TestRepo.create();
+  try {
+    dbExample(r);
+    r.write('tests/db/bad.test.ts', '\n');
+    r.commitAll('test(tickets): prueba DB que falla de ejemplo [T3-04]');
+    toImplementation(r);
+    toCompletion(r);
+    toVerificationAgain(r);
+    r.write('scripts/eval-classifier.ts', '// cambio de ejemplo\n');
+    r.commitAll('feat(eval): cambio de ejemplo con disparador de db [T3-04]');
+    const out = r.cli(['verify', 'T3-04', '--full-db']);
+    assert.equal(out.status, 1, out.stdout + out.stderr);
+    assert.match(out.stdout, /db: falla/);
+    assert.match(r.read(VER), /\| db \| `npm run test:db` \| falla \|/);
+    assert.equal(r.read('db-args.txt'), '');
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-37 .claude/settings.json sigue pidiendo permiso para git push y gh pr create y db.yml conserva la suite completa', () => {
+  const root = KIT_ROOT.replace(/\\/g, '/');
+  const settings = JSON.parse(readFileSync(`${root}/.claude/settings.json`, 'utf8')) as { permissions: { ask: string[] } };
+  for (const rule of ['Bash(git push)', 'Bash(git push *)', 'Bash(gh pr create*)']) assert.ok(settings.permissions.ask.includes(rule), `${rule} sigue en ask`);
+  const workflow = readFileSync(`${root}/.github/workflows/db.yml`, 'utf8');
+  assert.ok(workflow.includes('supabase db reset'), 'db.yml reinicia la base de datos');
+  assert.match(workflow, /npm run test:db\s*$/m, 'db.yml ejecuta test:db sin ficheros');
 });
