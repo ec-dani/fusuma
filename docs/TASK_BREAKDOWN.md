@@ -1529,6 +1529,8 @@ Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T5-04, T6-09**
 
 #### T6-12 · Formulario de alta manual
 
+**Estado:** hecha el 23/12/2026 en el cambio T6-12 (`changes/T6-12-formulario-alta-manual/`).
+
 Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T5-05, T6-01, T6-03**
 
 **Referencias:** RF-12 · RF-23
