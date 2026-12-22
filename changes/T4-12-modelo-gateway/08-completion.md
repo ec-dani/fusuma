@@ -28,4 +28,4 @@ T4-13 (ya en el backlog): validar con el modelo real que ningún proveedor entre
 
 ## 7. Pull request
 
-Pendiente de tu permiso para el push y el PR. Título previsto: `feat(clasificador): modelo gpt-5-mini y opción del Gateway contra entrenamiento [T4-12]`.
+https://github.com/ec-dani/fusuma/pull/42 · `feat(clasificador): modelo gpt-5-mini y opción del Gateway contra entrenamiento [T4-12]`.
