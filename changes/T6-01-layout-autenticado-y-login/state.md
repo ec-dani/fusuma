@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:27:46Z
 created_at: 2026-12-22T12:39:07Z
-updated_at: 2026-12-22T15:01:39Z
+updated_at: 2026-12-22T15:02:59Z
 ---
 # Estado del cambio
 
@@ -30,7 +30,7 @@ updated_at: 2026-12-22T15:01:39Z
 | P3 | `getCurrentUser` | done | #9 CHECK |
 | P4 | Formulario de login | done | #12 CHECK |
 | P5 | Página `/` | done | #15 CHECK |
-| P6 | Página `/login` | pending | — |
+| P6 | Página `/login` | done | #18 CHECK |
 | P7 | Cabecera | pending | — |
 | P8 | Estructura de las pantallas autenticadas | pending | — |
 | P9 | Páginas de error y de «no encontrado» | pending | — |
@@ -52,3 +52,4 @@ updated_at: 2026-12-22T15:01:39Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-22T15:00:17Z · P4: la prueba de que no existe ruta de registro pasó de entrada (ninguna carpeta lo es); queda como regresión de CA-4. Corregida una expresión del test del botón deshabilitado que coincidía con la clase disabled:opacity-60.
+- 2026-12-22T15:02:58Z · P6: la prueba de sesión sin perfil válido pasó de entrada junto con la de sin sesión (ambas dobles dan getCurrentUser null); queda como regresión de DD-3. Se elimina src/app/login/.gitkeep al crearse la página.
