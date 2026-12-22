@@ -7,27 +7,56 @@
 Resultado de `node scripts/harness/cli.ts verify T4-12`. El bloque lo escribe el CLI.
 
 <!-- harness:gates:start -->
+| Gate | Comando | Resultado | Duración (s) |
+| --- | --- | --- | --- |
+| typecheck | `npm run typecheck` | ok | 26.6 |
+| lint | `npm run lint` | ok | 21.4 |
+| format | `npm run format:check` | ok | 11.1 |
+| unit | `npm run test:unit` | ok | 45.2 |
+| db | `npm run test:db (sin pruebas relacionadas)` | no aplica | 0 |
+| e2e | `npm run test:e2e` | no aplica | 0 |
+| build | `npm run build` | ok | 38.7 |
+| audit | `npm audit --audit-level=high` | ok | 9.3 |
+| harness-tests | `node --test (sin pruebas afectadas)` | no aplica | 0 |
+| harness | `node scripts/harness/cli.ts check --change T4-12` | ok | 3.9 |
+
+Commit verificado: `f3ddb07eb3e9` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T18:09:39Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
 
-<!-- RELLENAR: cada CA de la especificación, la prueba que lo demuestra y su resultado en la última ejecución (gate y commit). -->
+| CA | Prueba | Resultado | Evidencia |
+| --- | --- | --- | --- |
+| CA-1 | AT-06 `tests/unit/classifier/live-purity.test.ts` («provider-options.ts no importa nada y fija gateway.disallowPromptTraining a true») | ok | RED #1 y GREEN #2 en `06-tdd-log.md`; gate unit sobre `f3ddb07eb3e9` |
+| CA-2 | AT-06 `tests/unit/classifier/live-call.test.ts` («cada llamada … lleva gateway.disallowPromptTraining a true y ningún parámetro de muestreo») | ok | ídem |
+
+AT-38 y AT-39 con el modelo real quedan aplazados a T4-13 (DA-2 aprobada): no se lanzan sin que Dani lo pida.
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
 
 ## 3. Definition of Done
 
-<!-- RELLENAR: DEFINITION_OF_DONE §2 y la sección de §3 del tipo de tarea, punto por punto: cumplido (con evidencia), o no aplica (con motivo). -->
+**§2 Lista común.** Alcance: CA-1 y CA-2; ningún contrato cambia. Calidad: typecheck, lint, format y build en verde (gate), sin dependencias nuevas. Pruebas: id AT-06 al inicio del título; el camino de error del 400 ya lo cubre `live-errors.test.ts` (fila `400` → `config_error`); la única prueba existente que cambia es «vacío por defecto», exigido por CA-1, sin relajar nada. Seguridad: sin secretos, sin logs nuevos, `.env.example` intacto. Integración: PR con plantilla por abrir; README actualizado con el modelo elegido.
+
+**§3.3 Servicios y clasificador y §3.6 Prompt, esquema o modelo.** La opción se envía en cada llamada y no hay variable que la apague (cumple). **Excepción DA-2, aprobada por Dani:** la repetición de AT-38 con el modelo real y su resultado en el README se aplazan a T4-13 (necesita la clave del Gateway de Dani); el modelo queda elegido pero no validado, y la ficha de T4-12 sigue «parcial» (DA-1) hasta que Dani confirme el acceso y el límite de gasto (VER-03).
 
 ## 4. Revisión de código
 
-<!-- RELLENAR: veredicto del subagente code-reviewer (aprobado / cambios necesarios), hallazgos por severidad y cómo se resolvió cada bloqueante. Formato del veredicto: «Veredicto: aprobado». -->
+Subagente `code-reviewer` (contexto limpio), 22/12/2026.
+
+Veredicto: aprobado
+
+Sin bloqueantes. Importante I1 (`docs/AI_SPECIFICATION.md` decía «vacío por defecto» en «Forma en código»): corregido. Menores: M1 `toEqual` en lugar de identidad del objeto, aceptable porque lo que importa es el valor enviado; M2 la ficha de T4-05 dice «módulo vacío por defecto», se anota en `08-completion.md`; M3 «encaja con el plan gratuito» pasa a «pendiente de comprobar en T4-13» en el README; M4 este fichero, rellenado.
 
 ## 5. Revisión de seguridad
 
-<!-- RELLENAR: veredicto del subagente security-reviewer si state.md dice security_review: required. Si no, «No aplica: <motivo>». -->
+Subagente `security-reviewer` (contexto limpio), 22/12/2026.
+
+Veredicto: aprobado
+
+Sin bloqueantes ni importantes. La opción se envía siempre (único `generateText` en `live.ts:171`, sin entorno ni ruta que la omita), sin logs de contenido ni secretos nuevos, prompt y esquema sin cambios, y la documentación no afirma como comprobado lo que depende de T4-13. Verificación manual pendiente de Dani: límite de gasto del Gateway (VER-03) y `CLASSIFIER_MODEL` en Vercel; en T4-13, confirmar que «ningún proveedor cumple» devuelve 400.
 
 ## 6. Ficheros fuera del alcance del plan
 
-<!-- RELLENAR: cada fichero modificado que no está en los «Ficheros» del plan, con su justificación. Si no hay, escribe «Ninguno.» -->
+`docs/AI_SPECIFICATION.md`, `docs/TEST_PLAN.md`, `docs/DEPLOYMENT_PLAN.md`, `docs/FUNCTIONAL_REQUIREMENTS.md`, `docs/PRODUCT_SPEC.md`, `docs/ARCHITECTURE.md` y `README.md`: documentación de la §7 de la especificación (modelo elegido y opción del Gateway), sin subir versión. `changes/T4-12-modelo-gateway/*` y `changes/INDEX.md`: los escribe el CLI.
