@@ -32,4 +32,4 @@ Fichas T6-06 y T6-08 de `TASK_BREAKDOWN` marcadas como hechas. Contribuyen al hi
 
 ## 7. Pull request
 
-<!-- RELLENAR tras abrir el PR: enlace y título con el formato de DP-08. Título propuesto: feat(ui): detalle del ticket y corrección de categoría [T6-06] -->
+[PR 43](https://github.com/ec-dani/fusuma/pull/43): `feat(ui): detalle del ticket y corrección de categoría [T6-06]`.
