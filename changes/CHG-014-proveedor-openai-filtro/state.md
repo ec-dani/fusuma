@@ -4,7 +4,7 @@ title: "Fijar OpenAI en el Gateway y tratar el filtro de contenido como refused"
 type: fix
 level: full
 source: ad-hoc
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: chg-014-proveedor-openai-filtro
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-22T23:27:58Z
-updated_at: 2026-12-22T23:28:52Z
+updated_at: 2026-12-22T23:29:26Z
 ---
 # Estado del cambio
 
@@ -33,6 +33,7 @@ updated_at: 2026-12-22T23:28:52Z
 | 2026-12-22T23:27:58Z | — | discovery | Claude | Cambio creado |
 | 2026-12-22T23:28:37Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-22T23:28:52Z | impact | specification | Claude | Criterios de salida comprobados |
+| 2026-12-22T23:29:26Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 

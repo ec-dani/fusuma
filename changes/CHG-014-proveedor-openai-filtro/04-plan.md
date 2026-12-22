@@ -1,0 +1,48 @@
+# Plan · CHG-014 · Fijar OpenAI en el Gateway y tratar el filtro de contenido como refused
+
+> Fase 4. Tareas pequeñas en orden, cada una con sus pruebas y su comando. Tras la aprobación se puede ajustar (añadir una tarea, partirla, cambiar sus ficheros) sin reabrir, mientras no cambien los criterios de aceptación; `task start` sincroniza `state.md`. El progreso se registra en `state.md` y `06-tdd-log.md`.
+
+## 1. Estrategia
+
+Dos comportamientos, cada uno con TDD y una prueba unitaria con el modelo simulado: P1 fija `only` en `PROVIDER_OPTIONS` (cambia la comprobación de AT-06 que hoy espera solo `disallowPromptTraining`); P2 traduce el 400 de filtro de contenido a `refused` en `translateError` de `live.ts`, sin tocar los demás 4xx. La comprobación con el modelo real (CA-5, SYN-30 y MAIL-017) no es una tarea de código: la lanzo con el visto bueno de Dani desde la verificación, con un script de un solo uso fuera del repositorio, y anoto la salida en `07-verification.md`.
+
+## 2. Tareas
+
+### P1 · Fijar OpenAI en el Gateway
+
+- **Depende de:** —
+- **Ficheros:** `src/server/classifier/provider-options.ts`, `tests/unit/classifier/live-purity.test.ts`, `tests/unit/classifier/live-call.test.ts`
+- **Pruebas:** AT-06 (CA-1, CA-2)
+- **Comando:** `npm run test:unit -- tests/unit/classifier/live-purity.test.ts tests/unit/classifier/live-call.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3, §3.6 (la repetición de AT-38 la hace T4-13)
+- **Hecho cuando:** RED: las dos pruebas esperan `{ gateway: { disallowPromptTraining: true, only: ["openai"] } }` y fallan; GREEN: el módulo lo exporta y sigue sin importar nada.
+
+### P2 · El 400 de filtro de contenido es `refused`
+
+- **Depende de:** —
+- **Ficheros:** `src/server/classifier/live.ts`, `tests/unit/classifier/live-errors.test.ts`
+- **Pruebas:** AT-06 (CA-3, CA-4)
+- **Comando:** `npm run test:unit -- tests/unit/classifier/live-errors.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3, §3.6
+- **Hecho cuando:** RED: un 400 con el mensaje de filtro de contenido da `refused` sin reintento, y un 400 de otro tipo sigue dando `config_error`; GREEN: `translateError` los distingue y el mensaje no se registra.
+
+## 3. Orden y paralelismo
+
+P1 y P2 son independientes y tocan ficheros distintos; en serie, por la regla de una tarea en curso.
+
+## 4. Riesgos del plan
+
+- **Identificador del proveedor:** si el Gateway no reconoce `openai` en `only`, CA-5 lo descubre; se corrige antes de cerrar (DA-1).
+- **`only` incompatible con `disallowPromptTraining`:** el Gateway respondería 400; se para y se decide con Dani (DA-2).
+- **Reconocer el filtro por el texto del mensaje** puede romperse si el proveedor lo cambia; por eso `refused` es solo la red de seguridad y la corrección principal es fijar OpenAI (DD-3).
+- **Máquina saturada:** se ejecuta con el candado y sin otros verify en paralelo.
+
+## 5. Definition of Done aplicable
+
+§2 completo, §3.3 y §3.6 (cambio de opciones del modelo: AT-38 se repite en T4-13). `security_review: required` por SEC-10 y por tocar `src/server/classifier/`.
+
+## 6. Revisión previa
+
+Pendiente de `spec-reviewer`.
