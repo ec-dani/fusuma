@@ -858,6 +858,8 @@ Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-11, T3-01, T
 
 #### T3-10 · Server Actions de mover y marcar como visto
 
+**Estado:** hecha en el cambio T3-10 el 22/12/2026 (`changes/T3-10-acciones-usuario-mover-corregir-alta/`).
+
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T3-02**
 
 **Referencias:** ARCHITECTURE §1, §5.3 · SECURITY_SPEC §3.3, §6
@@ -875,6 +877,8 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T
 **Cubre:** RF-18, RF-35, RF-36, SEC-06, SEC-14, SEC-15
 
 #### T3-11 · Server Action de corregir la categoría
+
+**Estado:** hecha en el cambio T3-10 el 22/12/2026 (`changes/T3-10-acciones-usuario-mover-corregir-alta/`).
 
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T3-03**
 
@@ -1261,6 +1265,8 @@ Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T5-02**
 **Cubre:** RF-02, RF-25, SEC-07, SEC-17
 
 #### T5-05 · Server Action de alta manual
+
+**Estado:** hecha en el cambio T3-10 el 22/12/2026 (`changes/T3-10-acciones-usuario-mover-corregir-alta/`).
 
 Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-05, T5-01**
 
