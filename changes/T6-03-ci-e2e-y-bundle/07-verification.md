@@ -74,3 +74,4 @@ Subagente `security-reviewer` (`security_review: required` por SEC-08). Sin bloq
 
 - `README.md`: documenta los scripts nuevos y los jobs (DoD §2.5); no está en los «Ficheros» de ninguna tarea del plan.
 - `docs/HARNESS_SPEC.md` y `docs/TEST_PLAN.md`: documentos de la §7 de la especificación (v1.14 y v1.10), no listados en los «Ficheros» del plan.
+- `tests/unit/playwright-db-config.test.ts`: prueba de `playwright.db.config.ts` (CA-6, TP-20), escrita en P5 junto a la configuración y no listada en sus «Ficheros».
