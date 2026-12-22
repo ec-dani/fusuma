@@ -16,7 +16,7 @@ Ninguno: no hay tablas, funciones ni migraciones. El script no escribe en la bas
 
 ## Seguridad
 
-SEC-17 (coste y credencial de Dani): el modelo real solo se llama con el visto bueno de Dani, con su `.env.local` copiado al worktree. Claude no lee `.env*`: el script lo carga con `--env-file-if-exists`. Criticidad media; revisión de seguridad obligatoria porque, si hay que corregir reglas, se toca `src/server/classifier/` (prompt). Los correos del conjunto son sintéticos; la primera llamada va con un correo inventado para comprobar `disallowPromptTraining`. Atención a los 429 del plan gratuito.
+SEC-17 (coste y credencial de Dani): el modelo real solo se llama con el visto bueno de Dani, con su `.env.local` copiado al worktree. Claude no lee `.env*`: el script lo carga con `--env-file-if-exists`. SEC-10 es crítico (SECURITY_SPEC §10, HC-21); revisión de seguridad obligatoria porque, si hay que corregir reglas, se toca `src/server/classifier/` (prompt). Los correos del conjunto son sintéticos; la primera llamada va con un correo inventado para comprobar `disallowPromptTraining`. Atención a los 429 del plan gratuito.
 
 ## Clasificador IA
 
