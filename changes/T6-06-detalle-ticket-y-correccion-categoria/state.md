@@ -4,7 +4,7 @@ title: "Detalle del ticket"
 type: feature
 level: full
 source: backlog
-phase: awaiting-approval
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t6-06-detalle-ticket-y-correccion-categoria
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T17:46:14Z
 created_at: 2026-12-22T17:36:46Z
-updated_at: 2026-12-22T17:46:14Z
+updated_at: 2026-12-22T19:11:59Z
 ---
 # Estado del cambio
 
@@ -47,6 +47,7 @@ updated_at: 2026-12-22T17:46:14Z
 | 2026-12-22T17:45:22Z | awaiting-approval | specification | Claude | Reapertura: Revisión previa del spec-reviewer: ajustar plan (P5, P7, P8), casos de error y límite en CA-6, CA-10, CA-11 y CA-7, DD-1 y DD-6, DA-2 y DA-3 |
 | 2026-12-22T17:46:05Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-22T17:46:14Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación ef7213b2) |
+| 2026-12-22T19:11:59Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
