@@ -4,7 +4,7 @@ title: "CI: la concurrencia del workflow harness distingue push y pull request"
 type: harness
 level: full
 source: ad-hoc
-phase: discovery
+phase: impact
 blocked: false
 blocked_reason: ""
 branch: chg-011-harness-concurrencia-eventos
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-22T02:34:31Z
-updated_at: 2026-12-22T02:34:31Z
+updated_at: 2026-12-22T02:37:18Z
 ---
 # Estado del cambio
 
@@ -31,6 +31,7 @@ updated_at: 2026-12-22T02:34:31Z
 | Fecha (UTC) | De | A | Actor | Nota |
 | --- | --- | --- | --- | --- |
 | 2026-12-22T02:34:31Z | — | discovery | Claude | Cambio creado |
+| 2026-12-22T02:37:18Z | discovery | impact | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 

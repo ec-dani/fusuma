@@ -28,4 +28,4 @@ Petición del coordinador del 22/12/2026, a partir de lo que observó en los PR 
 
 | # | Pregunta | Dónde se buscó | Qué pasa con ella |
 | --- | --- | --- | --- |
-| 1 | ¿Es la concurrencia la única causa de los rojos de `harness-consistency` en los PR 22 y 24? | Runs de `gh run list`, `harness.yml`, `quality.yml` | Solo se ha confirmado la cancelación por concurrencia. Se comprueba en HV-07 con un PR real; si hay otro fallo, se anota como trabajo nuevo. |
+| 1 | ¿Es la concurrencia la única causa de los rojos de `harness-consistency` en los PR 22 y 24? | Runs de `gh run list`, `harness.yml`, `quality.yml` | Solo se ha confirmado la cancelación por concurrencia. Se comprueba con un PR real (validación manual de la especificación); si hay otro fallo, se anota como trabajo nuevo. |
