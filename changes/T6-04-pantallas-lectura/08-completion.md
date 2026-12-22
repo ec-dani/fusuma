@@ -28,4 +28,4 @@ Los E2E con base de datos están en `tests/e2e-db/` y no en `tests/e2e/`, y los 
 
 ## 7. Pull request
 
-Pendiente de tu permiso para el push y el PR. Título previsto: `feat(pantallas): tablero, lista y resumen de administración [T6-04]`.
+https://github.com/ec-dani/fusuma/pull/41 · `feat(pantallas): tablero, lista y resumen de administración [T6-04]`.
