@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t4-10-eval-classifier
 security_review: required
-current_task: P8
+current_task: ""
 request_spec_sha256: b2abf5b0a73a99a1b5c1c4ef69c5e561c571133153db950230012bb3eb07f233
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T03:03:27Z
 created_at: 2026-12-22T02:55:56Z
-updated_at: 2026-12-22T04:01:51Z
+updated_at: 2026-12-22T04:04:11Z
 ---
 # Estado del cambio
 
@@ -32,7 +32,7 @@ updated_at: 2026-12-22T04:01:51Z
 | P5 | Informe impreso sin contenido | done | #15 CHECK |
 | P6 | Carga y validación de los conjuntos | done | #18 CHECK |
 | P7 | Comando `eval:classifier` | done | #22 CHECK |
-| P8 | Hallazgos de la revisión (M1 y M2) | green | #24 GREEN |
+| P8 | Hallazgos de la revisión (M1 y M2) | done | #25 CHECK |
 
 ## Historial
 
