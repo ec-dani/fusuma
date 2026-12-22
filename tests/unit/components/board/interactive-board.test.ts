@@ -1,0 +1,42 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { InteractiveBoard } from "../../../../src/components/board/interactive-board";
+import type {
+  BoardColumn,
+  TicketCard,
+} from "../../../../src/server/tickets/read/types";
+
+const card = (n: number, status: TicketCard["status"]): TicketCard => ({
+  id: `${n}${n}${n}${n}${n}${n}${n}${n}-1111-4111-8111-111111111111`,
+  subject: `Reserva número ${n}`,
+  fromName: "Ana Ruiz",
+  receivedAt: "2026-01-15T12:00:00Z",
+  categoryCode: "reservas",
+  status,
+  reassignedUnseen: false,
+});
+
+const columns: BoardColumn[] = [
+  { status: "new", tickets: [card(1, "new"), card(2, "new")] },
+  { status: "in_progress", tickets: [card(3, "in_progress")] },
+  { status: "waiting_customer", tickets: [] },
+  { status: "resolved", tickets: [] },
+];
+
+describe("InteractiveBoard", () => {
+  it("AT-21 el tablero interactivo pinta un «Mover a…» por tarjeta y el contenido de las tarjetas", () => {
+    const html = renderToStaticMarkup(
+      createElement(InteractiveBoard, { columns, move: vi.fn() }),
+    );
+
+    expect(html.match(/Mover a…/g)).toHaveLength(3);
+    for (const text of ["Reserva número 1", "Reserva número 2", "Ana Ruiz"]) {
+      expect(html).toContain(text);
+    }
+    expect(html).toContain("Nuevo (2)");
+    expect(html).toContain("En curso (1)");
+    // Sin aviso hasta que haya un rechazo.
+    expect(html).not.toContain('role="alert"');
+  });
+});

@@ -41,15 +41,25 @@ Cada tarjeta del tablero tiene un menú «Mover a…» que se maneja solo con te
 - **DoD:** §2, §3.4
 - **Hecho cuando:** RED: «AT-21 el menú ofrece los otros tres estados con su etiqueta y nunca el actual», «AT-21 desde Resuelto se puede mover a cualquier otro estado», «AT-21 el botón abre y cierra el menú con aria-expanded y tiene contorno de foco visible», «AT-21 mientras hay un movimiento en curso el menú no deja lanzar otro». GREEN con un componente cliente: botón «Mover a…» que despliega una lista de botones (DA-2), con Escape que cierra y devuelve el foco al botón.
 
-### P3 · Tablero interactivo, cableado en la página y E2E
+### P3 · Tablero interactivo y cableado en la página
 
 - **Depende de:** P1, P2
-- **Ficheros:** `src/components/board/interactive-board.tsx`, `src/components/board/board-view.tsx`, `src/components/board/ticket-card.tsx`, `src/app/board/page.tsx`, `tests/unit/components/board/board-view.test.ts`, `tests/e2e-db/move-card.spec.ts`
-- **Pruebas:** AT-20, AT-21, AT-19
+- **Ficheros:** `src/components/board/interactive-board.tsx`, `src/components/board/board-view.tsx`, `src/components/board/ticket-card.tsx`, `src/app/board/page.tsx`, `tests/unit/components/board/board-view.test.ts`, `tests/unit/components/board/interactive-board.test.ts`
+- **Pruebas:** AT-19, AT-20, AT-21
+- **Comando:** `npm run test:unit -- tests/unit/components/board`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.4
+- **Hecho cuando:** RED (la ranura no existe y no hay tablero interactivo): «AT-19 el HTML del servidor sigue llevando el contenido de las tarjetas y la ranura de acciones va dentro de cada tarjeta» y «AT-21 el tablero interactivo pinta un «Mover a…» por tarjeta y el contenido de las tarjetas». GREEN con `InteractiveBoard` (componente cliente con `useOptimistic` y `useTransition` que recibe la acción como propiedad, la llama con `runMove` y muestra `Notice` de error), una ranura opcional de acciones en `BoardView` y `TicketCardView`, y la página pasando `moveTicket`.
+
+### P4 · E2E de mover con el menú
+
+- **Depende de:** P3
+- **Ficheros:** `tests/e2e-db/move-card.spec.ts`
+- **Pruebas:** AT-20, AT-21
 - **Comando:** `npm run test:e2e:db -- tests/e2e-db/move-card.spec.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
-- **Hecho cuando:** RED (sin cableado no hay menú en el tablero): «AT-20 Lucía mueve un ticket con el menú, recarga y sigue en la columna con un evento status_changed suyo», «AT-20 si el servidor rechaza el movimiento la tarjeta vuelve y aparece un aviso» y «AT-21 solo con teclado el cambio se guarda y el foco es visible», más «AT-19 el HTML del servidor sigue llevando el contenido de las tarjetas» en unitarias. GREEN con `InteractiveBoard` (componente cliente con `useOptimistic` y `useTransition`, llama a `moveTicket`, muestra `Notice` de error), una ranura opcional de acciones en `BoardView`/`TicketCardView` que mantiene el HTML de servidor, y la página usando el tablero interactivo. Los E2E van con el candado de la base y la pila local.
+- **Hecho cuando:** RED con la expectativa invertida a propósito, porque P3 ya cumple lo pedido y el E2E necesita el candado de la base: «AT-20 Lucía mueve un ticket con el menú, recarga y sigue en la columna con un evento status_changed suyo», «AT-20 si el servidor rechaza el movimiento la tarjeta vuelve a su columna y aparece un aviso» y «AT-21 solo con teclado el cambio se guarda, Escape cierra el menú y el foco es visible». GREEN con las expectativas correctas.
 
 ## 4. Fuera de alcance
 
