@@ -30,4 +30,4 @@ Ninguna.
 
 ## 7. Pull request
 
-Pendiente de abrir: `feat(lectura): consultas de lectura de tablero, lista, detalle y resumen [T3-09]`.
+https://github.com/ec-dani/fusuma/pull/35 · `feat(lectura): consultas de lectura de tablero, lista, detalle y resumen [T3-09]`
