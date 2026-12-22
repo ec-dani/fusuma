@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t6-04-pantallas-lectura
 security_review: required
-current_task: ""
+current_task: P1
 request_spec_sha256: 7c568acc83b9f1ff1d10ed2fa195c5a2ba54f9ba1994ecffd1195ac6427bdb2c
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:31:21Z
 created_at: 2026-12-22T13:08:50Z
-updated_at: 2026-12-22T14:51:57Z
+updated_at: 2026-12-22T14:53:20Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-22T14:51:57Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Lectura de los filtros de la URL | pending | — |
+| P1 | Lectura de los filtros de la URL | red | #1 RED |
 | P2 | Tarjeta y tablero (vista pura) | pending | — |
 | P3 | Página del tablero con guarda de rol | pending | — |
 | P4 | Tabla de la lista de administración | pending | — |
