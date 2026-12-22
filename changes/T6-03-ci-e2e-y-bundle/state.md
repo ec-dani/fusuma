@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t6-03-ci-e2e-y-bundle
 security_review: required
-current_task: P3
+current_task: ""
 request_spec_sha256: 6485b14bac0e3d5214e97ce7d1e7b70f4235356bfbc6138c346d932a478e3b22
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:21:20Z
 created_at: 2026-12-22T10:02:12Z
-updated_at: 2026-12-22T10:53:48Z
+updated_at: 2026-12-22T10:57:37Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-22T10:53:48Z
 | --- | --- | --- | --- |
 | P1 | `checkE2e` y `e2e.yml` (T6-03) | done | #4 CHECK |
 | P2 | `checkBundle` y `bundle.yml` (T2-14) | done | #8 CHECK |
-| P3 | `findBundleLeaks` (T2-14) | in-progress | — |
+| P3 | `findBundleLeaks` (T2-14) | done | #12 CHECK |
 | P4 | `findPublicSecretNames`, `findUnignoredEnv` y la entrada de línea de órdenes (T2-14) | pending | — |
 | P5 | Entorno de la pila local y configuración de Playwright (T6-03) | pending | — |
 | P6 | Sesiones por API y rutas sin sesión, AT-33 (T6-03) | pending | — |
