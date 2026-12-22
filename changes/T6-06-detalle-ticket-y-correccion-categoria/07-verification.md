@@ -9,18 +9,18 @@ Resultado de `node scripts/harness/cli.ts verify T6-06`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 15.5 |
-| lint | `npm run lint` | ok | 18.5 |
-| format | `npm run format:check` | ok | 5.9 |
-| unit | `npm run test:unit` | ok | 47.3 |
+| typecheck | `npm run typecheck` | ok | 8.9 |
+| lint | `npm run lint` | ok | 13.4 |
+| format | `npm run format:check` | ok | 7 |
+| unit | `npm run test:unit` | ok | 44.4 |
 | db | `npm run test:db (sin pruebas relacionadas)` | no aplica | 0 |
-| e2e | `npm run test:e2e` | ok | 30.2 |
-| build | `npm run build` | ok | 15.4 |
-| audit | `npm audit --audit-level=high` | ok | 4.3 |
+| e2e | `npm run test:e2e` | ok | 20.2 |
+| build | `npm run build` | ok | 13.4 |
+| audit | `npm audit --audit-level=high` | ok | 3.7 |
 | harness-tests | `node --test (sin pruebas afectadas)` | no aplica | 0 |
-| harness | `node scripts/harness/cli.ts check --change T6-06` | falla | 2.8 |
+| harness | `node scripts/harness/cli.ts check --change T6-06` | ok | 2.3 |
 
-Commit verificado: `5c9299be76fd` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T22:24:54Z
+Commit verificado: `c7d1979eca08` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T22:27:59Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
