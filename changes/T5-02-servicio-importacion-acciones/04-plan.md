@@ -4,7 +4,7 @@
 
 ## 1. Estrategia
 
-Siete tareas para las dos del backlog: el servicio de importación con su puerto de lectura y sus pruebas (P1 a P3, T5-02), el servicio de reintento (P4 y P5) y las Server Actions (P6 y P7, T5-04). Las unitarias (P1, P4, P6, P7) no dependen de nada sin fusionar; las DB (P2, P3, P5) necesitan `import_email_tickets` de T3-06 (PR 27) en `main`, y P6 y P7 necesitan `requireAdmin()` y el cliente de sistema de T2-11 (L3).
+Ocho tareas para las dos del backlog: el servicio de importación con su puerto de lectura y sus pruebas (P1 a P3, T5-02), el servicio de reintento (P4 y P5) y las Server Actions (P6 y P7, T5-04). Las unitarias (P1, P4, P6, P7) no dependen de nada sin fusionar; las DB (P2, P3, P5) necesitan `import_email_tickets` de T3-06 (PR 27) en `main`, y P6 y P7 necesitan `requireAdmin()` y el cliente de sistema de T2-11 (L3).
 
 Todas con TDD. En P1, P2, P4, P6 y P7 el RED es el módulo o la constante que no existen. P3 y P5 prueban contra la base real un servicio que ya cumple lo pedido, así que su RED lleva la expectativa invertida a propósito (DA-7). Nivel U con dobles de los puertos y nivel DB con el cliente de sistema, la factoría de T2-08 y el clasificador falso (nunca el modelo real).
 
@@ -79,6 +79,17 @@ Todas con TDD. En P1, P2, P4, P6 y P7 el RED es el módulo o la constante que no
 - **TDD:** obligatorio
 - **DoD:** §2, §3.2
 - **Hecho cuando:** RED (la constante y el módulo no existen): «TP-10 la duración máxima de las acciones de administración es de 300 segundos» y «TP-10 las acciones reales solo exportan importEmails y retryClassification y llaman a requireAdmin primero» (con módulos simulados); GREEN: pasan, y `ingest.ts` (`"use server"`, solo `importEmails` y `retryClassification` asíncronas) conecta `requireAdmin`, el cliente de sistema, `getClassifier` y `loadEmailPool` con el núcleo de P6 y pasa `typecheck`, `lint` y `build` (CA-17). Necesita T2-11 en `main`.
+
+
+### P8 · Errores internos de las acciones (hallazgo I1 de la revisión)
+
+- **Depende de:** P6
+- **Ficheros:** `tests/unit/actions/ingest-core.test.ts`
+- **Pruebas:** TP-10
+- **Comando:** `npm run test:unit -- tests/unit/actions/ingest-core.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** RED con la expectativa invertida a propósito (el núcleo ya cumple lo pedido, como en P3 y P5): «TP-10 acciones: un error de la base al reintentar o una excepción inesperada devuelven el mensaje genérico sin asunto, cuerpo ni ids». GREEN con la expectativa correcta: ni el resultado ni el espía de `console.error` contienen el asunto, el cuerpo, el uuid ni el mensaje de la excepción, en `importEmails` y en `retryClassification`.
 
 ## 3. Orden y paralelismo
 
