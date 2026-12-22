@@ -30,13 +30,13 @@ Dos comportamientos, cada uno con TDD y una prueba unitaria con el modelo simula
 
 ### P3 · Comprobación con el modelo real (SYN-30 y MAIL-017)
 
-- **Depende de:** P1, P2 y el visto bueno de Dani en el hilo
+- **Depende de:** P1, P2
 - **Ficheros:** ninguno (script de un solo uso fuera del repositorio; la salida literal va a `07-verification.md`)
 - **Pruebas:** AT-38 (CA-6)
 - **Comando:** `npx tsx --env-file-if-exists=.env.local C:/Users/jorge/AppData/Local/Temp/claude/s/598346284011/scratchpad/probe014.mts`
 - **TDD:** no aplica: ejecución EVAL contra el modelo real, sin código de producción.
 - **DoD:** §2, §3.3, §3.6
-- **Hecho cuando:** SYN-30 y MAIL-017 salen `acceso`, sin `refused` ni `config_error`.
+- **Hecho cuando:** con el visto bueno de Dani, SYN-30 y MAIL-017 salen `acceso`, sin `refused` ni `config_error`.
 
 ## 3. Orden y paralelismo
 
