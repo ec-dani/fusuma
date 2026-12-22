@@ -692,6 +692,8 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04** (TP-11 
 
 #### T3-02 · Funciones `move_ticket` y `mark_ticket_seen`
 
+**Estado:** hecha en el cambio T3-02 el 22/12/2026 (`changes/T3-02-funciones-usuario-mover-corregir-alta/`).
+
 Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
 
 **Referencias:** DATA_MODEL §5, §5.1 · DOMAIN_MODEL §5 · INV-08 · R-15
@@ -710,6 +712,8 @@ Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
 **Cubre:** RF-18, RF-28, RF-29, RF-35, RF-36, SEC-02, SEC-03
 
 #### T3-03 · Función `correct_ticket_category`
+
+**Estado:** hecha en el cambio T3-02 el 22/12/2026 (`changes/T3-02-funciones-usuario-mover-corregir-alta/`).
 
 Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
 
@@ -750,6 +754,8 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 **Cubre:** RF-29, RF-31, RF-32, SEC-02
 
 #### T3-05 · Función `create_manual_ticket`
+
+**Estado:** hecha en el cambio T3-02 el 22/12/2026 (`changes/T3-02-funciones-usuario-mover-corregir-alta/`).
 
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 

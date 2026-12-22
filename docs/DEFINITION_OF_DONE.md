@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.5, 22/12/2026 (CHG-010: §2.5, la suite completa de DB es del job `db` de la CI). v1.3, 20/12/2026 (CHG-004: §1, el rebase no reabre; §2.1, la versión de un documento compartido la sube la consolidación, no cada tarea). v1.2, 19/12/2026 (CHG-001, alcance del MVP: la condición de inicio es de la implementación, DM-08; excepción de los cambios agrupados, DM-10; T3-12 y T6-13; axe fuera del MVP, DM-03; entrega del MVP). v1.1: decisiones de planificación cerradas |
+| Estado | Borrador v1.5, 22/12/2026 (CHG-010: §2.5, la suite completa de DB es del job `db` de la CI). v1.4, 21/12/2026 (CHG-009: §2.5, «CI en verde» condiciona dar por verificado). v1.3, 20/12/2026 (CHG-004: §1, el rebase no reabre; §2.1, la versión de un documento compartido la sube la consolidación, no cada tarea). v1.2, 19/12/2026 (CHG-001, alcance del MVP: la condición de inicio es de la implementación, DM-08; excepción de los cambios agrupados, DM-10; T3-12 y T6-13; axe fuera del MVP, DM-03; entrega del MVP). v1.1: decisiones de planificación cerradas |
 | Fuentes | [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) (RNF) · [ARCHITECTURE](ARCHITECTURE.md) · [DATA_MODEL](DATA_MODEL.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [MVP_SCOPE](MVP_SCOPE.md) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [TEST_PLAN](TEST_PLAN.md) |
 
@@ -54,7 +54,7 @@ Aplica a todas las tareas que cambian el repositorio.
 ### 2.5 Integración
 
 - [ ] PR con la plantilla: id de la tarea, resumen, referencias, pruebas añadidas y cualquier desviación de la especificación.
-- [ ] CI en verde: typecheck, lint, unitarias, build, audit y, según lo que toque la tarea, DB y E2E. La suite completa de DB la ejecuta el job `db` de la CI, obligatorio en `main`; en local, `verify` solo ejecuta las pruebas DB relacionadas con el cambio (HARNESS_SPEC §6.2).
+- [ ] CI en verde: typecheck, lint, unitarias, build, audit y, según lo que toque la tarea, DB y E2E, y en los cambios del harness los checks `harness-consistency` y `harness-ready`. Hasta que lo está, la tarea no se da por verificada ni lista para fusionar (HARNESS_SPEC §6.3). Las pruebas del harness que `verify` omite en local las ejecuta la CI. La suite completa de DB la ejecuta el job `db` de la CI, obligatorio en `main`; en local, `verify` solo ejecuta las pruebas DB relacionadas con el cambio (HARNESS_SPEC §6.2).
 - [ ] Revisado por otra persona o por un segundo agente que no la implementó, con los comentarios resueltos.
 - [ ] Fusión squash con título `tipo(ámbito): descripción [T?-??]` (DP-08, RNF-07). En un cambio agrupado, el id es el del cambio y el cuerpo cita las demás tareas (DM-10).
 - [ ] El README se actualiza si la tarea cambia el arranque local, los scripts, las variables o una decisión que el README documenta.

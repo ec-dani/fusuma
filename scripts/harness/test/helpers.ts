@@ -82,6 +82,8 @@ export const baseEnv = (): NodeJS.ProcessEnv => {
   delete env.CLAUDE_PROJECT_DIR;
   delete env.CLAUDE_CODE_ENTRYPOINT;
   delete env.PR_TITLE;
+  // Un `node --test` lanzado desde una prueba heredaría el contexto del ejecutor y saldría siempre con 0 (HT-33).
+  delete env.NODE_TEST_CONTEXT;
   return env;
 };
 
