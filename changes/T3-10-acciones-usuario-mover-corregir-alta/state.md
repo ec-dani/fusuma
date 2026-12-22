@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:48:30Z
 created_at: 2026-12-22T10:38:15Z
-updated_at: 2026-12-22T10:53:26Z
+updated_at: 2026-12-22T10:56:22Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-22T10:53:26Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | `ActionResult` y traducción de errores | pending | — |
+| P1 | `ActionResult` y traducción de errores | done | #3 CHECK |
 | P2 | `moveTicket`: llamada, errores y revalidación | pending | — |
 | P3 | `moveTicket`: sesión y entrada | pending | — |
 | P4 | `markTicketSeen` | pending | — |
