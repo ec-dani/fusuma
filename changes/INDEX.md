@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T6-12](T6-12-formulario-alta-manual/state.md) | Formulario de alta manual | feature | implementation | — | — | `t6-12-formulario-alta-manual` |
+| [T6-12](T6-12-formulario-alta-manual/state.md) | Formulario de alta manual | feature | verification | — | — | `t6-12-formulario-alta-manual` |
 
 ## Cambios cerrados
 

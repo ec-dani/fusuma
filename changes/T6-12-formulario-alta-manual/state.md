@@ -4,7 +4,7 @@ title: "Formulario de alta manual"
 type: feature
 level: light
 source: backlog
-phase: implementation
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: t6-12-formulario-alta-manual
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T16:37:54Z
 created_at: 2026-12-22T16:28:02Z
-updated_at: 2026-12-22T20:55:02Z
+updated_at: 2026-12-22T20:58:06Z
 ---
 # Estado del cambio
 
@@ -39,6 +39,7 @@ updated_at: 2026-12-22T20:55:02Z
 | 2026-12-22T16:35:34Z | awaiting-approval | specification | Claude | Reapertura: Incluir el enlace «Nuevo ticket» desde la administración (propuesta de coordinación, aún sin aprobar) |
 | 2026-12-22T16:37:54Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 4d764107) |
 | 2026-12-22T16:44:29Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
+| 2026-12-22T20:58:06Z | implementation | verification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
