@@ -4,7 +4,7 @@ title: "Funciones de sistema `apply_ticket_classification` y `record_classificat
 type: feature
 level: full
 source: backlog
-phase: completion
+phase: done
 blocked: false
 blocked_reason: ""
 branch: t3-07-funciones-sistema-clasificacion
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T21:52:40Z
 created_at: 2026-12-21T21:42:13Z
-updated_at: 2026-12-22T02:16:31Z
+updated_at: 2026-12-22T02:16:36Z
 ---
 # Estado del cambio
 
@@ -51,6 +51,7 @@ updated_at: 2026-12-22T02:16:31Z
 | 2026-12-22T02:08:59Z | completion | done | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:09:50Z | done | verification | Claude | Vuelta a verificación desde done para reverificar tras integrar main (PR sin fusionar) |
 | 2026-12-22T02:16:31Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-22T02:16:36Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
