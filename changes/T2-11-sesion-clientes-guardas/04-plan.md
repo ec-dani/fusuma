@@ -89,9 +89,19 @@ Se construye de dentro afuera y cada tarea deja el repositorio en verde: primero
 - **Hecho cuando:** con doble de `@supabase/ssr`: sin sesión, o con `getClaims` con error o que lanza, redirige a `/login` (`Location` exacto, mismo origen) en `/`, `/board`, `/admin` y `/tickets/x`, conserva en la redirección las cookies que limpie el cliente y deja pasar `/login` (CA-9); `config = { matcher: ["<literal>"] }` va literal en `src/proxy.ts`, y la prueba lo importa y lo evalúa envuelto en `^…$` (CA-10); con sesión llama a `getClaims()`, copia cookies y cabeceras de `setAll` a la respuesta y no consulta `profiles` ni llama a `getSession` (CA-11); antes de fijar DD-4 se comprueba si el proxy puede importar `getConfig` (si no, `parseSupabaseConfig(process.env)`); lee la configuración con `parseSupabaseConfig(process.env)` (DD-4). Después de la implementación, `npm run build` sigue en verde sin variables de entorno.
 
 
+### P9 · Ajustes que descubrió la verificación (T2-11)
+
+- **Depende de:** P8
+- **Ficheros:** `tests/unit/actions/auth.test.ts`, `tests/unit/proxy/proxy.test.ts`, `tests/unit/supabase/clients.test.ts`, `playwright.config.ts`, `tests/unit/playwright-config.test.ts`, `tests/e2e/test-infra.spec.ts`, `tests/e2e/security-headers.spec.ts`
+- **Pruebas:** TP-10, TP-17, TP-18
+- **Comando:** `npm run test:unit -- tests/unit/actions tests/unit/proxy tests/unit/supabase`
+- **TDD:** no aplica: ajustes de datos de prueba y de la configuración E2E que detectaron `verify` (REV-04 en `test:db` y el arranque de Playwright); no cambian comportamiento de producción
+- **DoD:** §2, §3.2
+- **Hecho cuando:** los valores ficticios de las claves en los tests de P1, P6 y P8 no coinciden con el patrón de REV-04 (`sb_publishable_test123`, como el resto del repositorio); `webServer.url` de Playwright apunta a `/favicon.ico` y los specs TP-20 y TP-03 esperan 307 a `/login` con `maxRedirects: 0` (DA-9); `verify T2-11` en verde.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8. Sin paralelismo: una tarea en curso a la vez y P6 necesita P3 y P5. P4 usa la base local: se ejecuta con el candado.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9. Sin paralelismo: una tarea en curso a la vez y P6 necesita P3 y P5. P4 usa la base local: se ejecuta con el candado.
 
 ## 4. Riesgos del plan
 
