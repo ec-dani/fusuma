@@ -105,9 +105,9 @@ Se construye de dentro afuera y cada tarea deja el repositorio en verde: primero
 - **Ficheros:** `src/proxy.ts`, `src/server/supabase/guards.ts`, `src/server/supabase/session.ts`, `src/server/actions/auth.ts`, `tests/unit/proxy/proxy.test.ts`, `tests/unit/supabase/clients.test.ts`, `tests/unit/supabase/guards.test.ts`, `tests/e2e/security-headers.spec.ts`
 - **Pruebas:** TP-17, TP-10, TP-03
 - **Comando:** `npm run test:unit -- tests/unit/proxy tests/unit/supabase`
-- **TDD:** obligatorio (el RED es la prueba de que el proxy no acepta un token cuyo `role` no es `authenticated`)
+- **TDD:** obligatorio
 - **DoD:** §2, §3.2
-- **Hecho cuando:** el proxy exige `role === "authenticated"` además de un `sub` no vacío (alineado con CA-2); `GuardRole` es `UserRole` de `@/domain/enums` y el resultado `forbidden` es una única constante congelada que reutiliza `session.ts`; `signIn` valida el correo con `z.email()`; la prueba del `setAll` que lanza comprueba que `getClaims` sigue devolviendo los mismos claims; TP-03 recupera una comprobación de las cuatro cabeceras en un 404 que no pasa por el proxy (`/ruta-que-no-existe.txt`); `verify T2-11` en verde.
+- **Hecho cuando:** (el RED es la prueba de que el proxy no acepta un token cuyo `role` no es `authenticated`) el proxy exige `role === "authenticated"` además de un `sub` no vacío (alineado con CA-2); `GuardRole` es `UserRole` de `@/domain/enums` y el resultado `forbidden` es una única constante congelada que reutiliza `session.ts`; `signIn` valida el correo con `z.email()`; la prueba del `setAll` que lanza comprueba que `getClaims` sigue devolviendo los mismos claims; TP-03 recupera una comprobación de las cuatro cabeceras en un 404 que no pasa por el proxy (`/ruta-que-no-existe.txt`); `verify T2-11` en verde.
 
 ## 3. Orden y paralelismo
 
