@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:39:39Z
 created_at: 2026-12-22T02:29:27Z
-updated_at: 2026-12-22T06:33:53Z
+updated_at: 2026-12-22T06:41:38Z
 ---
 # Estado del cambio
 
@@ -31,7 +31,7 @@ updated_at: 2026-12-22T06:33:53Z
 | P4 | `correct_ticket_category`: corrección, responsable, revisión y visibilidad | done | #12 CHECK |
 | P5 | `correct_ticket_category`: reapertura de un Resuelto y misma categoría | done | #15 CHECK |
 | P6 | `correct_ticket_category`: errores, mismo responsable, marca y concurrencia | done | #18 CHECK |
-| P7 | `create_manual_ticket` | pending | — |
+| P7 | `create_manual_ticket` | done | #21 CHECK |
 
 ## Historial
 
@@ -49,3 +49,4 @@ updated_at: 2026-12-22T06:33:53Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-22T05:07:46Z · Hallazgo en P2: en las funciones con visibilidad manual, 'assignee_id = auth.uid()' es NULL en un ticket sin clasificar; hay que usar coalesce(..., false) o el IF no se cumple y filtra ticket_not_classified. Aplicar en mark_ticket_seen y en las demás.
+- 2026-12-22T06:36:03Z · P6: la prueba de concurrencia de la corrección (AT-17) pasó ya en el RED sin FOR UPDATE (carrera no determinista); queda como regresión, el bloqueo está en el código.

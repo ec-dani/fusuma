@@ -176,6 +176,51 @@ begin
 end
 $$;
 
+create function public.create_manual_ticket(
+  p_from_name text,
+  p_from_email text,
+  p_subject text,
+  p_body text
+) returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_uid uuid := (select auth.uid());
+  v_name text := regexp_replace(p_from_name, '^\s+|\s+$', '', 'g');
+  v_email text := regexp_replace(p_from_email, '^\s+|\s+$', '', 'g');
+  v_subject text := regexp_replace(p_subject, '^\s+|\s+$', '', 'g');
+  v_body text := regexp_replace(p_body, '^\s+|\s+$', '', 'g');
+  v_id uuid;
+begin
+  -- El rol va antes que la validación: un responsable no aprende nada de las reglas (DD-3).
+  if v_uid is null or not private.is_admin() then
+    raise exception using errcode = 'P0001', message = 'forbidden';
+  end if;
+
+  -- Mismos límites y formato que los CHECK de `tickets` (DATA_MODEL §3.3), con un error de dominio.
+  if v_name is null or char_length(v_name) not between 1 and 120
+     or v_email is null or char_length(v_email) > 254 or v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+     or v_subject is null or char_length(v_subject) not between 1 and 200
+     or v_body is null or char_length(v_body) not between 1 and 10000 then
+    raise exception using errcode = 'P0001', message = 'invalid_input';
+  end if;
+
+  insert into public.tickets (source, from_name, from_email, subject, body, received_at, created_by)
+  values ('manual_entry', v_name, v_email, v_subject, v_body, now(), v_uid)
+  returning id into v_id;
+
+  insert into public.ticket_events (ticket_id, type, actor_id)
+  values (v_id, 'created', v_uid);
+
+  return v_id;
+end
+$$;
+
+revoke execute on function public.create_manual_ticket(text, text, text, text) from public, anon;
+grant execute on function public.create_manual_ticket(text, text, text, text) to authenticated;
+
 revoke execute on function public.correct_ticket_category(uuid, text, public.resolved_correction_action)
   from public, anon;
 grant execute on function public.correct_ticket_category(uuid, text, public.resolved_correction_action)

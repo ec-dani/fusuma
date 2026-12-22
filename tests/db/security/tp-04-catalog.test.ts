@@ -107,6 +107,7 @@ describe("Auditoría de catálogo", () => {
         "public.move_ticket",
         "public.mark_ticket_seen",
         "public.correct_ticket_category",
+        "public.create_manual_ticket",
       ]),
     ).toEqual([]);
     const tables = readTables();

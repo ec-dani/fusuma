@@ -4,7 +4,7 @@ import { anonClient, secretClient } from "../harness/clients";
 import { createTicket } from "../harness/factory";
 import { query } from "../harness/sql";
 import { readEvents, readTicket } from "./helpers";
-import { moveTicket } from "./user-helpers";
+import { as, moveTicket } from "./user-helpers";
 
 // Firma y llamada de cada función de usuario; cada tarea añade la suya (CA-1).
 const USER_FUNCTIONS = [
@@ -29,6 +29,16 @@ const USER_FUNCTIONS = [
       p_ticket_id: ticketId,
       p_category: "facturacion",
       p_resolved_action: null,
+    }),
+  },
+  {
+    signature: "public.create_manual_ticket(text, text, text, text)",
+    name: "create_manual_ticket",
+    args: () => ({
+      p_from_name: "Ana",
+      p_from_email: "ana@example.com",
+      p_subject: "Asunto",
+      p_body: "Cuerpo",
     }),
   },
 ];
@@ -109,5 +119,39 @@ describe("move_ticket: errores", () => {
     expect((await readTicket(pending.id)).classification_status).toBe(
       "pending",
     );
+  });
+});
+
+describe("create_manual_ticket: permisos", () => {
+  it("AT-32 create_manual_ticket: un responsable recibe forbidden aunque los datos sean inválidos, la clave secreta sin usuario también y anon recibe 42501", async () => {
+    const lucia = await as("lucia");
+    const valid = {
+      p_from_name: "Ana",
+      p_from_email: "ana@example.com",
+      p_subject: "Asunto",
+      p_body: "Cuerpo",
+    };
+    const count = async () =>
+      (
+        await secretClient()
+          .from("tickets")
+          .select("id", { count: "exact", head: true })
+          .eq("source", "manual_entry")
+      ).count;
+    const before = await count();
+
+    for (const args of [valid, { ...valid, p_from_email: "mal" }]) {
+      const result = await lucia.rpc("create_manual_ticket", args);
+      expect(result.error).toMatchObject({
+        code: "P0001",
+        message: "forbidden",
+      });
+    }
+    const noUser = await secretClient().rpc("create_manual_ticket", valid);
+    expect(noUser.error).toMatchObject({ code: "P0001", message: "forbidden" });
+    const anon = await anonClient().rpc("create_manual_ticket", valid);
+    expect(anon.error?.code).toBe("42501");
+
+    expect(await count()).toBe(before);
   });
 });
