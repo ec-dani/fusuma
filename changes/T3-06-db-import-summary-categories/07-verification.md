@@ -9,20 +9,22 @@ Resultado de `node scripts/harness/cli.ts verify T3-06`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 31.8 |
-| lint | `npm run lint` | ok | 27.1 |
-| format | `npm run format:check` | ok | 5.5 |
-| unit | `npm run test:unit` | ok | 31.2 |
-| db | `npm run test:db` | ok | 338.3 |
+| typecheck | `npm run typecheck` | ok | 42.3 |
+| lint | `npm run lint` | ok | 45.4 |
+| format | `npm run format:check` | ok | 14.8 |
+| unit | `npm run test:unit` | ok | 62.7 |
+| db | `npm run test:db` | ok | 757 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 21 |
-| audit | `npm audit --audit-level=high` | ok | 6.5 |
-| harness | `node scripts/harness/cli.ts check --change T3-06` | ok | 3.2 |
+| build | `npm run build` | ok | 75.4 |
+| audit | `npm audit --audit-level=high` | ok | 20.3 |
+| harness | `node scripts/harness/cli.ts check --change T3-06` | ok | 9.9 |
 
-Commit verificado: `af1c71379b02` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T00:17:17Z
+Commit verificado: `10fa9913d240` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T02:25:18Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
+
+Nota: tras integrar `main` (T2-09, T4-09, T3-07 y T5-01) con el PR sin fusionar, `verify` se repitió sobre `10fa9913d240` con los 9 gates en verde. Las filas de abajo citan la primera ejecución (`af1c713`); el resultado de cada prueba se mantiene en la segunda. En la integración se resolvieron conflictos en `at-41-migrations` (orden `classification_functions`, `import_email_tickets`, `ticket_summary`), `tp-04-trigger-functions` y `DATA_MODEL` §5.2.
 
 Ejecución de §1 (gate `db`, `npm run test:db`, 75 pruebas) sobre el commit `af1c71379b02`. Las rutas son de `tests/db/`.
 
