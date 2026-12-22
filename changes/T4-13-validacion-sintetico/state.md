@@ -4,18 +4,18 @@ title: "Primera validación con el conjunto sintético"
 type: feature
 level: full
 source: backlog
-phase: impact
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t4-13-validacion-sintetico
-security_review: not-required
+security_review: required
 current_task: ""
 request_spec_sha256: ""
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-22T21:03:07Z
-updated_at: 2026-12-22T21:03:40Z
+updated_at: 2026-12-22T21:04:13Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-22T21:03:40Z
 | --- | --- | --- | --- | --- |
 | 2026-12-22T21:03:07Z | — | discovery | Claude | Cambio creado |
 | 2026-12-22T21:03:40Z | discovery | impact | Claude | Criterios de salida comprobados |
+| 2026-12-22T21:04:13Z | impact | specification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
