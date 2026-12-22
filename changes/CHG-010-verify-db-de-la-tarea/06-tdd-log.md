@@ -7,3 +7,6 @@
 | 1 | 2026-12-22T12:18:22Z | P1 | RED | `node --test --test-name-pattern="HT-36" scripts/harness/test/units.test.ts` | exit 1 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | 874eb44+ |
 | 2 | 2026-12-22T12:21:01Z | P1 | GREEN | `node --test --test-name-pattern="HT-36" scripts/harness/test/units.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 874eb44+ |
 | 3 | 2026-12-22T12:21:59Z | P1 | CHECK | `node --test --test-name-pattern="HT-36" scripts/harness/test/units.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | 874eb44+ |
+| 4 | 2026-12-22T12:25:47Z | P2 | RED | `node --test --test-name-pattern="HT-37" scripts/harness/test/flow.test.ts` | exit 4294967295 · sin informe (unknown) | ejecutor no reconocido: RED por código de salida | dad0529+ |
+| 5 | 2026-12-22T13:39:59Z | P2 | GREEN | `node --test --test-name-pattern="HT-37" scripts/harness/test/flow.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | dad0529+ |
+| 6 | 2026-12-22T13:43:13Z | P2 | CHECK | `node --test --test-name-pattern="HT-37" scripts/harness/test/flow.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | dad0529+ |

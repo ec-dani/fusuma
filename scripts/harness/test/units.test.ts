@@ -708,3 +708,10 @@ test('HT-36 tsconfig.json declara una sola clave en paths: la que resuelve la se
   const ts = JSON.parse(readFileSync(new URL('../../../tsconfig.json', import.meta.url), 'utf8')) as { compilerOptions: { paths: Record<string, string[]> } };
   assert.deepEqual(Object.keys(ts.compilerOptions.paths), ['@/*']);
 });
+
+test('HT-36 un cambio que solo borra una prueba DB deja la selección vacía', () => {
+  const borrada = `${DBT}functions/gone.test.ts`;
+  const r = ht.selectDbTests([borrada], [...DB_TESTS, borrada], dbReader);
+  assert.deepEqual(r.run, []);
+  assert.deepEqual(r.omitted, [...DB_TESTS].sort());
+});

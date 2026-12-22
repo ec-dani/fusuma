@@ -847,11 +847,11 @@ test('TP-19 HT-28 en done con un commit verificado inexistente, las ayudas de HC
 });
 
 // HT-33 · gate `harness-tests` de `verify` (HARNESS_SPEC §6.2 y §6.3).
-const SYNTHETIC_TESTS = ['units', 'suite', 'ci-quality', 'repo', 'flow'];
+const SYNTHETIC_TESTS = ['units', 'suite', 'ci-quality', 'ci-db', 'repo', 'flow'];
 
 /** Sustituye en el repositorio de ejemplo las pruebas reales del harness por unas sintéticas y rápidas. */
 function syntheticHarnessTests(r: TestRepo, failing: string[] = []): void {
-  for (const name of ['units', 'suite', 'ci-quality', 'repo', 'flow', 'helpers']) r.remove(`scripts/harness/test/${name}.test.ts`);
+  for (const name of ['units', 'suite', 'ci-quality', 'ci-db', 'repo', 'flow', 'helpers']) r.remove(`scripts/harness/test/${name}.test.ts`);
   r.remove('scripts/harness/test/helpers.ts');
   for (const name of SYNTHETIC_TESTS) {
     const body = failing.includes(name) ? "throw new Error('rojo a propósito');\n" : '';
@@ -923,4 +923,63 @@ test('TP-19 HT-33 harness.yml conserva la suite completa en la CI y git push y g
   assert.ok(workflow.includes('node --test "scripts/harness/test/*.test.ts"'), 'harness-consistency ejecuta la suite completa');
   const settings = JSON.parse(readFileSync(`${root}/.claude/settings.json`, 'utf8')) as { permissions: { ask: string[] } };
   for (const rule of ['Bash(git push)', 'Bash(git push *)', 'Bash(gh pr create*)']) assert.ok(settings.permissions.ask.includes(rule), `${rule} sigue en ask`);
+});
+
+// HT-37 · gate `db` de `verify` (HARNESS_SPEC §6.2, pruebas de base de datos).
+/** Repositorio de ejemplo con un `test:db` que anota sus argumentos y falla si recibe `bad.test.ts`. */
+function dbExample(r: TestRepo): void {
+  r.write('package.json', `${JSON.stringify({ name: 'ejemplo', scripts: { 'test:db': 'node db-runner.mjs' } }, null, 2)}\n`);
+  r.write('db-runner.mjs', "import { writeFileSync } from 'node:fs';\nconst args = process.argv.slice(2);\nwriteFileSync('db-args.txt', args.join(' '));\nprocess.exit(args.some((a) => a.endsWith('bad.test.ts')) ? 1 : 0);\n");
+  r.write('.gitignore', `${r.exists('.gitignore') ? r.read('.gitignore') : ''}db-args.txt\n`);
+  r.write('tests/db/a.test.ts', "import { h } from './helpers';\n");
+  r.write('tests/db/b.test.ts', '\n');
+  r.write('tests/db/helpers.ts', '\n');
+  r.commitAll('chore(repo): pruebas de base de datos de ejemplo [T3-04]');
+  syntheticHarnessTests(r); // un cambio en scripts/harness no debe lanzar las pruebas reales del harness dentro del ejemplo
+}
+
+const VER = 'changes/T3-04-assign-confirm/07-verification.md';
+
+test('TP-19 HT-37 verify ejecuta solo las pruebas DB relacionadas y lista las omitidas', () => {
+  const r = TestRepo.create();
+  try {
+    dbExample(r);
+    toImplementation(r);
+    toCompletion(r);
+    toVerificationAgain(r);
+    // Un auxiliar cambiado selecciona solo las pruebas que lo importan.
+    r.write('tests/db/helpers.ts', 'export const h = 1;\n');
+    r.commitAll('test(tickets): cambio de ejemplo en un auxiliar DB [T3-04]');
+    const out = r.cli(['verify', 'T3-04']);
+    assert.equal(out.status, 0, out.stdout + out.stderr);
+    assert.match(r.read(VER), /\| db \| `npm run test:db -- tests\/db\/a\.test\.ts` \| ok \|/);
+    assert.equal(r.read('db-args.txt'), 'tests/db/a.test.ts');
+    assert.match(out.stdout, /omitidas en local.*tests\/db\/b\.test\.ts/);
+    assert.match(out.stdout, /las ejecuta el job `db` de la CI/);
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-37 un cambio solo en scripts/harness o en scripts/eval-classifier.ts deja db en no aplica', () => {
+  const cases: Array<[string, (r: TestRepo) => void]> = [
+    ['scripts/harness/lib/zones.ts', (r) => r.write('scripts/harness/lib/zones.ts', `${r.read('scripts/harness/lib/zones.ts')}\n// cambio de ejemplo\n`)],
+    ['scripts/eval-classifier.ts', (r) => r.write('scripts/eval-classifier.ts', '// cambio de ejemplo\n')],
+  ];
+  for (const [nombre, cambia] of cases) {
+    const r = TestRepo.create();
+    try {
+      dbExample(r);
+      toImplementation(r);
+      toCompletion(r);
+      toVerificationAgain(r);
+      cambia(r);
+      r.commitAll('test(tickets): cambio de ejemplo [T3-04]');
+      const out = r.cli(['verify', 'T3-04']);
+      assert.equal(out.status, 0, nombre + out.stdout + out.stderr);
+      assert.match(r.read(VER), /\| db \| `[^`]*` \| no aplica \|/, nombre);
+    } finally {
+      r.cleanup();
+    }
+  }
 });
