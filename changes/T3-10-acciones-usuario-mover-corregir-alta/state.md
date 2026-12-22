@@ -4,7 +4,7 @@ title: "Server Actions de mover y marcar como visto"
 type: feature
 level: full
 source: backlog
-phase: verification
+phase: completion
 blocked: false
 blocked_reason: ""
 branch: t3-10-acciones-usuario-mover-corregir-alta
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:48:30Z
 created_at: 2026-12-22T10:38:15Z
-updated_at: 2026-12-22T11:20:44Z
+updated_at: 2026-12-22T12:06:42Z
 ---
 # Estado del cambio
 
@@ -53,6 +53,7 @@ updated_at: 2026-12-22T11:20:44Z
 | 2026-12-22T11:17:14Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-22T11:18:59Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-22T11:20:44Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-22T12:06:42Z | verification | completion | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
