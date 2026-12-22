@@ -5,7 +5,7 @@
 ## Requisitos
 
 - **Cumple:** RF-18 (mover), RF-35 (el administrador mueve cualquier ticket), RF-36 (marca «Reasignado» que quita quien actúa), RF-24, RF-33 y RF-34 (corregir con opción de Resuelto), RF-05, RF-12 y RF-23 (alta manual sin categoría y con límites), SEC-06, SEC-07, SEC-14 y SEC-15.
-- **Pone en riesgo:** RF-12 si la acción aceptara un campo de categoría; RN/INV de la base de datos si una acción usara la clave secreta para saltarse la función. Se mitigan con Zod estricto (sin campos extra) y con el cliente de usuario en las tres acciones de comando.
+- **Pone en riesgo:** RF-12 si la acción aceptara un campo de categoría; RN/INV de la base de datos si una acción usara la clave secreta para saltarse la función. Se mitigan con Zod estricto (sin campos extra) en `moveTicket`, `markTicketSeen` y `correctTicketCategory`, con un esquema del alta que toma solo sus cuatro campos (ignora `category` y los `$ACTION_*` de Next), y con el cliente de usuario en las tres acciones de comando.
 - **No cambia** ningún requisito ni criterio: implementa tres fichas ya aprobadas.
 
 ## Arquitectura

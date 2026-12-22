@@ -6,7 +6,7 @@
 
 Todo es nivel U (Vitest): las acciones se prueban con dobles de `requireUser`, `requireAdmin`, `createUserClient`, `createSystemClient`, `next/cache` y el clasificador (DD-6), como `tests/unit/actions/auth.test.ts`. Ninguna prueba usa base de datos, modelo ni secretos reales; las funciones de Postgres ya están cubiertas por el cambio T3-02.
 
-Orden: primero el tipo `ActionResult` y la traducción de errores (puro, base de las demás), después cada acción de menor a mayor. Dentro de cada acción se escribe antes el camino con llamada y errores con código mínimo y después la guarda de sesión y la validación, de modo que cada RED posterior falla por una razón real (sin guarda, el doble de sesión «sin sesión» sí llama a la base de datos). Las acciones nuevas completas (`markTicketSeen`, `createManualTicket`) arrancan en RED porque la función no existe.
+Orden: primero el tipo `ActionResult` y la traducción de errores (puro, base de las demás), después cada acción de menor a mayor. Dentro de cada acción se escribe antes el camino con llamada y errores con código mínimo y después la guarda de sesión y la validación, de modo que cada RED posterior falla por una razón real (sin guarda, el doble de sesión «sin sesión» sí llama a la base de datos). `markTicketSeen` arranca en RED completo porque la función no existe; `createManualTicket` sigue el mismo patrón incremental que las otras (creación, después rol y validación, después clasificación). La acción obtiene el clasificador de `createClassifier(getConfig().classifier)` (DD-8) y las pruebas doblan la fábrica y la configuración.
 
 ## 2. Tareas
 
@@ -48,7 +48,7 @@ Orden: primero el tipo `ActionResult` y la traducción de errores (puro, base de
 - **Comando:** `npm run test:unit -- tests/unit/actions/mark-ticket-seen.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.2
-- **Hecho cuando:** RED: «TP-10 markTicketSeen sin sesión devuelve forbidden sin llamar a la base de datos», «TP-10 markTicketSeen con un id inválido devuelve invalid_input», «AT-33 markTicketSeen llama a mark_ticket_seen con el cliente de usuario, devuelve el booleano y revalida», «AT-33 markTicketSeen traduce el error de la base de datos»; GREEN y todo en verde (CA-1 a CA-4 para esta acción).
+- **Hecho cuando:** RED: «TP-10 markTicketSeen sin sesión devuelve forbidden sin validar, sin crear el cliente y sin llamar a la base de datos», «TP-10 markTicketSeen con un id inválido devuelve invalid_input», «AT-33 markTicketSeen llama a mark_ticket_seen con el cliente de usuario, devuelve el booleano y revalida», «AT-33 markTicketSeen traduce el error de la base de datos»; GREEN y todo en verde (CA-1 a CA-4 para esta acción).
 
 ### P5 · `correctTicketCategory`: llamada y errores
 
@@ -70,29 +70,49 @@ Orden: primero el tipo `ActionResult` y la traducción de errores (puro, base de
 - **DoD:** §2, §3.2
 - **Hecho cuando:** RED: «TP-10 correctTicketCategory sin sesión o con un responsable devuelve forbidden sin validar y sin llamar a la base de datos», «TP-10 correctTicketCategory con una categoría desconocida, una opción fuera de las tres o campos de más devuelve invalid_input sin llamar a la base de datos»; GREEN con `requireAdmin` y Zod estricto delante de la llamada y todo en verde (CA-5, CA-6).
 
-### P7 · `createManualTicket`: rol, validación y creación
+### P7 · `createManualTicket`: creación y error de la función
 
 - **Depende de:** P1
-- **Ficheros:** `src/server/actions/create-manual-ticket.ts`, `tests/unit/actions/create-manual-ticket.test.ts`
-- **Pruebas:** AT-26 (U), AT-12 (acción), TP-10
-- **Comando:** `npm run test:unit -- tests/unit/actions/create-manual-ticket.test.ts`
-- **TDD:** obligatorio
-- **DoD:** §2, §3.2
-- **Hecho cuando:** RED: «TP-10 createManualTicket sin sesión o con un responsable devuelve forbidden sin crear ningún cliente ni llamar al clasificador», «AT-26 createManualTicket con nombre, email, asunto o cuerpo fuera de límites devuelve invalid_input con errores por campo, sin ticket y sin clasificador», «AT-26 un campo category del formulario no llega a la función», «AT-12 createManualTicket llama a create_manual_ticket con el cliente de usuario y devuelve el id», «TP-10 createManualTicket traduce un error de la función sin crear el cliente de sistema»; GREEN y todo en verde (CA-9, CA-10, CA-11, CA-14, y la mitad de CA-12 sin clasificar).
-
-### P8 · `createManualTicket`: clasificación y fallo
-
-- **Depende de:** P7
 - **Ficheros:** `src/server/actions/create-manual-ticket.ts`, `tests/unit/actions/create-manual-ticket.test.ts`
 - **Pruebas:** AT-12 (acción), TP-10
 - **Comando:** `npm run test:unit -- tests/unit/actions/create-manual-ticket.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.2
-- **Hecho cuando:** RED: «AT-12 createManualTicket clasifica el ticket creado con el cliente de sistema y el clasificador, y devuelve classified», «AT-12 si el servicio informa de un fallo, no guarda el resultado o lanza, devuelve ok con unclassified y conserva el ticket», «TP-10 createManualTicket no escribe nombre, email, asunto ni cuerpo en el log en ningún camino»; GREEN con la llamada al servicio de T5-01 después de la creación y todo en verde (CA-12, CA-13, CA-15). La prueba del log puede pasar en RED si el código no registra nada; se anota con `note` como regresión.
+- **Hecho cuando:** RED: «AT-12 createManualTicket llama a create_manual_ticket con el cliente de usuario y devuelve el id y unclassified», «TP-10 createManualTicket traduce un error de la función sin crear el cliente de sistema»; GREEN con código mínimo (sin guarda ni Zod, sin clasificar) y todo en verde (parte de CA-12 y CA-14). Si «sin crear el cliente de sistema» pasa de entrada porque el código mínimo aún no lo crea, se anota con `note` como regresión.
+
+### P8 · `createManualTicket`: rol y validación
+
+- **Depende de:** P7
+- **Ficheros:** `src/server/actions/create-manual-ticket.ts`, `tests/unit/actions/create-manual-ticket.test.ts`
+- **Pruebas:** AT-26 (U), TP-10
+- **Comando:** `npm run test:unit -- tests/unit/actions/create-manual-ticket.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.2
+- **Hecho cuando:** RED: «TP-10 createManualTicket sin sesión o con un responsable devuelve forbidden sin validar, sin crear ningún cliente ni llamar al clasificador», «AT-26 createManualTicket con nombre, email, asunto o cuerpo fuera de límites devuelve invalid_input con fieldErrors fromName, fromEmail, subject y body, sin ticket y sin clasificador», «AT-26 un campo category y los $ACTION_ del formulario se ignoran y no llegan a la función»; GREEN con `requireAdmin` y el esquema Zod de los cuatro campos y todo en verde (CA-9, CA-10, CA-11).
+
+### P9 · `createManualTicket`: clasificación, fallo y log sin contenido
+
+- **Depende de:** P8
+- **Ficheros:** `src/server/actions/create-manual-ticket.ts`, `tests/unit/actions/create-manual-ticket.test.ts`
+- **Pruebas:** AT-12 (acción), TP-10
+- **Comando:** `npm run test:unit -- tests/unit/actions/create-manual-ticket.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.2
+- **Hecho cuando:** RED: «AT-12 createManualTicket crea el cliente de sistema solo tras crear el ticket, clasifica con createClassifier(getConfig().classifier) y devuelve classified si el informe tiene classified igual a 1», «AT-12 si el informe no tiene classified igual a 1 o el servicio lanza, devuelve ok con unclassified y conserva el ticket», «TP-10 con valores centinela en los cuatro campos y fallos forzados, ninguna llamada a console.error, warn o log los contiene»; GREEN con la llamada al servicio de T5-01 después de la creación (módulos doblados: `@/server/classifier/factory`, `@/server/config`, `@/server/supabase/system-client`) y todo en verde (CA-12, CA-13, CA-15). Si la prueba del log pasa de entrada, se anota con `note` como regresión.
+
+### P10 · Contrato de los ficheros de acciones
+
+- **Depende de:** P9
+- **Ficheros:** `tests/unit/actions/actions-contract.test.ts`
+- **Pruebas:** TP-10
+- **Comando:** `npm run test:unit -- tests/unit/actions/actions-contract.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.2
+- **Hecho cuando:** RED: «TP-10 solo create-manual-ticket.ts importa el cliente de sistema», «TP-10 los tres ficheros de acciones empiezan con use server y solo exportan funciones asíncronas»; si ya pasan porque el código de P2 a P9 lo cumple, se anota con `note` como regresión (lee el código fuente, no hay comportamiento nuevo) y la tarea cierra con `task done` sin cambio de producción (CA-16).
 
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4, P1 → P5 → P6 y P1 → P7 → P8, en serie dentro de un cambio (una tarea en curso). Orden de ejecución: P1, P2, P3, P4, P5, P6, P7, P8. Los tres ficheros de acciones no se tocan entre sí, pero el harness permite una sola tarea en curso por cambio.
+P1 → P2 → P3 → P4, P1 → P5 → P6 y P1 → P7 → P8 → P9 → P10, en serie dentro de un cambio (una tarea en curso). Orden de ejecución: P1 a P10. Los tres ficheros de acciones no se tocan entre sí, pero el harness permite una sola tarea en curso por cambio.
 
 ## 4. Riesgos del plan
 
@@ -107,4 +127,4 @@ DEFINITION_OF_DONE §2 (común) y §3.2 (Server Actions). Sin excepciones de §4
 
 ## 6. Revisión previa
 
-<!-- RELLENAR tras el spec-reviewer. -->
+Veredicto de `spec-reviewer`: cambios necesarios, sin bloqueantes. Importantes resueltos: I-1 (CA-16 sin prueba real: ahora TP-10 en P10 que lee el código fuente), I-2 (clasificador sin inyección: DD-8, módulos doblados en P9), I-3 (mecanismo del log: DD-7 con `console.error` y payload fijo, prueba con valores centinela), I-4 (nombres de campo `fromName`, `fromEmail`, `subject`, `body` y esquema del alta no estricto: CA-10, CA-11, §5) e I-5 (P7 partida en P7, P8 y P9). Nits resueltos: RF-31 en §2, título de P4, motivo de DA-4, `.email()` de Zod frente al `CHECK`, y la referencia de C-09 anotada para la consolidación. Pregunta para Dani, sin cambiar la propuesta: DA-2 (`createManualTicket` devuelve éxito con `classification: "unclassified"` si falla la clasificación; condiciona a T6-12 y T5-04).
