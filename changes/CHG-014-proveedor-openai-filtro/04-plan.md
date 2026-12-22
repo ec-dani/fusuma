@@ -28,9 +28,19 @@ Dos comportamientos, cada uno con TDD y una prueba unitaria con el modelo simula
 - **DoD:** §2, §3.3, §3.6
 - **Hecho cuando:** RED: un 400 con «content management policy» (en el error o en su causa) da `refused` con `attempts` 1 y sin `retryAfterMs`; un 400 con otro mensaje, sin mensaje o el mismo texto con 422 sigue dando `config_error`; el caso nuevo de TP-05 usa `${SECRET} content management policy` y ningún resultado copia el mensaje; GREEN: `translateError` los distingue y el mensaje no se registra.
 
+### P3 · Comprobación con el modelo real (SYN-30 y MAIL-017)
+
+- **Depende de:** P1, P2 y el visto bueno de Dani en el hilo
+- **Ficheros:** ninguno (script de un solo uso fuera del repositorio; la salida literal va a `07-verification.md`)
+- **Pruebas:** AT-38 (CA-6)
+- **Comando:** `npx tsx --env-file-if-exists=.env.local C:/Users/jorge/AppData/Local/Temp/claude/s/598346284011/scratchpad/probe014.mts`
+- **TDD:** no aplica: ejecución EVAL contra el modelo real, sin código de producción.
+- **DoD:** §2, §3.3, §3.6
+- **Hecho cuando:** SYN-30 y MAIL-017 salen `acceso`, sin `refused` ni `config_error`.
+
 ## 3. Orden y paralelismo
 
-P1 y P2 son independientes y tocan ficheros distintos; en serie, por la regla de una tarea en curso.
+P3 va al final y solo con el visto bueno de Dani. P1 y P2 son independientes y tocan ficheros distintos; en serie, por la regla de una tarea en curso.
 
 ## 4. Riesgos del plan
 
