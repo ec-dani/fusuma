@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:39:39Z
 created_at: 2026-12-22T02:29:27Z
-updated_at: 2026-12-22T07:09:30Z
+updated_at: 2026-12-22T07:12:48Z
 ---
 # Estado del cambio
 
@@ -33,6 +33,7 @@ updated_at: 2026-12-22T07:09:30Z
 | P6 | `correct_ticket_category`: errores, mismo responsable, marca y concurrencia | done | #18 CHECK |
 | P7 | `create_manual_ticket` | done | #21 CHECK |
 | P8 | Endurecimiento por la revisión: visibilidad antes del bloqueo y pruebas que faltaban | done | #22 CHECK |
+| P9 | Formato de las pruebas y ubicación de una aserción (hallazgo de `verify`) | done | #23 CHECK |
 
 ## Historial
 

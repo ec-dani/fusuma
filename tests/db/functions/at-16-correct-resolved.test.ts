@@ -22,7 +22,10 @@ describe("corregir un ticket Resuelto", () => {
       message: "resolved_action_required",
     });
     const after = await readTicket(ticket.id);
-    expect(after).toMatchObject({ category_code: "reservas", status: "resolved" });
+    expect(after).toMatchObject({
+      category_code: "reservas",
+      status: "resolved",
+    });
     expect(await readEvents(ticket.id, "category_corrected")).toHaveLength(0);
   });
 

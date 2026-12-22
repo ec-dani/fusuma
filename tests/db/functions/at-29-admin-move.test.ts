@@ -4,7 +4,9 @@ import { readEvents, readTicket } from "./helpers";
 import { moveTicket, userIds } from "./user-helpers";
 
 it("AT-29 el administrador mueve un ticket de Irene y es el actor del evento", async () => {
-  const { ticket } = await createTicket("llm", { category_code: "incidencias" });
+  const { ticket } = await createTicket("llm", {
+    category_code: "incidencias",
+  });
   const ids = await userIds();
   expect((await readTicket(ticket.id)).assignee_id).toBe(ids.irene);
 

@@ -69,8 +69,12 @@ describe("correct_ticket_category", () => {
 
     expect(await visible(lucia)).toBe(0);
     expect(
-      (await lucia.from("ticket_events").select("id").eq("ticket_id", ticket.id))
-        .data,
+      (
+        await lucia
+          .from("ticket_events")
+          .select("id")
+          .eq("ticket_id", ticket.id)
+      ).data,
     ).toHaveLength(0);
     expect(await visible(marc)).toBe(1);
     const history = await marc

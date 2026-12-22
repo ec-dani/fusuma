@@ -38,11 +38,6 @@ describe("mark_ticket_seen", () => {
 
     expect(result.error).toBeNull();
     expect(result.data).toBe(false);
-    const noUser = await secretClient().rpc("mark_ticket_seen", {
-      p_ticket_id: ticket.id,
-    });
-    expect(noUser.error).toMatchObject({ code: "P0001", message: "forbidden" });
-
     expect((await readTicket(ticket.id)).reassigned_unseen).toBe(true);
   });
 });
@@ -66,6 +61,10 @@ describe("mark_ticket_seen: errores", () => {
     expect(missing.error?.message).toBe("ticket_not_found");
     const noId = await markSeen("lucia", null as never);
     expect(noId.error?.message).toBe("invalid_input");
+    const noUser = await secretClient().rpc("mark_ticket_seen", {
+      p_ticket_id: ticket.id,
+    });
+    expect(noUser.error).toMatchObject({ code: "P0001", message: "forbidden" });
 
     expect((await readTicket(ticket.id)).reassigned_unseen).toBe(true);
   });
