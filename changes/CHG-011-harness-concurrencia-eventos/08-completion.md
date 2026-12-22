@@ -28,4 +28,4 @@ Ninguno propuesto por este cambio. Pendiente de Dani: añadir `harness-consisten
 
 ## 7. Pull request
 
-Pendiente: se abre con permiso expreso de Dani. Título previsto: `ci(harness): concurrencia de harness.yml por evento y rama [CHG-011]`.
+[PR 31](https://github.com/ec-dani/fusuma/pull/31): `ci(harness): concurrencia de harness.yml por evento y rama [CHG-011]`.
