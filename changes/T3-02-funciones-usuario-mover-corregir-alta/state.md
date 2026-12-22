@@ -4,18 +4,18 @@ title: "Funciones move_ticket, mark_ticket_seen, correct_ticket_category y creat
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t3-02-funciones-usuario-mover-corregir-alta
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 1beb9747295118846838da0660dba0e8d67a432176add9ec7fece5263d0810db
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T02:39:39Z
 created_at: 2026-12-22T02:29:27Z
-updated_at: 2026-12-22T02:34:52Z
+updated_at: 2026-12-22T02:39:39Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,13 @@ updated_at: 2026-12-22T02:34:52Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | `move_ticket`: mover estado, mismo estado y permisos de llamada | pending | — |
+| P2 | `move_ticket`: marca «Reasignado», errores y concurrencia | pending | — |
+| P3 | `mark_ticket_seen` | pending | — |
+| P4 | `correct_ticket_category`: corrección, responsable, revisión y visibilidad | pending | — |
+| P5 | `correct_ticket_category`: reapertura de un Resuelto y misma categoría | pending | — |
+| P6 | `correct_ticket_category`: errores, mismo responsable, marca y concurrencia | pending | — |
+| P7 | `create_manual_ticket` | pending | — |
 
 ## Historial
 
@@ -34,6 +41,7 @@ updated_at: 2026-12-22T02:34:52Z
 | 2026-12-22T02:31:42Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:32:39Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:34:52Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-22T02:39:39Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 1beb9747) |
 
 ## Bitácora
 
