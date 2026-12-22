@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { anonClient } from "../harness/clients";
+import { randomUUID } from "node:crypto";
+import { anonClient, secretClient } from "../harness/clients";
 import { createTicket } from "../harness/factory";
 import { query } from "../harness/sql";
+import { readEvents, readTicket } from "./helpers";
+import { moveTicket } from "./user-helpers";
 
 // Firma y llamada de cada función de usuario; cada tarea añade la suya (CA-1).
 const USER_FUNCTIONS = [
@@ -44,5 +47,52 @@ describe("EXECUTE de las funciones de usuario", () => {
       const result = await anonClient().rpc(name, args(ticket.id));
       expect(result.error?.code, name).toBe("42501");
     }
+  });
+});
+
+describe("move_ticket: errores", () => {
+  it("AT-32 move_ticket: un ticket ajeno o inexistente da ticket_not_found, uno sin clasificar ticket_not_classified, un estado o un id nulos invalid_input y la clave secreta sin usuario forbidden", async () => {
+    const marcs = (await createTicket("reassigned")).ticket;
+    const pending = (await createTicket("pending")).ticket;
+
+    const foreign = await moveTicket("lucia", marcs.id, "in_progress");
+    expect(foreign.error).toMatchObject({
+      code: "P0001",
+      message: "ticket_not_found",
+    });
+    const missing = await moveTicket("lucia", randomUUID(), "in_progress");
+    expect(missing.error).toMatchObject({
+      code: "P0001",
+      message: "ticket_not_found",
+    });
+    // Un responsable no ve un ticket sin clasificar: mismo error.
+    const hidden = await moveTicket("lucia", pending.id, "in_progress");
+    expect(hidden.error?.message).toBe("ticket_not_found");
+
+    const unclassified = await moveTicket("admin", pending.id, "in_progress");
+    expect(unclassified.error).toMatchObject({
+      code: "P0001",
+      message: "ticket_not_classified",
+    });
+
+    const noStatus = await moveTicket("marc", marcs.id, null as never);
+    expect(noStatus.error?.message).toBe("invalid_input");
+    const noId = await moveTicket("marc", null as never, "in_progress");
+    expect(noId.error?.message).toBe("invalid_input");
+
+    const noUser = await secretClient().rpc("move_ticket", {
+      p_ticket_id: marcs.id,
+      p_status: "in_progress",
+    });
+    expect(noUser.error).toMatchObject({
+      code: "P0001",
+      message: "forbidden",
+    });
+
+    expect((await readTicket(marcs.id)).status).toBe("new");
+    expect(await readEvents(marcs.id, "status_changed")).toHaveLength(0);
+    expect((await readTicket(pending.id)).classification_status).toBe(
+      "pending",
+    );
   });
 });

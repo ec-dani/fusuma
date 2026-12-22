@@ -1,5 +1,7 @@
 -- T3-02 · Funciones de usuario (DATA_MODEL §5.1, AD-04, INV-08, SEC-02, SEC-03).
 -- Las ejecuta solo `authenticated`; el actor es siempre auth.uid(). Convención de errores: DATA_MODEL §5.
+-- Orden de comprobaciones (DD-3): usuario presente, rol, argumentos, ticket y visibilidad, clasificado,
+-- «nada que hacer», opción de reapertura.
 
 create function public.move_ticket(
   p_ticket_id uuid,
@@ -10,18 +12,44 @@ security definer
 set search_path = ''
 as $$
 declare
+  v_uid uuid := (select auth.uid());
   v_ticket public.tickets;
 begin
-  select * into v_ticket from public.tickets where id = p_ticket_id;
+  -- Sin usuario (por ejemplo, la clave secreta) no hay actor: no se actúa.
+  if v_uid is null then
+    raise exception using errcode = 'P0001', message = 'forbidden';
+  end if;
+
+  if p_ticket_id is null or p_status is null then
+    raise exception using errcode = 'P0001', message = 'invalid_input';
+  end if;
+
+  select * into v_ticket from public.tickets where id = p_ticket_id for update;
+
+  -- SECURITY DEFINER no pasa por RLS: la visibilidad se reproduce a mano (DD-2). «No existe» y
+  -- «no es tuyo» dan el mismo error (SEC-14).
+  -- `assignee_id` es nulo en un ticket sin clasificar: sin coalesce, `null` hace que el `if` no se cumpla
+  -- y el responsable vería `ticket_not_classified` en lugar de `ticket_not_found`.
+  if not found or not (private.is_admin() or coalesce(v_ticket.assignee_id = v_uid, false)) then
+    raise exception using errcode = 'P0001', message = 'ticket_not_found';
+  end if;
+
+  if v_ticket.classification_status <> 'classified' then
+    raise exception using errcode = 'P0001', message = 'ticket_not_classified';
+  end if;
 
   if v_ticket.status = p_status then
     return false;
   end if;
 
-  update public.tickets set status = p_status where id = p_ticket_id;
+  -- Solo el responsable quita la marca «Reasignado»; el administrador no (DP-17).
+  update public.tickets
+     set status = p_status,
+         reassigned_unseen = case when assignee_id = v_uid then false else reassigned_unseen end
+   where id = p_ticket_id;
 
   insert into public.ticket_events (ticket_id, type, actor_id, from_status, to_status)
-  values (p_ticket_id, 'status_changed', (select auth.uid()), v_ticket.status, p_status);
+  values (p_ticket_id, 'status_changed', v_uid, v_ticket.status, p_status);
 
   return true;
 end

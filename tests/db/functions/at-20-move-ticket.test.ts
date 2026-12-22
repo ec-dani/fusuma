@@ -51,4 +51,27 @@ describe("move_ticket", () => {
       before + 4,
     );
   });
+
+  it("AT-18 el responsable que mueve su ticket reasignado quita la marca Reasignado", async () => {
+    const { ticket } = await createTicket("reassigned"); // de Marc, con la marca
+    expect((await readTicket(ticket.id)).reassigned_unseen).toBe(true);
+
+    const result = await moveTicket("marc", ticket.id, "in_progress");
+
+    expect(result.data).toBe(true);
+    expect((await readTicket(ticket.id)).reassigned_unseen).toBe(false);
+  });
+
+  it("AT-20 dos movimientos simultáneos al mismo estado generan un solo evento", async () => {
+    const { ticket } = await createTicket("llm");
+
+    const results = await Promise.all([
+      moveTicket("lucia", ticket.id, "in_progress"),
+      moveTicket("lucia", ticket.id, "in_progress"),
+    ]);
+
+    expect(results.map((r) => r.error)).toEqual([null, null]);
+    expect(results.map((r) => r.data).sort()).toEqual([false, true]);
+    expect(await readEvents(ticket.id, "status_changed")).toHaveLength(1);
+  });
 });
