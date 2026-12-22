@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:12:31Z
 created_at: 2026-12-22T10:02:03Z
-updated_at: 2026-12-22T11:16:23Z
+updated_at: 2026-12-22T11:17:44Z
 ---
 # Estado del cambio
 
@@ -28,7 +28,7 @@ updated_at: 2026-12-22T11:16:23Z
 | P1 | Forma de los datos (C-08), mapeadores y errores de lectura | done | #3 CHECK |
 | P2 | Filtros y umbral validados | done | #6 CHECK |
 | P3 | Tablero | done | #9 CHECK |
-| P4 | Lista, filtros y opciones de filtro | red | #10 RED |
+| P4 | Lista, filtros y opciones de filtro | green | #11 GREEN |
 | P5 | Detalle con historial | pending | — |
 | P6 | Resumen y punto de entrada | pending | — |
 
