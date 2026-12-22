@@ -1,12 +1,12 @@
 // Gates de `verify` y bloque generado de 07-verification.md (docs/HARNESS_SPEC.md §3.3.7 y §6.2).
 import { join } from 'node:path';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { HarnessError, readText, readTextIfExists, writeText, run, runShell, matchesAny } from './util.ts';
 import { firstTable } from './md.ts';
 import { extractGatesBlock, replaceGatesBlock, readTemplate, instantiate } from './artifacts.ts';
 import { loadState } from './state.ts';
-import { selectHarnessTests } from './harnesstests.ts';
+import { selectHarnessTests, selectDbTests, readFileIfFile } from './harnesstests.ts';
 import type { Repo, ChangeRef } from './repo.ts';
 
 export type GateResult = 'ok' | 'falla' | 'no disponible' | 'no aplica';
@@ -28,6 +28,8 @@ export interface GateRun {
 }
 
 const DB_GLOBS = ['supabase/**', 'src/server/**', 'scripts/**', 'tests/db/**'];
+/** El harness no puede afectar a la base de datos: no activa el gate `db` (§6.2). */
+const DB_EXCLUDED = ['scripts/harness/**'];
 const E2E_GLOBS = ['src/app/**', 'src/components/**', 'src/proxy.ts', 'src/server/actions/**', 'tests/e2e/**'];
 
 function scripts(repo: Repo): Record<string, string> {
@@ -44,13 +46,34 @@ function scripts(repo: Repo): Record<string, string> {
 function harnessTestsGate(repo: Repo, changedFiles: readonly string[], full: boolean): GateSpec {
   const dir = 'scripts/harness/test';
   const testFiles = existsSync(repo.abs(dir)) ? readdirSync(repo.abs(dir)).filter((n) => n.endsWith('.test.ts')).map((n) => `${dir}/${n}`) : [];
-  const sel = selectHarnessTests(changedFiles, testFiles, (p) => readTextIfExists(repo.abs(p)), full);
+  const sel = selectHarnessTests(changedFiles, testFiles, (p) => readFileIfFile(repo.abs(p)), full);
   const applies = sel.run.length > 0;
   return { gate: 'harness-tests', command: applies ? `node --test ${sel.run.join(' ')}` : 'node --test (sin pruebas afectadas)', applies, available: true, omitted: sel.omitted };
 }
 
+/** Ficheros `*.test.ts` bajo `dir`, con rutas relativas a la raíz del repositorio y con `/`. */
+function listTests(repo: Repo, dir: string): string[] {
+  if (!existsSync(repo.abs(dir))) return [];
+  const out: string[] = [];
+  for (const name of readdirSync(repo.abs(dir)).sort()) {
+    const rel = `${dir}/${name}`;
+    if (statSync(repo.abs(rel)).isDirectory()) out.push(...listTests(repo, rel));
+    else if (name.endsWith('.test.ts')) out.push(rel);
+  }
+  return out;
+}
+
+/** Gate `db` (§6.2): en local solo las pruebas DB relacionadas con la rama; la suite completa es del job `db` de la CI. */
+function dbGate(repo: Repo, changedFiles: readonly string[], available: boolean, fullDb: boolean): GateSpec {
+  const triggered = changedFiles.some((f) => matchesAny(f, DB_GLOBS) && !matchesAny(f, DB_EXCLUDED));
+  const sel = selectDbTests(changedFiles, listTests(repo, 'tests/db'), (p) => readFileIfFile(repo.abs(p)), fullDb);
+  const applies = triggered && (fullDb || sel.run.length > 0);
+  const command = !applies ? 'npm run test:db (sin pruebas relacionadas)' : sel.omitted.length === 0 ? 'npm run test:db' : `npm run test:db -- ${sel.run.join(' ')}`;
+  return { gate: 'db', command, applies, available, omitted: applies ? sel.omitted : listTests(repo, 'tests/db') };
+}
+
 /** Gates de §6.2 con su aplicabilidad para la rama. */
-export function gateSpecs(repo: Repo, change: ChangeRef, changedFiles: readonly string[], full = false): GateSpec[] {
+export function gateSpecs(repo: Repo, change: ChangeRef, changedFiles: readonly string[], opts: { full?: boolean; fullDb?: boolean } = {}): GateSpec[] {
   const s = scripts(repo);
   const has = (name: string): boolean => typeof s[name] === 'string';
   const touches = (globs: readonly string[]): boolean => changedFiles.some((f) => matchesAny(f, globs));
@@ -59,11 +82,11 @@ export function gateSpecs(repo: Repo, change: ChangeRef, changedFiles: readonly 
     { gate: 'lint', command: 'npm run lint', applies: true, available: has('lint') },
     { gate: 'format', command: 'npm run format:check', applies: true, available: has('format:check') },
     { gate: 'unit', command: 'npm run test:unit', applies: true, available: has('test:unit') },
-    { gate: 'db', command: 'npm run test:db', applies: touches(DB_GLOBS), available: has('test:db') },
+    dbGate(repo, changedFiles, has('test:db'), opts.fullDb === true),
     { gate: 'e2e', command: 'npm run test:e2e', applies: touches(E2E_GLOBS), available: has('test:e2e') },
     { gate: 'build', command: 'npm run build', applies: true, available: has('build') },
     { gate: 'audit', command: 'npm audit --audit-level=high', applies: true, available: existsSync(repo.abs('package-lock.json')) },
-    harnessTestsGate(repo, changedFiles, full),
+    harnessTestsGate(repo, changedFiles, opts.full === true),
     { gate: 'harness', command: `node scripts/harness/cli.ts check --change ${change.id}`, applies: true, available: true },
   ];
 }
@@ -125,14 +148,14 @@ export function cleanOutsideChanges(repo: Repo): boolean {
   return repo.status().every((l) => /^.. "?changes\//.test(l));
 }
 
-export function verify(repo: Repo, change: ChangeRef, base: string | null, now: string, full = false): { ok: boolean; message: string } {
+export function verify(repo: Repo, change: ChangeRef, base: string | null, now: string, opts: { full?: boolean; fullDb?: boolean } = {}): { ok: boolean; message: string } {
   const state = loadState(change.dir);
   if (state.fm.phase !== 'verification') throw new HarnessError(`${change.id} está en «${state.fm.phase}»; \`verify\` se ejecuta en verification.`, 'HC-09');
   const clean = cleanOutsideChanges(repo);
   const commit = repo.head();
   if (!commit) throw new HarnessError('El repositorio no tiene commits.', 'HC-09');
   const changed = base ? repo.diffNames(base).map((d) => d.path) : [];
-  const specs = gateSpecs(repo, change, changed, full);
+  const specs = gateSpecs(repo, change, changed, opts);
   const runs = runGates(repo, change, specs);
   const p = join(change.dir, '07-verification.md');
   const text = existsSync(p) ? readText(p) : instantiate(readTemplate(repo, '07-verification.md'), change.id, state.fm.title ?? '');
@@ -141,6 +164,8 @@ export function verify(repo: Repo, change: ChangeRef, base: string | null, now: 
   const lines = runs.map((r) => `  ${r.result === 'ok' ? '✓' : r.result === 'falla' ? '✗' : '·'} ${r.gate}: ${r.result}`);
   const omitted = specs.find((g) => g.gate === 'harness-tests')?.omitted ?? [];
   if (omitted.length) lines.push(`  · pruebas del harness omitidas en local (las ejecuta la CI): ${omitted.join(', ')}`);
+  const dbOmitted = specs.find((g) => g.gate === 'db')?.omitted ?? [];
+  if (dbOmitted.length) lines.push(`  · pruebas de base de datos omitidas en local (las ejecuta el job \`db\` de la CI): ${dbOmitted.join(', ')}`);
   const ok = failed.length === 0 && clean;
   const tailMsg = !clean
     ? 'El árbol no estaba limpio fuera de changes/: confirma los cambios en git y vuelve a ejecutar `verify` (HC-09).'

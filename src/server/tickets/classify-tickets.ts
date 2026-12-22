@@ -15,7 +15,10 @@ import {
 /** Lo que el servicio necesita del cliente de sistema: llamar a una función de Postgres. */
 export type SystemRpc = {
   rpc(
-    name: "apply_ticket_classification" | "record_classification_failure",
+    name:
+      | "apply_ticket_classification"
+      | "record_classification_failure"
+      | "import_email_tickets",
     args: Record<string, unknown>,
   ): PromiseLike<{
     data: unknown;

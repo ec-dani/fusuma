@@ -1,9 +1,12 @@
-// Página provisional del esqueleto (T1-02). Su comportamiento final está en ARCHITECTURE §6 (DP-05).
-export default function Home() {
-  return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-4 px-6 py-16">
-      <h1 className="text-2xl font-semibold">Fusuma · Mesa de soporte</h1>
-      <p>Esqueleto inicial de la aplicación. Todavía no hay funcionalidad.</p>
-    </main>
-  );
+// Entrada de la aplicación (RF-39, DP-05): cada rol va a su pantalla y quien no tiene sesión válida
+// (o no tiene perfil legible) va a `/login`. El proxy no decide por rol: lo hace esta página.
+import { redirect } from "next/navigation";
+
+import { destinationForRole } from "@/domain/auth";
+import { getCurrentUser } from "@/server/supabase/current-user";
+
+export default async function Home(): Promise<never> {
+  const user = await getCurrentUser();
+  // `redirect` lanza: no hay nada que renderizar.
+  redirect(user ? destinationForRole(user.role) : "/login");
 }

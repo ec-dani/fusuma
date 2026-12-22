@@ -1,0 +1,40 @@
+# Secretos fuera del bundle (HARNESS_SPEC §10, T2-14, AT-36, SEC-08): se compila con centinelas generados al
+# azar en cada ejecución y se comprueba que no llegan a .next/static. Sin secretos de GitHub ni claves reales.
+name: bundle
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bundle-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Centinela de la clave secreta de Supabase
+        run: echo "SUPABASE_SECRET_KEY=sb_secret_$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+      - name: Centinela de la clave del AI Gateway
+        run: echo "AI_GATEWAY_API_KEY=$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+      - name: Compilar
+        run: npm run build
+      - name: Comprobar que ningún secreto llega al cliente
+        run: npx tsx scripts/check-bundle-secrets.ts

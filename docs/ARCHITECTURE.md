@@ -99,7 +99,7 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 │   │   ├── classifier/             Prompt, esquema, llamada al modelo, reintentos
 │   │   ├── config/                 Esquema de configuración (C-03) y envoltorio server-only
 │   │   └── supabase/               Cliente de usuario y cliente de sistema
-│   └── components/                 Kanban (`board/`), tablas, filtros y resumen (`admin/`), modal
+│   └── components/                 Cabecera, aviso y formulario de login; kanban (`board/`), tablas, filtros y resumen (`admin/`), modal
 ├── supabase/
 │   ├── migrations/                 Esquema, funciones y políticas
 │   └── config.toml                 Entorno local
@@ -159,6 +159,10 @@ sequenceDiagram
     SA-->>Admin: Informe y lista actualizada
 ```
 
+**Informe de importación (C-10).** `importEmails` devuelve `{ read, created, skipped, classified, failed, alreadyClassified, notSaved, notAttempted, stoppedBy, durationMs }`: correos leídos del fichero, tickets creados y omitidos por existir, los recuentos del servicio de clasificación (`ClassifyReport`) y la duración total en milisegundos (RF-37, DP-10). Un fichero no válido o un error de la base se devuelven sin informe (`invalid_input`, `database_error`). Las Server Actions de importar y reintentar (`src/server/actions/ingest.ts`) devuelven `{ ok: true, report }` o `{ ok: false, error }` con el mensaje genérico de C-04, y llaman a `requireAdmin()` antes de crear el cliente de sistema o el clasificador. La constante `INGEST_MAX_DURATION_SECONDS = 300` es la `maxDuration` de la ruta que las aloja (§9).
+
+**Resultado de las acciones de ingesta.** `importEmails` y `retryClassification` (`src/server/actions/ingest.ts`) devuelven `{ ok: true, report }` o `{ ok: false, error, message }`. `error` es un código de C-04 (`forbidden`, `invalid_input`, `ticket_not_found`, `ticket_already_classified`) o `internal_error`, un código interno que cubre los errores de la base y las excepciones; `message` es el texto de `domainErrorMessage` o el genérico (`GENERIC_ERROR_MESSAGE`), nunca el detalle del error. La guarda `requireAdmin` va antes de crear el cliente de sistema y el clasificador.
+
 El script `npm run import:emails` ejecuta exactamente el mismo servicio. Los tickets que hayan quedado pendientes por un corte anterior se clasifican en la siguiente importación; los fallidos se recuperan con «Reintentar» (RF-25).
 
 ### 5.2 Clasificación de un ticket
@@ -216,6 +220,7 @@ Las acciones de comando de usuario (`moveTicket`, `markTicketSeen`, `correctTick
 - El proxy no consulta la base de datos. Llevar a cada usuario a la pantalla de su rol lo hacen la acción de inicio de sesión y la página `/`, que ya tienen que leer `profiles` (DP-05).
 - Todo código de servidor que decide permisos usa `supabase.auth.getClaims()`, que verifica la firma del token. Nunca `getSession()`, que lee la cookie sin validarla.
 - El rol se lee de la tabla `profiles`, no de los metadatos del usuario.
+- Pantallas autenticadas (T6-01, T6-02): `/` lee el rol con `getCurrentUser()` y lleva al administrador a `/admin` y al responsable a `/board`; `/login` hace lo mismo si ya hay sesión válida. Una sesión sin perfil válido va a `/login`, que muestra el formulario sin redirigir (en un render no se escriben cookies, así que no se cierra ahí). `board/`, `admin/` y `tickets/` tienen un `layout.tsx` fino que exige sesión y envuelve la página en `AuthenticatedShell` (cabecera con nombre, rol y «Cerrar sesión», enlace «Saltar al contenido»). La comprobación de rol de cada pantalla sigue siendo de la propia página, no del layout.
 - Cada Server Action vuelve a comprobar sesión y rol aunque la ruta ya esté protegida, porque las Server Actions se invocan como POST y el proxy no es una barrera fiable para ellas. La base de datos vuelve a comprobarlo (RLS y funciones).
 
 Detalle en [SECURITY_SPEC](SECURITY_SPEC.md).

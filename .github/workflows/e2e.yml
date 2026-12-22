@@ -1,0 +1,53 @@
+# Pruebas E2E (HARNESS_SPEC §10, T6-03, AT-33): app compilada con Supabase local en el runner, clasificador
+# falso y Chromium. Sin secretos ni variables: `playwright.config.ts` pone valores de relleno y
+# `playwright.db.config.ts` toma las claves locales de `supabase status`.
+name: e2e
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 3.7.0
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Arrancar Supabase local
+        run: supabase start
+      - name: Recrear el esquema
+        run: supabase db reset
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Pruebas E2E
+        run: npm run test:e2e
+      - name: Pruebas E2E con base de datos
+        run: npm run test:e2e:db
+      - name: Subir trazas y vídeo del fallo
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 7
