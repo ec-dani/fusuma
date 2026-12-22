@@ -80,10 +80,12 @@ Cambio agrupado (DM-10) con una tarea P por comportamiento visible, de lo puro a
 
 ### P8 · E2E del tablero
 
+> Ajuste en implementación (sin cambiar criterios): los E2E con base de datos de T6-03 viven en `tests/e2e-db/` y se lanzan con `npm run test:e2e:db`; los 50 tickets de CA-15 se crean con la factoría en lugar de importarlos, porque el servicio de importación es `server-only` y no se carga desde Playwright (el E2E de la importación real es AT-01 de T6-11).
+
 - **Depende de:** P3
-- **Ficheros:** `tests/e2e/board.spec.ts`
+- **Ficheros:** `tests/e2e-db/board.spec.ts`
 - **Pruebas:** AT-19 (CA-14), AT-22 (CA-14), AT-18 (CA-14)
-- **Comando:** `npm run test:e2e -- tests/e2e/board.spec.ts`
+- **Comando:** `npm run test:e2e:db -- tests/e2e-db/board.spec.ts`
 - **TDD:** no aplica: sin código de producción, solo tests/e2e (DA-6)
 - **DoD:** §2, §3.4
 - **Hecho cuando:** Lucía ve cuatro columnas en orden con solo sus tickets y ninguno sin clasificar, la tarjeta con fecha de Madrid y la marca Reasignado; el administrador que abre /board acaba en /admin. Requiere T6-03 fusionada. Sin TDD (DA-6): no crea código de producción, solo `tests/e2e/**`; la pantalla se probó en U con RED (P2, P3) y T6-03 aún no existe, así que no hay RED posible. Datos según DD-7.
@@ -91,9 +93,9 @@ Cambio agrupado (DM-10) con una tarea P por comportamiento visible, de lo puro a
 ### P9 · E2E de la administración
 
 - **Depende de:** P7, P8
-- **Ficheros:** `tests/e2e/admin.spec.ts`
+- **Ficheros:** `tests/e2e-db/admin.spec.ts`
 - **Pruebas:** AT-23 (CA-15), AT-24 (CA-16), AT-25 (CA-17), AT-28 (CA-17)
-- **Comando:** `npm run test:e2e -- tests/e2e/admin.spec.ts`
+- **Comando:** `npm run test:e2e:db -- tests/e2e-db/admin.spec.ts`
 - **TDD:** no aplica: sin código de producción, solo tests/e2e (DA-6)
 - **DoD:** §2, §3.4
 - **Hecho cuando:** El administrador ve 50 filas con el pool importado y un responsable que abre /admin acaba en /board; los filtros se combinan en la URL, la combinación vacía muestra el aviso y Limpiar vuelve a la lista; el resumen coincide con un recuento SQL y el umbral 0,70 separa 0,69 de 0,70. Requiere T6-03. Sin TDD por el mismo motivo que P8 (DA-6). Datos y recuento SQL según DD-7.

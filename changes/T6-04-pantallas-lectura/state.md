@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t6-04-pantallas-lectura
 security_review: required
-current_task: ""
+current_task: P8
 request_spec_sha256: 7c568acc83b9f1ff1d10ed2fa195c5a2ba54f9ba1994ecffd1195ac6427bdb2c
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:31:21Z
 created_at: 2026-12-22T13:08:50Z
-updated_at: 2026-12-22T17:50:56Z
+updated_at: 2026-12-22T17:55:02Z
 ---
 # Estado del cambio
 
@@ -32,7 +32,7 @@ updated_at: 2026-12-22T17:50:56Z
 | P5 | Formulario de filtros | done | #6 CHECK |
 | P6 | Tabla del resumen estado × responsable | done | #9 CHECK |
 | P7 | Vista y página de administración | done | #15 CHECK |
-| P8 | E2E del tablero | pending | — |
+| P8 | E2E del tablero | in-progress | — |
 | P9 | E2E de la administración | pending | — |
 
 ## Historial
@@ -52,3 +52,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 
 - 2026-12-22T14:57:21Z · P5: la prueba del formulario fallaba por una expresión regular de orden de atributos mal escrita en la prueba, no por el código; se sustituye por una comprobación atributo a atributo, sin relajar ninguna aserción.
 - 2026-12-22T17:47:02Z · P2: la prueba de columna vacía contaba mal (pasaba 2 de 4 columnas y esperaba 1 «Sin tickets»); se pasan las cuatro y se esperan 3, sin relajar ninguna aserción.
+- 2026-12-22T17:55:02Z · P8/P9: los E2E van en tests/e2e-db/ (proyecto e2e-db de T6-03, npm run test:e2e:db), no en tests/e2e/; plan ajustado. CA-15 usa 50 tickets de la factoría en lugar de importar el pool (el servicio de importación es server-only); la importación real la cubre T6-11.
