@@ -4,7 +4,7 @@ title: "Layout autenticado y utilidades de presentación"
 type: feature
 level: full
 source: backlog
-phase: discovery
+phase: impact
 blocked: false
 blocked_reason: ""
 branch: t6-01-layout-autenticado-y-login
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-22T12:39:07Z
-updated_at: 2026-12-22T12:39:07Z
+updated_at: 2026-12-22T12:49:55Z
 ---
 # Estado del cambio
 
@@ -31,6 +31,7 @@ updated_at: 2026-12-22T12:39:07Z
 | Fecha (UTC) | De | A | Actor | Nota |
 | --- | --- | --- | --- | --- |
 | 2026-12-22T12:39:07Z | — | discovery | Claude | Cambio creado |
+| 2026-12-22T12:49:55Z | discovery | impact | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
