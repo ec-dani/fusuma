@@ -4,7 +4,7 @@ title: "Acciones del detalle: estado y reintentar"
 type: feature
 level: light
 source: backlog
-phase: awaiting-approval
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t6-07-reintentar-clasificacion
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T22:54:37Z
 created_at: 2026-12-22T22:52:25Z
-updated_at: 2026-12-22T22:54:37Z
+updated_at: 2026-12-22T23:04:40Z
 ---
 # Estado del cambio
 
@@ -34,6 +34,7 @@ updated_at: 2026-12-22T22:54:37Z
 | --- | --- | --- | --- | --- |
 | 2026-12-22T22:52:25Z | — | specification | Claude | Cambio creado |
 | 2026-12-22T22:54:37Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 3671aef9) |
+| 2026-12-22T23:04:40Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
