@@ -28,4 +28,4 @@ Una: se añadió la tarea P4 tras la aprobación por el hallazgo S1/S3 de la rev
 
 ## 7. Pull request
 
-Pendiente de abrir con el permiso de Dani. Título: `feat(import): CLI import:emails con informe y códigos de salida [T5-03]`.
+[PR 40](https://github.com/ec-dani/fusuma/pull/40). Título: `feat(import): CLI import:emails con informe y códigos de salida [T5-03]`.
