@@ -542,6 +542,8 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-06, T2-07**
 
 #### T2-09 · Job de CI con base de datos
 
+**Estado:** hecha el 22/12/2026 (cambio `changes/T2-09-ci-db-job/`); falta que Dani añada `db` como check obligatorio en el ruleset de `main` (segundo criterio).
+
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-08**
 
 **Cambio:** de tipo `harness`, con un fichero de workflow por job (DM-06).
@@ -552,9 +554,9 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-08**
 
 **Criterios de aceptación:**
 
-- [ ] Instala Supabase CLI, `supabase start`, `db reset`, seed y `test:db`.
+- [x] Instala Supabase CLI, `supabase start`, `db reset`, seed y `test:db`.
 - [ ] Obligatorio para fusionar en `main`.
-- [ ] Solo usa las claves locales que genera Supabase CLI.
+- [x] Solo usa las claves locales que genera Supabase CLI.
 
 **Pruebas:** AT-41
 
@@ -1065,6 +1067,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-04, T4-07**
 
 #### T4-09 · Conjunto sintético de 32 casos
 
+**Estado:** hecha el 21/12/2026 (cambio `changes/T4-09-classifier-synthetic-cases/`).
+
 Fase F4 · Tamaño **M** · Responsable: Agente + revisión de Dani · Depende de: **T4-03** (comparten la prueba TP-13, DM-05)
 
 **Referencias:** AI_SPECIFICATION §9 · R-06 · DP-14
@@ -1073,12 +1077,12 @@ Fase F4 · Tamaño **M** · Responsable: Agente + revisión de Dani · Depende d
 
 **Criterios de aceptación:**
 
-- [ ] `tests/fixtures/classifier-cases.json`: 4 claros por categoría, 2 por regla de desempate, 2 sin información, 3 en otros idiomas y 3 inyecciones.
-- [ ] Cada caso con categoría esperada, banda de confianza (alta o baja) y regla que ejercita.
-- [ ] Ningún texto copiado o parafraseado de `emails.json` (TP-13 se amplía a este fichero).
-- [ ] Etiquetas revisadas por Dani (DP-14).
+- [x] `tests/fixtures/classifier-cases.json`: 4 claros por categoría, 2 por regla de desempate, 2 sin información, 3 en otros idiomas y 3 inyecciones.
+- [x] Cada caso con categoría esperada, banda de confianza (alta o baja) y regla que ejercita.
+- [x] Ningún texto copiado o parafraseado de `emails.json` (TP-13 se amplía a este fichero).
+- [x] Etiquetas revisadas por Dani (DP-14).
 
-**Pruebas:** TP-13
+**Pruebas:** TP-13, REV-09 (revisión de Dani de las etiquetas)
 
 **Cubre:** RF-11, SEC-10
 
