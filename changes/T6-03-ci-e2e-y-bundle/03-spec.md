@@ -75,7 +75,6 @@ Usa C-02 (factoría y clientes de pruebas DB, congelado y fusionado con T2-08) y
 | --- | --- | --- | --- |
 | `docs/HARNESS_SPEC.md` | Borrador v1.12 | Borrador v1.13 | §10: `e2e.yml` con el job `e2e` y `bundle.yml` con el job `bundle`, y el ruleset con `quality`, `db`, `e2e` y `bundle`; §12: HT-32, HT-33 y HV-08 nuevos. |
 | `docs/TEST_PLAN.md` | Borrador v1.8 | Borrador v1.9 | §2.1: el arnés de E2E (`tests/e2e/harness/`): variables de la pila local, sesiones por API y reinicio de datos; cómo se ejecuta en local con el candado de la base. |
-| `README.md` | Sin versión | Sin versión | Cómo se ejecuta `npm run test:e2e` en local (pila arrancada, candado compartido) y qué hacen los jobs `e2e` y `bundle`. |
 
 ## 8. Decisiones abiertas
 
