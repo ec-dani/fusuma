@@ -18,6 +18,22 @@ const moveSchema = z.strictObject({
   status: z.enum(TICKET_STATUSES),
 });
 
+const seenSchema = z.strictObject({ ticketId: z.uuid() });
+
+export async function markTicketSeen(input: {
+  ticketId: string;
+}): Promise<ActionResult<boolean>> {
+  const guard = await requireUser();
+  if (!guard.ok) return fail("forbidden");
+
+  const parsed = seenSchema.safeParse(input);
+  if (!parsed.success) return fail("invalid_input");
+
+  return callCommand<boolean>("markTicketSeen", "mark_ticket_seen", {
+    p_ticket_id: parsed.data.ticketId,
+  });
+}
+
 export async function moveTicket(input: {
   ticketId: string;
   status: TicketStatus;
