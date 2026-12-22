@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:21:20Z
 created_at: 2026-12-22T10:02:12Z
-updated_at: 2026-12-22T11:45:13Z
+updated_at: 2026-12-22T12:09:09Z
 ---
 # Estado del cambio
 
@@ -33,7 +33,7 @@ updated_at: 2026-12-22T11:45:13Z
 | P6 | Cookies de sesión por API (T6-03) | done | #24 CHECK |
 | P7 | Reinicio de datos por suite (T6-03) | done | #27 CHECK |
 | P9 | AT-33 en E2E: rutas sin sesión y con sesión por API (T6-03) | done | #28 CHECK |
-| P8 | Evidencia remota de HV-09 (T6-03 y T2-14) | pending | — |
+| P8 | Evidencia remota de HV-09 (T6-03 y T2-14) | done | #29 CHECK |
 
 ## Historial
 
@@ -58,3 +58,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 
 - 2026-12-22T11:10:51Z · P6 partida: P6 (cookies, vitest) y P9 (AT-33 E2E con candado) porque tdd solo registra el RED de comandos con un único runner; sin cambio de criterios.
 - 2026-12-22T11:43:44Z · P9 sin RED: AT-33 caracteriza el proxy de T2-11 (6 pruebas en verde al primer intento, 32.8 s); P9 pasa a TDD no aplica con motivo; las sesiones por API tuvieron su RED en P6.
+- 2026-12-22T12:09:07Z · HV-09 (parte del agente) en el push 0ed5971: run bundle 51052917478 en verde en 32 s (pasos: npm ci, centinela de la clave secreta, centinela del gateway, compilar, comprobar; salida «Ningún secreto llega al bundle del cliente.»); run e2e 51052916089 en verde en 2m28s (Supabase start, db reset, Chromium, test:e2e 5 pruebas en 7.4 s, test:e2e:db 8 pruebas en 6.7 s; el paso de subida de trazas se omite sin fallo). quality y harness en verde; db en curso. Falta, de Dani: fallo provocado y ruleset.

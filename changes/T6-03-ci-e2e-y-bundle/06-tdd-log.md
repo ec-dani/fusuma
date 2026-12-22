@@ -32,3 +32,4 @@
 | 26 | 2026-12-22T11:23:03Z | P7 | GREEN | `npm run test:e2e:db -- tests/e2e-db/data-reset.spec.ts` | exit 0 · 0 fallan, 2 pasan (playwright) | TP-20 el reinicio de datos vacía tickets y eventos y conserva el seed; TP-20 tras reiniciar se pueden crear tickets de nuevo | 548c9c7+ |
 | 27 | 2026-12-22T11:24:42Z | P7 | CHECK | `npm run test:e2e:db -- tests/e2e-db/data-reset.spec.ts` | exit 0 · 0 fallan, 2 pasan (playwright) | TP-20 el reinicio de datos vacía tickets y eventos y conserva el seed; TP-20 tras reiniciar se pueden crear tickets de nuevo | 548c9c7+ |
 | 28 | 2026-12-22T11:45:13Z | P9 | CHECK | `npm run test:e2e:db -- tests/e2e-db/auth-redirects.spec.ts` | exit 0 | — | f172ce6+ |
+| 29 | 2026-12-22T12:09:09Z | P8 | CHECK | `gh run list --branch t6-03-ci-e2e-y-bundle --limit 4` | exit 0 | — | 0ed5971+ |
