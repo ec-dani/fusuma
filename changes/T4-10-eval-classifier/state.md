@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t4-10-eval-classifier
 security_review: required
-current_task: ""
+current_task: P1
 request_spec_sha256: b2abf5b0a73a99a1b5c1c4ef69c5e561c571133153db950230012bb3eb07f233
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T03:03:27Z
 created_at: 2026-12-22T02:55:56Z
-updated_at: 2026-12-22T03:05:22Z
+updated_at: 2026-12-22T03:08:05Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-22T03:05:22Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Referencia del pool `pool-expected.json` | pending | — |
+| P1 | Referencia del pool `pool-expected.json` | red | #1 RED |
 | P2 | Métricas del informe | pending | — |
 | P3 | Criterios de AI_SPECIFICATION §9 | pending | — |
 | P4 | Ejecución de la evaluación | pending | — |
