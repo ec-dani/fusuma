@@ -4,18 +4,18 @@ title: "Servicio de importación"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t5-02-servicio-importacion-acciones
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 3953da1a31a1004670db25ab9b62dddee29f454ee9ad950b87c387c3e5c4c982
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T02:40:23Z
 created_at: 2026-12-22T02:24:12Z
-updated_at: 2026-12-22T02:35:56Z
+updated_at: 2026-12-22T02:52:23Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,13 @@ updated_at: 2026-12-22T02:35:56Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | `importEmails`: validación, llamada a la base e informe | pending | — |
+| P2 | Puerto de lectura del sistema e importación contra la base | pending | — |
+| P3 | Importación con fallos y con un corte previo | pending | — |
+| P4 | `retryClassification`: estados que se aceptan | pending | — |
+| P5 | Reintento contra la base | pending | — |
+| P6 | Núcleo de las acciones: guarda primero, errores genéricos | pending | — |
+| P7 | Acciones `use server` y duración máxima | pending | — |
 
 ## Historial
 
@@ -34,6 +41,8 @@ updated_at: 2026-12-22T02:35:56Z
 | 2026-12-22T02:32:08Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:33:20Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:35:56Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-22T02:40:23Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 3953da1a) |
+| 2026-12-22T02:52:23Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
