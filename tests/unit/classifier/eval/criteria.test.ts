@@ -28,7 +28,7 @@ function synthetic(
 /** 50 correos: `wrong` fallan desde MAIL-001; MAIL-017 sale `mail017`. */
 function pool(
   wrong: number,
-  mail017 = "acceso" as const | "facturacion",
+  mail017: "acceso" | "facturacion" = "acceso",
 ): EvalOutcome[] {
   return Array.from({ length: 50 }, (_, index) => {
     const id = `MAIL-${String(index + 1).padStart(3, "0")}`;

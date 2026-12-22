@@ -38,7 +38,11 @@ describe("eval:classifier fuera de CI", () => {
     const result = spawnSync(
       process.execPath,
       ["--import", "tsx", "scripts/eval-classifier.ts", "--set", "nada"],
-      { cwd: ROOT, encoding: "utf8", env: { PATH: process.env.PATH ?? "" } },
+      {
+        cwd: ROOT,
+        encoding: "utf8",
+        env: { PATH: process.env.PATH ?? "", NODE_ENV: "test" },
+      },
     );
 
     expect(result.status).toBe(2);

@@ -4,7 +4,10 @@ import {
   evaluateSyntheticCriterion,
 } from "../../../../src/server/classifier/eval/criteria";
 import { computeMetrics } from "../../../../src/server/classifier/eval/metrics";
-import { renderReport } from "../../../../src/server/classifier/eval/report";
+import {
+  renderReport,
+  type ReportInput,
+} from "../../../../src/server/classifier/eval/report";
 import type { EvalOutcome } from "../../../../src/server/classifier/eval/types";
 import { failure, outcome, success } from "./helpers";
 
@@ -31,7 +34,7 @@ function syntheticOutcomes(): EvalOutcome[] {
   );
 }
 
-function render(overrides: Partial<Parameters<typeof renderReport>[0]> = {}) {
+function render(overrides: Partial<ReportInput> = {}) {
   const outcomes = syntheticOutcomes();
   return renderReport({
     set: "synthetic",
@@ -43,7 +46,7 @@ function render(overrides: Partial<Parameters<typeof renderReport>[0]> = {}) {
     interrupted: false,
     unclassified: 0,
     ...overrides,
-  });
+  } as ReportInput);
 }
 
 describe("renderReport", () => {

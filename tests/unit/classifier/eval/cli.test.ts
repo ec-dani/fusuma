@@ -39,15 +39,9 @@ function setup(answer: Answer) {
   };
 }
 
-/** Responde con la categoría esperada de cada caso, salvo en los ids que se pidan mal. */
-function oracle(cases: EvalCase[], wrongIds: string[] = []): Answer {
-  const bySubject = new Map(cases.map((item) => [item.subject, item]));
-  return (subject) => {
-    const item = bySubject.get(subject);
-    if (item === undefined) throw new Error("asunto desconocido");
-    const wrong = wrongIds.includes(item.id);
-    return success(wrong ? ("otra" as never) : item.expected);
-  };
+/** Responde siempre con la categoría esperada de cada caso. */
+function oracle(cases: EvalCase[]): Answer {
+  return oracleWrong(cases, []);
 }
 
 const wrongCategory = (expected: string) =>
