@@ -4,7 +4,7 @@ title: "Verificación local: solo las pruebas de base de datos de la tarea, la s
 type: harness
 level: full
 source: ad-hoc
-phase: impact
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: chg-010-verify-db-de-la-tarea
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-22T02:33:31Z
-updated_at: 2026-12-22T10:22:02Z
+updated_at: 2026-12-22T10:22:22Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-22T10:22:02Z
 | --- | --- | --- | --- | --- |
 | 2026-12-22T02:33:31Z | — | discovery | Claude | Cambio creado |
 | 2026-12-22T10:22:02Z | discovery | impact | Claude | Criterios de salida comprobados |
+| 2026-12-22T10:22:22Z | impact | specification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
