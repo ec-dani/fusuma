@@ -68,21 +68,21 @@ Todas con TDD. En P1, P2, P4, P6 y P7 el RED es el módulo o la constante que no
 - **Comando:** `npm run test:unit -- tests/unit/actions/ingest-core.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.2, §3.3
-- **Hecho cuando:** RED (el módulo no existe): «AT-04 acciones: sin sesión o con un responsable no se crea el cliente de sistema ni el clasificador», «AT-04 acciones: el administrador importa y recibe el informe tras la guarda», «TP-10 acciones: un id de ticket que no es uuid se rechaza antes de crear nada» y «TP-10 acciones: un error interno devuelve el mensaje genérico sin detalles»; GREEN: pasan con `requireAdmin` y las fábricas espiadas (CA-11 a CA-13 y CA-16). Necesita el contrato de `requireAdmin` de T2-11.
+- **Hecho cuando:** RED (el módulo no existe): «AT-04 acciones: sin sesión o con un responsable no se crea el cliente de sistema ni el clasificador», «AT-04 acciones: el administrador importa y recibe el informe tras la guarda», «TP-10 acciones: un id de ticket que no es uuid se rechaza antes de crear nada» «TP-10 acciones: un error interno devuelve el mensaje genérico sin detalles» y «AT-04 acciones: reintentar con un administrador crea el cliente y el clasificador solo tras la guarda»; GREEN: pasan con `requireAdmin` y las fábricas espiadas (CA-11 a CA-13 y CA-16). Necesita el contrato de `requireAdmin` de T2-11.
 
 ### P7 · Acciones `use server` y duración máxima
 
 - **Depende de:** P6
-- **Ficheros:** `src/server/actions/ingest.ts`, `src/server/actions/ingest-config.ts`, `tests/unit/actions/ingest-config.test.ts`
+- **Ficheros:** `src/server/actions/ingest.ts`, `src/server/actions/ingest-config.ts`, `tests/unit/actions/ingest-config.test.ts`, `tests/unit/actions/ingest-wiring.test.ts`
 - **Pruebas:** TP-10
-- **Comando:** `npm run test:unit -- tests/unit/actions/ingest-config.test.ts`
+- **Comando:** `npm run test:unit -- tests/unit/actions/ingest-config.test.ts tests/unit/actions/ingest-wiring.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.2
-- **Hecho cuando:** RED (la constante no existe): «TP-10 la duración máxima de las acciones de administración es de 300 segundos»; GREEN: pasa, y `ingest.ts` (`"use server"`, solo `importEmails` y `retryClassification` asíncronas) conecta `requireAdmin`, el cliente de sistema, `getClassifier` y `loadEmailPool` con el núcleo de P6 y pasa `typecheck`, `lint` y `build` (CA-17). Necesita T2-11 en `main`.
+- **Hecho cuando:** RED (la constante y el módulo no existen): «TP-10 la duración máxima de las acciones de administración es de 300 segundos» y «TP-10 las acciones reales solo exportan importEmails y retryClassification y llaman a requireAdmin primero» (con módulos simulados); GREEN: pasan, y `ingest.ts` (`"use server"`, solo `importEmails` y `retryClassification` asíncronas) conecta `requireAdmin`, el cliente de sistema, `getClassifier` y `loadEmailPool` con el núcleo de P6 y pasa `typecheck`, `lint` y `build` (CA-17). Necesita T2-11 en `main`.
 
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 y P1 → P4 → P5 → P6 → P7, en serie. P1 y P4 (U) pueden hacerse con las dependencias en PR; P2, P3 y P5 (DB) esperan a T3-06 en `main`; P6 y P7 esperan a T2-11. Las pruebas DB comparten la pila local: se ejecutan con el candado `.worktrees/.db-lock`, solo los ficheros de la tarea, y la suite completa una vez al final.
+P1 → P2 → P3; P1 → P4 → P5; y P1 y P4 → P6 → P7, en serie dentro de cada rama. P1 y P4 (U) pueden hacerse con las dependencias en PR; P2, P3 y P5 (DB) esperan a T3-06 en `main`; P6 y P7 esperan a T2-11. Las pruebas DB comparten la pila local: se ejecutan con el candado `.worktrees/.db-lock`, solo los ficheros de la tarea, y la suite completa una vez al final.
 
 ## 4. Riesgos del plan
 
@@ -93,6 +93,7 @@ P1 → P2 → P3 y P1 → P4 → P5 → P6 → P7, en serie. P1 y P4 (U) pueden 
 | La importación real de 50 correos supera el tiempo (R-08, RNF-10). | El servicio es reanudable (CA-10); la prueba AT-40 y el ensayo con el modelo real son de T7-05 y T8-06. |
 | Un error de la base filtra detalle al usuario (SEC-14). | CA-16 lo comprueba; el núcleo solo devuelve códigos de C-04 o el genérico. |
 | El clasificador o el cliente se crean antes de la guarda por un descuido de orden. | CA-11 y CA-12 espían las fábricas y fallan si se crean antes de `requireAdmin()`. |
+| P2 reúne tres comportamientos y puede pasar de dos horas. | Si ocurre, se parte en dos tareas con el plan ajustado (permitido tras la aprobación) sin cambiar los criterios. |
 | La pila local compartida da fallos intermitentes. | Una ejecución a la vez con el candado; si falla, se repite aislando el fichero y se anota. |
 
 ## 5. Definition of Done aplicable
@@ -103,4 +104,8 @@ P1 → P2 → P3 y P1 → P4 → P5 → P6 → P7, en serie. P1 y P4 (U) pueden 
 
 ## 6. Revisión previa
 
-Pendiente de la revisión del `spec-reviewer`.
+Veredicto: aprobado
+
+Primera pasada: «listo para aprobación», sin bloqueantes y con 13 observaciones. Aplicadas: O1 (nota sobre las pruebas de servicio y de acción), O2 (RNF-10 a §6), O3 (DA-3 dice que se añade el criterio a la ficha de T6-11 si Dani lo acepta), O4 (C-09 en ARCHITECTURE §1 y §5.1), O5 (`durationMs` total), O6 (forma de `getTicketState`), O7 (espía de `console` en CA-16), O8 (concurrencia en CA-3), O9 (prueba de `ingest.ts` real en P7 y CA-17), O11 (orden de tareas), O12 (CA-17 con `ingest-config.ts`) y O13 (CA-12 con las dos acciones). O10: el caso «los fallidos no se reenvían» se prueba también con un doble en CA-5 y P2 queda con la nota de partirse si hace falta; no se parte ahora.
+
+Preguntas para Dani (no se deciden aquí): DA-3 (cerrar T5-04 sin `maxDuration` real en una ruta y aplazarlo a T6-11) y DA-5 (mantener T5-04 en el cambio o separarlo). Esta versión no pasó por una segunda pasada.
