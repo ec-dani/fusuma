@@ -4,18 +4,18 @@ title: "Arnés E2E y job de CI"
 type: harness
 level: full
 source: backlog
-phase: impact
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t6-03-ci-e2e-y-bundle
-security_review: not-required
+security_review: required
 current_task: ""
 request_spec_sha256: ""
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-22T10:02:12Z
-updated_at: 2026-12-22T10:07:41Z
+updated_at: 2026-12-22T10:08:23Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-22T10:07:41Z
 | --- | --- | --- | --- | --- |
 | 2026-12-22T10:02:12Z | — | discovery | Claude | Cambio creado |
 | 2026-12-22T10:07:41Z | discovery | impact | Claude | Criterios de salida comprobados |
+| 2026-12-22T10:08:23Z | impact | specification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 

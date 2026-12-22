@@ -76,6 +76,8 @@ Hay una sola pila local por máquina (`project_id = "fusuma"`), compartida por t
 
 Las pruebas de `tests/db/` (incluidas las de `tests/db/schema/`, ya migradas) corren con Vitest en serie: `npm run test:db` recrea la base, siembra y ejecuta todo.
 
+`npm run test:e2e` usa la pila local de Supabase: con `supabase start` arrancado, toma las claves de `supabase status` y siembra los usuarios demo, sin escribir claves en disco. Si otro carril usa la base, crea antes `.worktrees/.db-lock`. En CI, el job `e2e` ejecuta estas pruebas y el job `bundle` comprueba que ningún secreto llega a `.next/static` (`scripts/check-bundle-secrets.ts`).
+
 Seed: `npm run seed` crea o actualiza los cinco usuarios demo, sus perfiles y las cuatro categorías (idempotente). Necesita `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY` y `DEMO_PASSWORD` en `.env.local`; no tiene contraseña por defecto. `npm run test:db` recrea la base y siembra con una contraseña local propia del arnés, sin tocar `.env.local`.
 
 ## Credenciales demo
