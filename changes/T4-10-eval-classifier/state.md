@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T03:03:27Z
 created_at: 2026-12-22T02:55:56Z
-updated_at: 2026-12-22T03:20:19Z
+updated_at: 2026-12-22T03:20:56Z
 ---
 # Estado del cambio
 
@@ -30,7 +30,7 @@ updated_at: 2026-12-22T03:20:19Z
 | P3 | Criterios de AI_SPECIFICATION §9 | done | #9 CHECK |
 | P4 | Ejecución de la evaluación | done | #12 CHECK |
 | P5 | Informe impreso sin contenido | done | #15 CHECK |
-| P6 | Carga y validación de los conjuntos | red | #16 RED |
+| P6 | Carga y validación de los conjuntos | green | #17 GREEN |
 | P7 | Comando `eval:classifier` | pending | — |
 
 ## Historial
