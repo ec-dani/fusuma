@@ -52,13 +52,14 @@ describe("FilterForm", () => {
       ["unclassified", "Sin clasificar"],
       ["lowConfidence", "Baja confianza"],
     ]) {
-      const box = html.match(
-        new RegExp(
-          `<input[^>]*type="checkbox"[^>]*name="${name}"[^>]*value="on"[^>]*id="([^"]+)"|<input[^>]*id="([^"]+)"[^>]*type="checkbox"[^>]*name="${name}"`,
-        ),
-      );
-      expect(box, name).not.toBeNull();
-      expect(html).toContain(`>${label}</label>`);
+      const tag = html
+        .match(/<input[^>]*>/g)
+        ?.find((candidate) => candidate.includes(`name="${name}"`));
+      expect(tag, name).toBeDefined();
+      expect(tag).toContain('type="checkbox"');
+      expect(tag).toContain('value="on"');
+      const boxId = tag?.match(/id="([^"]+)"/)?.[1];
+      expect(html).toContain(`for="${boxId}">${label}</label>`);
     }
   });
 

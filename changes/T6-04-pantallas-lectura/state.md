@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:31:21Z
 created_at: 2026-12-22T13:08:50Z
-updated_at: 2026-12-22T14:56:12Z
+updated_at: 2026-12-22T14:57:22Z
 ---
 # Estado del cambio
 
@@ -29,7 +29,7 @@ updated_at: 2026-12-22T14:56:12Z
 | P2 | Tarjeta y tablero (vista pura) | pending | — |
 | P3 | Página del tablero con guarda de rol | pending | — |
 | P4 | Tabla de la lista de administración | pending | — |
-| P5 | Formulario de filtros | red | #4 RED |
+| P5 | Formulario de filtros | green | #5 GREEN |
 | P6 | Tabla del resumen estado × responsable | pending | — |
 | P7 | Vista y página de administración | pending | — |
 | P8 | E2E del tablero | pending | — |
@@ -49,3 +49,5 @@ updated_at: 2026-12-22T14:56:12Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-22T14:57:21Z · P5: la prueba del formulario fallaba por una expresión regular de orden de atributos mal escrita en la prueba, no por el código; se sustituye por una comprobación atributo a atributo, sin relajar ninguna aserción.
