@@ -28,8 +28,6 @@ Fichas T2-11, T2-13 y T2-12 de TASK_BREAKDOWN (fase F2, tamaños M, S y S; T2-13
 
 ## Preguntas abiertas
 
-<!-- RELLENAR: una fila por pregunta que la documentación no responde. Si no hay, escribe «Ninguna.» -->
-
 | # | Pregunta | Dónde se buscó | Qué pasa con ella |
 | --- | --- | --- | --- |
 | 1 | ¿Qué devuelven las guardas cuando no hay sesión o el rol no basta? El catálogo de errores (C-04, congelado) no tiene «sin sesión». | `src/domain/errors.ts`, TASK_BREAKDOWN T2-11 | DA-1 de `03-spec.md`. |
