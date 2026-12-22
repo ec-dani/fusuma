@@ -74,9 +74,14 @@ describe("BoardView", () => {
   });
 
   it("AT-19 una columna vacía muestra Sin tickets", () => {
-    const html = board([column("new"), column("in_progress", [CARD])]);
+    const html = board([
+      column("new"),
+      column("in_progress", [CARD]),
+      column("waiting_customer"),
+      column("resolved"),
+    ]);
 
-    expect((html.match(/Sin tickets/g) ?? []).length).toBe(1);
+    expect((html.match(/Sin tickets/g) ?? []).length).toBe(3);
   });
 
   it("AT-19 una tarjeta sin estado no se pinta", () => {

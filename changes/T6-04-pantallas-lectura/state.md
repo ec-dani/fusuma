@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:31:21Z
 created_at: 2026-12-22T13:08:50Z
-updated_at: 2026-12-22T17:45:17Z
+updated_at: 2026-12-22T17:47:04Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-22T17:45:17Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Lectura de los filtros de la URL | done | #3 CHECK |
-| P2 | Tarjeta y tablero (vista pura) | red | #16 RED |
+| P2 | Tarjeta y tablero (vista pura) | green | #17 GREEN |
 | P3 | Página del tablero con guarda de rol | pending | — |
 | P4 | Tabla de la lista de administración | done | #12 CHECK |
 | P5 | Formulario de filtros | done | #6 CHECK |
@@ -51,3 +51,4 @@ updated_at: 2026-12-22T17:45:17Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-22T14:57:21Z · P5: la prueba del formulario fallaba por una expresión regular de orden de atributos mal escrita en la prueba, no por el código; se sustituye por una comprobación atributo a atributo, sin relajar ninguna aserción.
+- 2026-12-22T17:47:02Z · P2: la prueba de columna vacía contaba mal (pasaba 2 de 4 columnas y esperaba 1 «Sin tickets»); se pasan las cuatro y se esperan 3, sin relajar ninguna aserción.
