@@ -4,7 +4,13 @@
 // `useOptimistic`; si el servidor lo rechaza, la tarjeta vuelve sola al terminar la transición y
 // aparece un aviso. La acción llega como propiedad para que el componente no importe código de
 // servidor. La lógica está en `board-moves.ts`.
-import { useOptimistic, useState, useTransition } from "react";
+import {
+  useEffect,
+  useOptimistic,
+  useRef,
+  useState,
+  useTransition,
+} from "react";
 
 import type { TicketStatus } from "../../domain/enums";
 import type { BoardColumn } from "../../server/tickets/read/types";
@@ -27,9 +33,20 @@ export function InteractiveBoard({
   );
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  // La tarjeta cambia de columna y se vuelve a montar: el botón que tenía el foco desaparece.
+  // Al terminar el movimiento (con éxito o no) se devuelve el foco al botón de esa tarjeta.
+  const focusTicket = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (pending || focusTicket.current === null) return;
+    const id = focusTicket.current;
+    focusTicket.current = null;
+    document.querySelector<HTMLElement>(`[data-move-toggle="${id}"]`)?.focus();
+  }, [pending, optimistic]);
 
   function onMove(ticketId: string, status: TicketStatus) {
     setError(null);
+    focusTicket.current = ticketId;
     startTransition(async () => {
       applyOptimistic({ ticketId, status });
       const outcome = await runMove(move, columns, ticketId, status);
@@ -45,6 +62,7 @@ export function InteractiveBoard({
         renderCardActions={(card) =>
           card.status === null ? null : (
             <MoveMenu
+              ticketId={card.id}
               current={card.status}
               pending={pending}
               onMove={(status) => onMove(card.id, status)}

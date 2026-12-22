@@ -16,6 +16,7 @@ const BUTTON = `rounded border border-neutral-500 px-2 py-1 text-sm ${FOCUS}`;
 
 export function MoveMenuView({
   menuId,
+  ticketId,
   current,
   open,
   pending,
@@ -25,6 +26,8 @@ export function MoveMenuView({
   toggleRef,
 }: {
   menuId: string;
+  /** Identifica el botón para devolverle el foco cuando la tarjeta se vuelve a montar. */
+  ticketId?: string;
   current: TicketStatus;
   open: boolean;
   pending: boolean;
@@ -38,6 +41,7 @@ export function MoveMenuView({
       <button
         ref={toggleRef}
         type="button"
+        data-move-toggle={ticketId}
         aria-expanded={open}
         aria-controls={menuId}
         disabled={pending}
@@ -70,10 +74,12 @@ export function MoveMenuView({
 }
 
 export function MoveMenu({
+  ticketId,
   current,
   pending,
   onMove,
 }: {
+  ticketId: string;
   current: TicketStatus;
   pending: boolean;
   onMove: (status: TicketStatus) => void;
@@ -85,6 +91,7 @@ export function MoveMenu({
   return (
     <MoveMenuView
       menuId={menuId}
+      ticketId={ticketId}
       current={current}
       open={open}
       pending={pending}
