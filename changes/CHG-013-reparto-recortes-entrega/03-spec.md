@@ -37,14 +37,13 @@ Dejar en `docs/` el reparto que dani aceptó el 22/12/2026 (MVP_SCOPE DM-11): re
 
 ## 5. Documentos de especificación afectados
 
+Además cambian, sin entrar en la tabla porque el harness no los trata como normativos: MVP_SCOPE (v1.2 a v1.3, DM-11), TASK_BREAKDOWN (v1.7 a v1.8: T5-06 y las fichas T6-05, T6-07, T6-11, T7-01, T7-04, T7-05, T8-01, T8-05 y T8-06) y TRACEABILITY_MATRIX (v1.6 a v1.7).
+
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
-| `docs/MVP_SCOPE.md` | v1.2 | v1.3 | DM-11 |
-| `docs/TASK_BREAKDOWN.md` | v1.7 | v1.8 | T5-06; T6-05, T6-07, T6-11, T7-01, T7-04, T7-05, T8-01, T8-05 y T8-06 |
 | `docs/FUNCTIONAL_REQUIREMENTS.md` | v1.4 | v1.5 | RF-18 y RF-35 |
 | `docs/ACCEPTANCE_TESTS.md` | v1.4 | v1.5 | AT-01 y AT-20 |
 | `docs/TEST_PLAN.md` | v1.11 | v1.12 | TP-24, REV-10, AT-01, AT-04, AT-39 y puerta de despliegue |
-| `docs/TRACEABILITY_MATRIX.md` | v1.6 | v1.7 | Filas afectadas por DM-11 |
 | `docs/IMPLEMENTATION_PLAN.md` | v1.3 | v1.4 | H7 y dependencias de T8 |
 | `docs/DEPLOYMENT_PLAN.md` | v1.3 | v1.4 | Importación por terminal |
 | `docs/ARCHITECTURE.md` | v1.5 | v1.6 | Sin `@dnd-kit`; guarda del script |
