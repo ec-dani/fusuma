@@ -30,6 +30,7 @@ Dos reglas de [MVP_SCOPE](MVP_SCOPE.md) cambian cómo se abren algunos cambios:
 - **Cambios agrupados (DM-10).** T2-01, T2-02 y T2-03 se hacen en un solo cambio, `T2-01`; T2-04, T2-05 y T2-06, en otro, `T2-04`. El plan del cambio tiene una tarea P por cada tarea del backlog, con su TDD y su propia migración (DP-02). Los commits y el PR citan el id del cambio y nombran las demás en el cuerpo. Al cerrar, las fichas absorbidas quedan con «**Estado:** hecha en el cambio T2-01» (o T2-04).
 - **Cambio agrupado del carril L2 (21/12/2026).** Por petición de Dani, T4-06, T4-04 y T4-03 se hacen en un solo cambio, `T4-06`, con las mismas reglas que DM-10: una tarea P por cada tarea del backlog, commits y PR que citan el id del cambio y nombran las demás, y fichas absorbidas con «**Estado:** hecha en el cambio T4-06».
 - **Segundo cambio agrupado del carril L2 (21/12/2026).** T4-05, T4-07 y T4-08 se hacen en el cambio `T4-05`, con las mismas reglas y fichas absorbidas «hecha en el cambio T4-05».
+- **Tercer cambio agrupado del carril L2 (21/12/2026).** T3-06, T3-08 y T4-11 se hacen en el cambio `T3-06`, con las mismas reglas y fichas absorbidas «hecha en el cambio T3-06».
 
 ## 2. Índice
 
@@ -762,6 +763,8 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 
 #### T3-06 · Función de sistema `import_email_tickets`
 
+**Estado:** hecha en el cambio T3-06 el 22/12/2026 (`changes/T3-06-db-import-summary-categories/`).
+
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 
 **Referencias:** DATA_MODEL §5.2 · RF-03 · INV-06 · R-08
@@ -789,17 +792,22 @@ Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
 
 **Criterios de aceptación:**
 
-- [ ] `EXECUTE` solo para `service_role`; bloqueo de fila; `apply` devuelve `false` si el ticket ya estaba clasificado.
-- [ ] `apply`: propuesta del modelo, categoría vigente = propuesta, responsable vigente, estado `new`, suma intentos, limpia el error, evento `classified`.
-- [ ] `record_failure`: estado `failed`, suma intentos, guarda el código (≤ 500), evento `classification_failed` sin la respuesta del modelo.
-- [ ] Confianza fuera de [0, 1] o categoría inexistente: falla sin modificar el ticket.
-- [ ] Pruebas DB: AT-10 (segunda clasificación ignorada), AT-13, AT-14 y AT-32 (sistema).
+- [x] `EXECUTE` solo para `service_role`; bloqueo de fila; `apply` devuelve `false` si el ticket ya estaba clasificado.
+- [x] `apply`: propuesta del modelo, categoría vigente = propuesta, responsable vigente, estado `new`, suma intentos, limpia el error, evento `classified`.
+- [x] `record_failure`: estado `failed`, suma intentos, guarda el código (≤ 500), evento `classification_failed` sin la respuesta del modelo.
+- [x] Confianza fuera de [0, 1] o categoría inexistente: falla sin modificar el ticket.
+- [x] Pruebas DB: AT-10 (segunda clasificación ignorada), AT-13, AT-14 y AT-32 (sistema).
 
 **Pruebas:** AT-07 (DB), AT-10 (DB), AT-13, AT-14, AT-32 (parte: sistema)
 
 **Cubre:** RF-09, RF-10, RF-13, RF-14, RF-29, RF-30, SEC-03
 
+**Estado:** hecha en el cambio T3-07 el 22/12/2026 (`changes/T3-07-funciones-sistema-clasificacion/`); el cambio agrupa T3-07 y T5-01.
+
+
 #### T3-08 · Vista `ticket_summary`
+
+**Estado:** hecha en el cambio T3-06 el 22/12/2026 (`changes/T3-06-db-import-summary-categories/`).
 
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 
@@ -1102,6 +1110,8 @@ Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T4-08, T4-09**
 
 #### T4-11 · Prueba de correspondencia de categorías
 
+**Estado:** hecha en el cambio T3-06 el 22/12/2026 (`changes/T3-06-db-import-summary-categories/`).
+
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T2-08, T4-02**
 
 **Referencias:** AI_SPECIFICATION §4 · AT-42
@@ -1166,15 +1176,18 @@ Fase F5 · Tamaño **M** · Responsable: Agente · Depende de: **T3-07, T4-04, T
 
 **Criterios de aceptación:**
 
-- [ ] En `src/server/tickets/` sin imports de Next; recibe cliente de sistema y clasificador por inyección.
-- [ ] Al clasificador solo llegan asunto y cuerpo.
-- [ ] Concurrencia limitada por `CLASSIFIER_CONCURRENCY` (TP-06).
-- [ ] Éxito → `apply_ticket_classification`; fallo → `record_classification_failure`; `config_error` detiene el lote y deja el resto pendiente.
-- [ ] Devuelve recuentos y duración; pruebas U con dobles y DB con el clasificador falso (AT-05 parte de fallos, AT-10 parte de servicio).
+- [x] En `src/server/tickets/` sin imports de Next; recibe cliente de sistema y clasificador por inyección.
+- [x] Al clasificador solo llegan asunto y cuerpo.
+- [x] Concurrencia limitada por `CLASSIFIER_CONCURRENCY` (TP-06).
+- [x] Éxito → `apply_ticket_classification`; fallo → `record_classification_failure`; `config_error` detiene el lote y deja el resto pendiente.
+- [x] Devuelve recuentos y duración; pruebas U con dobles y DB con el clasificador falso (AT-05 parte de fallos, AT-10 parte de servicio).
 
 **Pruebas:** AT-05 (parte: servicio), AT-10 (parte: servicio), TP-06
 
 **Cubre:** RF-10, RF-14, RF-38, RNF-10
+
+**Estado:** hecha en el cambio T3-07 el 22/12/2026 (`changes/T3-07-funciones-sistema-clasificacion/`).
+
 
 #### T5-02 · Servicio de importación
 

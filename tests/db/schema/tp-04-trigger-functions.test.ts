@@ -1,6 +1,7 @@
 // TP-04 (T2-04, CA-18): las funciones de trigger de public están endurecidas (DD-9, DA-7).
 // `search_path` vacío, sin SECURITY DEFINER y sin EXECUTE para PUBLIC, anon ni authenticated.
-// Cada tarea que crea una función de trigger añade su nombre a la lista esperada.
+// Cada tarea que crea una función de trigger añade su nombre a la lista esperada. Las funciones de
+// sistema (`SECURITY DEFINER`, solo `service_role`) no son de trigger: las cubren `tp-04-catalog` y AT-32.
 import { test } from "vitest";
 import assert from "node:assert/strict";
 import { query } from "../harness/sql";
@@ -23,6 +24,7 @@ test("TP-04 las funciones de trigger de public tienen search_path vacío y EXECU
        from pg_catalog.pg_proc p
        join pg_catalog.pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public'
+        and p.prorettype = 'pg_catalog.trigger'::regtype
         and not exists (select 1 from pg_catalog.pg_depend d where d.objid = p.oid and d.deptype = 'e')
       order by p.proname`,
   );
