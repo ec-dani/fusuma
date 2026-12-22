@@ -101,7 +101,7 @@ Los del harness funcionan desde T1-09; los de la aplicación, desde T1-02, T1-04
 | Pruebas | `npm run test:unit` · `npm run test:db` · `npm run test:e2e` |
 | Base de datos local | `supabase start` · `supabase db reset` · `npm run seed` |
 | Build | `npm run build` |
-| Verificación del cambio | `node scripts/harness/cli.ts verify <id> [--full-harness]` (en local, solo las pruebas del harness afectadas) |
+| Verificación del cambio | `node scripts/harness/cli.ts verify <id> [--full-harness] [--full-db]` (en local, solo las pruebas del harness y de base de datos afectadas) |
 | Suite completa del harness | `npm run test:harness` (opcional en local; la ejecuta la CI en `harness-consistency`) |
 
 ## Convenciones

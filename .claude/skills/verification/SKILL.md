@@ -22,7 +22,7 @@ Referencias: DEFINITION_OF_DONE §2, §3 · TEST_PLAN §2, §6 · HARNESS_SPEC �
 | Gate | Aplica |
 | --- | --- |
 | typecheck, lint, format, unit, build, audit | Siempre que exista el script |
-| db | Si la rama toca `supabase/`, `src/server/`, `scripts/` o `tests/db/` |
+| db | Si la rama toca `supabase/`, `src/server/`, `scripts/` (salvo `scripts/harness/**`) o `tests/db/` y hay pruebas DB relacionadas: `npm run test:db -- <ficheros>`. Suite completa si toca `supabase/**`, `tests/db/harness/**`, el seed, `vitest.config.ts`, `package.json`, `package-lock.json` o `tsconfig.json`, o con `verify <id> --full-db` |
 | e2e | Si toca pantallas, `proxy.ts`, Server Actions o `tests/e2e/` |
 | harness-tests | Si la rama toca `scripts/harness/**` o `.github/workflows/**`: `node --test` solo sobre las pruebas del harness afectadas (ligeras siempre; `repo` y `flow` si la rama las toca o importan lo que cambia). `verify <id> --full-harness` las ejecuta todas |
 | harness | Siempre: `check --change <id>` |
@@ -32,6 +32,8 @@ Si un gate falla: `back <id>`, corrige con TDD (una prueba que reproduzca el fal
 **Tras integrar `main` en `completion` o en `done` con el PR sin fusionar** (rebase o merge), el bloque de gates deja de corresponder al código y HC-09 falla. Vuelve con `back <id>` (de completion a verification; la aprobación y `08-completion.md` se conservan), ejecuta `verify <id>` sobre el `HEAD` integrado, confirma el bloque y `advance`. Desde `done`, `back` va directo a verification (se niega si el cambio ya está en `done` en `origin/main`: haz `git fetch` antes) y después son dos `advance`, a completion y a done. El veredicto de `code-reviewer` se conserva si el rebase fue limpio; si resolvió conflictos en ficheros del propio cambio, pide una revisión nueva y regístrala en `07-verification.md` §4 (esta regla es de la skill: ningún HC la comprueba, DA-1). Con la rama ya empujada, integra `main` con merge, nunca con rebase.
 
 **La suite completa del harness es de la CI** (`harness-consistency`, HARNESS_SPEC §6.3). En local basta lo afectado; `verify` lista las pruebas omitidas, que debes mencionar en `07-verification.md`. Un cambio solo en `verify.ts`, `checks.ts`, `cli.ts` o `hooks.ts` no ejecuta `flow` en local y lo ve la CI.
+
+**La suite completa de base de datos es del job `db` de la CI** (obligatorio en `main`, HARNESS_SPEC §6.2). En local `verify` ejecuta solo las pruebas de `tests/db/**` relacionadas con la rama y lista las omitidas, que debes mencionar en `07-verification.md`. Si el job `db` falla en el PR, se corrige con `back <id>` como cualquier fallo. Usa `--full-db` si dudas de una prueba ajena a la tarea.
 
 **CI en verde.** `verify` en verde no basta para dar el cambio por bueno. Tras abrir el PR, no lo presentes como listo para fusionar hasta que `quality` y `harness-consistency` estén en verde y, tras `done`, también `harness-ready` (HC-20). Léelos con `gh pr checks` una vez por iteración, sin sondear; mientras tanto informa «PR abierto, CI pendiente». Si la CI falla: misma rama y mismo PR, reproduce el fallo en local con el fichero que falló (`node --test <fichero>`), `back <id>`, corrige con TDD, `verify`, `advance` y agrupa las correcciones en un solo push.
 

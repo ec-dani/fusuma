@@ -46,7 +46,7 @@ const USAGE = `Uso: node scripts/harness/cli.ts <comando> [opciones]
   block <id> --reason "…"           unblock <id>
   cancel <id> --reason "…"          note <id> "…"
   task start|done <id> <P>          tdd red|green|refactor <id> <P>
-  verify <id> [--full-harness]      hash <id>
+  verify <id> [--full-harness] [--full-db]      hash <id>
   approve <id>                      reject <id> --reason "…"     (solo Dani, en terminal)
   check [--change <id>] [--staged] [--ci] [--base <ref>] [--ready]
   check-commit-msg <fichero>        pre-push                      (git hooks)
@@ -617,7 +617,7 @@ export async function main(argv: readonly string[]): Promise<number> {
     }
     case 'verify': {
       const change = changeOrThrow(repo, need(p.positional[1], 'el id'));
-      const r = verify(repo, change, repo.baseRef(flag(p, 'base')), nowIso(), p.flags.has('full-harness'));
+      const r = verify(repo, change, repo.baseRef(flag(p, 'base')), nowIso(), { full: p.flags.has('full-harness'), fullDb: p.flags.has('full-db') });
       console.log(r.message);
       return r.ok ? 0 : 1;
     }
