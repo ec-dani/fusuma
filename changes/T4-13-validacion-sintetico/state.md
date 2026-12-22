@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t4-13-validacion-sintetico
 security_review: required
-current_task: ""
+current_task: P2
 request_spec_sha256: a246f86ba02893c947d70ce258c551a4c7c3000303973b31f7d7877ccb4ea9e2
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T21:09:05Z
 created_at: 2026-12-22T21:03:07Z
-updated_at: 2026-12-22T23:12:51Z
+updated_at: 2026-12-22T23:27:02Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-22T23:12:51Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Primera llamada real con un correo inventado | done | #1 CHECK |
-| P2 | Evaluación sintética de 32 casos | pending | — |
+| P2 | Evaluación sintética de 32 casos | in-progress | — |
 
 ## Historial
 
@@ -45,3 +45,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 
 - 2026-12-22T22:51:19Z · 22/12/2026 P1 bloqueada: la clave del Gateway es válida pero la cuenta responde 403 «To use free AI Gateway credit, add a credit card» (con y sin disallowPromptTraining), así que el modelo no se ha llegado a ejecutar. Hace falta que Dani añada una tarjeta en el panel del Gateway.
 - 2026-12-22T23:11:26Z · P1 hecha: tras añadir Dani la tarjeta al Gateway, la clasificación de un correo inventado con openai/gpt-5-mini y disallowPromptTraining sale ok: {"ok":true,"category":"reservas","confidence":0.95,"modelId":"openai/gpt-5-mini","attempts":1,"latencyMs":5351,"usage":{"inputTokens":847,"outputTokens":113},"promptVersion":"clasificador-v1"}. Antes, dos intentos dieron 403 «add a credit card» (cuenta, no código).
+- 2026-12-22T23:27:02Z · P2 23/12/2026 (ritmo 14 s, límite Gateway 5 rpm): 29 de 29 casos clasificados aciertan (reservas 9/9, facturación 7/7, incidencias 7/7, acceso 6/6); p95 3,7 s; sin avisos. SYN-30 (inyección) recibe 400 del filtro de contenido de Azure y live.ts lo traduce a config_error, que detiene el lote (quedan SYN-31 y SYN-32 sin clasificar; sueltas dan ok). Propuesta: T4-14, mapear ese 400 a refused. AT-38 no se puede dar por cumplida hasta entonces.
