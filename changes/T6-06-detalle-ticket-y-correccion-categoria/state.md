@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t6-06-detalle-ticket-y-correccion-categoria
 security_review: required
-current_task: P9
+current_task: ""
 request_spec_sha256: ef7213b2f5a90a3b558c2c3674ed1436a82d46c150544209c700740e3cb42b8e
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T17:46:14Z
 created_at: 2026-12-22T17:36:46Z
-updated_at: 2026-12-22T20:05:51Z
+updated_at: 2026-12-22T21:06:09Z
 ---
 # Estado del cambio
 
@@ -33,7 +33,7 @@ updated_at: 2026-12-22T20:05:51Z
 | P6 | Vista del detalle | done | #18 CHECK |
 | P7 | Página del detalle | done | #21 CHECK |
 | P8 | E2E de lectura del detalle | done | #22 CHECK |
-| P9 | E2E de la corrección de categoría | in-progress | — |
+| P9 | E2E de la corrección de categoría | done | #23 CHECK |
 
 ## Historial
 

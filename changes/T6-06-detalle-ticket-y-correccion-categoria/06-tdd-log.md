@@ -26,3 +26,4 @@
 | 20 | 2026-12-22T19:40:26Z | P7 | GREEN | `npm run test:unit -- tests/unit/app/ticket-page.test.ts` | exit 0 · 0 fallan, 5 pasan (vitest) | página /tickets/[id] AT-22 pasa al detalle el rol, el umbral y los datos leídos con el cliente de usuario; página /tickets/[id] AT-22 un ticket ausente o invis… | 97b4f4e+ |
 | 21 | 2026-12-22T19:41:57Z | P7 | CHECK | `npm run test:unit -- tests/unit/app/ticket-page.test.ts` | exit 0 · 0 fallan, 5 pasan (vitest) | página /tickets/[id] AT-22 pasa al detalle el rol, el umbral y los datos leídos con el cliente de usuario; página /tickets/[id] AT-22 un ticket ausente o invis… | 97b4f4e+ |
 | 22 | 2026-12-22T19:52:08Z | P8 | CHECK | `npm run test:e2e:db -- tests/e2e-db/ticket-detail.spec.ts` | exit 0 | — | 87392ef+ |
+| 23 | 2026-12-22T21:06:09Z | P9 | CHECK | `npm run test:e2e:db -- tests/e2e-db/category-correction.spec.ts` | exit 0 | — | c57c06e |
