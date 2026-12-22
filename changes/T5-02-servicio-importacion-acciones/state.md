@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:40:23Z
 created_at: 2026-12-22T02:24:12Z
-updated_at: 2026-12-22T06:51:15Z
+updated_at: 2026-12-22T10:07:14Z
 ---
 # Estado del cambio
 
@@ -31,7 +31,7 @@ updated_at: 2026-12-22T06:51:15Z
 | P4 | `retryClassification`: estados que se aceptan | done | #12 CHECK |
 | P5 | Reintento contra la base | done | #15 CHECK |
 | P6 | Núcleo de las acciones: guarda primero, errores genéricos | done | #18 CHECK |
-| P7 | Acciones `use server` y duración máxima | pending | — |
+| P7 | Acciones `use server` y duración máxima | done | #21 CHECK |
 
 ## Historial
 

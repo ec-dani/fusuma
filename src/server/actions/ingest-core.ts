@@ -34,7 +34,8 @@ export type IngestDeps = {
   createDb: () => ImportDb & RetryDb;
   createClassifier: () => Classifier;
   loadPool: () => unknown;
-  concurrency: number;
+  /** Una función permite leer la configuración después de la guarda. */
+  concurrency: number | (() => number);
 };
 
 export type IngestError = DomainErrorCode | "internal_error";
@@ -69,6 +70,12 @@ function logInternal(scope: string, code: string): void {
   console.error(`[ingest] ${scope} falló: ${code}`);
 }
 
+function concurrencyOf(deps: IngestDeps): number {
+  return typeof deps.concurrency === "function"
+    ? deps.concurrency()
+    : deps.concurrency;
+}
+
 export function createIngestActions(deps: IngestDeps) {
   async function importAction(): Promise<ImportAction> {
     if (!(await allowed(deps.authorize))) return failure("forbidden");
@@ -77,7 +84,7 @@ export function createIngestActions(deps: IngestDeps) {
         {
           db: deps.createDb(),
           classifier: deps.createClassifier(),
-          concurrency: deps.concurrency,
+          concurrency: concurrencyOf(deps),
         },
         deps.loadPool(),
       );
@@ -104,7 +111,7 @@ export function createIngestActions(deps: IngestDeps) {
         {
           db: deps.createDb(),
           classifier: deps.createClassifier(),
-          concurrency: deps.concurrency,
+          concurrency: concurrencyOf(deps),
         },
         ticketId,
       );
