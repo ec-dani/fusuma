@@ -4,28 +4,28 @@
 
 ## 1. Resumen
 
-<!-- RELLENAR: qué cambió para el usuario o para el sistema, en dos o tres frases. -->
+El responsable ve su tablero en `/board` (cuatro columnas, tarjetas con asunto, remitente, fecha de Madrid y marca «Reasignado») y el administrador ve `/admin` con el resumen estado × responsable, el formulario de filtros (en la URL) y la lista de todos los tickets. Cada página comprueba el rol antes de leer y usa solo el cliente de usuario. `AdminView` deja un hueco de importación entre el resumen y la lista para T6-11.
 
 ## 2. Documentación actualizada
 
-<!-- RELLENAR: documentos de docs/, README y otros tocados en este cambio, con su versión nueva. -->
+`docs/ARCHITECTURE.md` (línea de `components/`) y `docs/TEST_PLAN.md` (filas AT-18 a AT-25), sin subir versión (el cambio no es `docs` ni `harness`). El README no cambia.
 
 ## 3. Trazabilidad
 
-<!-- RELLENAR: requisito → tarea → prueba de este cambio, y filas añadidas o modificadas en TRACEABILITY_MATRIX. -->
+RF-16, RF-17, RF-19, RF-36 → T6-04 → AT-19, AT-22, AT-18. RF-20, RF-21 → T6-09 → AT-23, AT-24. Resumen (RF-22 de lectura) → T6-10 → AT-25, AT-28. Sin filas nuevas en TRACEABILITY_MATRIX: los ids ya estaban.
 
 ## 4. Estado del proyecto
 
-<!-- RELLENAR: ficha de TASK_BREAKDOWN marcada como hecha, hito de IMPLEMENTATION_PLAN §3 al que contribuye y si queda cumplido, INDEX regenerado. -->
+Fichas T6-04, T6-09 y T6-10 marcadas como hechas en `docs/TASK_BREAKDOWN.md`; `changes/INDEX.md` regenerado. Contribuye al hito de pantallas del MVP (T6-12 y T6-11 dependen de `AdminView`).
 
 ## 5. Desviaciones
 
-<!-- RELLENAR: diferencias entre lo aprobado y lo entregado, con motivo. Si no hay, «Ninguna.» -->
+Los E2E con base de datos están en `tests/e2e-db/` y no en `tests/e2e/`, y los 50 tickets de CA-15 salen de la factoría, no de la importación (el servicio es `server-only`); lo cubre T6-11. Los E2E con base de datos no pasan por el gate `e2e` de `verify`, pero la CI los ejecuta. Detalle en `07-verification.md` §2 y §6.
 
 ## 6. Trabajo nuevo propuesto
 
-<!-- RELLENAR: hallazgos fuera de alcance como propuesta de tarea (título, motivo, referencias). Si no hay, «Ninguno.» -->
+1. `filter-form.tsx`: pasar `defaultValue` al `select` en lugar de `selected` en cada `option` (aviso de React; sin efecto en servidor). 2. Mover `AdminData` a un fichero de tipos de `components/admin/` si crece. 3. Pasada de teclado y contraste (RNF-11) sobre las pantallas cuando tengan estilos propios.
 
 ## 7. Pull request
 
-<!-- RELLENAR: enlace al PR y título con el formato de DP-08. -->
+Pendiente de tu permiso para el push y el PR. Título previsto: `feat(pantallas): tablero, lista y resumen de administración [T6-04]`.
