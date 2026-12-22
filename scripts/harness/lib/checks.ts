@@ -410,8 +410,11 @@ function hc09(ctx: Ctx): void {
   const changed = ctx.base ? diff(ctx).map((d) => d.path) : [];
   for (const g of gateSpecs(ctx.repo, ctx.change, changed)) {
     const r = block.runs.find((x) => x.gate === g.gate);
-    if (!r) ctx.findings.push(err('HC-09', `Falta el gate ${g.gate} en el bloque.`));
-    else if (g.applies && g.available && r.result !== 'ok') ctx.findings.push(err('HC-09', `El gate ${g.gate} está disponible y aplica, pero el bloque dice «${r.result}».`, reverify));
+    if (!r) {
+      // Un bloque anterior al gate `harness-tests` sigue valiendo si la rama no toca el harness (§6.3).
+      if (g.gate === 'harness-tests' && !g.applies) continue;
+      ctx.findings.push(err('HC-09', `Falta el gate ${g.gate} en el bloque.`));
+    } else if (g.applies && g.available && r.result !== 'ok') ctx.findings.push(err('HC-09', `El gate ${g.gate} está disponible y aplica, pero el bloque dice «${r.result}».`, reverify));
   }
   const exists = ctx.repo.tryGit(['cat-file', '-e', `${block.commit}^{commit}`]) !== null;
   if (!exists) {
