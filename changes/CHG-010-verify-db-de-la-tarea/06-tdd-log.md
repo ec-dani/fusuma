@@ -11,3 +11,4 @@
 | 5 | 2026-12-22T13:39:59Z | P2 | GREEN | `node --test --test-name-pattern="HT-37" scripts/harness/test/flow.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | dad0529+ |
 | 6 | 2026-12-22T13:43:13Z | P2 | CHECK | `node --test --test-name-pattern="HT-37" scripts/harness/test/flow.test.ts` | exit 0 · sin informe (unknown) | ejecutor no reconocido: verde por código de salida | dad0529+ |
 | 7 | 2026-12-22T13:58:38Z | P3 | CHECK | `node --test --test-name-pattern="HT-37" scripts/harness/test/flow.test.ts` | exit 0 | — | 8c1585a+ |
+| 8 | 2026-12-22T14:02:05Z | P4 | CHECK | `node scripts/harness/cli.ts check --change CHG-010` | exit 0 | — | 6b1521e+ |

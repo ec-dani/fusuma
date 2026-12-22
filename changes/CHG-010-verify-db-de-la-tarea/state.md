@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:27:25Z
 created_at: 2026-12-22T02:33:31Z
-updated_at: 2026-12-22T13:58:38Z
+updated_at: 2026-12-22T14:02:05Z
 ---
 # Estado del cambio
 
@@ -28,7 +28,7 @@ updated_at: 2026-12-22T13:58:38Z
 | P1 | Selección de pruebas de base de datos | done | #3 CHECK |
 | P2 | Aplicabilidad y comando del gate `db` | done | #6 CHECK |
 | P3 | `--full-db`, HC-09 y permisos | done | #7 CHECK |
-| P4 | Skills, guía del flujo y documentos | pending | — |
+| P4 | Skills, guía del flujo y documentos | done | #8 CHECK |
 
 ## Historial
 
