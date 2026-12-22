@@ -36,8 +36,8 @@ Paso 0: CHG-009 ya está fusionado (PR 33) ; el primer paso tras la aprobación 
 - **Ficheros:** `scripts/harness/cli.ts`, `scripts/harness/lib/checks.ts`, `scripts/harness/test/flow.test.ts`
 - **Pruebas:** TP-19, HT-37
 - **Comando:** `node --test --test-name-pattern="HT-37" scripts/harness/test/flow.test.ts`
-- **TDD:** obligatorio
-- **Ciclo:** RED: `verify <id> --full-db` no ejecuta la suite completa con un fichero DB que falla, y HC-09 no distingue «no aplica» de gate ausente; GREEN: parseo de `--full-db` como booleano en `cli.ts` y paso a `gateSpecs`; HC-09 acepta `db` en «no aplica» y exige la fila si aplica; REFACTOR: texto de uso; además, la prueba lee `.claude/settings.json` y `db.yml` como ficheros y comprueba `ask` de `git push` y `gh pr create` y los comandos de `db.yml`
+- **TDD:** no aplica: el parseo de `--full-db` y la comprobación de HC-09 ya salieron en P2 al compartir `gateSpecs`; esta tarea solo añade pruebas de confirmación que ya pasan
+- **Ciclo:** pruebas de confirmación sin código de producción nuevo: `--full-db` ejecuta la suite completa y un fichero que falla deja `db` en «falla»; HC-09 acepta `db` en «no aplica» y falla si aplica y no figura; `.claude/settings.json` y `db.yml` se leen como ficheros (CA-7 y CA-8). Desvío registrado respecto a la versión aprobada del plan (TDD obligatorio)
 - **DoD:** §2 y §3 (harness)
 - **Hecho cuando:** CA-7 y CA-8 pasan y `.claude/settings.json`, `.githooks/`, `.github/workflows/db.yml` y `harness.yml` no cambian.
 

@@ -929,7 +929,10 @@ test('TP-19 HT-33 harness.yml conserva la suite completa en la CI y git push y g
 /** Repositorio de ejemplo con un `test:db` que anota sus argumentos y falla si recibe `bad.test.ts`. */
 function dbExample(r: TestRepo): void {
   r.write('package.json', `${JSON.stringify({ name: 'ejemplo', scripts: { 'test:db': 'node db-runner.mjs' } }, null, 2)}\n`);
-  r.write('db-runner.mjs', "import { writeFileSync } from 'node:fs';\nconst args = process.argv.slice(2);\nwriteFileSync('db-args.txt', args.join(' '));\nprocess.exit(args.some((a) => a.endsWith('bad.test.ts')) ? 1 : 0);\n");
+  r.write(
+    'db-runner.mjs',
+    "import { readdirSync, writeFileSync } from 'node:fs';\nconst given = process.argv.slice(2);\nconst args = given.length ? given : readdirSync('tests/db').map((n) => `tests/db/${n}`);\nwriteFileSync('db-args.txt', given.join(' '));\nprocess.exit(args.some((a) => a.endsWith('bad.test.ts')) ? 1 : 0);\n",
+  );
   r.write('.gitignore', `${r.exists('.gitignore') ? r.read('.gitignore') : ''}db-args.txt\n`);
   r.write('tests/db/a.test.ts', "import { h } from './helpers';\n");
   r.write('tests/db/b.test.ts', '\n');
@@ -956,6 +959,14 @@ test('TP-19 HT-37 verify ejecuta solo las pruebas DB relacionadas y lista las om
     assert.equal(r.read('db-args.txt'), 'tests/db/a.test.ts');
     assert.match(out.stdout, /omitidas en local.*tests\/db\/b\.test\.ts/);
     assert.match(out.stdout, /las ejecuta el job `db` de la CI/);
+    // HC-09: con el gate aplicable y en verde el cambio avanza a completion; un bloque sin la fila db falla.
+    r.write(VER, r.read(VER).replace(/## 6\. Ficheros fuera del alcance del plan[\s\S]*$/, '## 6. Ficheros fuera del alcance del plan\n\n`tests/db/helpers.ts`: auxiliar de ejemplo.\n'));
+    r.commitAll('docs(tickets): bloque de gates [T3-04]');
+    const adv = r.cli(['advance', 'T3-04']);
+    assert.equal(adv.status, 0, adv.stdout + adv.stderr);
+    r.write(VER, r.read(VER).split('\n').filter((l) => !l.startsWith('| db |')).join('\n'));
+    r.commitAll('docs(tickets): bloque sin la fila db [T3-04]');
+    assert.match(r.cli(['check', '--change', 'T3-04']).stdout, /HC-09 .*Falta el gate db/);
   } finally {
     r.cleanup();
   }
@@ -982,4 +993,34 @@ test('TP-19 HT-37 un cambio solo en scripts/harness o en scripts/eval-classifier
       r.cleanup();
     }
   }
+});
+
+test('TP-19 HT-37 --full-db ejecuta la suite completa, un fichero que falla deja db en falla y HC-09 exige la fila si aplica', () => {
+  const r = TestRepo.create();
+  try {
+    dbExample(r);
+    r.write('tests/db/bad.test.ts', '\n');
+    r.commitAll('test(tickets): prueba DB que falla de ejemplo [T3-04]');
+    toImplementation(r);
+    toCompletion(r);
+    toVerificationAgain(r);
+    r.write('scripts/eval-classifier.ts', '// cambio de ejemplo\n');
+    r.commitAll('feat(eval): cambio de ejemplo con disparador de db [T3-04]');
+    const out = r.cli(['verify', 'T3-04', '--full-db']);
+    assert.equal(out.status, 1, out.stdout + out.stderr);
+    assert.match(out.stdout, /db: falla/);
+    assert.match(r.read(VER), /\| db \| `npm run test:db` \| falla \|/);
+    assert.equal(r.read('db-args.txt'), '');
+  } finally {
+    r.cleanup();
+  }
+});
+
+test('TP-19 HT-37 .claude/settings.json sigue pidiendo permiso para git push y gh pr create y db.yml conserva la suite completa', () => {
+  const root = KIT_ROOT.replace(/\\/g, '/');
+  const settings = JSON.parse(readFileSync(`${root}/.claude/settings.json`, 'utf8')) as { permissions: { ask: string[] } };
+  for (const rule of ['Bash(git push)', 'Bash(git push *)', 'Bash(gh pr create*)']) assert.ok(settings.permissions.ask.includes(rule), `${rule} sigue en ask`);
+  const workflow = readFileSync(`${root}/.github/workflows/db.yml`, 'utf8');
+  assert.ok(workflow.includes('supabase db reset'), 'db.yml reinicia la base de datos');
+  assert.match(workflow, /npm run test:db\s*$/m, 'db.yml ejecuta test:db sin ficheros');
 });
