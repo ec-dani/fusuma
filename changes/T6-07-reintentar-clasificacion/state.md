@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T22:54:37Z
 created_at: 2026-12-22T22:52:25Z
-updated_at: 2026-12-22T23:04:40Z
+updated_at: 2026-12-22T23:14:51Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-22T23:04:40Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Vista y lógica pura del reintento | pending | — |
+| P1 | Vista y lógica pura del reintento | done | #3 CHECK |
 | P2 | Cableado en el detalle y E2E | pending | — |
 
 ## Historial
