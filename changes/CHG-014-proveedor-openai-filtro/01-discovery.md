@@ -32,3 +32,7 @@ Ninguna.
 
 | # | Pregunta | Dónde se buscó | Qué pasa con ella |
 | --- | --- | --- | --- |
+
+## Ampliación (23/12/2026)
+
+Dani decide seguir con el plan gratuito del Gateway (5 peticiones por minuto para `openai/gpt-5-mini`): la importación por terminal y `eval:classifier` deben ir despacio (unos 12 minutos para 50 correos) y acabar con los 50 clasificados en una pasada. Se añade `withPacing` solo para esos dos scripts (CA-7 a CA-9); el alta manual, «Reintentar» y `/admin` no cambian. Consecuencias abiertas en DA-4 y DA-5 de la especificación.

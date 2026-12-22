@@ -4,7 +4,7 @@ title: "Fijar OpenAI en el Gateway y tratar el filtro de contenido como refused"
 type: fix
 level: full
 source: ad-hoc
-phase: planning
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: chg-014-proveedor-openai-filtro
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-22T23:27:58Z
-updated_at: 2026-12-22T23:29:26Z
+updated_at: 2026-12-22T23:39:33Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,9 @@ updated_at: 2026-12-22T23:29:26Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Fijar OpenAI en el Gateway | pending | — |
+| P2 | El 400 de filtro de contenido es `refused` | pending | — |
+| P3 | Comprobación con el modelo real (SYN-30 y MAIL-017) | pending | — |
 
 ## Historial
 
@@ -34,6 +37,8 @@ updated_at: 2026-12-22T23:29:26Z
 | 2026-12-22T23:28:37Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-22T23:28:52Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-22T23:29:26Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-22T23:32:49Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 3604f2c1) |
+| 2026-12-22T23:39:33Z | awaiting-approval | specification | Claude | Reapertura: Dani añade el ritmo de la importación por terminal para seguir con el plan gratuito (5 peticiones por minuto) |
 
 ## Bitácora
 
