@@ -101,7 +101,7 @@ Cambio agrupado de T6-01 y T6-02 (DM-10). Todo el comportamiento se prueba en ni
 ### P10 · AT-30 en E2E
 
 - **Depende de:** P5, P6, P8
-- **Ficheros:** `tests/e2e-db/login.spec.ts` (el arnés de T6-03, ya en `main`, vive en `tests/e2e-db/`; así AT-30 corre en el job `e2e` de la CI sin un cambio posterior)
+- **Ficheros:** `tests/e2e-db/login.spec.ts`, `src/app/board/page.tsx` y `src/app/admin/page.tsx` (marcadores mínimos: sin página, `/board` y `/admin` dan 404 sin cabecera y AT-30 no puede cerrar sesión; T6-04 y la pantalla de administración los sustituyen) (el arnés de T6-03, ya en `main`, vive en `tests/e2e-db/`; así AT-30 corre en el job `e2e` de la CI sin un cambio posterior)
 - **Pruebas:** AT-30 (CA-12)
 - **Comando:** `npm run test:e2e:db -- tests/e2e-db/login.spec.ts`
 - **TDD:** obligatorio
