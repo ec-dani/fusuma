@@ -6,3 +6,4 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-22T14:53:20Z | P1 | RED | `npm run test:unit -- tests/unit/app/admin/parse-filters.test.ts` | exit 1 · 0 fallan, 0 pasan, 1 ficheros con error (vitest) | tests/unit/app/admin/parse-filters.test.ts | c2d7de3+ |
 | 2 | 2026-12-22T14:53:51Z | P1 | GREEN | `npm run test:unit -- tests/unit/app/admin/parse-filters.test.ts` | exit 0 · 0 fallan, 10 pasan (vitest) | parseAdminFilters AT-24 parseAdminFilters: los valores válidos dan el TicketFilters equivalente; parseAdminFilters AT-24 parseAdminFilters: sin parámetros devu… | 30dc39d+ |
+| 3 | 2026-12-22T14:55:19Z | P1 | CHECK | `npm run test:unit -- tests/unit/app/admin/parse-filters.test.ts` | exit 0 · 0 fallan, 10 pasan (vitest) | parseAdminFilters AT-24 parseAdminFilters: los valores válidos dan el TicketFilters equivalente; parseAdminFilters AT-24 parseAdminFilters: sin parámetros devu… | 393a0ac |
