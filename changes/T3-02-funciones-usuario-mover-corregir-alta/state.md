@@ -4,7 +4,7 @@ title: "Funciones move_ticket, mark_ticket_seen, correct_ticket_category y creat
 type: feature
 level: full
 source: backlog
-phase: awaiting-approval
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t3-02-funciones-usuario-mover-corregir-alta
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:39:39Z
 created_at: 2026-12-22T02:29:27Z
-updated_at: 2026-12-22T02:39:39Z
+updated_at: 2026-12-22T02:42:23Z
 ---
 # Estado del cambio
 
@@ -42,6 +42,7 @@ updated_at: 2026-12-22T02:39:39Z
 | 2026-12-22T02:32:39Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:34:52Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:39:39Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 1beb9747) |
+| 2026-12-22T02:42:23Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
