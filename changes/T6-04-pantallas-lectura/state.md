@@ -4,7 +4,7 @@ title: "Tablero de solo lectura"
 type: feature
 level: full
 source: backlog
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: t6-04-pantallas-lectura
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-22T13:08:50Z
-updated_at: 2026-12-22T13:20:15Z
+updated_at: 2026-12-22T13:22:57Z
 ---
 # Estado del cambio
 
@@ -33,6 +33,7 @@ updated_at: 2026-12-22T13:20:15Z
 | 2026-12-22T13:08:50Z | — | discovery | Claude | Cambio creado |
 | 2026-12-22T13:18:14Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-22T13:20:15Z | impact | specification | Claude | Criterios de salida comprobados |
+| 2026-12-22T13:22:57Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 

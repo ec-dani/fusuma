@@ -81,3 +81,5 @@ Usa, sin cambiarlos: C-08 (T3-09), C-04 (tipos, etiquetas y errores de dominio) 
 > **DA-4.** ¿Se agrupa T6-05 (mover tarjetas) en este cambio? **Propuesta:** no, porque añade escritura, actualización optimista y arrastre accesible, que merecen su propia puerta; se hace después de fusionar este cambio. Alternativa: agruparlo, a costa de un cambio mucho mayor con una puerta más lenta.
 
 > **DA-5.** ¿La revisión de seguridad es obligatoria? **Propuesta:** sí (`security_review: required`): la guarda de rol de `/board` y `/admin` es la barrera frente a DA-3 de T3-09, aunque el cambio sea solo de lectura.
+
+> **DA-6.** ¿Las tareas E2E (P8 y P9) pasan por RED antes del código? **Propuesta:** no: las pantallas ya existen y se probaron en U con RED en P2 a P7, así que un E2E escrito después pasa a la primera y solo comprueba la integración con el arnés (TEST_PLAN §1, regla 5); se marca `TDD: no aplica` con ese motivo. Alternativa: escribir los E2E antes de las pantallas, lo que obliga a que T6-03 esté fusionada antes de empezar el cambio.
