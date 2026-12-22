@@ -8,7 +8,6 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T3-10](T3-10-acciones-usuario-mover-corregir-alta/state.md) | Server Actions de mover y marcar como visto | feature | completion | — | — | `t3-10-acciones-usuario-mover-corregir-alta` |
 
 ## Cambios cerrados
 
@@ -37,6 +36,7 @@
 | [T3-02](T3-02-funciones-usuario-mover-corregir-alta/state.md) | Funciones move_ticket, mark_ticket_seen, correct_ticket_category y create_manual_ticket | done | https://github.com/ec-dani/fusuma/pull/30 |
 | [T3-06](T3-06-db-import-summary-categories/state.md) | Función de sistema `import_email_tickets` | done | https://github.com/ec-dani/fusuma/pull/27 |
 | [T3-07](T3-07-funciones-sistema-clasificacion/state.md) | Funciones de sistema `apply_ticket_classification` y `record_classification_failure` | done | https://github.com/ec-dani/fusuma/pull/28 |
+| [T3-10](T3-10-acciones-usuario-mover-corregir-alta/state.md) | Server Actions de mover y marcar como visto | done | https://github.com/ec-dani/fusuma/pull/34 |
 | [T4-01](T4-01-classifier-contract/state.md) | Contrato del clasificador | done | https://github.com/ec-dani/fusuma/pull/13 |
 | [T4-02](T4-02-classifier-schema/state.md) | Esquema de salida y normalización | done | https://github.com/ec-dani/fusuma/pull/16 |
 | [T4-05](T4-05-classifier-real-logs-factory/state.md) | Clasificador real sobre AI SDK y traducción de errores | done | https://github.com/ec-dani/fusuma/pull/24 |
