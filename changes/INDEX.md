@@ -29,6 +29,7 @@
 | [T2-01](T2-01-supabase-local-esquema-base/state.md) | Supabase local, tipos enumerados, profiles y categories | done | https://github.com/ec-dani/fusuma/pull/11 |
 | [T2-04](T2-04-supabase-tablas-tickets-rls/state.md) | Tablas tickets y ticket_events, esquema private y RLS | done | #18 |
 | [T2-07](T2-07-seed-arnes-pruebas-db/state.md) | Script de seed | done | https://github.com/ec-dani/fusuma/pull/23 |
+| [T2-09](T2-09-ci-db-job/state.md) | Job de CI con base de datos | done | https://github.com/ec-dani/fusuma/pull/26 |
 | [T3-01](T3-01-domain-types/state.md) | Tipos y reglas puras del dominio | done | #10 |
 | [T4-01](T4-01-classifier-contract/state.md) | Contrato del clasificador | done | https://github.com/ec-dani/fusuma/pull/13 |
 | [T4-02](T4-02-classifier-schema/state.md) | Esquema de salida y normalización | done | https://github.com/ec-dani/fusuma/pull/16 |
@@ -41,7 +42,7 @@
 | Fase | Tareas | Hechas | En curso |
 | --- | --- | --- | --- |
 | F1. Foundation & tooling | 11 | 10 (T1-01, T1-02, T1-03, T1-04, T1-05, T1-06, T1-07, T1-09, T1-10, T1-11) | 0 |
-| F2. Database & authentication | 14 | 9 (T2-01, T2-02, T2-03, T2-04, T2-05, T2-06, T2-07, T2-08, T2-10) | 0 |
+| F2. Database & authentication | 14 | 10 (T2-01, T2-02, T2-03, T2-04, T2-05, T2-06, T2-07, T2-08, T2-09, T2-10) | 0 |
 | F3. Ticket domain | 12 | 1 (T3-01) | 0 |
 | F4. AI classification | 13 | 9 (T4-01, T4-02, T4-03, T4-04, T4-05, T4-06, T4-07, T4-08, T4-09) | 0 |
 | F5. Email import pipeline | 5 | 0 | 0 |
