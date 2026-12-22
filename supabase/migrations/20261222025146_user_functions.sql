@@ -111,8 +111,26 @@ declare
   v_owner uuid;
   v_status public.ticket_status;
 begin
-  select * into v_ticket from public.tickets where id = p_ticket_id;
+  -- Sin usuario (por ejemplo, la clave secreta) no hay actor; solo el administrador corrige. El rol va
+  -- antes que todo lo demás para no revelar si un ticket existe (DD-3).
+  if v_uid is null or not private.is_admin() then
+    raise exception using errcode = 'P0001', message = 'forbidden';
+  end if;
+
+  -- Argumentos antes de bloquear la fila: una categoría inexistente no tiene responsable.
   select owner_id into v_owner from public.categories where code = p_category;
+  if p_ticket_id is null or p_category is null or v_owner is null then
+    raise exception using errcode = 'P0001', message = 'invalid_input';
+  end if;
+
+  select * into v_ticket from public.tickets where id = p_ticket_id for update;
+  if not found then
+    raise exception using errcode = 'P0001', message = 'ticket_not_found';
+  end if;
+
+  if v_ticket.classification_status <> 'classified' then
+    raise exception using errcode = 'P0001', message = 'ticket_not_classified';
+  end if;
 
   -- La misma categoría gana a la comprobación de la opción: es idempotente ante un doble envío (DD-3).
   if v_ticket.category_code = p_category then
@@ -139,7 +157,8 @@ begin
          status = v_status,
          reviewed_by = v_uid,
          reviewed_at = now(),
-         reassigned_unseen = true
+         -- «Reasignado» solo si cambia el responsable (DD-5).
+         reassigned_unseen = reassigned_unseen or v_owner is distinct from v_ticket.assignee_id
    where id = p_ticket_id;
 
   insert into public.ticket_events
