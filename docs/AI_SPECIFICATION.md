@@ -66,7 +66,7 @@ Después se pasa una vez la validación de la sección 9 con ese modelo. No es u
 | Modelo | `CLASSIFIER_MODEL`, servido por Vercel AI Gateway | Sección 2.1 |
 | `reasoning` | `CLASSIFIER_REASONING`, `low` por defecto | Ajuste portable: cada proveedor lo traduce a su nivel nativo. Si el modelo no admite configurarlo, el SDK lo ignora y emite un aviso. Se sube a `medium` si la validación lo justifica |
 | Muestreo (`temperature`, `topP`, `seed`) | No se envía por defecto | Varios modelos de razonamiento actuales lo rechazan. Si el modelo elegido lo admite, se puede fijar temperatura 0 (sección 3.1) |
-| `providerOptions` | `gateway.disallowPromptTraining: true`, siempre | Los correos llevan datos personales: el Gateway solo debe enrutar a proveedores que no entrenan con ellos (sección 3.1) |
+| `providerOptions` | `gateway.disallowPromptTraining: true` y `gateway.only: ["openai"]`, siempre | Los correos llevan datos personales: el Gateway solo debe enrutar a proveedores que no entrenan con ellos (sección 3.1) |
 | `maxOutputTokens` | 2.000 | Margen para el razonamiento y el JSON |
 | `maxRetries` del SDK | 0 | Los reintentos los controla el clasificador (sección 7), para no multiplicarlos |
 | `timeout` | 30 s por intento | |
@@ -78,7 +78,7 @@ Los avisos que devuelve el SDK (`warnings`: ajuste no admitido o redondeado a ot
 
 ### 3.1 Opciones propias del modelo
 
-Si el modelo elegido necesita opciones propias (por ejemplo, temperatura 0 o un presupuesto de razonamiento en tokens), van en `providerOptions` dentro de un único módulo. La única fijada es `gateway: { disallowPromptTraining: true }`, que `live.ts` envía en toda llamada, sin variable de entorno que la apague. Si ningún proveedor del modelo la cumple, el Gateway responde 400 (`invalid_request_error`), que la regla 6 de la sección 7 traduce a `config_error` y detiene el lote: en ese caso no se quita la opción, se elige otro modelo. Cambiarlas cuenta como cambio de modelo y obliga a repetir la validación.
+Si el modelo elegido necesita opciones propias (por ejemplo, temperatura 0 o un presupuesto de razonamiento en tokens), van en `providerOptions` dentro de un único módulo. Las fijadas son `gateway: { disallowPromptTraining: true, only: ["openai"] }`, que `live.ts` envía en toda llamada, sin variable de entorno que las apague. `only` es un filtro estricto del Gateway: el modelo se sirve solo por OpenAI directo y no por Azure, cuyo filtro de contenido rechazaba correos con inyecciones de prompt (CHG-014); no hay failover a otros proveedores, así que una caída de OpenAI da `provider_error`. Si ningún proveedor del modelo la cumple, el Gateway responde 400 (`invalid_request_error`), que la regla 6 de la sección 7 traduce a `config_error` y detiene el lote: en ese caso no se quita la opción, se elige otro modelo. Cambiarlas cuenta como cambio de modelo y obliga a repetir la validación.
 
 ## 4. Esquema de salida
 
@@ -198,7 +198,7 @@ Se evalúa en este orden y la primera regla que cumple decide. Antes de leer `re
 3. `name` `GatewayAuthenticationError` o `GatewayError`: AI SDK convierte un fallo de credenciales del Gateway en un error con ese nombre y sin `statusCode` (en producción lo envuelve como `GatewayError`); → `config_error`. También `LoadAPIKeyError` y `NoSuchModelError`.
 4. `name` `TimeoutError`, `AbortError` o `GatewayTimeoutError`, o estado 408 → `timeout`.
 5. Estado 429 → `rate_limited`. `retryAfterMs` sale de las cabeceras en minúsculas `retry-after-ms` (milisegundos) o `retry-after` (segundos), leídas de `error.responseHeaders` y, si no están, de `error.cause.responseHeaders` (los errores del Gateway llevan la `APICallError` original en `cause`); es `null` si falta o no es un número finito y no negativo.
-6. Cualquier otro estado 4xx, menos 408, 409 y 429 → `config_error`. Incluye 400 (ningún proveedor cumple `disallowPromptTraining`), 402, 422 y 424 del Gateway (DA-7).
+6. Un 400 cuyo mensaje indica el filtro de contenido del proveedor (por ejemplo, «content management policy») → `refused`: no se reintenta ni detiene el lote. Cualquier otro estado 4xx, menos 408, 409 y 429 → `config_error`. Incluye 400 (ningún proveedor cumple `disallowPromptTraining`), 402, 422 y 424 del Gateway (DA-7).
 7. Estado 409, 5xx, error de red o cualquier otro error → `provider_error`.
 
 El estado HTTP se lee de `statusCode` del error y, si no lo tiene, de `error.cause.statusCode`.
