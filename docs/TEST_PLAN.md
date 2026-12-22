@@ -223,6 +223,7 @@ Presupuesto de tiempo: el pipeline completo de CI debe quedar por debajo de 10 m
 | Pool de 50 correos | `data/emails.json` (T1-10) | AT-01 a AT-05, AT-39, ensayo general |
 | Respuestas del modelo | Clasificador falso (T4-04) | U, DB y E2E |
 | Casos sintéticos | `tests/fixtures/classifier-cases.json` (T4-09) | AT-38 |
+| Etiquetado esperado del pool | `tests/fixtures/pool-expected.json` (T4-10, DP-06), generado desde `analisis/06-revision-emails.md`; solo para la medición final | AT-39 |
 | Referencia del pool | `tests/fixtures/pool-expected.json` (DP-06) | AT-39 |
 | Contenido hostil | Fixtures con `</cuerpo>`, HTML, `<script>` e instrucciones incrustadas | AT-06, AT-11, AT-37 |
 

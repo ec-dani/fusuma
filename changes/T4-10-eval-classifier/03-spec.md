@@ -60,7 +60,7 @@ Ejecutar el modelo real, elegir el modelo, cambiar el prompt, el esquema o las o
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
 | `docs/AI_SPECIFICATION.md` | v3 | pendiente | §9: forma en código del script (argumentos, entorno, códigos de salida, informe, coste, interrupción por `config_error`). |
-| `docs/TEST_PLAN.md` | v1 | pendiente | §7: fila de `tests/fixtures/pool-expected.json` (DP-06) en datos de prueba. |
+| `docs/TEST_PLAN.md` | v1.8 | pendiente | §7: fila de `tests/fixtures/pool-expected.json` (DP-06) en datos de prueba. |
 
 ## 8. Decisiones abiertas
 
