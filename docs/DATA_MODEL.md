@@ -215,6 +215,14 @@ Ejecutables solo por el rol `authenticated`. El actor es siempre `auth.uid()`; n
 
 `p_resolved_action` debe venir si y solo si el ticket está Resuelto.
 
+**Contrato C-05 de los comandos de usuario** (T3-02, T3-03 y T3-05; los dos de T3-04 lo completan al entrar en el MVP):
+
+- **Valor devuelto.** `move_ticket`, `mark_ticket_seen` y `correct_ticket_category` devuelven `boolean`: `true` si cambiaron algo y `false` si no hacía falta (mismo estado, misma categoría, marca ya quitada o llamada del administrador a `mark_ticket_seen`), sin evento. `create_manual_ticket` devuelve el `uuid` del ticket.
+- **Orden de comprobaciones.** Rol (`forbidden`, solo en las de administrador), argumentos (`invalid_input`: nulos, categoría inexistente, campos fuera de límites), existencia y visibilidad (`ticket_not_found`: «no existe» y «no es tuyo» dan el mismo error), clasificado (`ticket_not_classified`), «nada que hacer» (`false`) y, al final, la opción de reapertura (`resolved_action_required` o `resolved_action_not_allowed`). Así, corregir a la misma categoría es idempotente aunque la opción sea incorrecta.
+- **Visibilidad.** Las funciones son `SECURITY DEFINER` y no pasan por RLS: reproducen a mano que el responsable solo actúa sobre tickets cuyo `assignee_id` es `auth.uid()`. «Quien actúa es el responsable» significa `auth.uid() = assignee_id`; el administrador nunca quita la marca «Reasignado».
+- **Eventos.** El actor es `auth.uid()`. `status_changed` lleva `from_status` y `to_status`. `category_corrected` lleva categorías y responsables anterior y nuevo, los estados solo si la corrección reabre un ticket Resuelto, y `details = {"resolved_action": "<opción>"}` cuando llegó una opción. `created` (alta manual) lleva `details` nulo. `reassigned_unseen` pasa a `true` solo si cambia el responsable.
+- **`create_manual_ticket`.** Quita los espacios de los extremos de los cuatro campos antes de validar y de guardar y rechaza el vacío resultante; sus límites son los de los `CHECK` de `tickets` (§3.3).
+
 ### 5.2 Operaciones de sistema
 
 Ejecutables solo por `service_role`, es decir, con la clave secreta desde el servidor o los scripts.
