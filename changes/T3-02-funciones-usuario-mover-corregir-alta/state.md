@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t3-02-funciones-usuario-mover-corregir-alta
 security_review: required
-current_task: P2
+current_task: ""
 request_spec_sha256: 1beb9747295118846838da0660dba0e8d67a432176add9ec7fece5263d0810db
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:39:39Z
 created_at: 2026-12-22T02:29:27Z
-updated_at: 2026-12-22T05:07:48Z
+updated_at: 2026-12-22T05:29:06Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-22T05:07:48Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | `move_ticket`: mover estado, mismo estado y permisos de llamada | done | #3 CHECK |
-| P2 | `move_ticket`: marca «Reasignado», errores y concurrencia | green | #5 GREEN |
+| P2 | `move_ticket`: marca «Reasignado», errores y concurrencia | done | #6 CHECK |
 | P3 | `mark_ticket_seen` | pending | — |
 | P4 | `correct_ticket_category`: corrección, responsable, revisión y visibilidad | pending | — |
 | P5 | `correct_ticket_category`: reapertura de un Resuelto y misma categoría | pending | — |
