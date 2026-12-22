@@ -180,7 +180,7 @@ sequenceDiagram
 
     R->>UI: Arrastra la tarjeta a En curso
     UI->>UI: Cambio optimista
-    UI->>SA: moverTicket(id, in_progress)
+    UI->>SA: moveTicket({ ticketId, status: in_progress })
     SA->>DB: move_ticket(id, in_progress) [cliente de usuario]
     DB->>DB: Comprobar rol, propiedad y estado
     DB->>DB: Actualizar estado e insertar evento
@@ -196,6 +196,19 @@ sequenceDiagram
 ### 5.4 Corregir la categoría
 
 El administrador elige la nueva categoría en el detalle. Si el ticket está Resuelto, la interfaz abre el modal de RF-34 antes de enviar. La acción llama a `correct_ticket_category` con el cliente de usuario, que en una transacción cambia la categoría vigente, reasigna, aplica la opción del modal, marca la revisión y la marca Reasignado, e inserta el evento.
+
+### 5.5 Contrato de las Server Actions de usuario (C-09)
+
+Las acciones de comando de usuario (`moveTicket`, `markTicketSeen`, `correctTicketCategory` y `createManualTicket`, una por fichero de `src/server/actions/`) siguen el mismo orden: guarda de sesión (`requireUser`, o `requireAdmin` en las de administrador) → Zod con `safeParse` → cliente de usuario → llamada a la función de Postgres (DATA_MODEL §5.1) → traducción del error → `revalidatePath("/", "layout")` solo si hay éxito. Sin sesión o sin rol devuelven `forbidden` antes de validar y sin tocar la base de datos ni el modelo.
+
+| Acción | Entrada | Función | Rol | Devuelve |
+| --- | --- | --- | --- | --- |
+| `moveTicket` | `{ ticketId, status }` | `move_ticket` | Usuario | `ActionResult<boolean>` |
+| `markTicketSeen` | `{ ticketId }` | `mark_ticket_seen` | Usuario | `ActionResult<boolean>` |
+| `correctTicketCategory` | `{ ticketId, category, resolvedAction? }` | `correct_ticket_category` | Administrador | `ActionResult<boolean>` |
+| `createManualTicket` | `(previous, formData)` con nombre, email, asunto y cuerpo, sin categoría | `create_manual_ticket` y después el servicio de clasificación | Administrador | `ActionResult<{ ticketId, classification }>` con `classification` `classified` o `unclassified` |
+
+`ActionResult<T>` (`src/domain/action-result.ts`) es `{ ok: true, data: T }` o `{ ok: false, error, message, fieldErrors? }`, con la misma forma de fallo que las acciones de ingesta de §5.1: `error` es un código del catálogo de errores de dominio o `internal_error`, y `message` es genérico (SEC-14); `fieldErrors` solo lo rellena el alta. En el alta, el cliente de sistema se crea después de que la función devuelva el id y solo clasifica ese ticket; si la clasificación falla, el ticket se conserva «Sin clasificar» y la acción lo informa como éxito parcial (`unclassified`).
 
 ## 6. Autenticación y sesión
 

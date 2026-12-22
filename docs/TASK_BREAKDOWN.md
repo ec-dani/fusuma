@@ -692,6 +692,8 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04** (TP-11 
 
 #### T3-02 · Funciones `move_ticket` y `mark_ticket_seen`
 
+**Estado:** hecha en el cambio T3-02 el 22/12/2026 (`changes/T3-02-funciones-usuario-mover-corregir-alta/`).
+
 Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
 
 **Referencias:** DATA_MODEL §5, §5.1 · DOMAIN_MODEL §5 · INV-08 · R-15
@@ -710,6 +712,8 @@ Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
 **Cubre:** RF-18, RF-28, RF-29, RF-35, RF-36, SEC-02, SEC-03
 
 #### T3-03 · Función `correct_ticket_category`
+
+**Estado:** hecha en el cambio T3-02 el 22/12/2026 (`changes/T3-02-funciones-usuario-mover-corregir-alta/`).
 
 Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
 
@@ -750,6 +754,8 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 **Cubre:** RF-29, RF-31, RF-32, SEC-02
 
 #### T3-05 · Función `create_manual_ticket`
+
+**Estado:** hecha en el cambio T3-02 el 22/12/2026 (`changes/T3-02-funciones-usuario-mover-corregir-alta/`).
 
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 
@@ -854,6 +860,8 @@ Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-11, T3-01, T
 
 #### T3-10 · Server Actions de mover y marcar como visto
 
+**Estado:** hecha en el cambio T3-10 el 22/12/2026 (`changes/T3-10-acciones-usuario-mover-corregir-alta/`).
+
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T3-02**
 
 **Referencias:** ARCHITECTURE §1, §5.3 · SECURITY_SPEC §3.3, §6
@@ -871,6 +879,8 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T
 **Cubre:** RF-18, RF-35, RF-36, SEC-06, SEC-14, SEC-15
 
 #### T3-11 · Server Action de corregir la categoría
+
+**Estado:** hecha en el cambio T3-10 el 22/12/2026 (`changes/T3-10-acciones-usuario-mover-corregir-alta/`).
 
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T3-03**
 
@@ -1099,6 +1109,8 @@ Fase F4 · Tamaño **M** · Responsable: Agente + revisión de Dani · Depende d
 
 #### T4-10 · Script de evaluación `eval:classifier`
 
+**Estado:** hecha en el cambio T4-10 el 22/12/2026 (`changes/T4-10-eval-classifier/`).
+
 Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T4-08, T4-09**
 
 **Referencias:** AI_SPECIFICATION §9 · DP-06
@@ -1255,6 +1267,8 @@ Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T5-02**
 **Cubre:** RF-02, RF-25, SEC-07, SEC-17
 
 #### T5-05 · Server Action de alta manual
+
+**Estado:** hecha en el cambio T3-10 el 22/12/2026 (`changes/T3-10-acciones-usuario-mover-corregir-alta/`).
 
 Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-05, T5-01**
 

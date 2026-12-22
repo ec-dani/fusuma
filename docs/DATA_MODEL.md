@@ -211,7 +211,7 @@ Los campos que en la tabla de origen pueden ser nulos (`categoryCode`, `status`,
 
 ## 5. Funciones
 
-Todas son `SECURITY DEFINER` con `SET search_path = ''` y nombres totalmente cualificados. Bloquean la fila con `SELECT … FOR UPDATE` antes de comprobar precondiciones, así que dos llamadas simultáneas sobre el mismo ticket se serializan. Si el ticket no existe o el usuario no puede verlo, devuelven el mismo error (`ticket_not_found`) para no revelar su existencia.
+Todas son `SECURITY DEFINER` con `SET search_path = ''` y nombres totalmente cualificados. Tras las comprobaciones de usuario, rol y argumentos, bloquean la fila con `SELECT … FOR UPDATE` antes de comprobar el resto de precondiciones, así que dos llamadas simultáneas sobre el mismo ticket se serializan. Si el ticket no existe o el usuario no puede verlo, devuelven el mismo error (`ticket_not_found`) para no revelar su existencia.
 
 **Errores.** Una función rechaza una llamada con `raise exception using errcode = 'P0001', message = '<código>'`, donde `<código>` es exactamente uno del catálogo de errores de dominio (`ticket_not_found`, `invalid_input`, `forbidden`…) y no lleva más texto. Las restricciones de las tablas (`CHECK`, FK, triggers) siguen siendo la segunda defensa y dan sus propios SQLSTATE.
 
@@ -223,14 +223,22 @@ Ejecutables solo por el rol `authenticated`. El actor es siempre `auth.uid()`; n
 
 | Función | Quién | Precondiciones | Efectos | Evento | Errores |
 | --- | --- | --- | --- | --- | --- |
-| `move_ticket(p_ticket_id, p_status)` | Responsable del ticket o administrador | Clasificado | Cambia `status`. Si actúa el responsable, `reassigned_unseen = false`. Mismo estado: no hace nada. | `status_changed` | `ticket_not_found`, `ticket_not_classified` |
-| `correct_ticket_category(p_ticket_id, p_category, p_resolved_action)` | Administrador | Clasificado; categoría existente | Categoría vigente nueva; responsable = `owner_id` de la nueva categoría; estado según `p_resolved_action` si estaba Resuelto; `reviewed_by/at`; `reassigned_unseen = true` si cambia el responsable. Misma categoría: no hace nada. | `category_corrected` | `forbidden`, `ticket_not_found`, `ticket_not_classified`, `resolved_action_required`, `resolved_action_not_allowed` |
+| `move_ticket(p_ticket_id, p_status)` | Responsable del ticket o administrador | Clasificado | Cambia `status`. Si actúa el responsable, `reassigned_unseen = false`. Mismo estado: no hace nada. | `status_changed` | `forbidden` (sin usuario), `invalid_input`, `ticket_not_found`, `ticket_not_classified` |
+| `correct_ticket_category(p_ticket_id, p_category, p_resolved_action)` | Administrador | Clasificado; categoría existente | Categoría vigente nueva; responsable = `owner_id` de la nueva categoría; estado según `p_resolved_action` si estaba Resuelto; `reviewed_by/at`; `reassigned_unseen = true` si cambia el responsable. Misma categoría: no hace nada. | `category_corrected` | `forbidden`, `invalid_input`, `ticket_not_found`, `ticket_not_classified`, `resolved_action_required`, `resolved_action_not_allowed` |
 | `assign_ticket_category(p_ticket_id, p_category)` | Administrador | Sin clasificar | Clasificado con origen de la clasificación `manual_assignment`, categoría, responsable y estado `new` | `category_assigned` | `forbidden`, `ticket_not_found`, `ticket_already_classified` |
 | `confirm_ticket_classification(p_ticket_id)` | Administrador | Clasificado por el LLM | `reviewed_by/at`. Ya revisado: no hace nada. | `classification_confirmed` | `forbidden`, `ticket_not_found`, `not_llm_classified` |
-| `mark_ticket_seen(p_ticket_id)` | Responsable del ticket | Ninguna | `reassigned_unseen = false`. Si la llama el administrador, no hace nada y no da error: la marca es un aviso para el responsable (DP-17). | Ninguno | `ticket_not_found` |
+| `mark_ticket_seen(p_ticket_id)` | Responsable del ticket | Ninguna | `reassigned_unseen = false`. Si la llama el administrador, no hace nada y no da error: la marca es un aviso para el responsable (DP-17). | Ninguno | `forbidden` (sin usuario), `invalid_input`, `ticket_not_found` |
 | `create_manual_ticket(p_from_name, p_from_email, p_subject, p_body)` | Administrador | Campos válidos | Ticket `pending` con origen `manual_entry`, `created_by` y `received_at = now()`. Devuelve el id. | `created` | `forbidden`, `invalid_input` |
 
 `p_resolved_action` debe venir si y solo si el ticket está Resuelto.
+
+**Contrato C-05 de los comandos de usuario** (T3-02, T3-03 y T3-05; los dos de T3-04 lo completan al entrar en el MVP):
+
+- **Valor devuelto.** `move_ticket`, `mark_ticket_seen` y `correct_ticket_category` devuelven `boolean`: `true` si cambiaron algo y `false` si no hacía falta (mismo estado, misma categoría, marca ya quitada o llamada del administrador a `mark_ticket_seen`), sin evento. `create_manual_ticket` devuelve el `uuid` del ticket.
+- **Orden de comprobaciones.** Usuario presente (`auth.uid()` nulo, como con la clave secreta, da `forbidden`), rol (`forbidden`, solo en las de administrador), argumentos (`invalid_input`: nulos, categoría inexistente, campos fuera de límites), existencia y visibilidad (`ticket_not_found`: «no existe» y «no es tuyo» dan el mismo error), clasificado (`ticket_not_classified`), «nada que hacer» (`false`) y, al final, la opción de reapertura (`resolved_action_required` o `resolved_action_not_allowed`). Así, corregir a la misma categoría es idempotente aunque la opción sea incorrecta.
+- **Visibilidad.** Las funciones son `SECURITY DEFINER` y no pasan por RLS: reproducen a mano que el responsable solo actúa sobre tickets cuyo `assignee_id` es `auth.uid()`. «Quien actúa es el responsable» significa `auth.uid() = assignee_id`; el administrador nunca quita la marca «Reasignado».
+- **Eventos.** El actor es `auth.uid()`. `status_changed` lleva `from_status` y `to_status`. `category_corrected` lleva categorías y responsables anterior y nuevo, los estados solo si la corrección reabre un ticket Resuelto, y `details = {"resolved_action": "<opción>"}` cuando llegó una opción. `created` (alta manual) lleva `details` nulo. `reassigned_unseen` pasa a `true` solo si cambia el responsable.
+- **`create_manual_ticket`.** Quita los espacios, tabuladores y saltos de línea de los extremos de los cuatro campos antes de validar y de guardar y rechaza el vacío resultante; sus límites son los de los `CHECK` de `tickets` (§3.3).
 
 ### 5.2 Operaciones de sistema
 
