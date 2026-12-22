@@ -99,6 +99,16 @@ Cambio agrupado de T6-06 y T6-08 (DM-10). El comportamiento se prueba sobre todo
 - **Hecho cuando:** RED/GREEN de «AT-15 el administrador corrige la categoría y el detalle muestra el nuevo responsable y el evento», «AT-16 en un ticket Resuelto el modal aparece con Reabrir en Nuevo preseleccionada y Cancelar no cambia nada», «AT-16 cada opción del modal deja el estado esperado y la opción en el evento», «AT-16 con el teclado el foco queda dentro del modal, Escape lo cierra y el foco vuelve al botón», «AT-15 el responsable no ve el selector». `resetData()` en `beforeAll`.
 
 
+### P10 · Cancelar con la petición en curso (hallazgo de code-reviewer)
+
+- **Depende de:** P3
+- **Ficheros:** `src/components/category-correction-view.tsx`, `tests/unit/components/category-correction-view.test.ts`
+- **Pruebas:** AT-16 (CA-9, CA-11)
+- **Comando:** `npm run test:unit -- tests/unit/components/category-correction-view.test.ts`
+- **TDD:** obligatorio: el reductor y la vista deben ignorar «Cancelar» y Escape mientras `pending` es true; hoy `cancel` devuelve el estado inicial y vuelve a habilitar los botones con la petición viva (permitía un segundo envío).
+- **DoD:** §2, §3.4
+- **Hecho cuando:** «AT-16 cancelar con la petición en curso no cambia el estado» en verde y el botón Cancelar deshabilitado con `pending`.
+
 ## 3. Orden y paralelismo
 
 P1 a P4 no dependen entre sí; P5 espera a P3; P6 a P1, P2, P4 y P5; P7 a P6; P8 a P7; P9 a P8. Una sola tarea en curso por cambio, en el orden P1 a P9. Los E2E de P8 y P9 y el gate `e2e` de `verify` necesitan el candado `.worktrees/.db-lock`. Solo se añaden ficheros nuevos: este cambio no edita ninguno de otro carril. `src/components/ticket-status-actions.tsx` queda para que T6-07 lo sustituya.

@@ -4,7 +4,7 @@ title: "Detalle del ticket"
 type: feature
 level: full
 source: backlog
-phase: verification
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t6-06-detalle-ticket-y-correccion-categoria
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T17:46:14Z
 created_at: 2026-12-22T17:36:46Z
-updated_at: 2026-12-22T21:08:51Z
+updated_at: 2026-12-22T21:20:00Z
 ---
 # Estado del cambio
 
@@ -34,6 +34,7 @@ updated_at: 2026-12-22T21:08:51Z
 | P7 | Página del detalle | done | #21 CHECK |
 | P8 | E2E de lectura del detalle | done | #22 CHECK |
 | P9 | E2E de la corrección de categoría | done | #23 CHECK |
+| P10 | Cancelar con la petición en curso (hallazgo de code-reviewer) | done | #26 CHECK |
 
 ## Historial
 
@@ -49,6 +50,7 @@ updated_at: 2026-12-22T21:08:51Z
 | 2026-12-22T17:46:14Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación ef7213b2) |
 | 2026-12-22T19:11:59Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-22T21:08:51Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-22T21:16:01Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 
 ## Bitácora
 
@@ -56,3 +58,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 
 - 2026-12-22T19:46:53Z · P8: npm run test:e2e:db -- tests/e2e-db/ticket-detail.spec.ts → 5 passed (AT-22 x2, AT-37, TP-16, AT-18), pasaron a la primera: tarea E2E sin TDD (la lógica ya tenía RED en P1-P7).
 - 2026-12-22T20:05:51Z · P9: npm run test:e2e:db -- tests/e2e-db/category-correction.spec.ts → 4 passed (AT-15 x2, AT-16 x2). Primer intento falló por selector ambiguo de la prueba (getByLabel coincidía también con el dialog); corregido con getByRole combobox.
+- 2026-12-22T21:16:59Z · P10 (hallazgo I1 de code-reviewer): cancelar/Escape con la petición en curso reabría el envío; ahora se ignora con pending. I2: el mock de config de ticket-page.test usaba una forma errónea; el valor 0.7 sí se comprueba en la prueba, la forma real la cubre el typecheck de la página.

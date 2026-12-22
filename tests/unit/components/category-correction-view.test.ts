@@ -151,6 +151,17 @@ describe("lógica de la corrección", () => {
     });
   });
 
+  it("AT-16 cancelar con la petición en curso no cambia el estado y el botón Cancelar queda deshabilitado", () => {
+    let state: CorrectionState = initialCorrectionState;
+    state = correctionReducer(state, { type: "open_modal" });
+    state = correctionReducer(state, { type: "start" });
+
+    expect(correctionReducer(state, { type: "cancel" })).toEqual(state);
+
+    const html = render({ pending: true });
+    expect(html).toMatch(/<button[^>]*disabled=""[^>]*>Cancelar<\/button>/);
+  });
+
   it("AT-16 el reductor abre el modal en un Resuelto, lo cierra al cancelar sin enviar y tras un fallo deja el mensaje y el modal cerrado", () => {
     let state: CorrectionState = initialCorrectionState;
 

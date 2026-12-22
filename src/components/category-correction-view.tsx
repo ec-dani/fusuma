@@ -80,7 +80,8 @@ export function correctionReducer(
     case "open_modal":
       return { ...state, modalOpen: true, error: null };
     case "cancel":
-      return initialCorrectionState;
+      // Con la petición en curso no se puede cancelar: se volvería a habilitar el envío.
+      return state.pending ? state : initialCorrectionState;
     case "start":
       return { ...state, pending: true, error: null };
     case "fail":
@@ -191,6 +192,7 @@ export function CategoryCorrectionView({
         <div className="mt-6 flex justify-end gap-3">
           <button
             type="button"
+            disabled={pending}
             onClick={onCancel}
             className={`${BUTTON} border border-neutral-500`}
           >
