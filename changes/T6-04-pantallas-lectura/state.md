@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:31:21Z
 created_at: 2026-12-22T13:08:50Z
-updated_at: 2026-12-22T17:37:35Z
+updated_at: 2026-12-22T17:38:03Z
 ---
 # Estado del cambio
 
@@ -28,7 +28,7 @@ updated_at: 2026-12-22T17:37:35Z
 | P1 | Lectura de los filtros de la URL | done | #3 CHECK |
 | P2 | Tarjeta y tablero (vista pura) | pending | — |
 | P3 | Página del tablero con guarda de rol | pending | — |
-| P4 | Tabla de la lista de administración | red | #10 RED |
+| P4 | Tabla de la lista de administración | green | #11 GREEN |
 | P5 | Formulario de filtros | done | #6 CHECK |
 | P6 | Tabla del resumen estado × responsable | done | #9 CHECK |
 | P7 | Vista y página de administración | pending | — |
