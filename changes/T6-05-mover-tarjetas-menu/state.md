@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t6-05-mover-tarjetas-menu
 security_review: not-required
-current_task: P3
+current_task: P4
 request_spec_sha256: 912662be3c38bc5dbb8af946e55f2325eb1e0b891262e7314112905f519b1d44
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T19:58:43Z
 created_at: 2026-12-22T19:54:36Z
-updated_at: 2026-12-22T20:27:39Z
+updated_at: 2026-12-22T21:19:28Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,8 @@ updated_at: 2026-12-22T20:27:39Z
 | --- | --- | --- | --- |
 | P1 | Lógica pura del movimiento optimista | done | #3 CHECK |
 | P2 | Menú «Mover a…» de la tarjeta | done | #6 CHECK |
-| P3 | Tablero interactivo, cableado en la página y E2E | in-progress | — |
+| P3 | Tablero interactivo y cableado en la página | done | #9 CHECK |
+| P4 | E2E de mover con el menú | in-progress | — |
 
 ## Historial
 

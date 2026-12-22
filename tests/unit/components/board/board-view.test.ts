@@ -132,6 +132,8 @@ describe("BoardView con acciones de tarjeta", () => {
     expect(html).toContain("Reserva duplicada");
     expect(html).toContain("Ana Ruiz");
     expect(html).toContain(`Acción ${CARD.id}`);
-    expect(html).toMatch(/<li>.*Reserva duplicada.*<button.*<\/li>/s);
+    expect(html).toMatch(
+      /<li>[\s\S]*Reserva duplicada[\s\S]*<button[\s\S]*<\/li>/,
+    );
   });
 });
