@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t6-06-detalle-ticket-y-correccion-categoria
 security_review: required
-current_task: ""
+current_task: P9
 request_spec_sha256: ef7213b2f5a90a3b558c2c3674ed1436a82d46c150544209c700740e3cb42b8e
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T17:46:14Z
 created_at: 2026-12-22T17:36:46Z
-updated_at: 2026-12-22T19:52:08Z
+updated_at: 2026-12-22T20:05:51Z
 ---
 # Estado del cambio
 
@@ -33,7 +33,7 @@ updated_at: 2026-12-22T19:52:08Z
 | P6 | Vista del detalle | done | #18 CHECK |
 | P7 | Página del detalle | done | #21 CHECK |
 | P8 | E2E de lectura del detalle | done | #22 CHECK |
-| P9 | E2E de la corrección de categoría | pending | — |
+| P9 | E2E de la corrección de categoría | in-progress | — |
 
 ## Historial
 
@@ -54,3 +54,4 @@ updated_at: 2026-12-22T19:52:08Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-22T19:46:53Z · P8: npm run test:e2e:db -- tests/e2e-db/ticket-detail.spec.ts → 5 passed (AT-22 x2, AT-37, TP-16, AT-18), pasaron a la primera: tarea E2E sin TDD (la lógica ya tenía RED en P1-P7).
+- 2026-12-22T20:05:51Z · P9: npm run test:e2e:db -- tests/e2e-db/category-correction.spec.ts → 4 passed (AT-15 x2, AT-16 x2). Primer intento falló por selector ambiguo de la prueba (getByLabel coincidía también con el dialog); corregido con getByRole combobox.

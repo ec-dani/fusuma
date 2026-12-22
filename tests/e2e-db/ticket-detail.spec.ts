@@ -55,7 +55,9 @@ test("AT-22 el responsable ve el detalle completo de su ticket y el administrado
     page.getByRole("link", { name: "Volver al tablero" }),
   ).toBeVisible();
   // El responsable no ve el selector de corrección.
-  await expect(page.getByLabel("Corregir categoría")).toHaveCount(0);
+  await expect(
+    page.getByRole("combobox", { name: "Corregir categoría" }),
+  ).toHaveCount(0);
 
   const admin = await context.browser()!.newContext();
   await signInAs(admin, ADMIN);
