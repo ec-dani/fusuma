@@ -32,7 +32,7 @@ No aplica: el cambio no toca el contrato, el prompt, el esquema ni el modelo del
 ## Dependencias y contratos
 
 - Depende de CHG-009 (gate `harness-tests`, `GateSpec.omitted`, `selectHarnessTests` y el patrón del informe de omitidos): la especificación y el plan se preparan ya, y la implementación espera a que CHG-009 esté fusionado (DM-08).
-- Choque con otros cambios en `docs/HARNESS_SPEC.md` y la tabla HT/HV (IMPLEMENTATION_PLAN §6.4): CHG-009 usa HT-32, HT-33, HV-08 y v1.13; T6-03 reserva v1.14, HT-34, HT-35 y HV-09. Este cambio usa la versión v1.15 y los ids siguientes de la serie HT y HV, y renumera al integrar `main` si el orden de fusión cambia.
+- Choque con otros cambios en `docs/HARNESS_SPEC.md` y la tabla HT/HV (IMPLEMENTATION_PLAN §6.4): CHG-009 reserva la v1.13 y T6-03 la v1.14, cada uno con sus ids de prueba. Este cambio usa la versión v1.15 y los ids siguientes de la serie HT y HV, y renumera al integrar `main` si el orden de fusión cambia.
 - Contratos C-01 a C-10: ninguno. El contrato de pruebas DB (C-02, `tests/db/harness`) no cambia; el cambio solo lo trata como un caso que obliga a ejecutar la suite completa.
 
 ## Riesgos
