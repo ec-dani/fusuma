@@ -4,7 +4,7 @@ title: "Verificación local: solo las pruebas de base de datos de la tarea, la s
 type: harness
 level: full
 source: ad-hoc
-phase: verification
+phase: done
 blocked: false
 blocked_reason: ""
 branch: chg-010-verify-db-de-la-tarea
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:27:25Z
 created_at: 2026-12-22T02:33:31Z
-updated_at: 2026-12-22T15:18:41Z
+updated_at: 2026-12-22T15:57:56Z
 ---
 # Estado del cambio
 
@@ -47,6 +47,8 @@ updated_at: 2026-12-22T15:18:41Z
 | 2026-12-22T14:50:44Z | verification | completion | Claude | Criterios de salida comprobados |
 | 2026-12-22T14:51:23Z | completion | done | Claude | Criterios de salida comprobados |
 | 2026-12-22T15:18:41Z | done | verification | Claude | Vuelta a verificación desde done para reverificar tras integrar main (PR sin fusionar) |
+| 2026-12-22T15:57:50Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-22T15:57:56Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
