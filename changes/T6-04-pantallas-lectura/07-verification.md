@@ -96,3 +96,4 @@ Sin bloqueantes ni importantes. Comprobado: control de acceso por rol antes de c
 - `changes/T6-04-pantallas-lectura/*`, `changes/INDEX.md`: documentos del propio cambio, que escribe el CLI.
 - `docs/TEST_PLAN.md` y `docs/ARCHITECTURE.md`: cambios de especificación listados en la §7 de la especificación (filas AT-18 a AT-25 y la línea de `components/`).
 - Integración de `main` (T6-01 y T6-02) en la rama: trae ficheros de otros cambios sin editarlos; solo se resolvieron a mano `changes/INDEX.md` (regenerado con el CLI) y la línea de `components/` de `docs/ARCHITECTURE.md`.
+- `playwright.db.config.ts`: `workers: 1`. En la CI Playwright usaba varios trabajadores y las suites `board.spec.ts` y `admin.spec.ts` (que vacían y rellenan la misma base con `resetData`) se pisaban, con 11 filas en lugar de 5 y 56 en lugar de 50. Con un solo trabajador la suite completa pasa (`CI=1 npm run test:e2e:db`: 27 passed, 4,4 min). Es una línea en la configuración de T6-03.
