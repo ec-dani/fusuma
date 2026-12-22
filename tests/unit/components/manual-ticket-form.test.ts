@@ -122,7 +122,7 @@ describe("ManualTicketFormView", () => {
   it("AT-26 un fallo sin errores por campo muestra solo el mensaje genérico de la acción", async () => {
     for (const code of [
       "forbidden",
-      "database_error",
+      "ticket_not_found",
       "internal_error",
     ] as const) {
       const state = fail(code);
