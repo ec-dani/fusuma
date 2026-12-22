@@ -81,8 +81,7 @@ T3-12 y T3-04 (asignar y confirmar; fuera del MVP, DM-02); T5-04 (importar y rei
 
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
-| `docs/ARCHITECTURE.md` | Borrador (línea Estado) | pendiente | Nueva subsección con el contrato C-09: nombres, entradas, forma de `ActionResult`, orden de comprobaciones y qué hace el alta si falla la clasificación; §5.3 usa `moveTicket` en lugar de `moverTicket` |
-| `docs/TASK_BREAKDOWN.md` | Borrador v1.7 | pendiente | Fichas T3-10, T3-11 y T5-05 con estado «hecha» al cerrar |
+| `docs/ARCHITECTURE.md` | Borrador (línea Estado) | pendiente | Nueva §5.5 con el contrato C-09: nombres, entradas, forma de `ActionResult`, orden de comprobaciones y qué hace el alta si falla la clasificación; el diagrama de §5.3 usa `moveTicket` en lugar de `moverTicket` |
 
 ## 8. Decisiones abiertas
 
