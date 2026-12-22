@@ -110,9 +110,19 @@ Orden: primero el tipo `ActionResult` y la traducción de errores (puro, base de
 - **DoD:** §2, §3.2
 - **Hecho cuando:** pasan «TP-10 solo create-manual-ticket.ts importa el cliente de sistema» y «TP-10 los tres ficheros de acciones empiezan con use server y solo exportan funciones asíncronas» (CA-16).
 
+### P11 · Endurecimiento por la revisión: id devuelto por la función y contrato de exportaciones
+
+- **Depende de:** P10
+- **Ficheros:** `src/server/actions/create-manual-ticket.ts`, `tests/unit/actions/create-manual-ticket.test.ts`, `tests/unit/actions/actions-contract.test.ts`
+- **Pruebas:** AT-12 (acción), TP-10
+- **Comando:** `npm run test:unit -- tests/unit/actions/create-manual-ticket.test.ts tests/unit/actions/actions-contract.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.2
+- **Hecho cuando:** RED: «AT-12 createManualTicket con una función que no devuelve un id de ticket da internal_error, no crea el cliente de sistema y no clasifica» (hallazgo de la revisión de código: el valor de la RPC se usaba sin comprobar); GREEN con la guarda del tipo del id. Además, el contrato de TP-10 rechaza cualquier exportación que no sea `export async function` o `export type` (hallazgo S3 de seguridad: `export { x }`, `export default` y `export * from` no se detectaban), con una fuente sintética que demuestra que la regla los detecta; esa parte puede pasar de entrada si el código actual ya lo cumple y se anota con `note`.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4, P1 → P5 → P6 y P1 → P7 → P8 → P9 → P10, en serie dentro de un cambio (una tarea en curso). Orden de ejecución: P1 a P10. Los tres ficheros de acciones no se tocan entre sí, pero el harness permite una sola tarea en curso por cambio.
+P1 → P2 → P3 → P4, P1 → P5 → P6 y P1 → P7 → P8 → P9 → P10, en serie dentro de un cambio (una tarea en curso). Orden de ejecución: P1 a P11. Los tres ficheros de acciones no se tocan entre sí, pero el harness permite una sola tarea en curso por cambio.
 
 ## 4. Riesgos del plan
 
