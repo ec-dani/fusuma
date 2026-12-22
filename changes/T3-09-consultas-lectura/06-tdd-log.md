@@ -6,3 +6,4 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-22T10:42:30Z | P1 | RED | `npm run test:unit -- tests/unit/tickets/read` | exit 1 · 0 fallan, 0 pasan, 3 ficheros con error (vitest) | tests/unit/tickets/read/errors.test.ts, tests/unit/tickets/read/mappers.test.ts, tests/unit/tickets/read/purity.test.ts | 91a9b2e+ |
 | 2 | 2026-12-22T10:43:42Z | P1 | GREEN | `npm run test:unit -- tests/unit/tickets/read` | exit 0 · 0 fallan, 14 pasan (vitest) | ReadError y unwrap AT-24 un error de la base se traduce a un error genérico sin copiar su mensaje; ReadError y unwrap AT-24 sin error devuelve los datos; ReadE… | 0588e15+ |
+| 3 | 2026-12-22T10:46:46Z | P1 | CHECK | `npm run test:unit -- tests/unit/tickets/read` | exit 0 · 0 fallan, 14 pasan (vitest) | ReadError y unwrap AT-24 un error de la base se traduce a un error genérico sin copiar su mensaje; ReadError y unwrap AT-24 sin error devuelve los datos; ReadE… | 869a535 |

@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t3-09-consultas-lectura
 security_review: required
-current_task: P1
+current_task: ""
 request_spec_sha256: 02c6650f849442e4539823ddd0ac44c88245d7a994086fbc9d1905d9fa2e9334
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:12:31Z
 created_at: 2026-12-22T10:02:03Z
-updated_at: 2026-12-22T10:43:42Z
+updated_at: 2026-12-22T10:46:46Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-22T10:43:42Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Forma de los datos (C-08), mapeadores y errores de lectura | green | #2 GREEN |
+| P1 | Forma de los datos (C-08), mapeadores y errores de lectura | done | #3 CHECK |
 | P2 | Filtros y umbral validados | pending | — |
 | P3 | Tablero | pending | — |
 | P4 | Lista, filtros y opciones de filtro | pending | — |
