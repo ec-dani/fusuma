@@ -4,7 +4,7 @@ title: "CLI `import:emails`"
 type: feature
 level: light
 source: backlog
-phase: verification
+phase: completion
 blocked: false
 blocked_reason: ""
 branch: t5-03-import-emails-cli
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T15:41:22Z
 created_at: 2026-12-22T15:21:32Z
-updated_at: 2026-12-22T17:40:12Z
+updated_at: 2026-12-22T17:54:04Z
 ---
 # Estado del cambio
 
@@ -43,6 +43,7 @@ updated_at: 2026-12-22T17:40:12Z
 | 2026-12-22T17:17:00Z | verification | completion | Claude | Criterios de salida comprobados |
 | 2026-12-22T17:39:15Z | completion | done | Claude | Criterios de salida comprobados |
 | 2026-12-22T17:40:12Z | done | verification | Claude | Vuelta a verificación desde done para reverificar tras integrar main (PR sin fusionar) |
+| 2026-12-22T17:54:04Z | verification | completion | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
