@@ -20,7 +20,7 @@ const GENERIC: AuthState = { error: LOGIN_ERROR_MESSAGE };
 // Los límites evitan mandar a Supabase entradas absurdas; la contraseña no se valida más porque
 // aquí no se crea ninguna, solo se comprueba.
 const credentialsSchema = z.object({
-  email: z.string().trim().min(1).max(254).email(),
+  email: z.email().max(254),
   password: z.string().min(1).max(128),
 });
 

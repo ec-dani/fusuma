@@ -40,8 +40,13 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   let hasSession = false;
   try {
     const { data, error } = await supabase.auth.getClaims();
+    // Mismas condiciones de identidad que las guardas: un token `anon` firmado trae `sub` pero no
+    // es un usuario.
     hasSession =
-      !error && typeof data?.claims?.sub === "string" && data.claims.sub !== "";
+      !error &&
+      typeof data?.claims?.sub === "string" &&
+      data.claims.sub !== "" &&
+      data.claims.role === "authenticated";
   } catch {
     hasSession = false;
   }

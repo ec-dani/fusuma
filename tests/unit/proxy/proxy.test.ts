@@ -107,6 +107,17 @@ describe("redirección sin sesión", () => {
     );
   });
 
+  it("TP-17 un token con sub pero con role distinto de authenticated no cuenta como sesión", async () => {
+    getClaims.mockResolvedValue({
+      data: { claims: { sub: "u1", role: "anon" } },
+      error: null,
+    });
+    const { proxy } = await import("@/proxy");
+    expect((await proxy(request("/admin"))).headers.get("location")).toBe(
+      "http://localhost:3000/login",
+    );
+  });
+
   it("TP-17 un sub vacío no cuenta como sesión", async () => {
     getClaims.mockResolvedValue({
       data: { claims: { sub: "", role: "authenticated" } },

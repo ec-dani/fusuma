@@ -6,10 +6,13 @@
  */
 import "server-only";
 
-import { authorizeAdmin, authorizeUser, type GuardResult } from "./guards";
+import {
+  authorizeAdmin,
+  authorizeUser,
+  FORBIDDEN,
+  type GuardResult,
+} from "./guards";
 import { createUserClient } from "./user-client";
-
-const FORBIDDEN: GuardResult = { ok: false, code: "forbidden" };
 
 export async function requireUser(): Promise<GuardResult> {
   try {

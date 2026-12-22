@@ -7,18 +7,22 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import type { UserRole } from "@/domain/enums";
+
 export type GuardClient = Pick<SupabaseClient, "auth" | "from">;
 
-export type GuardRole = "admin" | "owner";
-
-export type GuardSession = { userId: string; role: GuardRole };
+export type GuardSession = { userId: string; role: UserRole };
 
 export type GuardResult =
   { ok: true; session: GuardSession } | { ok: false; code: "forbidden" };
 
-const FORBIDDEN: GuardResult = { ok: false, code: "forbidden" };
+/** Mismo resultado para quien no tiene sesión y para quien no tiene permiso (DD-5). */
+export const FORBIDDEN: GuardResult = Object.freeze({
+  ok: false,
+  code: "forbidden",
+});
 
-function isGuardRole(value: unknown): value is GuardRole {
+function isGuardRole(value: unknown): value is UserRole {
   return value === "admin" || value === "owner";
 }
 

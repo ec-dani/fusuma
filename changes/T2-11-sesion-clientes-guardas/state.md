@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:20:27Z
 created_at: 2026-12-22T02:09:21Z
-updated_at: 2026-12-22T05:58:11Z
+updated_at: 2026-12-22T06:06:53Z
 ---
 # Estado del cambio
 
@@ -34,6 +34,7 @@ updated_at: 2026-12-22T05:58:11Z
 | P7 | Acceso por ruta y `matcher` del proxy (T2-12) | done | #19 CHECK |
 | P8 | `proxy.ts`: refresco de sesión y redirección (T2-12) | done | #22 CHECK |
 | P9 | Ajustes que descubrió la verificación (T2-11) | done | #23 CHECK |
+| P10 | Hallazgos de la revisión (T2-11) | done | #26 CHECK |
 
 ## Historial
 

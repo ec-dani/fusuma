@@ -79,18 +79,25 @@ describe("cliente de usuario", () => {
     });
   });
 
-  it("TP-10 un setAll que lanza en un Server Component se ignora solo en la escritura de cookies", async () => {
+  it("TP-10 un setAll que lanza en un Server Component se ignora y el adaptador sigue leyendo y escribiendo", async () => {
     cookieStore.set.mockImplementationOnce(() => {
       throw new Error("Cookies can only be modified in a Server Action");
     });
     const { createUserClient } = await import("@/server/supabase/user-client");
-    const client = await createUserClient();
+    await createUserClient();
+    const adapter = adapterOfUserClient();
     expect(() =>
-      adapterOfUserClient().setAll([
-        { name: "sb-auth", value: "nuevo", options: {} },
-      ]),
+      adapter.setAll([{ name: "sb-auth", value: "nuevo", options: {} }]),
     ).not.toThrow();
-    expect(client).toEqual({ kind: "user-client" });
+    // El fallo no deja el adaptador roto: sigue leyendo las cookies de la petición...
+    expect(adapter.getAll()).toEqual([{ name: "sb-auth", value: "token" }]);
+    // ...y una escritura posterior que sí se permite llega al almacén.
+    adapter.setAll([
+      { name: "sb-auth", value: "otro", options: { path: "/" } },
+    ]);
+    expect(cookieStore.set).toHaveBeenLastCalledWith("sb-auth", "otro", {
+      path: "/",
+    });
   });
 });
 

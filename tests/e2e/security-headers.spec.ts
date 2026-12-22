@@ -21,6 +21,12 @@ const ROUTES = [
     status: 307,
   },
   { name: "un fichero estático", path: "/favicon.ico", status: 200 },
+  {
+    // Con extensión: queda fuera del `matcher` del proxy y responde 404 sin redirigir.
+    name: "un 404 que no pasa por el proxy",
+    path: "/ruta-que-no-existe.txt",
+    status: 404,
+  },
 ];
 
 for (const route of ROUTES) {

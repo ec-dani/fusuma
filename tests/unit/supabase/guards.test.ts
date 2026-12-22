@@ -165,6 +165,14 @@ describe("authorizeUser: con sesión", () => {
   });
 });
 
+describe("resultado forbidden", () => {
+  it("TP-10 es un objeto congelado que un consumidor no puede alterar", async () => {
+    const f = fakeClient({ claims: { data: null, error: null } });
+    const result = await authorizeUser(f.client);
+    expect(Object.isFrozen(result)).toBe(true);
+  });
+});
+
 describe("authorizeAdmin", () => {
   it("TP-10 acepta al administrador", async () => {
     const f = fakeClient({ claims: claims(), profile: admin });

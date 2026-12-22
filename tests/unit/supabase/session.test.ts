@@ -15,6 +15,7 @@ beforeEach(() => {
   vi.doMock("@/server/supabase/user-client", () => ({ createUserClient }));
   vi.doMock("@/server/supabase/system-client", () => ({ createSystemClient }));
   vi.doMock("@/server/supabase/guards", () => ({
+    FORBIDDEN: { ok: false, code: "forbidden" },
     authorizeUser,
     authorizeAdmin,
   }));
