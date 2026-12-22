@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T17:46:14Z
 created_at: 2026-12-22T17:36:46Z
-updated_at: 2026-12-22T19:24:30Z
+updated_at: 2026-12-22T19:29:17Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-22T19:24:30Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Formato de la confianza | done | #3 CHECK |
-| P2 | Historial del ticket | pending | — |
+| P2 | Historial del ticket | done | #6 CHECK |
 | P3 | Corrección de categoría: lógica y vista | pending | — |
 | P4 | Marca de visto al montar | pending | — |
 | P5 | Zona de acciones del detalle | pending | — |
