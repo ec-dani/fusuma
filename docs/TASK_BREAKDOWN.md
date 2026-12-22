@@ -761,6 +761,8 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 
 #### T3-06 · Función de sistema `import_email_tickets`
 
+**Estado:** hecha en el cambio T3-06 el 22/12/2026 (`changes/T3-06-db-import-summary-categories/`).
+
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 
 **Referencias:** DATA_MODEL §5.2 · RF-03 · INV-06 · R-08
@@ -799,6 +801,8 @@ Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
 **Cubre:** RF-09, RF-10, RF-13, RF-14, RF-29, RF-30, SEC-03
 
 #### T3-08 · Vista `ticket_summary`
+
+**Estado:** hecha en el cambio T3-06 el 22/12/2026 (`changes/T3-06-db-import-summary-categories/`).
 
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 
@@ -1098,6 +1102,8 @@ Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T4-08, T4-09**
 **Cubre:** Habilitadora (sin requisito propio)
 
 #### T4-11 · Prueba de correspondencia de categorías
+
+**Estado:** hecha en el cambio T3-06 el 22/12/2026 (`changes/T3-06-db-import-summary-categories/`).
 
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T2-08, T4-02**
 
