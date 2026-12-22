@@ -1,0 +1,41 @@
+# Pruebas de base de datos (HARNESS_SPEC §10, T2-09, AT-41): Supabase local en el runner, esquema recreado
+# y suite de tests/db. Sin secretos ni variables: solo usa las claves locales que genera la pila.
+name: db
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 3.7.0
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Arrancar Supabase local
+        run: supabase start
+      - name: Recrear el esquema
+        run: supabase db reset
+      - name: Pruebas de base de datos
+        run: npm run test:db

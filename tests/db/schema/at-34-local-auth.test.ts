@@ -1,7 +1,6 @@
 // Configuración de Supabase local y registro público desactivado (T2-01: CA-1 a CA-4 y CA-12).
-// Se ejecuta con `node --test tests/db/schema/at-34-local-auth.test.ts` y necesita Docker.
-// Primera versión de AT-34 y AT-41; T2-08 o T2-10 las pasan al proyecto db de Vitest.
-import { before, describe, test } from "node:test";
+// Necesita Docker; el arnés de pruebas DB arranca la pila y recrea la base.
+import { beforeAll, describe, test } from "vitest";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -132,17 +131,12 @@ test("REV-04 sin ficheros de entorno versionados ni claves en la configuración 
 describe("pila local", () => {
   let stack: LocalStack;
 
-  before(() => {
+  beforeAll(() => {
     assert.ok(
       existsSync(CONFIG_TOML),
       "sin supabase/config.toml no se arranca la pila",
     );
-    if (readStatus() === null) {
-      const start = run("supabase", ["start"]);
-      assert.equal(start.status, 0, `supabase start falló: ${start.stderr}`);
-    }
-    const reset = run("supabase", ["db", "reset"]);
-    assert.equal(reset.status, 0, `supabase db reset falló: ${reset.stderr}`);
+    // El arranque de la pila y `db reset` los hace el globalSetup del arnés (C-02).
     const status = readStatus();
     assert.ok(
       status,
@@ -155,15 +149,12 @@ describe("pila local", () => {
     assert.ok(stack.apiUrl.startsWith("http"));
   });
 
-  test("AT-34 el registro con email y contraseña se rechaza y auth.users no cambia", async (t) => {
+  test("AT-34 el registro con email y contraseña se rechaza y auth.users no cambia", async () => {
     const before = countAuthUsers();
     const result = await signUp(stack, {
       email: "at-34@example.test",
       password: "at-34-password",
     });
-    t.diagnostic(
-      `signup con email: HTTP ${result.status}, error_code ${result.errorCode}`,
-    );
     assert.ok(
       result.status >= 400 && result.status < 500,
       `HTTP ${result.status}`,
@@ -171,12 +162,9 @@ describe("pila local", () => {
     assert.equal(countAuthUsers(), before);
   });
 
-  test("AT-34 el registro anónimo se rechaza y auth.users no cambia", async (t) => {
+  test("AT-34 el registro anónimo se rechaza y auth.users no cambia", async () => {
     const before = countAuthUsers();
     const result = await signUp(stack, {});
-    t.diagnostic(
-      `signup anónimo: HTTP ${result.status}, error_code ${result.errorCode}`,
-    );
     assert.ok(
       result.status >= 400 && result.status < 500,
       `HTTP ${result.status}`,

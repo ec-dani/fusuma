@@ -144,3 +144,49 @@ test('HT-29 harness.yml conserva sus dos jobs y HARNESS_SPEC §10 cita quality.y
   const s10 = spec.slice(spec.indexOf('## 10. CI'), spec.indexOf('## 11.'));
   assert.ok(s10.includes('quality.yml') && s10.includes('`quality`'));
 });
+
+// HT-31: la concurrencia de harness.yml incluye el evento, como quality.yml y db.yml. Sin parser YAML (DP-15).
+const HARNESS_GROUP = 'harness-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}';
+
+export function checkHarnessConcurrency(text: string): string[] {
+  const f: string[] = [];
+  const m = text.match(/^concurrency:\s*\n\s+group:\s*(.+)\s*\n\s+cancel-in-progress:\s*(\S+)\s*$/m);
+  if (!m) return ['falta el bloque concurrency con group y cancel-in-progress'];
+  if (m[1]?.trim() !== HARNESS_GROUP) f.push(`group: ${m[1]?.trim()} (se esperaba ${HARNESS_GROUP})`);
+  if (m[2] !== 'true') f.push(`cancel-in-progress: ${m[2]} (se esperaba true)`);
+  return f;
+}
+
+test('TP-19 HT-31 harness.yml agrupa la concurrencia por evento y rama (CA-1)', () => {
+  assert.deepEqual(checkHarnessConcurrency(readFileSync(HARNESS, 'utf8')), []);
+});
+
+test('TP-19 HT-31 checkHarnessConcurrency detecta un grupo sin evento y un cancel-in-progress ausente (CA-2)', () => {
+  const ok = `concurrency:\n  group: ${HARNESS_GROUP}\n  cancel-in-progress: true\n`;
+  assert.deepEqual(checkHarnessConcurrency(ok), []);
+  const sinEvento = ok.replace('${{ github.event_name }}-', '');
+  assert.equal(checkHarnessConcurrency(sinEvento).length, 1);
+  const sinCancelar = ok.replace('cancel-in-progress: true', 'cancel-in-progress: false');
+  assert.equal(checkHarnessConcurrency(sinCancelar).length, 1);
+  assert.equal(checkHarnessConcurrency(ok.replace(/cancel-in-progress.*\n/, '')).length, 1);
+  assert.equal(checkHarnessConcurrency('name: harness\n').length, 1);
+});
+
+test('TP-19 HT-31 se conservan los jobs de harness.yml y el evento en quality.yml y db.yml (CA-3)', () => {
+  const h = readFileSync(HARNESS, 'utf8');
+  assert.match(h, /^ {2}harness-consistency:/m);
+  assert.match(h, /^ {2}harness-ready:/m);
+  assert.ok(h.includes('node --test "scripts/harness/test/*.test.ts"'));
+  for (const name of ['quality.yml', 'db.yml']) {
+    const t = readFileSync(join(ROOT, '.github', 'workflows', name), 'utf8');
+    const g = t.match(/^concurrency:\s*\n\s+group:\s*(.+)$/m)?.[1] ?? '';
+    assert.ok(g.includes('github.event_name'), `${name}: ${g}`);
+  }
+});
+
+test('TP-19 HT-31 HARNESS_SPEC §10 contiene el grupo de concurrencia con evento (CA-4)', () => {
+  const spec = readFileSync(join(ROOT, 'docs', 'HARNESS_SPEC.md'), 'utf8');
+  const s10 = spec.slice(spec.indexOf('## 10. CI'), spec.indexOf('## 11.'));
+  assert.ok(s10.includes(HARNESS_GROUP));
+  assert.ok(s10.includes('HT-31'));
+});

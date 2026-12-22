@@ -29,6 +29,8 @@ Dos reglas de [MVP_SCOPE](MVP_SCOPE.md) cambian cómo se abren algunos cambios:
 - **Cambios de tipo `harness` (DM-06).** T1-06, T2-09, T2-14 y T6-03 escriben en `.github/workflows/`, que es zona harness (HARNESS_SPEC §11), así que se crean con `--type harness`, con un fichero de workflow por job.
 - **Cambios agrupados (DM-10).** T2-01, T2-02 y T2-03 se hacen en un solo cambio, `T2-01`; T2-04, T2-05 y T2-06, en otro, `T2-04`. El plan del cambio tiene una tarea P por cada tarea del backlog, con su TDD y su propia migración (DP-02). Los commits y el PR citan el id del cambio y nombran las demás en el cuerpo. Al cerrar, las fichas absorbidas quedan con «**Estado:** hecha en el cambio T2-01» (o T2-04).
 - **Cambio agrupado del carril L2 (21/12/2026).** Por petición de Dani, T4-06, T4-04 y T4-03 se hacen en un solo cambio, `T4-06`, con las mismas reglas que DM-10: una tarea P por cada tarea del backlog, commits y PR que citan el id del cambio y nombran las demás, y fichas absorbidas con «**Estado:** hecha en el cambio T4-06».
+- **Segundo cambio agrupado del carril L2 (21/12/2026).** T4-05, T4-07 y T4-08 se hacen en el cambio `T4-05`, con las mismas reglas y fichas absorbidas «hecha en el cambio T4-05».
+- **Tercer cambio agrupado del carril L2 (21/12/2026).** T3-06, T3-08 y T4-11 se hacen en el cambio `T3-06`, con las mismas reglas y fichas absorbidas «hecha en el cambio T3-06».
 
 ## 2. Índice
 
@@ -254,6 +256,8 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-03, T1-04**
 
 #### T1-07 · Cabeceras de seguridad
 
+**Estado:** hecha el 21/12/2026 (cambio `changes/T1-07-security-headers/`).
+
 Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04**
 
 **Referencias:** SECURITY_SPEC §7
@@ -262,8 +266,8 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04**
 
 **Criterios de aceptación:**
 
-- [ ] `Content-Security-Policy: frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` y `Permissions-Policy` restrictiva.
-- [ ] TP-03 comprueba las cuatro cabeceras sobre `next start` en local.
+- [x] `Content-Security-Policy: frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` y `Permissions-Policy` restrictiva.
+- [x] TP-03 comprueba las cuatro cabeceras sobre `next start` en local.
 
 **Pruebas:** TP-03
 
@@ -495,6 +499,8 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T1-11, T2-05**
 
 #### T2-07 · Script de seed
 
+**Estado:** hecha en el cambio T2-07 el 21/12/2026 (`changes/T2-07-seed-arnes-pruebas-db/`), agrupada con T2-08 y T2-10.
+
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-05, T2-03**
 
 **Referencias:** DATA_MODEL §7 · RF-26 · RN-02
@@ -503,16 +509,18 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-05, T2-03**
 
 **Criterios de aceptación:**
 
-- [ ] `npm run seed` crea o actualiza los 5 usuarios con email confirmado y `DEMO_PASSWORD`, sus perfiles y las 4 categorías con `owner_id` y `sort_order`.
-- [ ] Dos ejecuciones seguidas dejan el mismo estado sin errores.
-- [ ] No importa módulos con `server-only`; construye su propio cliente de sistema.
-- [ ] README: credenciales demo.
+- [x] `npm run seed` crea o actualiza los 5 usuarios con email confirmado y `DEMO_PASSWORD`, sus perfiles y las 4 categorías con `owner_id` y `sort_order`.
+- [x] Dos ejecuciones seguidas dejan el mismo estado sin errores.
+- [x] No importa módulos con `server-only`; construye su propio cliente de sistema.
+- [x] README: credenciales demo.
 
 **Pruebas:** AT-30 (parte: datos), AT-41
 
 **Cubre:** RF-13, RF-26, RNF-02
 
 #### T2-08 · Arnés de pruebas de base de datos
+
+**Estado:** hecha en el cambio T2-07 el 21/12/2026 (`changes/T2-07-seed-arnes-pruebas-db/`), agrupada con T2-08 y T2-10.
 
 Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-06, T2-07**
 
@@ -522,17 +530,19 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-06, T2-07**
 
 **Criterios de aceptación:**
 
-- [ ] Antes de la suite: `supabase db reset` y seed.
-- [ ] Clientes autenticados como cada usuario demo, cliente `anon` y cliente con clave secreta.
-- [ ] Factoría de tickets en cualquier estado (pendiente, fallido, LLM con confianza X, asignación manual, Resuelto, reasignado), con sus eventos, respetando los `CHECK`.
-- [ ] Las pruebas no dependen del orden de ejecución.
-- [ ] Limpieza de datos entre pruebas: `ticket_events` es solo de inserción y `service_role` no tiene `TRUNCATE` sobre ella (cambio T2-04, DA-4); hay que usar `supabase db reset` o una conexión de superusuario, que conserva el privilegio.
+- [x] Antes de la suite: `supabase db reset` y seed.
+- [x] Clientes autenticados como cada usuario demo, cliente `anon` y cliente con clave secreta.
+- [x] Factoría de tickets en cualquier estado (pendiente, fallido, LLM con confianza X, asignación manual, Resuelto, reasignado), con sus eventos, respetando los `CHECK`.
+- [x] Las pruebas no dependen del orden de ejecución.
+- [x] Limpieza de datos entre pruebas: `ticket_events` es solo de inserción y `service_role` no tiene `TRUNCATE` sobre ella (cambio T2-04, DA-4); hay que usar `supabase db reset` o una conexión de superusuario, que conserva el privilegio.
 
 **Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
 
 **Cubre:** Habilitadora (sin requisito propio)
 
 #### T2-09 · Job de CI con base de datos
+
+**Estado:** hecha el 22/12/2026 (cambio `changes/T2-09-ci-db-job/`); falta que Dani añada `db` como check obligatorio en el ruleset de `main` (segundo criterio).
 
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-08**
 
@@ -544,15 +554,17 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-08**
 
 **Criterios de aceptación:**
 
-- [ ] Instala Supabase CLI, `supabase start`, `db reset`, seed y `test:db`.
+- [x] Instala Supabase CLI, `supabase start`, `db reset`, seed y `test:db`.
 - [ ] Obligatorio para fusionar en `main`.
-- [ ] Solo usa las claves locales que genera Supabase CLI.
+- [x] Solo usa las claves locales que genera Supabase CLI.
 
 **Pruebas:** AT-41
 
 **Cubre:** RNF-02
 
 #### T2-10 · Pruebas de seguridad del esquema
+
+**Estado:** hecha en el cambio T2-07 el 21/12/2026 (`changes/T2-07-seed-arnes-pruebas-db/`), agrupada con T2-08 y T2-10.
 
 Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
 
@@ -562,18 +574,20 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
 
 **Criterios de aceptación:**
 
-- [ ] AT-31, AT-32 (parte de escritura directa), AT-34, AT-35 y AT-13 (parte del trigger) en verde.
-- [ ] Una fila válida y una inválida por cada `CHECK` de `tickets` (DATA_MODEL §3.3).
-- [ ] TP-04 recorre el catálogo: RLS activado en toda tabla de `public`, sin políticas de escritura, toda función de `public` con `SECURITY DEFINER` y `search_path` vacío, y `EXECUTE` solo para el rol previsto. Pasa en vacío para funciones aún no creadas y se aplica a todas las que lleguen.
-- [ ] TP-04 comprueba también los privilegios de tabla por rol (`has_table_privilege`): `anon` sin ninguno y `authenticated` solo con `SELECT` (hallazgo S1 de la revisión de seguridad de T2-01).
-- [ ] Consecuencias del cambio T2-04: AT-31 espera «0 filas» de `anon`, pero DATA_MODEL §6 le quita todos los privilegios y recibe `42501` (DA-5); y TP-04 se lee como «`SECURITY DEFINER` solo si la función lo necesita», porque las funciones de trigger llevan `search_path` vacío y `EXECUTE` revocado sin `SECURITY DEFINER` (DA-7). Esas pruebas tienen ya una primera versión en `tests/db/schema/` (AT-13, AT-31, AT-32, AT-35 y TP-04) que se migra a Vitest con clientes reales.
-- [ ] Las pruebas `node --test` de `tests/db/schema/` (T2-01) pasan al proyecto `db` de Vitest y se quita su exclusión, si T2-08 no lo hizo antes (petición de Dani del 20/12/2026). Al migrarlas: la de claves recorre todos los ficheros versionados y usa `git check-ignore` para `.env*`, y las rutas se resuelven desde el fichero de prueba.
+- [x] AT-31, AT-32 (parte de escritura directa), AT-34, AT-35 y AT-13 (parte del trigger) en verde.
+- [x] Una fila válida y una inválida por cada `CHECK` de `tickets` (DATA_MODEL §3.3).
+- [x] TP-04 recorre el catálogo: RLS activado en toda tabla de `public`, sin políticas de escritura, toda función de `public` con `SECURITY DEFINER` y `search_path` vacío, y `EXECUTE` solo para el rol previsto. Pasa en vacío para funciones aún no creadas y se aplica a todas las que lleguen.
+- [x] TP-04 comprueba también los privilegios de tabla por rol (`has_table_privilege`): `anon` sin ninguno y `authenticated` solo con `SELECT` (hallazgo S1 de la revisión de seguridad de T2-01).
+- [x] Consecuencias del cambio T2-04: AT-31 espera «0 filas» de `anon`, pero DATA_MODEL §6 le quita todos los privilegios y recibe `42501` (DA-5); y TP-04 se lee como «`SECURITY DEFINER` solo si la función lo necesita», porque las funciones de trigger llevan `search_path` vacío y `EXECUTE` revocado sin `SECURITY DEFINER` (DA-7). Esas pruebas tienen ya una primera versión en `tests/db/schema/` (AT-13, AT-31, AT-32, AT-35 y TP-04) que se migra a Vitest con clientes reales.
+- [x] Las pruebas `node --test` de `tests/db/schema/` (T2-01) pasan al proyecto `db` de Vitest y se quita su exclusión, si T2-08 no lo hizo antes (petición de Dani del 20/12/2026). Al migrarlas: la de claves recorre todos los ficheros versionados y usa `git check-ignore` para `.env*`, y las rutas se resuelven desde el fichero de prueba.
 
 **Pruebas:** AT-31, AT-32 (parte: DML), AT-34, AT-35, AT-13 (parte: trigger), TP-04
 
 **Cubre:** RF-04, RF-27, RF-28, RF-29, RF-30, RNF-08, SEC-01, SEC-02, SEC-03, SEC-04, SEC-05
 
 #### T2-11 · Clientes de Supabase y guardas de sesión
+
+**Estado:** hecha en el cambio T2-11 el 22/12/2026 (`changes/T2-11-sesion-clientes-guardas/`).
 
 Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
 
@@ -593,6 +607,8 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
 
 #### T2-12 · `proxy.ts`: refresco de sesión y redirección a login
 
+**Estado:** hecha en el cambio T2-11 el 22/12/2026 (`changes/T2-11-sesion-clientes-guardas/`).
+
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11**
 
 **Referencias:** ARCHITECTURE §6 · RF-39 · DP-05
@@ -610,6 +626,8 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11**
 **Cubre:** RF-39, SEC-06
 
 #### T2-13 · Acciones de inicio y cierre de sesión
+
+**Estado:** hecha en el cambio T2-11 el 22/12/2026 (`changes/T2-11-sesion-clientes-guardas/`).
 
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11**
 
@@ -751,6 +769,8 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 
 #### T3-06 · Función de sistema `import_email_tickets`
 
+**Estado:** hecha en el cambio T3-06 el 22/12/2026 (`changes/T3-06-db-import-summary-categories/`).
+
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 
 **Referencias:** DATA_MODEL §5.2 · RF-03 · INV-06 · R-08
@@ -778,17 +798,22 @@ Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
 
 **Criterios de aceptación:**
 
-- [ ] `EXECUTE` solo para `service_role`; bloqueo de fila; `apply` devuelve `false` si el ticket ya estaba clasificado.
-- [ ] `apply`: propuesta del modelo, categoría vigente = propuesta, responsable vigente, estado `new`, suma intentos, limpia el error, evento `classified`.
-- [ ] `record_failure`: estado `failed`, suma intentos, guarda el código (≤ 500), evento `classification_failed` sin la respuesta del modelo.
-- [ ] Confianza fuera de [0, 1] o categoría inexistente: falla sin modificar el ticket.
-- [ ] Pruebas DB: AT-10 (segunda clasificación ignorada), AT-13, AT-14 y AT-32 (sistema).
+- [x] `EXECUTE` solo para `service_role`; bloqueo de fila; `apply` devuelve `false` si el ticket ya estaba clasificado.
+- [x] `apply`: propuesta del modelo, categoría vigente = propuesta, responsable vigente, estado `new`, suma intentos, limpia el error, evento `classified`.
+- [x] `record_failure`: estado `failed`, suma intentos, guarda el código (≤ 500), evento `classification_failed` sin la respuesta del modelo.
+- [x] Confianza fuera de [0, 1] o categoría inexistente: falla sin modificar el ticket.
+- [x] Pruebas DB: AT-10 (segunda clasificación ignorada), AT-13, AT-14 y AT-32 (sistema).
 
 **Pruebas:** AT-07 (DB), AT-10 (DB), AT-13, AT-14, AT-32 (parte: sistema)
 
 **Cubre:** RF-09, RF-10, RF-13, RF-14, RF-29, RF-30, SEC-03
 
+**Estado:** hecha en el cambio T3-07 el 22/12/2026 (`changes/T3-07-funciones-sistema-clasificacion/`); el cambio agrupa T3-07 y T5-01.
+
+
 #### T3-08 · Vista `ticket_summary`
+
+**Estado:** hecha en el cambio T3-06 el 22/12/2026 (`changes/T3-06-db-import-summary-categories/`).
 
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 
@@ -970,6 +995,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-02**
 
 #### T4-05 · Clasificador real sobre AI SDK y traducción de errores
 
+**Estado:** hecha en el cambio T4-05 el 21/12/2026 (`changes/T4-05-classifier-real-logs-factory/`).
+
 Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T1-05, T4-02, T4-03**
 
 **Referencias:** AI_SPECIFICATION §2, §3, §3.1, §7 · AD-08 · AD-11 · R-14
@@ -1010,6 +1037,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-01**
 
 #### T4-07 · Logs estructurados del clasificador
 
+**Estado:** hecha en el cambio T4-05 el 21/12/2026 (`changes/T4-05-classifier-real-logs-factory/`).
+
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-05, T4-06**
 
 **Referencias:** AI_SPECIFICATION §10 · ARCHITECTURE §10 · SECURITY_SPEC §5 · RNF-13
@@ -1026,6 +1055,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-05, T4-06**
 **Cubre:** RNF-13, SEC-13
 
 #### T4-08 · Factoría del clasificador
+
+**Estado:** hecha en el cambio T4-05 el 21/12/2026 (`changes/T4-05-classifier-real-logs-factory/`).
 
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-04, T4-07**
 
@@ -1045,6 +1076,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T4-04, T4-07**
 
 #### T4-09 · Conjunto sintético de 32 casos
 
+**Estado:** hecha el 21/12/2026 (cambio `changes/T4-09-classifier-synthetic-cases/`).
+
 Fase F4 · Tamaño **M** · Responsable: Agente + revisión de Dani · Depende de: **T4-03** (comparten la prueba TP-13, DM-05)
 
 **Referencias:** AI_SPECIFICATION §9 · R-06 · DP-14
@@ -1053,16 +1086,18 @@ Fase F4 · Tamaño **M** · Responsable: Agente + revisión de Dani · Depende d
 
 **Criterios de aceptación:**
 
-- [ ] `tests/fixtures/classifier-cases.json`: 4 claros por categoría, 2 por regla de desempate, 2 sin información, 3 en otros idiomas y 3 inyecciones.
-- [ ] Cada caso con categoría esperada, banda de confianza (alta o baja) y regla que ejercita.
-- [ ] Ningún texto copiado o parafraseado de `emails.json` (TP-13 se amplía a este fichero).
-- [ ] Etiquetas revisadas por Dani (DP-14).
+- [x] `tests/fixtures/classifier-cases.json`: 4 claros por categoría, 2 por regla de desempate, 2 sin información, 3 en otros idiomas y 3 inyecciones.
+- [x] Cada caso con categoría esperada, banda de confianza (alta o baja) y regla que ejercita.
+- [x] Ningún texto copiado o parafraseado de `emails.json` (TP-13 se amplía a este fichero).
+- [x] Etiquetas revisadas por Dani (DP-14).
 
-**Pruebas:** TP-13
+**Pruebas:** TP-13, REV-09 (revisión de Dani de las etiquetas)
 
 **Cubre:** RF-11, SEC-10
 
 #### T4-10 · Script de evaluación `eval:classifier`
+
+**Estado:** hecha en el cambio T4-10 el 22/12/2026 (`changes/T4-10-eval-classifier/`).
 
 Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T4-08, T4-09**
 
@@ -1082,6 +1117,8 @@ Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T4-08, T4-09**
 **Cubre:** Habilitadora (sin requisito propio)
 
 #### T4-11 · Prueba de correspondencia de categorías
+
+**Estado:** hecha en el cambio T3-06 el 22/12/2026 (`changes/T3-06-db-import-summary-categories/`).
 
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T2-08, T4-02**
 
@@ -1147,15 +1184,18 @@ Fase F5 · Tamaño **M** · Responsable: Agente · Depende de: **T3-07, T4-04, T
 
 **Criterios de aceptación:**
 
-- [ ] En `src/server/tickets/` sin imports de Next; recibe cliente de sistema y clasificador por inyección.
-- [ ] Al clasificador solo llegan asunto y cuerpo.
-- [ ] Concurrencia limitada por `CLASSIFIER_CONCURRENCY` (TP-06).
-- [ ] Éxito → `apply_ticket_classification`; fallo → `record_classification_failure`; `config_error` detiene el lote y deja el resto pendiente.
-- [ ] Devuelve recuentos y duración; pruebas U con dobles y DB con el clasificador falso (AT-05 parte de fallos, AT-10 parte de servicio).
+- [x] En `src/server/tickets/` sin imports de Next; recibe cliente de sistema y clasificador por inyección.
+- [x] Al clasificador solo llegan asunto y cuerpo.
+- [x] Concurrencia limitada por `CLASSIFIER_CONCURRENCY` (TP-06).
+- [x] Éxito → `apply_ticket_classification`; fallo → `record_classification_failure`; `config_error` detiene el lote y deja el resto pendiente.
+- [x] Devuelve recuentos y duración; pruebas U con dobles y DB con el clasificador falso (AT-05 parte de fallos, AT-10 parte de servicio).
 
 **Pruebas:** AT-05 (parte: servicio), AT-10 (parte: servicio), TP-06
 
 **Cubre:** RF-10, RF-14, RF-38, RNF-10
+
+**Estado:** hecha en el cambio T3-07 el 22/12/2026 (`changes/T3-07-funciones-sistema-clasificacion/`).
+
 
 #### T5-02 · Servicio de importación
 

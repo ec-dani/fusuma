@@ -1,9 +1,9 @@
 // AT-41 (T2-04, CA-17): `supabase db reset` aplica exactamente las migraciones esperadas, en orden.
 // Sustituye a la prueba «exactamente dos migraciones» de T2-01 (DD-8 de T2-04): cada tarea que crea
 // una migración añade su nombre a esta lista antes de crearla.
-import { before, test } from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
-import { query, resetDatabase } from "./stack.ts";
+import { query } from "../harness/sql";
 
 const EXPECTED_MIGRATIONS = [
   "enum_types",
@@ -11,9 +11,10 @@ const EXPECTED_MIGRATIONS = [
   "tickets",
   "ticket_events",
   "private_rls",
+  "classification_functions",
+  "import_email_tickets",
+  "ticket_summary",
 ];
-
-before(() => resetDatabase());
 
 test("AT-41 db reset aplica exactamente las migraciones esperadas, en orden y con prefijo de fecha", () => {
   const migrations = query(
