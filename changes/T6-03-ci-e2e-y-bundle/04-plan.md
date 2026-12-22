@@ -16,7 +16,7 @@ Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los work
 - **Comando:** `node --test scripts/harness/test/ci-e2e.test.ts scripts/harness/test/ci-quality.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.7
-- **Hecho cuando:** `ci-e2e.test.ts` tiene, cada uno con su RED: (1) el fichero real exige `supabase/setup-cli@v3` con `version: 3.7.0` antes de los pasos `run`, y estos son `npm ci`, `supabase start`, `supabase db reset`, `npx playwright install --with-deps chromium`, `npm run test:e2e` en ese orden (CA-1); (2) job `e2e`, caché npm, node 24, versiones de `checkout` y `setup-node` iguales a las de `db.yml`, permisos, `persist-credentials: false`, `ref`, `timeout-minutes: 30`, disparadores y concurrencia (CA-2); (3) sin secretos, `env:`, `continue-on-error`, `supabase link`/`db push`/`--linked`/`--db-url`, y la única acción ajena es `actions/upload-artifact@v4` en un paso `if: failure()` con `test-results/` y `retention-days: 7` (CA-3); (4) los textos defectuosos de CA-4 hacen fallar `checkE2e` con la regla rota y el fichero real devuelve vacío; `e2e.yml` los pone en verde. `harness.yml`, `quality.yml` y `db.yml` no cambian.
+- **Hecho cuando:** `ci-e2e.test.ts` tiene, cada uno con su RED: (1) el fichero real exige `supabase/setup-cli@v3` con `version: 3.7.0` antes de los pasos `run`, y estos son `npm ci`, `supabase start`, `supabase db reset`, `npx playwright install --with-deps chromium`, `npm run test:e2e`, `npm run test:e2e:db` en ese orden (CA-1); (2) job `e2e`, caché npm, node 24, versiones de `checkout` y `setup-node` iguales a las de `db.yml`, permisos, `persist-credentials: false`, `ref`, `timeout-minutes: 30`, disparadores y concurrencia (CA-2); (3) sin secretos, `env:`, `continue-on-error`, `supabase link`/`db push`/`--linked`/`--db-url`, y la única acción ajena es `actions/upload-artifact@v4` en un paso `if: failure()` con `test-results/` y `retention-days: 7` (CA-3); (4) los textos defectuosos de CA-4 hacen fallar `checkE2e` con la regla rota y el fichero real devuelve vacío; `e2e.yml` los pone en verde. `harness.yml`, `quality.yml` y `db.yml` no cambian.
 
 ### P2 · `checkBundle` y `bundle.yml` (T2-14)
 
@@ -46,34 +46,34 @@ Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los work
 - **Comando:** `npm run test:unit -- tests/unit/scripts/check-bundle-secrets.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.7
-- **Hecho cuando:** cada uno con su RED: `findPublicSecretNames` devuelve los nombres con `SECRET`, `API_KEY`, `TOKEN` o `PASSWORD` que empiezan por `NEXT_PUBLIC_` y no devuelve `NEXT_PUBLIC_SUPABASE_URL` ni `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; `findUnignoredEnv` (con `git check-ignore`) devuelve los `.env*` no ignorados y confirma que `.env.example` se versiona; la entrada de línea de órdenes junta las tres comprobaciones, lee los centinelas de `process.env`, imprime solo nombres y rutas, y sale con código distinto de 0 si algo falla (CA-13). La lista de variables secretas se toma de `.env.example`. Una prueba con un bundle falso que contiene el centinela comprueba que el script falla y con uno limpio que pasa.
+- **Hecho cuando:** cada uno con su RED: `findPublicSecretNames` devuelve los nombres con `SECRET`, `API_KEY`, `TOKEN` o `PASSWORD` que empiezan por `NEXT_PUBLIC_` y no devuelve `NEXT_PUBLIC_SUPABASE_URL` ni `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; `findUnignoredEnv` (con `git check-ignore`) devuelve los `.env*` no ignorados y confirma que `.env.example` se versiona; la entrada de línea de órdenes junta las tres comprobaciones, lee los centinelas de `process.env`, imprime solo nombres y rutas, y sale con código distinto de 0 si algo falla (CA-13). La lista de variables secretas se toma de `.env.example` y `findMissingFromExample` comprueba que las del esquema de configuración están en él (DA-10). Una prueba con un bundle falso que contiene el centinela comprueba que el script falla y con uno limpio que pasa.
 
 ### P5 · Entorno de la pila local y configuración de Playwright (T6-03)
 
 - **Depende de:** —
-- **Ficheros:** `tests/e2e/harness/supabase-env.ts`, `tests/e2e/harness/global-setup.ts`, `playwright.config.ts`, `tests/unit/e2e-harness/supabase-env.test.ts`, `tests/unit/playwright-config.test.ts`
+- **Ficheros:** `tests/e2e-db/harness/supabase-env.ts`, `tests/e2e-db/harness/global-setup.ts`, `playwright.db.config.ts`, `playwright.config.ts`, `package.json`, `tests/unit/e2e-harness/supabase-env.test.ts`, `tests/unit/playwright-config.test.ts`
 - **Pruebas:** TP-20
 - **Comando:** `npm run test:unit -- tests/unit/e2e-harness/supabase-env.test.ts tests/unit/playwright-config.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
-- **Hecho cuando:** cada uno con su RED: la función que interpreta `supabase status -o env` devuelve URL, clave publicable y secreta (con respaldo a `ANON_KEY` y `SERVICE_ROLE_KEY`) y rechaza una salida incompleta con un mensaje sin ningún valor; `playwright.config.ts` la invoca al cargarse, con un ejecutor de `supabase` inyectable, y no ejecuta `supabase` si `NEXT_PUBLIC_SUPABASE_URL` ya está definida; el `loadConfig` de `tests/unit/playwright-config.test.ts` se adapta para definir la variable o inyectar el ejecutor, de modo que `quality` no necesita la pila; `video` y `trace` pasan a `retain-on-failure`, el reintento sigue siendo uno en CI, el `webServer` sigue sobre `/favicon.ico` y el `globalSetup` solo siembra con `runSeed` (CA-5, CA-6). Una prueba comprueba que ni la salida estándar ni los ficheros del arnés contienen los valores leídos.
+- **Hecho cuando:** cada uno con su RED: la función que interpreta `supabase status -o env` devuelve URL, clave publicable y secreta (con respaldo a `ANON_KEY` y `SERVICE_ROLE_KEY`) y rechaza una salida incompleta con un mensaje sin ningún valor; `playwright.db.config.ts` (script `test:e2e:db`, proyecto `e2e-db`) la invoca al cargarse, con un ejecutor de `supabase` inyectable, y no ejecuta `supabase` si `NEXT_PUBLIC_SUPABASE_URL` ya está definida; su `globalSetup` solo siembra con `runSeed`; `playwright.config.ts` pasa `video` y `trace` a `retain-on-failure`, conserva el reintento (uno en CI) y el `webServer` sobre `/favicon.ico` y añade los valores de relleno sin sobrescribir los definidos (CA-5, CA-6); las pruebas U de ambas configuraciones corren sin pila. Una prueba comprueba que ni la salida estándar ni los ficheros del arnés contienen los valores leídos.
 
 ### P6 · Sesiones por API y rutas sin sesión, AT-33 (T6-03)
 
 - **Depende de:** P5
-- **Ficheros:** `tests/e2e/harness/session.ts`, `tests/unit/e2e-harness/session.test.ts`, `tests/e2e/auth-redirects.spec.ts`
+- **Ficheros:** `tests/e2e-db/harness/session.ts`, `tests/unit/e2e-harness/session.test.ts`, `tests/e2e-db/auth-redirects.spec.ts`
 - **Pruebas:** AT-33, TP-20
-- **Comando:** `npm run test:unit -- tests/unit/e2e-harness/session.test.ts && npm run test:e2e -- tests/e2e/auth-redirects.spec.ts`
+- **Comando:** `npm run test:unit -- tests/unit/e2e-harness/session.test.ts && npm run test:e2e:db -- tests/e2e-db/auth-redirects.spec.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
-- **Hecho cuando:** cada uno con su RED: la conversión de las cookies que escribe `@supabase/ssr` a cookies de Playwright tiene su prueba U; con el candado de la base tomado, sin sesión `/board`, `/admin` y `/tickets/<id>` acaban en `/login` (CA-7, parcial por DA-4) y con la sesión de un responsable y la de un administrador creadas por API `/` no acaba en `/login` (CA-8). `test-infra.spec.ts` y `security-headers.spec.ts` siguen en verde contra la pila real (regresión de CA-14).
+- **Hecho cuando:** cada uno con su RED: la conversión de las cookies que escribe `@supabase/ssr` a cookies de Playwright tiene su prueba U; con el candado de la base tomado, sin sesión `/board`, `/admin` y `/tickets/<id>` acaban en `/login` (CA-7, parcial por DA-4) y con la sesión de un responsable y la de un administrador creadas por API `/` no acaba en `/login` (CA-8). `test-infra.spec.ts` y `security-headers.spec.ts` siguen en verde con `npm run test:e2e` (regresión de CA-14).
 
 ### P7 · Reinicio de datos por suite (T6-03)
 
 - **Depende de:** P5
-- **Ficheros:** `tests/e2e/harness/data.ts`, `tests/e2e/data-reset.spec.ts`
+- **Ficheros:** `tests/e2e-db/harness/data.ts`, `tests/e2e-db/data-reset.spec.ts`
 - **Pruebas:** TP-20
-- **Comando:** `npm run test:e2e -- tests/e2e/data-reset.spec.ts`
+- **Comando:** `npm run test:e2e:db -- tests/e2e-db/data-reset.spec.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
 - **Hecho cuando:** con el candado tomado, un ticket creado con la factoría de T2-08 desaparece tras el reinicio, junto con sus eventos, y siguen estando los usuarios demo, sus perfiles y las categorías, sin `db reset` (CA-9); se confirma que `TRUNCATE … RESTART IDENTITY CASCADE` por la conexión de superusuario no choca con los disparadores de inmutabilidad y, si choca, se usa `DELETE` y se anota (DA-3).
@@ -97,7 +97,7 @@ P1 a P8, en ese orden. Sin paralelismo: P1 y P2 son pares de pruebas con el mism
 - El arranque real fuera del portátil falla solo en el runner (puertos, Docker, tiempo de Chromium): se corrige la causa en un commit nuevo y se anota; no se desactiva nada. Si el job pasa de unos 10 minutos se anota caché como trabajo nuevo (DA-9).
 - `TRUNCATE` choca con los disparadores de inmutabilidad (INV-08, AT-35): P7 lo detecta con su RED y se cambia a la alternativa de DA-3 sin tocar criterios.
 - Las cookies troceadas de `@supabase/ssr` cambian de formato con una versión nueva: la prueba de P6 sobre la aplicación real lo detecta.
-- El gate `e2e` de `verify` ahora usa la pila local: necesita el candado compartido y la pila sana; sin él, falla por el entorno y no por el código.
+- El gate `e2e` de `verify` no cambia (valores de relleno, sin pila ni candado), así que no choca con CHG-009 ni CHG-010; `test:e2e:db` solo lo ejecutan CI y quien toque el arnés, bajo el candado.
 - Un centinela mal generado daría un verde vacío: P3 y P4 prueban el escáner con un bundle que sí lo contiene.
 
 ## 5. Definition of Done aplicable
