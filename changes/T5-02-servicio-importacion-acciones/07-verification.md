@@ -9,17 +9,18 @@ Resultado de `node scripts/harness/cli.ts verify T5-02`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 17 |
-| lint | `npm run lint` | ok | 22.3 |
-| format | `npm run format:check` | ok | 10.5 |
-| unit | `npm run test:unit` | ok | 35.4 |
-| db | `npm run test:db` | ok | 284.7 |
-| e2e | `npm run test:e2e` | ok | 28 |
-| build | `npm run build` | ok | 19.8 |
-| audit | `npm audit --audit-level=high` | ok | 6.2 |
-| harness | `node scripts/harness/cli.ts check --change T5-02` | ok | 3.3 |
+| typecheck | `npm run typecheck` | ok | 10.9 |
+| lint | `npm run lint` | ok | 13 |
+| format | `npm run format:check` | ok | 6.6 |
+| unit | `npm run test:unit` | ok | 46.3 |
+| db | `npm run test:db` | ok | 342.5 |
+| e2e | `npm run test:e2e` | ok | 25.7 |
+| build | `npm run build` | ok | 14.5 |
+| audit | `npm audit --audit-level=high` | ok | 5.7 |
+| harness-tests | `node --test (sin pruebas afectadas)` | no aplica | 0 |
+| harness | `node scripts/harness/cli.ts check --change T5-02` | ok | 2.5 |
 
-Commit verificado: `4f90619a8633` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T14:01:22Z
+Commit verificado: `2e2b83bb1172` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T14:27:01Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
