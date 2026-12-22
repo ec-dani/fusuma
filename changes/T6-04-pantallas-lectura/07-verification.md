@@ -25,7 +25,6 @@ Commit verificado: `25884e0b6f83` · Árbol limpio: sí · Fecha (UTC): 2026-12-
 
 ## 2. Criterios de aceptación
 
-<!-- RELLENAR: cada CA de la especificación, la prueba que lo demuestra y su resultado en la última ejecución (gate y commit). -->
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
