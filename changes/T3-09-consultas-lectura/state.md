@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:12:31Z
 created_at: 2026-12-22T10:02:03Z
-updated_at: 2026-12-22T11:46:18Z
+updated_at: 2026-12-22T11:46:55Z
 ---
 # Estado del cambio
 
@@ -30,7 +30,7 @@ updated_at: 2026-12-22T11:46:18Z
 | P3 | Tablero | done | #9 CHECK |
 | P4 | Lista, filtros y opciones de filtro | done | #12 CHECK |
 | P5 | Detalle con historial | done | #15 CHECK |
-| P6 | Resumen y punto de entrada | red | #16 RED |
+| P6 | Resumen y punto de entrada | green | #17 GREEN |
 
 ## Historial
 
