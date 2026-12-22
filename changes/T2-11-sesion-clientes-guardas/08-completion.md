@@ -39,4 +39,4 @@ Fichas T2-11, T2-12 y T2-13 de `docs/TASK_BREAKDOWN.md` marcadas como hechas (22
 
 ## 7. Pull request
 
-<!-- RELLENAR: enlace al PR y título con el formato de DP-08. -->
+[PR 29](https://github.com/ec-dani/fusuma/pull/29): `feat(supabase): sesión, clientes y proxy [T2-11]`
