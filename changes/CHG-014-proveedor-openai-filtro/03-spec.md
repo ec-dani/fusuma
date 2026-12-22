@@ -51,7 +51,6 @@ Pacing en la importación del administrador (/admin) y en «Reintentar»; cambia
 | --- | --- | --- | --- |
 | `docs/AI_SPECIFICATION.md` | — | pendiente | §3, §3.1, «Forma en código» (`only`) y §7 regla 6 (400 de filtro a `refused`) |
 | `docs/TEST_PLAN.md` | — | pendiente | AT-06, AT-09 y AT-04 citan CHG-014 |
-| `README.md` | — | pendiente | `CLASSIFIER_RATE_PER_MINUTE` en la sección de scripts |
 
 ## 8. Decisiones abiertas
 

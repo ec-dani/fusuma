@@ -41,9 +41,9 @@ Cuatro comportamientos, cada uno con TDD y una prueba unitaria con el modelo sim
 ### P4 · Los scripts leen `CLASSIFIER_RATE_PER_MINUTE`
 
 - **Depende de:** P3
-- **Ficheros:** `scripts/import-emails.ts`, `scripts/eval-classifier.ts`, `tests/unit/scripts/import-emails.test.ts`, `tests/unit/scripts/eval-classifier.test.ts`
+- **Ficheros:** `scripts/import-emails.ts`, `scripts/eval-classifier.ts`, `tests/unit/scripts/import-emails.test.ts`, `tests/unit/classifier/eval/cli.test.ts`
 - **Pruebas:** AT-04 (CA-9)
-- **Comando:** `npm run test:unit -- tests/unit/scripts/import-emails.test.ts tests/unit/scripts/eval-classifier.test.ts`
+- **Comando:** `npm run test:unit -- tests/unit/scripts/import-emails.test.ts tests/unit/classifier/eval/cli.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3, §3.6
 - **Hecho cuando:** RED: con la variable válida el clasificador recibe `perMinute`, con un valor no válido el script sale con 2 nombrando solo la variable, sin variable no hay ritmo; GREEN: los dos scripts la leen y validan.
