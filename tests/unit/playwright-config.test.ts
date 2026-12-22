@@ -84,4 +84,43 @@ describe("Configuración de Playwright, proyecto e2e", () => {
       },
     });
   });
+  it("TP-20 guarda traza y vídeo solo cuando una prueba falla", async () => {
+    const config = await loadConfig({});
+
+    expect(config.use?.trace).toBe("retain-on-failure");
+    expect(config.use?.video).toBe("retain-on-failure");
+  });
+
+  it("TP-20 sin variables de Supabase el servidor recibe valores de relleno", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "");
+    vi.stubEnv("SUPABASE_SECRET_KEY", "");
+    const config = await loadConfig({});
+
+    expect(config.webServer).toMatchObject({
+      env: {
+        NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test123",
+        SUPABASE_SECRET_KEY: "sb_secret_test123",
+      },
+    });
+  });
+
+  it("TP-20 los valores de relleno no sobrescriben las variables definidas", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://127.0.0.1:1");
+    vi.stubEnv(
+      "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+      "sb_publishable_real123",
+    );
+    vi.stubEnv("SUPABASE_SECRET_KEY", "sb_secret_real123");
+    const config = await loadConfig({});
+
+    expect(config.webServer).toMatchObject({
+      env: {
+        NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:1",
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_real123",
+        SUPABASE_SECRET_KEY: "sb_secret_real123",
+      },
+    });
+  });
 });
