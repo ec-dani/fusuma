@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:20:29Z
 created_at: 2026-12-21T17:45:07Z
-updated_at: 2026-12-22T10:37:04Z
+updated_at: 2026-12-22T11:23:35Z
 ---
 # Estado del cambio
 
@@ -61,3 +61,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-21T22:05:31Z · Registro TDD: los RED de P1 (harnesstests.ts inexistente), P2 (gate harness-tests inexistente) y P3 (--full-harness y la fila del gate en HC-09 inexistentes) se registraron agrupados, uno por tarea y no uno por caso como pedía el plan; el ejecutor es node --test y el RED se decide por el código de salida. P6 es una prueba de caracterización sin RED (I3 de code-reviewer).
 - 2026-12-21T23:35:39Z · Pausa pedida por Dani el 21/12 23:35Z. Segundo verify en verde sobre 861076d81419 (todos los gates). Falta: confirmar el bloque en git, completar 07 §2 a §6 (CA con evidencia, DoD, veredicto aprobado de code-reviewer con I1 a I4 y M1 a M4, security No aplica, ficheros fuera del plan: helpers.ts), advance, completion y pedir permiso de push y PR. Tiempo del gate harness-tests en el primer verify: 1735 s.
 - 2026-12-22T10:20:07Z · Integrado main (CHG-011, T2-09, T3-06...). Reabierto a specification: ids HT-30/HT-31/HV-06 chocaban con main; ahora HT-32, HT-33, HV-08 y HARNESS_SPEC v1.13 (DA-10). P7 renumera las pruebas tras la nueva aprobación. Docker y el candado: verify se lanza tras P7.
+- 2026-12-22T11:23:35Z · Verify 1 sobre 2cc056e: todos los gates en verde salvo db (el mismo test:db pasa solo, 36 ficheros y 92 pruebas en 312 s, así que fue un choque de entorno con otro carril). Hallazgo para CHG-010 P1: ci-db.test.ts (nuevo en main) queda omitido como pesada aunque es ligera; añadirla a LIGHT_TESTS cambia el conjunto que cita CA-1, así que se hace en CHG-010 y no aquí (sin reabrir otra vez).
