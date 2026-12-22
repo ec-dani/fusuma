@@ -33,4 +33,4 @@ Fichas T6-01 y T6-02 marcadas como hechas el 22/12/2026. Desbloquea T6-04 (table
 
 ## 7. Pull request
 
-Pendiente de abrir (título propuesto: `feat(ui): layout autenticado y pantalla de inicio de sesión [T6-01]`).
+https://github.com/ec-dani/fusuma/pull/39 · `feat(ui): layout autenticado y pantalla de inicio de sesión [T6-01]`
