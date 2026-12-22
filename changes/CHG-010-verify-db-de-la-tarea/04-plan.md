@@ -10,14 +10,14 @@ Paso 0, antes de cualquier tarea: comprobar que CHG-009 está en `main` (`git me
 
 ### P1 · Selección de pruebas de base de datos
 
-- **Depende de:** ninguna (requiere CHG-009 fusionado)
+- **Depende de:** —
 - **Ficheros:** `scripts/harness/lib/harnesstests.ts`, `scripts/harness/test/units.test.ts`
 - **Pruebas:** TP-19, HT-36
 - **Comando:** `node --test --test-name-pattern="HT-36" scripts/harness/test/units.test.ts`
 - **TDD:** obligatorio
 - **Ciclo:** RED: las pruebas de CA-1 a CA-4 llaman a `selectDbTests(changed, testFiles, readText, full)` por espacio de nombres (`import * as ht`), de modo que un export inexistente falla solo HT-36 y no todo `units.test.ts`; GREEN: resolución de imports sin extensión (`.ts`, `.tsx`, `/index.ts`) y del alias `@/` a `src/`, cierre hacia atrás desde cualquier fichero cambiado y casos de suite completa; REFACTOR: extraer el cierre de imports común con `selectHarnessTests`
 - **DoD:** §2 y §3 (harness)
-- **Hecho cuando:** `selectDbTests` es pura, devuelve `{ run, omitted }` ordenado, las pruebas HT-32 de CHG-009 siguen pasando sin tocarlas y las de HT-36 cubren fichero propio, auxiliar sin extensión, transitividad, ciclo, `src/` por ruta relativa y por alias, suite completa por cada disparador, `full`, orden, ficheros borrados y un `paths` con una clave nueva.
+- **Hecho cuando:** (con CHG-009 fusionado, paso 0) `selectDbTests` es pura, devuelve `{ run, omitted }` ordenado, las pruebas de selección de CHG-009 siguen pasando sin tocarlas y las de HT-36 cubren fichero propio, auxiliar sin extensión, transitividad, ciclo, `src/` por ruta relativa y por alias, suite completa por cada disparador, `full`, orden, ficheros borrados y un `paths` con una clave nueva.
 
 ### P2 · Aplicabilidad y comando del gate `db`
 
