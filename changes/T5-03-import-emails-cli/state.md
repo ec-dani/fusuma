@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t5-03-import-emails-cli
 security_review: not-required
-current_task: ""
+current_task: P2
 request_spec_sha256: 1233686d496de38fc16265dbabcde7adb49bb30089967142cd1f64f9894b1b2d
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T15:41:22Z
 created_at: 2026-12-22T15:21:32Z
-updated_at: 2026-12-22T15:56:51Z
+updated_at: 2026-12-22T16:14:33Z
 ---
 # Estado del cambio
 
@@ -25,8 +25,8 @@ updated_at: 2026-12-22T15:56:51Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Script `import-emails`: arranque, informe y códigos de salida | pending | — |
-| P2 | El script deja lo mismo que la acción, contra la base real | pending | — |
+| P1 | Script `import-emails`: arranque, informe y códigos de salida | done | #3 CHECK |
+| P2 | El script deja lo mismo que la acción, contra la base real | in-progress | — |
 | P3 | Script de `package.json` y README | pending | — |
 
 ## Historial
