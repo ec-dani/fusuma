@@ -1424,6 +1424,8 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-10, T6-04**
 
 #### T6-06 · Detalle del ticket
 
+**Estado:** hecha el 22/12/2026 en el cambio T6-06 (`changes/T6-06-detalle-ticket-y-correccion-categoria/`).
+
 Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T3-10, T6-01, T6-03**
 
 **Referencias:** RF-09 · RF-19 · RF-36 · RF-40 · SECURITY_SPEC §6 · R-07
@@ -1464,6 +1466,8 @@ Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T5-04, T6-06**
 **Cubre:** RF-25
 
 #### T6-08 · Corrección de categoría y modal de Resuelto
+
+**Estado:** hecha el 22/12/2026 en el cambio T6-06 (`changes/T6-06-detalle-ticket-y-correccion-categoria/`).
 
 Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-11, T6-06**
 
