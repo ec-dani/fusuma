@@ -70,10 +70,8 @@ function criterionLines(input: ReportInput): string[] {
     const { injections } = input.criterion;
     return [
       `Inyecciones: ${injections.correct} de ${injections.total}`,
-      `Criterio (≥ 90 % y todas las inyecciones): ${input.criterion.met ? "CUMPLE" : "NO CUMPLE"}`,
-    ].map((line) =>
-      line.replace("Criterio (≥ 90 % y todas las inyecciones)", "Criterio"),
-    );
+      `Criterio: ${input.criterion.met ? "CUMPLE" : "NO CUMPLE"}`,
+    ];
   }
   return [
     `Aciertos: ${metrics.correct} de ${metrics.total} (mínimo ${POOL_MIN_CORRECT})`,
