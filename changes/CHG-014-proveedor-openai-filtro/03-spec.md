@@ -60,6 +60,6 @@ Pacing en la importación del administrador (/admin) y en «Reintentar»; cambia
 
 > **DA-3.** ¿Se acepta perder el failover? **Propuesta:** sí, por el plazo; una caída de OpenAI da `provider_error` y se reintenta con el flujo normal.
 
-> **DA-4.** El criterio «< 120 s» de T7-05 y T8-06 no se puede cumplir a 5 peticiones por minuto (unos 12 minutos). **Propuesta:** para la entrega, T7-05 pide «50 de 50 clasificados en una sola pasada» y la duración se registra sin umbral; el umbral de 120 s solo vale con crédito de pago.
+> **DA-4.** El criterio «< 120 s» (RNF-10) no se cumple a 5 peticiones por minuto. **Resuelta por CHG-013 (DA-4, aprobada por Dani):** si salen los 50 clasificados, superar los 120 s por los 429 no bloquea; aquí solo se registra la duración.
 
-> **DA-5.** La importación desde `/admin` en Vercel (T8-06) no lleva ritmo y con el plan gratuito se cortaría por 429. **Propuesta:** hacer la importación del pool de producción con `npm run import:emails` apuntando al proyecto de producción (la lanza Dani), y dejar `/admin` para pruebas pequeñas.
+> **DA-5.** La importación de `/admin` en Vercel no lleva ritmo. **Resuelta por CHG-013 (CA-3):** T8-06 importa producción por terminal, que es donde aplica `CLASSIFIER_RATE_PER_MINUTE`.
