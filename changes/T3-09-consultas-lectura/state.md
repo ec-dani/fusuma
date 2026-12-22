@@ -4,18 +4,18 @@ title: "Consultas de lectura"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t3-09-consultas-lectura
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 02c6650f849442e4539823ddd0ac44c88245d7a994086fbc9d1905d9fa2e9334
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T10:12:31Z
 created_at: 2026-12-22T10:02:03Z
-updated_at: 2026-12-22T10:06:35Z
+updated_at: 2026-12-22T10:12:31Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,12 @@ updated_at: 2026-12-22T10:06:35Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Forma de los datos (C-08), mapeadores y errores de lectura | pending | — |
+| P2 | Filtros y umbral validados | pending | — |
+| P3 | Tablero | pending | — |
+| P4 | Lista, filtros y opciones de filtro | pending | — |
+| P5 | Detalle con historial | pending | — |
+| P6 | Resumen y punto de entrada | pending | — |
 
 ## Historial
 
@@ -34,6 +40,7 @@ updated_at: 2026-12-22T10:06:35Z
 | 2026-12-22T10:03:58Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-22T10:04:37Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-22T10:06:35Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-22T10:12:31Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 02c6650f) |
 
 ## Bitácora
 
