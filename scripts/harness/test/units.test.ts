@@ -14,6 +14,7 @@ import { matchesGlob, normalizeText } from '../lib/util.ts';
 import { NEXT_ACTION, branchToId, isValidTransition, defaultLevel, levelOf, nextPhase, startPhase } from '../lib/model.ts';
 import { parseVitest, parsePlaywright, evaluate, type Outcome } from '../lib/tdd.ts';
 import { spec, plan, lightSpec } from './helpers.ts';
+import { selectHarnessTests } from '../lib/harnesstests.ts';
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
@@ -529,4 +530,91 @@ test('TP-19 HT-25 NEXT_ACTION describe el recorrido del nivel y no dice que cual
   assert.match(NEXT_ACTION.specification, /Tareas/);
   assert.match(NEXT_ACTION['awaiting-approval'], /Dani/);
   for (const v of Object.values(NEXT_ACTION)) assert.doesNotMatch(v, /cualquier cambio.*invalida/i);
+});
+
+// HT-32 · selección de pruebas del harness para `verify` (HARNESS_SPEC §6.3).
+const T = 'scripts/harness/test/';
+const ALL_TESTS = ['units', 'suite', 'ci-quality', 'repo', 'flow'].map((n) => `${T}${n}.test.ts`);
+const SOURCES: Record<string, string> = {
+  [`${T}units.test.ts`]: "import { classify } from '../lib/zones.ts';\nimport { guardBash } from '../lib/bashguard.ts';\n",
+  [`${T}suite.test.ts`]: "import { test } from 'node:test';\n",
+  [`${T}ci-quality.test.ts`]: "import { readFileSync } from 'node:fs';\n",
+  [`${T}repo.test.ts`]: "import { TestRepo } from './helpers.ts';\nimport { Repo } from '../lib/repo.ts';\n",
+  [`${T}flow.test.ts`]: "import { TestRepo } from './helpers.ts';\n",
+  [`${T}helpers.ts`]: "import { sha256 } from '../lib/util.ts';\n",
+};
+const reader = (p: string): string | null => SOURCES[p] ?? null;
+const light = [`${T}ci-quality.test.ts`, `${T}suite.test.ts`, `${T}units.test.ts`];
+
+test('HT-32 un cambio solo en lib/zones.ts selecciona las ligeras y ninguna pesada', () => {
+  const r = selectHarnessTests(['scripts/harness/lib/zones.ts'], ALL_TESTS, reader);
+  assert.deepEqual(r.run, light);
+  assert.deepEqual(r.omitted, [`${T}flow.test.ts`, `${T}repo.test.ts`]);
+});
+
+test('HT-32 un cambio en lib/repo.ts añade repo.test.ts y no flow.test.ts', () => {
+  const r = selectHarnessTests(['scripts/harness/lib/repo.ts'], ALL_TESTS, reader);
+  assert.deepEqual(r.run, [...light, `${T}repo.test.ts`].sort());
+  assert.deepEqual(r.omitted, [`${T}flow.test.ts`]);
+});
+
+test('HT-32 un cambio en test/helpers.ts selecciona los ficheros que lo importan', () => {
+  const r = selectHarnessTests([`${T}helpers.ts`], ALL_TESTS, reader);
+  assert.deepEqual(r.run, [...light, `${T}flow.test.ts`, `${T}repo.test.ts`].sort());
+});
+
+test('HT-32 un fichero de prueba cambiado se incluye y uno fuera de las ligeras es pesado', () => {
+  const r = selectHarnessTests([`${T}flow.test.ts`], ALL_TESTS, reader);
+  assert.deepEqual(r.run, [...light, `${T}flow.test.ts`].sort());
+  const nuevo = `${T}verify-gate.test.ts`;
+  const s = selectHarnessTests(['scripts/harness/lib/zones.ts'], [...ALL_TESTS, nuevo], (p) => (p === nuevo ? '' : reader(p)));
+  assert.equal(s.run.includes(nuevo), false);
+  assert.deepEqual(s.omitted.includes(nuevo), true);
+});
+
+test('HT-32 sin cambios en scripts/harness ni en workflows no selecciona nada', () => {
+  const r = selectHarnessTests(['src/app/page.tsx', 'docs/HARNESS_SPEC.md'], ALL_TESTS, reader);
+  assert.deepEqual(r, { run: [], omitted: [] });
+  const w = selectHarnessTests(['.github/workflows/quality.yml'], ALL_TESTS, reader);
+  assert.deepEqual(w.run, light);
+});
+
+test('HT-32 la selección no depende del orden de entrada', () => {
+  const changed = ['scripts/harness/lib/repo.ts', 'scripts/harness/lib/zones.ts'];
+  const a = selectHarnessTests(changed, ALL_TESTS, reader);
+  const b = selectHarnessTests([...changed].reverse(), [...ALL_TESTS].reverse(), reader);
+  assert.deepEqual(a, b);
+});
+
+test('HT-32 los ficheros de prueba borrados o inexistentes no se seleccionan', () => {
+  const borrado = `${T}old.test.ts`;
+  const r = selectHarnessTests([borrado, 'scripts/harness/lib/zones.ts'], [...ALL_TESTS, borrado], reader);
+  assert.equal(r.run.includes(borrado), false);
+  assert.equal(r.omitted.includes(borrado), false);
+  const vacio = selectHarnessTests(['scripts/harness/lib/zones.ts'], [borrado], reader);
+  assert.deepEqual(vacio, { run: [], omitted: [] });
+});
+
+test('HT-32 el indicador full selecciona todos los ficheros existentes', () => {
+  const r = selectHarnessTests(['src/app/page.tsx'], ALL_TESTS, reader, true);
+  assert.deepEqual(r.run, [...ALL_TESTS].sort());
+  assert.deepEqual(r.omitted, []);
+});
+
+test('HT-32 la selección sigue imports transitivos y no se queda en bucle con un ciclo de imports', () => {
+  const sources: Record<string, string> = {
+    [`${T}units.test.ts`]: '',
+    [`${T}suite.test.ts`]: '',
+    [`${T}ci-quality.test.ts`]: '',
+    [`${T}a.test.ts`]: "import { h } from './helpers.ts';\n",
+    [`${T}b.test.ts`]: "import { c } from './cycle-c.ts';\n",
+    [`${T}helpers.ts`]: "import { x } from '../lib/x.ts';\n",
+    [`${T}cycle-c.ts`]: "import { d } from './cycle-d.ts';\n",
+    [`${T}cycle-d.ts`]: "import { c } from './cycle-c.ts';\n",
+    'scripts/harness/lib/x.ts': '',
+  };
+  const tests = [...light, `${T}a.test.ts`, `${T}b.test.ts`];
+  const r = selectHarnessTests(['scripts/harness/lib/x.ts'], tests, (p) => sources[p] ?? null);
+  assert.deepEqual(r.run, [...light, `${T}a.test.ts`].sort());
+  assert.deepEqual(r.omitted, [`${T}b.test.ts`]);
 });

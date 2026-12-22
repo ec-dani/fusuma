@@ -847,16 +847,20 @@ Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-11, T3-01, T
 
 **Criterios de aceptación:**
 
-- [ ] Tablero por columnas ordenado por `received_at` descendente; lista de administración con filtros combinables por estado, categoría, responsable, «Sin clasificar» y «Baja confianza» con el umbral de la configuración; detalle con eventos en orden cronológico; resumen.
-- [ ] Ninguna consulta autoriza filtrando en código: la autorización es RLS (AD-03).
-- [ ] Pruebas DB: combinaciones de filtros, orden y umbral configurable (`LOW_CONFIDENCE_THRESHOLD=0.8`).
-- [ ] Un ticket con confianza menor que el umbral que ya se corrigió no aparece como «Baja confianza» (AT-28, parte de corregir; hasta CHG-001 la escribía T3-04, ahora fuera del MVP). La prueba crea con la factoría (C-02) un ticket de origen `llm` con `reviewed_at` no nulo, como lo deja `correct_ticket_category` (DATA_MODEL §5), sin llamar a esa función.
+- [x] Tablero por columnas ordenado por `received_at` descendente; lista de administración con filtros combinables por estado, categoría, responsable, «Sin clasificar» y «Baja confianza» con el umbral de la configuración; detalle con eventos en orden cronológico; resumen.
+- [x] Ninguna consulta autoriza filtrando en código: la autorización es RLS (AD-03).
+- [x] Pruebas DB: combinaciones de filtros, orden y umbral configurable (`LOW_CONFIDENCE_THRESHOLD=0.8`).
+- [x] Un ticket con confianza menor que el umbral que ya se corrigió no aparece como «Baja confianza» (AT-28, parte de corregir; hasta CHG-001 la escribía T3-04, ahora fuera del MVP). La prueba crea con la factoría (C-02) un ticket de origen `llm` con `reviewed_at` no nulo, como lo deja `correct_ticket_category` (DATA_MODEL §5), sin llamar a esa función.
 
 **Pruebas:** AT-24 (DB), AT-19 (DB), AT-28 (DB, partes: umbral, umbral configurable y corregir)
 
 **Cubre:** RF-16, RF-17, RF-20, RF-21, RF-31, RF-40
 
+**Estado:** hecha en el cambio T3-09 el 22/12/2026 (`changes/T3-09-consultas-lectura/`).
+
 #### T3-10 · Server Actions de mover y marcar como visto
+
+**Estado:** hecha en el cambio T3-10 el 22/12/2026 (`changes/T3-10-acciones-usuario-mover-corregir-alta/`).
 
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T3-02**
 
@@ -875,6 +879,8 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T
 **Cubre:** RF-18, RF-35, RF-36, SEC-06, SEC-14, SEC-15
 
 #### T3-11 · Server Action de corregir la categoría
+
+**Estado:** hecha en el cambio T3-10 el 22/12/2026 (`changes/T3-10-acciones-usuario-mover-corregir-alta/`).
 
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-01, T3-03**
 
@@ -1265,6 +1271,8 @@ Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T5-02**
 **Cubre:** RF-02, RF-25, SEC-07, SEC-17
 
 #### T5-05 · Server Action de alta manual
+
+**Estado:** hecha en el cambio T3-10 el 22/12/2026 (`changes/T3-10-acciones-usuario-mover-corregir-alta/`).
 
 Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-05, T5-01**
 

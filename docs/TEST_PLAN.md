@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.8, 20/12/2026 (T1-05: TP-21 para la validación de la configuración y `.env.example`). v1.7, 20/12/2026 (T1-04: §2.1 convenciones de los runners y de los títulos; TP-20 para la infraestructura de pruebas y REV-08 para la convención documentada). v1.6, 20/12/2026 (CHG-002: REV-07, instrucciones de las sesiones alineadas con DM-08 y ruta única de worktrees). v1.5, 19/12/2026 (CHG-001, alcance del MVP: AT-27 y la parte de confirmar de AT-28 pasan a T3-04 y T6-13, fuera del MVP; la parte de umbral de AT-28 en E2E pasa a T6-09; TP-08 y TP-09 fuera del MVP; T3-12 en TP-10, SEC-06 y SEC-15; excepción de DM-10 en REV-01; REV-05 y REV-06; §6 y §10 del MVP). v1.4, T1-01: VER-09 para la protección de `main` y REV-04 para la plantilla de PR, `docs/` y el README. v1.3, T1-09: TP-19 para la suite del harness y REV-03 para su validación manual. v1.2: §4 cita el índice de SECURITY_SPEC §10, DP-09) |
+| Estado | Borrador v1.9, 21/12/2026 (CHG-009: TP-19, la suite entera es de la CI y en local se ejecuta lo afectado). v1.8, 20/12/2026 (T1-05: TP-21 para la validación de la configuración y `.env.example`). v1.7, 20/12/2026 (T1-04: §2.1 convenciones de los runners y de los títulos; TP-20 para la infraestructura de pruebas y REV-08 para la convención documentada). v1.6, 20/12/2026 (CHG-002: REV-07, instrucciones de las sesiones alineadas con DM-08 y ruta única de worktrees). v1.5, 19/12/2026 (CHG-001, alcance del MVP: AT-27 y la parte de confirmar de AT-28 pasan a T3-04 y T6-13, fuera del MVP; la parte de umbral de AT-28 en E2E pasa a T6-09; TP-08 y TP-09 fuera del MVP; T3-12 en TP-10, SEC-06 y SEC-15; excepción de DM-10 en REV-01; REV-05 y REV-06; §6 y §10 del MVP). v1.4, T1-01: VER-09 para la protección de `main` y REV-04 para la plantilla de PR, `docs/` y el README. v1.3, T1-09: TP-19 para la suite del harness y REV-03 para su validación manual. v1.2: §4 cita el índice de SECURITY_SPEC §10, DP-09) |
 | Fuentes | [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) · [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) §9 |
 | Documentos relacionados | [MVP_SCOPE](MVP_SCOPE.md) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
@@ -74,19 +74,19 @@ Cuando una AT tiene varios niveles, cada tarea escribe la parte de su nivel. Ent
 | AT-16 | T3-03 (DB), T6-08 (E2E) |
 | AT-17 | T3-03 |
 | AT-18 | T3-02 (DB), T3-03 (DB), T6-04 (E2E), T6-06 (E2E) |
-| AT-19 | T3-09 (DB), T6-04 |
+| AT-19 | T3-09 (DB; U: forma de la tarjeta), T6-04 |
 | AT-20 | T3-02 (DB), T6-05 (E2E) |
 | AT-21 | T6-05 |
-| AT-22 | T6-04 (tarjeta), T6-06 |
+| AT-22 | T3-09 (DB: detalle e historial), T6-04 (tarjeta), T6-06 |
 | AT-23 | T6-09 |
-| AT-24 | T3-09 (DB), T6-09 (E2E) |
-| AT-25 | T3-08 (DB), T6-10 (E2E) |
+| AT-24 | T3-09 (DB; U: validación de filtros y errores de lectura), T6-09 (E2E) |
+| AT-25 | T3-08 (DB), T3-09 (DB: lectura del resumen), T6-10 (E2E) |
 | AT-26 | T5-05 (U), T6-12 (E2E) |
 | AT-27 | T3-04 (DB), T6-13 (E2E); fuera del MVP (DM-02) |
 | AT-28 | T3-09 (DB: umbral, umbral configurable y corregir), T6-09 (E2E: umbral), T3-04 (DB: confirmar), T6-13 (E2E: confirmar). El umbral configurable y corregir solo se prueban en DB (§1, regla 5). La parte de confirmar, fuera del MVP (DM-02) |
 | AT-29 | T3-02 |
 | AT-30 | T2-07 (datos), T6-02 |
-| AT-31 | T2-04, T2-10, T3-08 (resumen) |
+| AT-31 | T2-04, T2-10, T3-08 (resumen), T3-09 (DB: lecturas y cliente `anon`; U: pureza del módulo) |
 | AT-32 | T2-04, T2-10 (DML), T3-02 (funciones), T3-05 (funciones), T3-06 (sistema), T3-07 (sistema) |
 | AT-33 | T3-10 (acción), T6-03 (E2E) |
 | AT-34 | T2-01, T2-10 |
@@ -126,7 +126,7 @@ Cubren lo que las AT no cubren o lo cubren solo de forma indirecta. Los ids `TP`
 | TP-16 | E2E | La precarga de un enlace al detalle no quita la marca «Reasignado». | RF-36 · IR-07 | T6-06 |
 | TP-17 | U | El proxy envía a `/login` las rutas protegidas sin sesión y no intercepta los estáticos. | RF-39 · ARCHITECTURE §6 | T2-12 |
 | TP-18 | U | El login responde igual ante usuario inexistente y contraseña incorrecta, y redirige por rol. | SECURITY_SPEC §2 · RF-39 | T2-13 |
-| TP-19 | U | La suite del harness (`node --test "scripts/harness/test/*.test.ts"`, HT-01 a HT-21 de HARNESS_SPEC §12) pasa entera, sin pruebas omitidas, en Windows y en CI (Linux); en Windows, HT-17 solo informa del tiempo. Una prueba «TP-19 …» en `scripts/harness/test/` comprueba que ninguna prueba del harness usa `.only`, `.skip` ni `.todo`. | HARNESS_SPEC §12 · RNF-07 | T1-09 y cada cambio de tipo `harness` |
+| TP-19 | U | La suite del harness (`node --test "scripts/harness/test/*.test.ts"`, HT-01 a HT-33 de HARNESS_SPEC §12) pasa entera, sin pruebas omitidas, en la CI (Linux, `harness-consistency`); en local, `verify` ejecuta las afectadas (HARNESS_SPEC §6.3) y la suite entera es opcional (`npm run test:harness`); en Windows, HT-17 solo informa del tiempo. Una prueba «TP-19 …» en `scripts/harness/test/` comprueba que ninguna prueba del harness usa `.only`, `.skip` ni `.todo`. | HARNESS_SPEC §12 · RNF-07 | T1-09 y cada cambio de tipo `harness` |
 | VER-01 | Despliegue | En Vercel, las variables secretas solo existen en Production; Preview no tiene secretos. | SECURITY_SPEC §4 (regla 4) | T8-04 |
 | VER-02 | Despliegue | Secret scanning, push protection y Dependabot activos en GitHub. | SECURITY_SPEC §4 (regla 5), §7 | T1-01 |
 | VER-03 | Despliegue | Límite de gasto o alerta en AI Gateway configurado, o anotado que la cuenta no lo permite. | SECURITY_SPEC §4 (regla 6) | T4-12, T8-04 |

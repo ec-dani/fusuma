@@ -1,11 +1,12 @@
 // Gates de `verify` y bloque generado de 07-verification.md (docs/HARNESS_SPEC.md §3.3.7 y §6.2).
 import { join } from 'node:path';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { HarnessError, readText, readTextIfExists, writeText, run, runShell, matchesAny } from './util.ts';
 import { firstTable } from './md.ts';
 import { extractGatesBlock, replaceGatesBlock, readTemplate, instantiate } from './artifacts.ts';
 import { loadState } from './state.ts';
+import { selectHarnessTests } from './harnesstests.ts';
 import type { Repo, ChangeRef } from './repo.ts';
 
 export type GateResult = 'ok' | 'falla' | 'no disponible' | 'no aplica';
@@ -15,6 +16,8 @@ export interface GateSpec {
   command: string;
   applies: boolean;
   available: boolean;
+  /** Pruebas del harness que este gate omite en local y ejecuta la CI (§6.3). */
+  omitted?: string[];
 }
 
 export interface GateRun {
@@ -37,8 +40,17 @@ function scripts(repo: Repo): Record<string, string> {
   }
 }
 
+/** Gate `harness-tests` (§6.3): solo depende de los ficheros cambiados y, si se pide, de `full`. */
+function harnessTestsGate(repo: Repo, changedFiles: readonly string[], full: boolean): GateSpec {
+  const dir = 'scripts/harness/test';
+  const testFiles = existsSync(repo.abs(dir)) ? readdirSync(repo.abs(dir)).filter((n) => n.endsWith('.test.ts')).map((n) => `${dir}/${n}`) : [];
+  const sel = selectHarnessTests(changedFiles, testFiles, (p) => readTextIfExists(repo.abs(p)), full);
+  const applies = sel.run.length > 0;
+  return { gate: 'harness-tests', command: applies ? `node --test ${sel.run.join(' ')}` : 'node --test (sin pruebas afectadas)', applies, available: true, omitted: sel.omitted };
+}
+
 /** Gates de §6.2 con su aplicabilidad para la rama. */
-export function gateSpecs(repo: Repo, change: ChangeRef, changedFiles: readonly string[]): GateSpec[] {
+export function gateSpecs(repo: Repo, change: ChangeRef, changedFiles: readonly string[], full = false): GateSpec[] {
   const s = scripts(repo);
   const has = (name: string): boolean => typeof s[name] === 'string';
   const touches = (globs: readonly string[]): boolean => changedFiles.some((f) => matchesAny(f, globs));
@@ -51,6 +63,7 @@ export function gateSpecs(repo: Repo, change: ChangeRef, changedFiles: readonly 
     { gate: 'e2e', command: 'npm run test:e2e', applies: touches(E2E_GLOBS), available: has('test:e2e') },
     { gate: 'build', command: 'npm run build', applies: true, available: has('build') },
     { gate: 'audit', command: 'npm audit --audit-level=high', applies: true, available: existsSync(repo.abs('package-lock.json')) },
+    harnessTestsGate(repo, changedFiles, full),
     { gate: 'harness', command: `node scripts/harness/cli.ts check --change ${change.id}`, applies: true, available: true },
   ];
 }
@@ -112,20 +125,22 @@ export function cleanOutsideChanges(repo: Repo): boolean {
   return repo.status().every((l) => /^.. "?changes\//.test(l));
 }
 
-export function verify(repo: Repo, change: ChangeRef, base: string | null, now: string): { ok: boolean; message: string } {
+export function verify(repo: Repo, change: ChangeRef, base: string | null, now: string, full = false): { ok: boolean; message: string } {
   const state = loadState(change.dir);
   if (state.fm.phase !== 'verification') throw new HarnessError(`${change.id} está en «${state.fm.phase}»; \`verify\` se ejecuta en verification.`, 'HC-09');
   const clean = cleanOutsideChanges(repo);
   const commit = repo.head();
   if (!commit) throw new HarnessError('El repositorio no tiene commits.', 'HC-09');
   const changed = base ? repo.diffNames(base).map((d) => d.path) : [];
-  const specs = gateSpecs(repo, change, changed);
+  const specs = gateSpecs(repo, change, changed, full);
   const runs = runGates(repo, change, specs);
   const p = join(change.dir, '07-verification.md');
   const text = existsSync(p) ? readText(p) : instantiate(readTemplate(repo, '07-verification.md'), change.id, state.fm.title ?? '');
   writeText(p, replaceGatesBlock(text, renderBlock(runs, commit.slice(0, 12), clean, now)));
   const failed = runs.filter((r) => r.result === 'falla');
   const lines = runs.map((r) => `  ${r.result === 'ok' ? '✓' : r.result === 'falla' ? '✗' : '·'} ${r.gate}: ${r.result}`);
+  const omitted = specs.find((g) => g.gate === 'harness-tests')?.omitted ?? [];
+  if (omitted.length) lines.push(`  · pruebas del harness omitidas en local (las ejecuta la CI): ${omitted.join(', ')}`);
   const ok = failed.length === 0 && clean;
   const tailMsg = !clean
     ? 'El árbol no estaba limpio fuera de changes/: confirma los cambios en git y vuelve a ejecutar `verify` (HC-09).'
