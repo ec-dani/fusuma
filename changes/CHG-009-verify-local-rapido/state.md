@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T18:43:43Z
 created_at: 2026-12-21T17:45:07Z
-updated_at: 2026-12-21T22:05:39Z
+updated_at: 2026-12-21T23:35:39Z
 ---
 # Estado del cambio
 
@@ -53,3 +53,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-21T19:04:54Z · P1: tras el RED ajusté el orden esperado de las aserciones (la selección va ordenada por ruta); sin relajar ninguna aserción.
 - 2026-12-21T19:33:46Z · P3: helpers.ts (baseEnv) borra NODE_TEST_CONTEXT: un node --test lanzado desde una prueba heredaba el contexto y salía siempre con 0. Fichero auxiliar fuera de los Ficheros del plan; justificar en 07 §6. Un bloque 07 sin la fila harness-tests sigue valiendo si la rama no toca el harness (checks.ts HC-09).
 - 2026-12-21T22:05:31Z · Registro TDD: los RED de P1 (harnesstests.ts inexistente), P2 (gate harness-tests inexistente) y P3 (--full-harness y la fila del gate en HC-09 inexistentes) se registraron agrupados, uno por tarea y no uno por caso como pedía el plan; el ejecutor es node --test y el RED se decide por el código de salida. P6 es una prueba de caracterización sin RED (I3 de code-reviewer).
+- 2026-12-21T23:35:39Z · Pausa pedida por Dani el 21/12 23:35Z. Segundo verify en verde sobre 861076d81419 (todos los gates). Falta: confirmar el bloque en git, completar 07 §2 a §6 (CA con evidencia, DoD, veredicto aprobado de code-reviewer con I1 a I4 y M1 a M4, security No aplica, ficheros fuera del plan: helpers.ts), advance, completion y pedir permiso de push y PR. Tiempo del gate harness-tests en el primer verify: 1735 s.

@@ -9,18 +9,18 @@ Resultado de `node scripts/harness/cli.ts verify CHG-009`. El bloque lo escribe 
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 45 |
-| lint | `npm run lint` | ok | 39.1 |
-| format | `npm run format:check` | ok | 17.9 |
-| unit | `npm run test:unit` | ok | 73.6 |
-| db | `npm run test:db` | ok | 12.7 |
+| typecheck | `npm run typecheck` | ok | 27.7 |
+| lint | `npm run lint` | ok | 36.3 |
+| format | `npm run format:check` | ok | 5.5 |
+| unit | `npm run test:unit` | ok | 27.9 |
+| db | `npm run test:db` | ok | 4 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 86.6 |
-| audit | `npm audit --audit-level=high` | ok | 29.5 |
-| harness-tests | `node --test scripts/harness/test/ci-quality.test.ts scripts/harness/test/flow.test.ts scripts/harness/test/repo.test.ts scripts/harness/test/suite.test.ts scripts/harness/test/units.test.ts` | ok | 1735.5 |
-| harness | `node scripts/harness/cli.ts check --change CHG-009` | ok | 4.8 |
+| build | `npm run build` | ok | 27.3 |
+| audit | `npm audit --audit-level=high` | ok | 9.1 |
+| harness-tests | `node --test scripts/harness/test/ci-quality.test.ts scripts/harness/test/flow.test.ts scripts/harness/test/repo.test.ts scripts/harness/test/suite.test.ts scripts/harness/test/units.test.ts` | ok | 892.3 |
+| harness | `node scripts/harness/cli.ts check --change CHG-009` | ok | 4 |
 
-Commit verificado: `5c3a8425625b` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T20:02:40Z
+Commit verificado: `861076d81419` · Árbol limpio: sí · Fecha (UTC): 2026-12-21T22:10:23Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
