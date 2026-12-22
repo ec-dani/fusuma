@@ -4,18 +4,18 @@ title: "Layout autenticado y utilidades de presentación"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t6-01-layout-autenticado-y-login
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: c8295f70bbfd3a8d0f5e99dc8a0c3011b06497076bc1a081dbaea9e984b8843d
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T13:27:46Z
 created_at: 2026-12-22T12:39:07Z
-updated_at: 2026-12-22T13:08:12Z
+updated_at: 2026-12-22T13:27:46Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,16 @@ updated_at: 2026-12-22T13:08:12Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Formato de fechas en Europe/Madrid | pending | — |
+| P2 | Componente de aviso | pending | — |
+| P3 | `getCurrentUser` | pending | — |
+| P4 | Formulario de login | pending | — |
+| P5 | Página `/` | pending | — |
+| P6 | Página `/login` | pending | — |
+| P7 | Cabecera | pending | — |
+| P8 | Estructura de las pantallas autenticadas | pending | — |
+| P9 | Páginas de error y de «no encontrado» | pending | — |
+| P10 | AT-30 en E2E | pending | — |
 
 ## Historial
 
@@ -34,6 +44,7 @@ updated_at: 2026-12-22T13:08:12Z
 | 2026-12-22T12:49:55Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-22T12:58:03Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-22T13:08:12Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-22T13:27:46Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación c8295f70) |
 
 ## Bitácora
 
