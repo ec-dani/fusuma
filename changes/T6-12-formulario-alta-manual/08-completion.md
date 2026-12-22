@@ -28,4 +28,4 @@ Ninguno.
 
 ## 7. Pull request
 
-<!-- RELLENAR: enlace al PR y título con el formato de DP-08. -->
+[PR 44](https://github.com/ec-dani/fusuma/pull/44) · `feat(alta-manual): formulario de alta manual de tickets [T6-12]`

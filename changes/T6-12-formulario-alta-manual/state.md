@@ -4,7 +4,7 @@ title: "Formulario de alta manual"
 type: feature
 level: light
 source: backlog
-phase: completion
+phase: done
 blocked: false
 blocked_reason: ""
 branch: t6-12-formulario-alta-manual
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T16:37:54Z
 created_at: 2026-12-22T16:28:02Z
-updated_at: 2026-12-22T23:21:25Z
+updated_at: 2026-12-22T23:30:39Z
 ---
 # Estado del cambio
 
@@ -41,6 +41,7 @@ updated_at: 2026-12-22T23:21:25Z
 | 2026-12-22T16:44:29Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-22T20:58:06Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-22T23:21:25Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-22T23:30:39Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
