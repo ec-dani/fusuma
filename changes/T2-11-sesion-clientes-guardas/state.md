@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:20:27Z
 created_at: 2026-12-22T02:09:21Z
-updated_at: 2026-12-22T02:21:46Z
+updated_at: 2026-12-22T02:25:25Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-22T02:21:46Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Clientes de usuario y de sistema (T2-11) | pending | — |
+| P1 | Clientes de usuario y de sistema (T2-11) | done | #3 CHECK |
 | P2 | Núcleo de las guardas con `getClaims` y `profiles` (T2-11) | pending | — |
 | P3 | Envoltorios `requireUser` y `requireAdmin` (T2-11) | pending | — |
 | P4 | Prueba DB de que `user_metadata` no concede nada (T2-11) | pending | — |
