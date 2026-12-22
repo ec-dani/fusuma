@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T16:37:54Z
 created_at: 2026-12-22T16:28:02Z
-updated_at: 2026-12-22T17:38:53Z
+updated_at: 2026-12-22T17:40:11Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-22T17:38:53Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Vista del formulario de alta manual | done | #3 CHECK |
-| P2 | Página `/admin/tickets/new` | pending | — |
+| P2 | Página `/admin/tickets/new` | done | #6 CHECK |
 | P3 | AT-12 y AT-26 en E2E | pending | — |
 | P4 | Enlace «Nuevo ticket» en la pantalla de administración | pending | — |
 
