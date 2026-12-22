@@ -7,6 +7,19 @@
 Resultado de `node scripts/harness/cli.ts verify CHG-011`. El bloque lo escribe el CLI.
 
 <!-- harness:gates:start -->
+| Gate | Comando | Resultado | Duración (s) |
+| --- | --- | --- | --- |
+| typecheck | `npm run typecheck` | ok | 55 |
+| lint | `npm run lint` | ok | 55.6 |
+| format | `npm run format:check` | ok | 17.3 |
+| unit | `npm run test:unit` | ok | 70.9 |
+| db | `npm run test:db` | ok | 239.7 |
+| e2e | `npm run test:e2e` | no aplica | 0 |
+| build | `npm run build` | ok | 32.2 |
+| audit | `npm audit --audit-level=high` | ok | 14.9 |
+| harness | `node scripts/harness/cli.ts check --change CHG-011` | ok | 3.3 |
+
+Commit verificado: `9507504721a0` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T04:30:08Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
