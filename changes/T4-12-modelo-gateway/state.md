@@ -4,18 +4,18 @@ title: "Elección del modelo (D-07)"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t4-12-modelo-gateway
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 815f4dcf985412b546acf70ddc30dfc2da92d13812c87115c89572ab903a11ef
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T16:57:30Z
 created_at: 2026-12-22T16:46:43Z
-updated_at: 2026-12-22T16:57:19Z
+updated_at: 2026-12-22T17:38:43Z
 ---
 # Estado del cambio
 
@@ -40,6 +40,8 @@ updated_at: 2026-12-22T16:57:19Z
 | 2026-12-22T16:56:04Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-22T16:56:11Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 815f4dcf) |
 | 2026-12-22T16:57:19Z | awaiting-approval | planning | Claude | Reapertura: registrar segunda pasada del spec-reviewer |
+| 2026-12-22T16:57:30Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 815f4dcf) |
+| 2026-12-22T17:38:43Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
