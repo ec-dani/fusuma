@@ -1363,6 +1363,8 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T2-09, T2-13, T
 
 #### T6-04 · Tablero de solo lectura
 
+**Estado:** hecha el 22/12/2026 en el cambio T6-04 (`changes/T6-04-pantallas-lectura/`).
+
 Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T6-01, T6-03**
 
 **Referencias:** RF-16 · RF-17 · RF-19 · RF-36 · PRODUCT_SPEC §6
@@ -1461,6 +1463,8 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-11, T6-06**
 
 #### T6-09 · Lista de administración con filtros
 
+**Estado:** hecha el 22/12/2026 en el cambio T6-04 (`changes/T6-04-pantallas-lectura/`).
+
 Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T6-01, T6-03**
 
 **Referencias:** RF-20 · RF-21 · PRODUCT_SPEC §6
@@ -1480,6 +1484,8 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T6-01, T
 **Cubre:** RF-20, RF-21, RF-31
 
 #### T6-10 · Resumen estado × responsable
+
+**Estado:** hecha el 22/12/2026 en el cambio T6-04 (`changes/T6-04-pantallas-lectura/`).
 
 Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T6-09**
 
