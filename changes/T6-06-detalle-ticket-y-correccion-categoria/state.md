@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T17:46:14Z
 created_at: 2026-12-22T17:36:46Z
-updated_at: 2026-12-22T19:37:38Z
+updated_at: 2026-12-22T19:39:41Z
 ---
 # Estado del cambio
 
@@ -30,7 +30,7 @@ updated_at: 2026-12-22T19:37:38Z
 | P3 | Corrección de categoría: lógica y vista | done | #9 CHECK |
 | P4 | Marca de visto al montar | done | #12 CHECK |
 | P5 | Zona de acciones del detalle | done | #15 CHECK |
-| P6 | Vista del detalle | pending | — |
+| P6 | Vista del detalle | done | #18 CHECK |
 | P7 | Página del detalle | pending | — |
 | P8 | E2E de lectura del detalle | pending | — |
 | P9 | E2E de la corrección de categoría | pending | — |
