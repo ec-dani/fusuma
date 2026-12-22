@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:43:08Z
 created_at: 2026-12-22T02:34:31Z
-updated_at: 2026-12-22T02:47:51Z
+updated_at: 2026-12-22T04:39:44Z
 ---
 # Estado del cambio
 
@@ -45,3 +45,4 @@ updated_at: 2026-12-22T02:47:51Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-22T02:46:37Z · Plan ajustado sin reabrir: P2 se funde en P1 (HC-08 exige cerrar en verde tras el RED y la prueba de CA-1 solo pasa con harness.yml cambiado). Criterios intactos.
+- 2026-12-22T04:39:44Z · Plan: P2 se fundió en P1 y después se separó otra vez como tarea de solo comentario (TDD no aplica) para poder sincronizar el estado (HC-19). Criterios intactos; hash de la especificación sin cambios.
