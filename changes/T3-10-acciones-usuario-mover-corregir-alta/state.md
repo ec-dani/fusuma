@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:48:30Z
 created_at: 2026-12-22T10:38:15Z
-updated_at: 2026-12-22T11:07:10Z
+updated_at: 2026-12-22T11:08:50Z
 ---
 # Estado del cambio
 
@@ -30,7 +30,7 @@ updated_at: 2026-12-22T11:07:10Z
 | P3 | `moveTicket`: sesión y entrada | done | #9 CHECK |
 | P4 | `markTicketSeen` | done | #12 CHECK |
 | P5 | `correctTicketCategory`: llamada y errores | done | #15 CHECK |
-| P6 | `correctTicketCategory`: rol y entrada | pending | — |
+| P6 | `correctTicketCategory`: rol y entrada | done | #18 CHECK |
 | P7 | `createManualTicket`: creación y error de la función | pending | — |
 | P8 | `createManualTicket`: rol y validación | pending | — |
 | P9 | `createManualTicket`: clasificación, fallo y log sin contenido | pending | — |
