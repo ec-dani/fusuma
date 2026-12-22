@@ -67,6 +67,11 @@ export function checkDb(text: string, reference: string): string[] {
   if (JSON.stringify(permLines) !== JSON.stringify(['contents: read'])) {
     f.push(`permissions: ${JSON.stringify(permLines)}`);
   }
+  if (/^\s*pull_request_target:/m.test(text)) f.push('pull_request_target da acceso a secretos a código ajeno');
+  if ((text.match(/^\s*permissions:/gm) ?? []).length !== 1) f.push('debe haber un único bloque permissions');
+  const used = [...text.matchAll(/^\s*-?\s*uses:\s*([^@\s]+)@\S+\s*$/gm)].map((m) => m[1]);
+  const allowed = ['actions/checkout', 'actions/setup-node', 'supabase/setup-cli'];
+  if (JSON.stringify(used) !== JSON.stringify(allowed)) f.push(`acciones usadas: ${JSON.stringify(used)}`);
   if (!/^\s*timeout-minutes:\s*20\s*$/m.test(text)) f.push('falta timeout-minutes: 20');
   if (/^\s*env:/m.test(text)) f.push('no debe definir env: (sin variables de entorno)');
   if (!/^ {2}db:\s*$/m.test(text)) f.push('el job debe llamarse db');
@@ -152,6 +157,9 @@ test('HT-30 checkDb acepta el ejemplo bueno y rechaza cada defecto', () => {
     ['otra versión de Node', GOOD.replace('node-version: 24', 'node-version: 22')],
     ['secreto en with', GOOD.replace('          version: 3.7.0\n', '          version: 3.7.0\n          access-token: ${{ secrets.X }}\n')],
     ['clave de proveedor', GOOD.replace('cache: npm\n', 'cache: npm # OPENAI\n')],
+    ['pull_request_target', GOOD.replace('  pull_request:\n', '  pull_request_target:\n  pull_request:\n')],
+    ['acción de terceros extra', GOOD.replace('      - run: npm ci\n', '      - uses: otro/accion@v1\n      - run: npm ci\n')],
+    ['permisos anidados en el job', GOOD.replace('    timeout-minutes: 20\n', '    timeout-minutes: 20\n    permissions:\n      contents: write\n')],
     ['bloque env', GOOD.replace('      - run: npm run test:db', '      - run: npm run test:db\n        env:\n          X: "1"')],
     ['secreto', GOOD.replace('      - run: npm ci', '      - run: npm ci\n        env: { T: "${{ secrets.X }}" }')],
     ['continue-on-error', GOOD.replace('      - run: npm run test:db', '      - run: npm run test:db\n        continue-on-error: true')],
