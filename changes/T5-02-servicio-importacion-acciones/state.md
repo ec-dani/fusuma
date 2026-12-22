@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:40:23Z
 created_at: 2026-12-22T02:24:12Z
-updated_at: 2026-12-22T10:16:49Z
+updated_at: 2026-12-22T14:09:20Z
 ---
 # Estado del cambio
 
@@ -51,3 +51,5 @@ updated_at: 2026-12-22T10:16:49Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-22T14:09:20Z · 07: I2 justificado en §6 (classify-tickets.ts, solo tipos); verify en 4f90619 en verde; PR 30 ya integrado
