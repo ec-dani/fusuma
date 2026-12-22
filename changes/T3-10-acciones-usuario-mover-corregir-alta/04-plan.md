@@ -106,9 +106,9 @@ Orden: primero el tipo `ActionResult` y la traducción de errores (puro, base de
 - **Ficheros:** `tests/unit/actions/actions-contract.test.ts`
 - **Pruebas:** TP-10
 - **Comando:** `npm run test:unit -- tests/unit/actions/actions-contract.test.ts`
-- **TDD:** obligatorio
+- **TDD:** no aplica: regresión de CA-16 que lee el código fuente de las acciones y no añade comportamiento; P2 a P9 ya cumplen el contrato, así que no existe un RED natural (el harness rechazó el RED porque la prueba pasa). El comando demuestra la condición de «Hecho cuando».
 - **DoD:** §2, §3.2
-- **Hecho cuando:** RED: «TP-10 solo create-manual-ticket.ts importa el cliente de sistema», «TP-10 los tres ficheros de acciones empiezan con use server y solo exportan funciones asíncronas»; si ya pasan porque el código de P2 a P9 lo cumple, se anota con `note` como regresión (lee el código fuente, no hay comportamiento nuevo) y la tarea cierra con `task done` sin cambio de producción (CA-16).
+- **Hecho cuando:** pasan «TP-10 solo create-manual-ticket.ts importa el cliente de sistema» y «TP-10 los tres ficheros de acciones empiezan con use server y solo exportan funciones asíncronas» (CA-16).
 
 ## 3. Orden y paralelismo
 
