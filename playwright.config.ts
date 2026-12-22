@@ -41,7 +41,9 @@ const config: PlaywrightTestConfig = {
     : {
         // E2E corre sobre la app compilada, como en CI (TEST_PLAN §2, DP-04).
         command: "npm run build && npm run start",
-        url: localBaseURL,
+        // `/favicon.ico` queda fuera del `matcher` del proxy: `/` redirige a `/login` y, hasta
+        // que exista esa pantalla (T6-01), Playwright no lo daría por listo (T2-11).
+        url: `${localBaseURL}/favicon.ico`,
         reuseExistingServer: !isCI,
         timeout: 300_000,
         env: webServerEnv(),

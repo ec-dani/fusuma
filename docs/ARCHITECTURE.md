@@ -235,6 +235,7 @@ Las variables se validan al arrancar con un esquema Zod; si falta una obligatori
 | `src/server/config/schema.ts` | No: puro, solo Zod, sin `next/*` | `scripts/` y el resto de los módulos de esta tabla |
 | `src/server/config/index.ts` | Sí | Código de servidor de la aplicación |
 | `src/instrumentation.ts` | — | Next, al arrancar el servidor |
+| `src/proxy.ts` | — (regla 9) | Next, en cada petición no estática |
 
 **Exportaciones de `schema.ts`.** Cada función recibe un objeto de entorno (`process.env` u otro, en las pruebas), devuelve la configuración tipada y lanza `ConfigError` si algo no es válido:
 
@@ -260,7 +261,7 @@ Las variables se validan al arrancar con un esquema Zod; si falta una obligatori
 6. En `live`, `AI_GATEWAY_API_KEY` es obligatoria salvo en un despliegue de Vercel (`VERCEL_ENV` igual a `production` o `preview`, que usa OIDC) o con el token de `vercel env pull` (`VERCEL_OIDC_TOKEN`) (AI_SPECIFICATION §2.1). La clave no forma parte de `AppConfig`: AI SDK la lee del entorno.
 7. El mensaje de `ConfigError` nombra cada variable y su motivo, y nunca incluye un valor.
 8. `register()` de `instrumentation.ts` llama a `parseAppConfig(process.env)` en el runtime `nodejs`, salvo durante `next build` (`NEXT_PHASE=phase-production-build`). Si falla en un despliegue de Vercel (`VERCEL_ENV` igual a `production` o `preview`), lanza el error: la función no se inicializa y cada petición responde 500. En cualquier otro caso (`next start`, `next dev`, CI) escribe el mensaje en stderr y termina el proceso con código 1, porque Next 16 sigue escuchando aunque `register` lance.
-9. Solo `index.ts` e `instrumentation.ts` leen `process.env`. `schema.ts` recibe el entorno por parámetro y nunca lo lee. Excepción a SECURITY_SPEC §4, regla 2: `instrumentation.ts` no importa `server-only` porque Next no lo compila con la condición `react-server`, en la que `server-only` está vacío, y no se puede importar desde el cliente. Solo valida y no devuelve ni guarda nada.
+9. Solo `index.ts`, `instrumentation.ts` y `proxy.ts` leen `process.env`. `proxy.ts` se lo pasa a `parseSupabaseConfig` en cada petición, porque el proxy no importa `index.ts` (`server-only`) y solo usa la URL y la clave publicable. `schema.ts` recibe el entorno por parámetro y nunca lo lee. Excepción a SECURITY_SPEC §4, regla 2: `instrumentation.ts` no importa `server-only` porque Next no lo compila con la condición `react-server`, en la que `server-only` está vacío, y no se puede importar desde el cliente. Solo valida y no devuelve ni guarda nada.
 
 ## 8. Entornos y despliegue
 
