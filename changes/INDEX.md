@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [CHG-011](CHG-011-harness-concurrencia-eventos/state.md) | CI: la concurrencia del workflow harness distingue push y pull request | harness | verification | — | — | `chg-011-harness-concurrencia-eventos` |
+| [CHG-011](CHG-011-harness-concurrencia-eventos/state.md) | CI: la concurrencia del workflow harness distingue push y pull request | harness | completion | — | — | `chg-011-harness-concurrencia-eventos` |
 
 ## Cambios cerrados
 
