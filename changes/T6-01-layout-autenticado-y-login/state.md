@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t6-01-layout-autenticado-y-login
 security_review: required
-current_task: P4
+current_task: ""
 request_spec_sha256: c8295f70bbfd3a8d0f5e99dc8a0c3011b06497076bc1a081dbaea9e984b8843d
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:27:46Z
 created_at: 2026-12-22T12:39:07Z
-updated_at: 2026-12-22T14:56:11Z
+updated_at: 2026-12-22T15:00:18Z
 ---
 # Estado del cambio
 
@@ -28,7 +28,7 @@ updated_at: 2026-12-22T14:56:11Z
 | P1 | Formato de fechas en Europe/Madrid | done | #3 CHECK |
 | P2 | Componente de aviso | done | #6 CHECK |
 | P3 | `getCurrentUser` | done | #9 CHECK |
-| P4 | Formulario de login | in-progress | — |
+| P4 | Formulario de login | done | #12 CHECK |
 | P5 | Página `/` | pending | — |
 | P6 | Página `/login` | pending | — |
 | P7 | Cabecera | pending | — |
@@ -50,3 +50,5 @@ updated_at: 2026-12-22T14:56:11Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-22T15:00:17Z · P4: la prueba de que no existe ruta de registro pasó de entrada (ninguna carpeta lo es); queda como regresión de CA-4. Corregida una expresión del test del botón deshabilitado que coincidía con la clase disabled:opacity-60.
