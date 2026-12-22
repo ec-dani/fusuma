@@ -42,7 +42,10 @@ export function fail(
  * Traduce el error de una función de Postgres: el mensaje es el código del catálogo
  * (DATA_MODEL §5.1). Cualquier otro texto es un error interno y no se copia al resultado.
  */
-export function fromRpcError(error: { message: string }): ActionFailure {
+export function fromRpcError(error: {
+  message: string;
+  code?: string;
+}): ActionFailure {
   return isDomainErrorCode(error.message)
     ? fail(error.message)
     : fail("internal_error");
