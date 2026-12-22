@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:21:20Z
 created_at: 2026-12-22T10:02:12Z
-updated_at: 2026-12-22T11:24:42Z
+updated_at: 2026-12-22T11:45:13Z
 ---
 # Estado del cambio
 
@@ -32,7 +32,7 @@ updated_at: 2026-12-22T11:24:42Z
 | P5 | Entorno de la pila local y configuración de Playwright (T6-03) | done | #20 CHECK |
 | P6 | Cookies de sesión por API (T6-03) | done | #24 CHECK |
 | P7 | Reinicio de datos por suite (T6-03) | done | #27 CHECK |
-| P9 | AT-33 en E2E: rutas sin sesión y con sesión por API (T6-03) | pending | — |
+| P9 | AT-33 en E2E: rutas sin sesión y con sesión por API (T6-03) | done | #28 CHECK |
 | P8 | Evidencia remota de HV-09 (T6-03 y T2-14) | pending | — |
 
 ## Historial
@@ -57,3 +57,4 @@ updated_at: 2026-12-22T11:24:42Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-22T11:10:51Z · P6 partida: P6 (cookies, vitest) y P9 (AT-33 E2E con candado) porque tdd solo registra el RED de comandos con un único runner; sin cambio de criterios.
+- 2026-12-22T11:43:44Z · P9 sin RED: AT-33 caracteriza el proxy de T2-11 (6 pruebas en verde al primer intento, 32.8 s); P9 pasa a TDD no aplica con motivo; las sesiones por API tuvieron su RED en P6.

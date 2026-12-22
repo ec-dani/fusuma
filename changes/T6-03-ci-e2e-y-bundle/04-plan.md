@@ -84,7 +84,7 @@ Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los work
 - **Ficheros:** `tests/e2e-db/auth-redirects.spec.ts`
 - **Pruebas:** AT-33
 - **Comando:** `npm run test:e2e:db -- tests/e2e-db/auth-redirects.spec.ts`
-- **TDD:** obligatorio
+- **TDD:** no aplica: caracteriza el proxy ya fusionado en T2-11, sin código de producción nuevo; la prueba pasó al primer intento y las sesiones tuvieron su RED en P6
 - **DoD:** §2, §3.4
 - **Hecho cuando:** con el candado de la base tomado, sin sesión `/board`, `/admin` y `/tickets/<id>` acaban en `/login` (CA-7, parcial por DA-4) y con la sesión de un responsable y la de un administrador creadas por API `/` no acaba en `/login` (CA-8); `test-infra.spec.ts` y `security-headers.spec.ts` siguen en verde con `npm run test:e2e` (regresión de CA-14).
 
