@@ -30,4 +30,4 @@ Dos, ambas anotadas con `note` y en `07-verification.md` §6: CA-6 dice «cinco�
 
 ## 7. Pull request
 
-Pendiente: se abre tras el permiso de dani. Título propuesto: `feat(actions): acciones de usuario mover, marcar visto, corregir categoría y alta manual [T3-10]`.
+PR 34: https://github.com/ec-dani/fusuma/pull/34 · título `feat(actions): acciones de usuario mover, marcar visto, corregir categoría y alta manual [T3-10]`.
