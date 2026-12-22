@@ -4,18 +4,18 @@ title: "Clientes de Supabase y guardas de sesión"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t2-11-sesion-clientes-guardas
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: e977ab93db75787df575102d85566a8eeb0f3f7bd6a5993df2fbb85adbf8be85
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T02:20:27Z
 created_at: 2026-12-22T02:09:21Z
-updated_at: 2026-12-22T02:15:55Z
+updated_at: 2026-12-22T02:21:46Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,14 @@ updated_at: 2026-12-22T02:15:55Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Clientes de usuario y de sistema (T2-11) | pending | — |
+| P2 | Núcleo de las guardas con `getClaims` y `profiles` (T2-11) | pending | — |
+| P3 | Envoltorios `requireUser` y `requireAdmin` (T2-11) | pending | — |
+| P4 | Prueba DB de que `user_metadata` no concede nada (T2-11) | pending | — |
+| P5 | Dominio del acceso: mensaje genérico y destino por rol (T2-13) | pending | — |
+| P6 | Server Actions `signIn` y `signOut` (T2-13) | pending | — |
+| P7 | Acceso por ruta y `matcher` del proxy (T2-12) | pending | — |
+| P8 | `proxy.ts`: refresco de sesión y redirección (T2-12) | pending | — |
 
 ## Historial
 
@@ -34,6 +42,8 @@ updated_at: 2026-12-22T02:15:55Z
 | 2026-12-22T02:14:13Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:14:36Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:15:55Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-22T02:20:27Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación e977ab93) |
+| 2026-12-22T02:21:46Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
