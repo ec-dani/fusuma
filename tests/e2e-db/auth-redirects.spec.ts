@@ -31,7 +31,7 @@ test.describe("AT-33 con la sesión de un usuario demo", () => {
     });
   }
 
-  test("AT-33 una sesión de un usuario demo no abre otra de la misma suite", async ({
+  test("AT-33 una sesión creada en otro contexto no se comparte", async ({
     browser,
     page,
   }) => {

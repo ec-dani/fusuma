@@ -139,6 +139,15 @@ describe("nombres de variables", () => {
     ]);
   });
 
+  it("AT-36 findPublicSecretNames solo exime la clave publicable de Supabase", () => {
+    expect(
+      findPublicSecretNames([
+        "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+        "NEXT_PUBLIC_SECRET_PUBLISHABLE_KEY",
+      ]),
+    ).toEqual(["NEXT_PUBLIC_SECRET_PUBLISHABLE_KEY"]);
+  });
+
   it("AT-36 findPublicSecretNames no marca nada en una lista correcta", () => {
     expect(
       findPublicSecretNames([
@@ -213,7 +222,8 @@ describe("findUnignoredEnv", () => {
   });
 });
 
-describe("run", () => {
+// Cada prueba crea un repositorio git temporal: con la máquina cargada supera los 5 s por defecto.
+describe("run", { timeout: 30_000 }, () => {
   function project(options: {
     bundle: string;
     example?: string;

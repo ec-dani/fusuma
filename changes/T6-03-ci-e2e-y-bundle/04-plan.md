@@ -94,7 +94,8 @@ Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los work
 - **Ficheros:** `tests/e2e-db/harness/supabase-env.ts`, `tests/unit/e2e-harness/supabase-env.test.ts`, `scripts/check-bundle-secrets.ts`, `tests/unit/scripts/check-bundle-secrets.test.ts`
 - **Pruebas:** TP-20, AT-36
 - **Comando:** `npx vitest run tests/unit/e2e-harness/supabase-env.test.ts tests/unit/scripts/check-bundle-secrets.test.ts`
-- **TDD:** obligatorio. RED: con `NEXT_PUBLIC_SUPABASE_URL` no local `resolveStackEnv` lanza un error sin el valor; `findPublicSecretNames` marca `NEXT_PUBLIC_X_PUBLISHABLE_KEY` y solo exime las dos variables de Supabase.
+- **TDD:** obligatorio
+- **RED esperado:** con `NEXT_PUBLIC_SUPABASE_URL` no local `resolveStackEnv` lanza un error sin el valor; `findPublicSecretNames` marca `NEXT_PUBLIC_X_PUBLISHABLE_KEY` y solo exime las dos variables de Supabase.
 - **DoD:** §2, §3.4
 - **Hecho cuando:** el arnés E2E con base de datos nunca siembra ni usa una URL que no sea `127.0.0.1`, `localhost` o `[::1]` (hallazgo S1 de la revisión de seguridad, SEC-07/SEC-08) y el escáner solo exime `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (hallazgo M2). No cambia ningún criterio de aceptación.
 

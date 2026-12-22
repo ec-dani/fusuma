@@ -11,7 +11,19 @@ export type StackStatus = {
 
 // Contraseña de demostración solo para pruebas locales; la misma que usa el arnés DB.
 const LOCAL_DEMO_PASSWORD = "demo-local-tests-2026";
+const NOT_LOCAL =
+  "NEXT_PUBLIC_SUPABASE_URL no apunta a la pila local (127.0.0.1, localhost o [::1])";
+const LOCAL_HOSTS = new Set(["127.0.0.1", "localhost", "[::1]"]);
 const STATUS_FAILED = "supabase status falló: ¿está arrancada la pila local?";
+
+// El E2E con base de datos siembra y reinicia datos: solo puede apuntar a la pila local (SEC-07).
+function isLocalUrl(value: string): boolean {
+  try {
+    return LOCAL_HOSTS.has(new URL(value).hostname);
+  } catch {
+    return false;
+  }
+}
 
 export function parseStatusEnv(output: string): StackStatus {
   const values = new Map<string, string>();
@@ -43,13 +55,15 @@ function defaultRunStatus(): string {
 
 /**
  * Variables que faltan en `env` para que la app y el arnés usen la pila local. Con
- * `NEXT_PUBLIC_SUPABASE_URL` definida no ejecuta `supabase`; `DEMO_PASSWORD` solo se añade si falta.
+ * `NEXT_PUBLIC_SUPABASE_URL` local definida no ejecuta `supabase` y una que no es local es un error; `DEMO_PASSWORD` solo se añade si falta.
  */
 export function resolveStackEnv(
   env: Record<string, string | undefined>,
   runStatus: () => string = defaultRunStatus,
 ): Record<string, string> {
   const added: Record<string, string> = {};
+  if (env.NEXT_PUBLIC_SUPABASE_URL && !isLocalUrl(env.NEXT_PUBLIC_SUPABASE_URL))
+    throw new Error(NOT_LOCAL);
   if (!env.NEXT_PUBLIC_SUPABASE_URL) {
     let status: StackStatus;
     try {

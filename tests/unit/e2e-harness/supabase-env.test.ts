@@ -75,6 +75,37 @@ describe("resolveStackEnv", () => {
     expect(result).not.toHaveProperty("SUPABASE_SECRET_KEY");
   });
 
+  it("TP-20 rechaza una URL de Supabase que no es local sin imprimir el valor", () => {
+    const runStatus = vi.fn(() => STATUS);
+    for (const url of [
+      "https://proyecto-remoto.supabase.example",
+      "http://10.0.0.5:54321",
+      "http://127.0.0.1.evil.example",
+    ]) {
+      let message = "";
+      try {
+        resolveStackEnv({ NEXT_PUBLIC_SUPABASE_URL: url }, runStatus);
+      } catch (error) {
+        message = (error as Error).message;
+      }
+      expect(message).toMatch(/pila local/);
+      expect(message).not.toContain(url);
+    }
+    expect(runStatus).not.toHaveBeenCalled();
+  });
+
+  it("TP-20 acepta localhost y las direcciones locales como URL definida", () => {
+    for (const url of [
+      "http://127.0.0.1:54321",
+      "http://localhost:54321",
+      "http://[::1]:54321",
+    ]) {
+      expect(() =>
+        resolveStackEnv({ NEXT_PUBLIC_SUPABASE_URL: url }, () => STATUS),
+      ).not.toThrow();
+    }
+  });
+
   it("TP-20 sin la variable lee la pila y devuelve las cuatro variables", () => {
     const result = resolveStackEnv({}, () => STATUS);
     expect(result).toMatchObject({

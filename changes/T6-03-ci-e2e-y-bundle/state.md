@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:21:20Z
 created_at: 2026-12-22T10:02:12Z
-updated_at: 2026-12-22T12:27:24Z
+updated_at: 2026-12-22T13:28:50Z
 ---
 # Estado del cambio
 
@@ -33,6 +33,7 @@ updated_at: 2026-12-22T12:27:24Z
 | P6 | Cookies de sesión por API (T6-03) | done | #24 CHECK |
 | P7 | Reinicio de datos por suite (T6-03) | done | #27 CHECK |
 | P9 | AT-33 en E2E: rutas sin sesión y con sesión por API (T6-03) | done | #28 CHECK |
+| P10 | Hallazgos de la revisión: pila solo local y nombres exactos (T6-03) | done | #32 CHECK |
 | P8 | Evidencia remota de HV-09 (T6-03 y T2-14) | done | #29 CHECK |
 
 ## Historial

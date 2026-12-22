@@ -96,7 +96,7 @@ export function findPublicSecretNames(names: string[]): string[] {
     (name) =>
       name.startsWith("NEXT_PUBLIC_") &&
       SECRET_NAME.test(name) &&
-      !/_PUBLISHABLE_KEY$/.test(name),
+      name !== "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
   );
 }
 
