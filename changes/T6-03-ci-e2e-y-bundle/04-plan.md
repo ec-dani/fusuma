@@ -4,7 +4,7 @@
 
 ## 1. Estrategia
 
-Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los workflows se prueban como texto (HT-32 y HT-33 con `checkE2e` y `checkBundle`, patrón de `checkDb`, sin dependencias nuevas, DP-15), cada caso con su RED. La lógica de AT-36 son funciones puras en `scripts/check-bundle-secrets.ts`, con pruebas Vitest de casos buenos y defectuosos que corren en `quality`. El arnés de E2E (interpretación de `supabase status`, sesiones por API, reinicio de datos) va al final porque necesita la pila local y el candado compartido: su parte pura (interpretar la salida de `supabase status`, la configuración de Playwright) se prueba en nivel U y el resto con las pruebas E2E reales de AT-33. Orden: P1 y P2 (workflows y HT), P3 y P4 (escáner AT-36), P5 (configuración y entorno), P6 (sesiones y AT-33), P7 (reinicio de datos), P8 (evidencia en GitHub). T6-03 son P1, P5, P6 y P7; T2-14 son P2, P3 y P4; P8 las cierra.
+Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los workflows se prueban como texto (HT-34 y HT-35 con `checkE2e` y `checkBundle`, patrón de `checkDb`, sin dependencias nuevas, DP-15), cada caso con su RED. La lógica de AT-36 son funciones puras en `scripts/check-bundle-secrets.ts`, con pruebas Vitest de casos buenos y defectuosos que corren en `quality`. El arnés de E2E (interpretación de `supabase status`, sesiones por API, reinicio de datos) va al final porque necesita la pila local y el candado compartido: su parte pura (interpretar la salida de `supabase status`, la configuración de Playwright) se prueba en nivel U y el resto con las pruebas E2E reales de AT-33. Orden: P1 y P2 (workflows y HT), P3 y P4 (escáner AT-36), P5 (configuración y entorno), P6 (sesiones y AT-33), P7 (reinicio de datos), P8 (evidencia en GitHub). T6-03 son P1, P5, P6 y P7; T2-14 son P2, P3 y P4; P8 las cierra.
 
 ## 2. Tareas
 
@@ -12,7 +12,7 @@ Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los work
 
 - **Depende de:** —
 - **Ficheros:** `scripts/harness/test/ci-e2e.test.ts`, `.github/workflows/e2e.yml`
-- **Pruebas:** HT-32, TP-19
+- **Pruebas:** HT-34, TP-19
 - **Comando:** `node --test scripts/harness/test/ci-e2e.test.ts scripts/harness/test/ci-quality.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.7
@@ -22,7 +22,7 @@ Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los work
 
 - **Depende de:** P1
 - **Ficheros:** `scripts/harness/test/ci-bundle.test.ts`, `.github/workflows/bundle.yml`
-- **Pruebas:** HT-33, AT-36
+- **Pruebas:** HT-35, AT-36
 - **Comando:** `node --test scripts/harness/test/ci-bundle.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.7
@@ -78,15 +78,15 @@ Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los work
 - **DoD:** §2, §3.4
 - **Hecho cuando:** con el candado tomado, un ticket creado con la factoría de T2-08 desaparece tras el reinicio, junto con sus eventos, y siguen estando los usuarios demo, sus perfiles y las categorías, sin `db reset` (CA-9); se confirma que `TRUNCATE … RESTART IDENTITY CASCADE` por la conexión de superusuario no choca con los disparadores de inmutabilidad y, si choca, se usa `DELETE` y se anota (DA-3).
 
-### P8 · Evidencia remota de HV-08 (T6-03 y T2-14)
+### P8 · Evidencia remota de HV-09 (T6-03 y T2-14)
 
 - **Depende de:** P1, P2, P3, P4, P5, P6, P7
 - **Ficheros:** `changes/T6-03-ci-e2e-y-bundle/07-verification.md`
-- **Pruebas:** HV-08, VER-09
+- **Pruebas:** HV-09, VER-09
 - **Comando:** `gh run list --branch t6-03-ci-e2e-y-bundle --limit 4`
 - **TDD:** no aplica: verificación en GitHub, sin código nuevo
 - **DoD:** §2
-- **Hecho cuando:** tras el push de la rama (que Dani confirma), los runs de `e2e` y `bundle` están en verde con los pasos de HT-32 y HT-33 y sus duraciones, y la salida literal de `gh run view` se anota con `note` y en `07-verification.md` fuera del bloque que escribe el CLI. El fallo provocado que sube `test-results/` y el ruleset de `main` con `e2e` y `bundle` (CA-15, CA-16) los hace Dani y su confirmación va a `08-completion.md`, no a esta tarea.
+- **Hecho cuando:** tras el push de la rama (que Dani confirma), los runs de `e2e` y `bundle` están en verde con los pasos de HT-34 y HT-35 y sus duraciones, y la salida literal de `gh run view` se anota con `note` y en `07-verification.md` fuera del bloque que escribe el CLI. El fallo provocado que sube `test-results/` y el ruleset de `main` con `e2e` y `bundle` (CA-15, CA-16) los hace Dani y su confirmación va a `08-completion.md`, no a esta tarea.
 
 ## 3. Orden y paralelismo
 
@@ -106,4 +106,4 @@ P1 a P8, en ese orden. Sin paralelismo: P1 y P2 son pares de pruebas con el mism
 
 ## 6. Revisión previa
 
-`spec-reviewer`: «cambios necesarios» con cinco bloqueantes y nueve observaciones; todo resuelto. R1 (TP-19 añadido a las pruebas de P1), R2 (la lectura de `supabase status` ocurre al cargar `playwright.config.ts` con ejecutor inyectable, el `globalSetup` solo siembra, P5 adapta `loadConfig`; CA-6, DD-4, DD-5 y TEST_PLAN §2.1 alineados), R3 (P6 partida en P6 sesiones y AT-33 y P7 reinicio de datos, cada una con su fichero de prueba y su comando; la evidencia pasa a P8), R4 (nombre unificado `findPublicSecretNames` y DA-10 sobre el origen de la lista), R5 (CA-7 declara AT-33 parcial y DA-4 fija que el pendiente se anota en la ficha de T3-10). Observaciones: O1 (CA-1 a CA-4 y CA-10 y CA-11 citan solo HT-32 y HT-33), O2 (P8 limitada a lo que hace el agente), O3 (`npx tsx` sin `-y`), O4 (centinela con `openssl rand -hex 16`), O5 (DA-3 concreta `TRUNCATE … RESTART IDENTITY CASCADE` por superusuario), O6 (regresión de las dos suites E2E existentes en P6), O7 (P5 sin dependencia), O8 (HV-08 reordenada), O9 (prueba de que no se imprimen claves en P5). Preguntas para Dani, resumidas en la puerta: DA-4, DA-10 y DA-7.
+`spec-reviewer`: «cambios necesarios» con cinco bloqueantes y nueve observaciones; todo resuelto. R1 (TP-19 añadido a las pruebas de P1), R2 (la lectura de `supabase status` ocurre al cargar `playwright.config.ts` con ejecutor inyectable, el `globalSetup` solo siembra, P5 adapta `loadConfig`; CA-6, DD-4, DD-5 y TEST_PLAN §2.1 alineados), R3 (P6 partida en P6 sesiones y AT-33 y P7 reinicio de datos, cada una con su fichero de prueba y su comando; la evidencia pasa a P8), R4 (nombre unificado `findPublicSecretNames` y DA-10 sobre el origen de la lista), R5 (CA-7 declara AT-33 parcial y DA-4 fija que el pendiente se anota en la ficha de T3-10). Observaciones: O1 (CA-1 a CA-4 y CA-10 y CA-11 citan solo HT-34 y HT-35), O2 (P8 limitada a lo que hace el agente), O3 (`npx tsx` sin `-y`), O4 (centinela con `openssl rand -hex 16`), O5 (DA-3 concreta `TRUNCATE … RESTART IDENTITY CASCADE` por superusuario), O6 (regresión de las dos suites E2E existentes en P6), O7 (P5 sin dependencia), O8 (HV-09 reordenada), O9 (prueba de que no se imprimen claves en P5). Preguntas para Dani, resumidas en la puerta: DA-4, DA-10 y DA-7.
