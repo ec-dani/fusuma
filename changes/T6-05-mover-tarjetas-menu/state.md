@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T19:58:43Z
 created_at: 2026-12-22T19:54:36Z
-updated_at: 2026-12-22T21:19:28Z
+updated_at: 2026-12-22T22:12:48Z
 ---
 # Estado del cambio
 
@@ -28,7 +28,7 @@ updated_at: 2026-12-22T21:19:28Z
 | P1 | Lógica pura del movimiento optimista | done | #3 CHECK |
 | P2 | Menú «Mover a…» de la tarjeta | done | #6 CHECK |
 | P3 | Tablero interactivo y cableado en la página | done | #9 CHECK |
-| P4 | E2E de mover con el menú | in-progress | — |
+| P4 | E2E de mover con el menú | red | #10 RED |
 
 ## Historial
 

@@ -98,7 +98,10 @@ test("AT-20 si el servidor rechaza el movimiento la tarjeta vuelve a su columna 
     .click();
   await page.getByRole("button", { name: "Resuelto", exact: true }).click();
 
-  await expect(page.getByRole("alert")).toBeVisible();
+  // Sin el anunciador de rutas de Next.js, que también es un `role="alert"`.
+  await expect(
+    page.locator('[role="alert"]:not(#__next-route-announcer__)'),
+  ).toBeVisible();
   await expect(nuevo).toContainText("Mover y rechazar");
   await expect(
     page.getByRole("region", { name: /^Resuelto/ }),
@@ -144,6 +147,10 @@ test("AT-21 solo con teclado el cambio se guarda, Escape cierra el menú y el fo
   await expect(
     page.getByRole("region", { name: /^Esperando al cliente/ }),
   ).toContainText("Mover con teclado");
+  // La tarjeta cambia de columna y se vuelve a montar: el foco no puede caer al principio de la página.
+  await expect(
+    card(page, "Mover con teclado").getByRole("button", { name: "Mover a…" }),
+  ).toBeFocused();
   await page.reload();
   await expect(
     page.getByRole("region", { name: "Esperando al cliente (1)" }),
