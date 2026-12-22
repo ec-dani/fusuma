@@ -27,20 +27,20 @@ Commit verificado: `2674ab89e3db` · Árbol limpio: sí · Fecha (UTC): 2026-12-
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
-| CA-1 | AT-04 CLI: construye su cliente de sistema, importa con el servicio y sale con 0 | pasa | gate unit/db en `4fd605a`; `tests/unit/scripts/import-emails.test.ts` |
-| CA-2 | AT-04 CLI: un config_error del servicio imprime el informe, avisa y sale con 1 (y fallidos sin corte salen con 0) | pasa | gate unit/db en `4fd605a`; mismo fichero |
-| CA-3 | AT-04 CLI: un entorno incompleto nombra las variables sin valores y sale con 2 | pasa | gate unit/db en `4fd605a`; mismo fichero |
-| CA-4 | AT-04 CLI: un error del servicio o una excepción dan un mensaje genérico y salen con 2 | pasa | gate unit/db en `4fd605a`; mismo fichero |
-| CA-5 | AT-04 CLI: la salida no contiene asuntos, cuerpos ni direcciones de los correos | pasa | gate unit/db en `4fd605a`; mismo fichero |
-| CA-6 | AT-04 CLI con la base: sobre una base vacía deja los mismos tickets y el mismo informe de recuentos que el servicio de la acción | pasa | gate db en `4fd605a` (con el candado); `tests/db/tickets/import-cli.test.ts` |
-| CA-7 | AT-04 CLI: package.json define import:emails y el README documenta su uso, variables y códigos de salida | pasa | gate unit/db en `4fd605a`; `tests/unit/scripts/import-emails-docs.test.ts` |
+| CA-1 | AT-04 CLI: construye su cliente de sistema, importa con el servicio y sale con 0 | pasa | gate unit/db en `2674ab8`; `tests/unit/scripts/import-emails.test.ts` |
+| CA-2 | AT-04 CLI: un config_error del servicio imprime el informe, avisa y sale con 1 (y fallidos sin corte salen con 0) | pasa | gate unit/db en `2674ab8`; mismo fichero |
+| CA-3 | AT-04 CLI: un entorno incompleto nombra las variables sin valores y sale con 2 | pasa | gate unit/db en `2674ab8`; mismo fichero |
+| CA-4 | AT-04 CLI: un error del servicio o una excepción dan un mensaje genérico y salen con 2 | pasa | gate unit/db en `2674ab8`; mismo fichero |
+| CA-5 | AT-04 CLI: la salida no contiene asuntos, cuerpos ni direcciones de los correos | pasa | gate unit/db en `2674ab8`; mismo fichero |
+| CA-6 | AT-04 CLI con la base: sobre una base vacía deja los mismos tickets y el mismo informe de recuentos que el servicio de la acción | pasa | gate db en `2674ab8` (con el candado); `tests/db/tickets/import-cli.test.ts` |
+| CA-7 | AT-04 CLI: package.json define import:emails y el README documenta su uso, variables y códigos de salida | pasa | gate unit/db en `2674ab8`; `tests/unit/scripts/import-emails-docs.test.ts` |
 
 ## 3. Definition of Done
 
 Lista común (DEFINITION_OF_DONE §2). Los gates corresponden al código final, con P4 incluida:
 
 - 2.1 Alcance: cumple los siete criterios de la especificación y no incluye trabajo de otra tarea; no cambia ningún contrato (C-10 se consume tal cual) ni documento de `docs/`.
-- 2.2 Calidad: typecheck, lint y formato en verde (gates en `4fd605a`); sin `any` ni `@ts-ignore`; sin `console.log` (solo `console.error` del manejador fatal, como `eval-classifier.ts`, con el nombre del error y sin su mensaje); ninguna dependencia nueva (`@supabase/supabase-js` ya era dependencia); identificadores en inglés y textos en español.
+- 2.2 Calidad: typecheck, lint y formato en verde (gates en `2674ab8`); sin `any` ni `@ts-ignore`; sin `console.log` (solo `console.error` del manejador fatal, como `eval-classifier.ts`, con el nombre del error y sin su mensaje); ninguna dependencia nueva (`@supabase/supabase-js` ya era dependencia); identificadores en inglés y textos en español.
 - 2.3 Pruebas: las siete pruebas listadas están escritas y en verde con título que empieza por `AT-04`; hay pruebas de error (entorno inválido, `invalid_input`, `database_error`, excepción, corte por `config_error`); ninguna prueba existente desactivada (HC-13); ninguna llama al modelo real: usan el clasificador falso y dobles. P2 y P3 usan RED con expectativa invertida o fallo por falta de código, registrado en `06-tdd-log.md`.
 - 2.4 Seguridad: ningún secreto en el diff (HC-18; la clave de prueba es `sb_secret_test123`); el entorno se valida con Zod por `parseAppConfig` y el pool y los correos por el servicio; las pruebas comprueban que la clave, los asuntos, los cuerpos y las direcciones no salen por stdout ni stderr; los mensajes de error son genéricos.
 - 2.5 Integración: PR con plantilla en `completion`; CI al abrir el PR; revisión por subagentes de contexto limpio (§4 y §5); título de fusión `feat(import): … [T5-03]`; README actualizado con el uso, las variables y los códigos de salida.
