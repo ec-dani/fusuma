@@ -4,18 +4,18 @@ title: "Arnés E2E y job de CI"
 type: harness
 level: full
 source: backlog
-phase: specification
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t6-03-ci-e2e-y-bundle
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: e3007dbac82552d2bca3366bd7bd395ff5a867323dbb43944b05685760dab4b6
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T10:20:03Z
 created_at: 2026-12-22T10:02:12Z
-updated_at: 2026-12-22T10:18:31Z
+updated_at: 2026-12-22T10:20:03Z
 ---
 # Estado del cambio
 
@@ -44,6 +44,8 @@ updated_at: 2026-12-22T10:18:31Z
 | 2026-12-22T10:12:06Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-22T10:17:30Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 5a1b593e) |
 | 2026-12-22T10:18:31Z | awaiting-approval | specification | Claude | Reapertura: Coordinador y Dani: DA-7 alarga el candado de verify; DA-10 debe comprobar que schema.ts y .env.example coinciden |
+| 2026-12-22T10:20:00Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-22T10:20:03Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación e3007dba) |
 
 ## Bitácora
 
