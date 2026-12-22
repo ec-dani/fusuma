@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:31:21Z
 created_at: 2026-12-22T13:08:50Z
-updated_at: 2026-12-22T17:59:43Z
+updated_at: 2026-12-22T18:01:57Z
 ---
 # Estado del cambio
 
@@ -33,7 +33,7 @@ updated_at: 2026-12-22T17:59:43Z
 | P6 | Tabla del resumen estado × responsable | done | #9 CHECK |
 | P7 | Vista y página de administración | done | #15 CHECK |
 | P8 | E2E del tablero | done | #22 CHECK |
-| P9 | E2E de la administración | pending | — |
+| P9 | E2E de la administración | done | #23 CHECK |
 
 ## Historial
 

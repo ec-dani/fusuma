@@ -26,3 +26,4 @@
 | 20 | 2026-12-22T17:49:41Z | P3 | GREEN | `npm run test:unit -- tests/unit/app/board/load-board.test.ts` | exit 0 · 0 fallan, 5 pasan (vitest) | loadBoard AT-19 sin sesión redirige a /login; loadBoard AT-19 el administrador redirige a /admin y no llama a getBoard; loadBoard AT-19 el responsable llama a … | 6b57089+ |
 | 21 | 2026-12-22T17:50:56Z | P3 | CHECK | `npm run test:unit -- tests/unit/app/board/load-board.test.ts` | exit 0 · 0 fallan, 5 pasan (vitest) | loadBoard AT-19 sin sesión redirige a /login; loadBoard AT-19 el administrador redirige a /admin y no llama a getBoard; loadBoard AT-19 el responsable llama a … | 5a44693 |
 | 22 | 2026-12-22T17:59:43Z | P8 | CHECK | `npm run test:e2e:db -- tests/e2e-db/board.spec.ts` | exit 0 | — | 3298352+ |
+| 23 | 2026-12-22T18:01:57Z | P9 | CHECK | `npm run test:e2e:db -- tests/e2e-db/admin.spec.ts` | exit 0 | — | b9f48c2+ |
