@@ -4,7 +4,7 @@ title: "Reparto para la entrega: recortes del MVP y dependencias de T8"
 type: docs
 level: light
 source: ad-hoc
-phase: verification
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: chg-013-reparto-recortes-entrega
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T20:36:45Z
 created_at: 2026-12-22T20:26:23Z
-updated_at: 2026-12-22T20:57:42Z
+updated_at: 2026-12-22T23:15:03Z
 ---
 # Estado del cambio
 
@@ -35,6 +35,7 @@ updated_at: 2026-12-22T20:57:42Z
 | 2026-12-22T20:36:45Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 9dd846d2) |
 | 2026-12-22T20:47:25Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-22T20:57:42Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-22T23:15:03Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 
 ## Bitácora
 

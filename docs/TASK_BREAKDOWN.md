@@ -91,12 +91,12 @@ Dos reglas de [MVP_SCOPE](MVP_SCOPE.md) cambian cómo se abren algunos cambios:
 | T5-03 | CLI `import:emails` | F5 | S | Agente | T5-02 | 13 |
 | T5-04 | Server Actions de importar y reintentar | F5 | S | Agente | T2-11, T5-02 | 13 |
 | T5-05 | Server Action de alta manual | F5 | S | Agente | T2-11, T3-05, T5-01 | 12 |
-| T5-06 | El script de importación rechaza el clasificador falso fuera de local | F5 | S | Agente | T5-03 | — |
+| T5-06 | El script de importación rechaza el clasificador falso fuera de local | F5 | S | Agente | T5-03 | 14 |
 | T6-01 | Layout autenticado y utilidades de presentación | F6 | S | Agente | T2-12, T2-13, T3-01 | 11 |
 | T6-02 | Pantalla de inicio de sesión | F6 | S | Agente | T6-01, T6-03 | 12 |
 | T6-03 | Arnés E2E y job de CI | F6 | M | Agente | T2-09, T2-13, T4-04 | 11 |
 | T6-04 | Tablero de solo lectura | F6 | M | Agente | T3-09, T6-01, T6-03 | 12 |
-| T6-05 | Mover tarjetas con arrastre, teclado y actualización optimista | F6 | M | Agente | T3-10, T6-04 | 13 |
+| T6-05 | Mover tarjetas con el menú «Mover a…» y actualización optimista | F6 | M | Agente | T3-10, T6-04 | 13 |
 | T6-06 | Detalle del ticket | F6 | M | Agente | T3-09, T3-10, T6-01, T6-03 | 12 |
 | T6-07 | Acciones del detalle: reintentar | F6 | S | Agente | T5-04, T6-06 | 14 |
 | T6-08 | Corrección de categoría y modal de Resuelto | F6 | M | Agente | T3-11, T6-06 | 13 |
@@ -1258,7 +1258,7 @@ Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T5-02**
 
 #### T5-04 · Server Actions de importar y reintentar
 
-**Estado:** hecha en el cambio T5-02 el 22/12/2026 (`changes/T5-02-servicio-importacion-acciones/`); el cambio agrupa T5-02 y T5-04. Queda pendiente el criterio de `maxDuration = 300`, que pasa a T6-11 (DA-3 del cambio): aquí se exporta la constante `INGEST_MAX_DURATION_SECONDS` y se prueba.
+**Estado:** hecha en el cambio T5-02 el 22/12/2026 (`changes/T5-02-servicio-importacion-acciones/`); el cambio agrupa T5-02 y T5-04. Queda pendiente el criterio de `maxDuration = 300`, que pasa a T6-07 (DM-11; antes, a T6-11 por la DA-3 del cambio): aquí se exporta la constante `INGEST_MAX_DURATION_SECONDS` y se prueba.
 
 Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T5-02**
 
@@ -1270,7 +1270,7 @@ Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T5-02**
 
 - [x] `requireAdmin` antes de crear el cliente de sistema o el clasificador.
 - [x] Importar devuelve el informe; reintentar solo acepta tickets sin clasificar (`pending` o `failed`) y usa T5-01.
-- [ ] `maxDuration = 300` en las rutas que alojan estas acciones (movido a T6-11; la constante está en `src/server/actions/ingest-config.ts`).
+- [ ] `maxDuration = 300` en las rutas que alojan estas acciones (movido a T6-07, DM-11; la constante está en `src/server/actions/ingest-config.ts`).
 - [x] Pruebas U: un responsable recibe «no autorizado» y el espía del clasificador registra 0 llamadas (AT-04).
 
 **Pruebas:** AT-04 (U), AT-10 (parte: acción), TP-10
@@ -1403,7 +1403,7 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T6-01, T
 
 **Cubre:** RF-16, RF-17, RF-19, RF-36
 
-#### T6-05 · Mover tarjetas con arrastre, teclado y actualización optimista
+#### T6-05 · Mover tarjetas con el menú «Mover a…» y actualización optimista
 
 Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-10, T6-04**
 
@@ -1653,7 +1653,7 @@ Fase F7 · Tamaño **S** · Responsable: Agente · Depende de: **T7-01**
 
 Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende de: **T4-13**
 
-**Se ejecuta en un solo cambio con T7-05** (DM-11): el cambio toma el id `T7-04`, con una sola ejecución con el modelo real.
+**Se ejecuta en un solo cambio con T7-05** (DM-11): el cambio toma el id `T7-04`, con una sola ejecución con el modelo real. El acierto se cuenta sobre la base local tras importar (ficha de T7-05), y la matriz de confusión se saca de esa misma comparación, sin otra ejecución.
 
 **Referencias:** AI_SPECIFICATION §9 · AT-39 · D-07
 

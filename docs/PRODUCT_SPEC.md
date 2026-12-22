@@ -43,7 +43,7 @@ Las agencias que escriben los correos no son usuarios de la aplicación. La resp
 | Clasificación con LLM | Una de cuatro categorías, con confianza en [0, 1] y motivo breve; salida validada contra esquema; resistente a inyección de prompt. | RF-07 a RF-12, RF-30 |
 | Asignación automática | Al responsable de la categoría según la base de datos. | RF-13 a RF-15 |
 | Kanban del responsable | Cuatro columnas, persistente, solo con sus tickets. | RF-16 a RF-19 |
-| Vista de administración | Lista con filtros, resumen, alta manual, corrección, reintento, asignación manual, cambio de estado. | RF-20 a RF-25, RF-31 a RF-35 |
+| Vista de administración | Lista con filtros, resumen, alta manual, corrección, reintento, asignación manual, cambio de estado (sin control en el MVP, DM-11). | RF-20 a RF-25, RF-31 a RF-35 |
 | Señal de baja confianza | Tickets con confianza < 0,70 marcados hasta que el administrador los revisa. | RF-31 |
 | Auditoría | Historial de cambios de estado y de categoría. | RF-29, RF-33 |
 | Acceso | Cinco usuarios demo con Supabase Auth y aislamiento entre responsables. | RF-26 a RF-28 |

@@ -293,7 +293,7 @@ Puesta en producción:
 2. Aplicar las migraciones con `supabase db push`.
 3. Ejecutar `npm run seed` contra producción para crear los cinco usuarios y las categorías.
 4. Configurar en Vercel las variables de la sección 7 (las secretas solo en el entorno de servidor) y desplegar desde GitHub.
-5. Importar el pool desde `/admin` o con `npm run import:emails`.
+5. Importar el pool con `npm run import:emails` contra producción en `live` (DM-11; la guarda contra `fake` es T5-06).
 6. Comprobar que no queda ningún ticket sin clasificar y ejecutar las pruebas de humo de AT-40.
 
 **CI (recomendado):** GitHub Actions con comprobación de tipos, lint, pruebas unitarias y pruebas de base de datos en cada push. Las pruebas que llaman al modelo real no se ejecutan en CI.

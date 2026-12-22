@@ -21,7 +21,7 @@ Dejar en `docs/` el reparto que dani aceptó el 22/12/2026 (MVP_SCOPE DM-11): re
 ### P1 · Aplicar DM-11 en los documentos
 
 - **Depende de:** —
-- **Ficheros:** `docs/MVP_SCOPE.md`, `docs/TASK_BREAKDOWN.md`, `docs/FUNCTIONAL_REQUIREMENTS.md`, `docs/ACCEPTANCE_TESTS.md`, `docs/TEST_PLAN.md`, `docs/TRACEABILITY_MATRIX.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/DEPLOYMENT_PLAN.md`, `docs/ARCHITECTURE.md`, `docs/PRODUCT_SPEC.md`
+- **Ficheros:** `docs/MVP_SCOPE.md`, `docs/TASK_BREAKDOWN.md`, `docs/FUNCTIONAL_REQUIREMENTS.md`, `docs/ACCEPTANCE_TESTS.md`, `docs/TEST_PLAN.md`, `docs/TRACEABILITY_MATRIX.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/DEPLOYMENT_PLAN.md`, `docs/ARCHITECTURE.md`, `docs/PRODUCT_SPEC.md`, `docs/DEFINITION_OF_DONE.md`
 - **Pruebas:** REV-10
 - **Comando:** `node scripts/harness/cli.ts check`
 - **TDD:** no aplica: cambio solo de documentación
@@ -48,6 +48,7 @@ Además cambian, sin entrar en la tabla porque el harness no los trata como norm
 | `docs/DEPLOYMENT_PLAN.md` | v1.3 | v1.4 | Importación por terminal |
 | `docs/ARCHITECTURE.md` | v1.5 | v1.6 | Sin `@dnd-kit`; guarda del script |
 | `docs/PRODUCT_SPEC.md` | v1.1 | v1.2 | Importación por script |
+| `docs/DEFINITION_OF_DONE.md` | v1.5 | v1.6 | Recuento del MVP |
 
 ## 6. Decisiones abiertas
 

@@ -175,7 +175,7 @@ El índice de controles, con su origen en la especificación y el criterio de cr
 | SEC-04 | Historial de auditoría inmutable | **Crítico** | AT-35 | T2-05, T2-10 |
 | SEC-05 | Registro público desactivado | **Crítico** | AT-34, VER-08 | T2-01, T2-10, T8-01, T8-02 |
 | SEC-06 | Identidad verificada en servidor con `getClaims` y rol leído de `profiles` | **Crítico** | AT-33, TP-01, TP-10, TP-12 | T1-03, T2-11, T2-12, T3-10, T3-11, T3-12, T7-02 |
-| SEC-07 | Operaciones con la clave secreta o el modelo solo después de comprobar que es administrador | **Crítico** | AT-04, TP-10 | T2-11, T5-04, T5-05, T6-11, T7-02 |
+| SEC-07 | Operaciones con la clave secreta o el modelo solo después de comprobar que es administrador | **Crítico** | AT-04, TP-10 | T2-11, T5-04, T5-05, T7-02 |
 | SEC-08 | Secretos fuera del bundle del cliente y del repositorio | **Crítico** | AT-36, TP-15 | T1-01, T1-05, T2-14 |
 | SEC-09 | Secretos solo en el entorno Production; escaneo de secretos y push protection | **Crítico** | VER-01, VER-02 | T1-01, T8-04 |
 | SEC-10 | Defensa frente a inyección de prompt | **Crítico** | AT-06, AT-11, AT-38, AT-39, TP-13 | T4-03, T4-05, T4-09, T4-13, T7-04 |
@@ -256,7 +256,7 @@ El método y los criterios están en [AI_SPECIFICATION](AI_SPECIFICATION.md) §9
 La aplicación, es decir, el MVP de [MVP_SCOPE](MVP_SCOPE.md), está lista para entregar cuando:
 
 - [ ] Las AT automáticas del MVP, las 40 salvo AT-27, la parte de confirmar de AT-28 y las partes E2E de AT-01 y AT-04 (T6-11), pasan en una ejecución de CI en verde sobre `main` (DM-11).
-- [ ] TP-01 a TP-18 y TP-20 a TP-23 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-09 hechas.
+- [ ] TP-01 a TP-18 y TP-20 a TP-24 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-10 hechas.
 - [ ] AT-38 ≥ 90 % con 3 de 3 inyecciones, y AT-39 ≥ 45 de 50 con `MAIL-017` en `acceso`.
 - [ ] AT-40 en verde sobre la URL pública.
 - [ ] Los controles críticos SEC-01 a SEC-11 tienen su prueba en verde o su verificación con evidencia.

@@ -131,7 +131,7 @@ Van más allá del enunciado, pero quitarlas cuesta más que hacerlas.
 | T7-03 | axe y pruebas en tres navegadores | RNF-11 y RNF-14 son inferidos, no del enunciado. La accesibilidad de teclado del kanban se queda (T6-05, AT-21) | DM-03 |
 | T9-01, T9-02, T9-03 | Opcionales RF-41 a RF-43 | §9 | — |
 
-DM-11 (§8) añade a esta lista T6-11 y T7-01. Van después de la entrega, detrás de las filas de §3.1: T7-01 primero, porque T7-02, T7-03, T9-01 y T9-02 dependen de ella, y después T6-11. CHG-012, un cambio de tipo `harness`, también espera a la entrega.
+DM-11 (§8) añade a esta lista T6-11 y T7-01. Van después de la entrega, detrás de las filas de §3.1: T6-11 primero, porque T7-01 depende de ella, y después T7-01, de la que dependen T7-02, T7-03, T9-01 y T9-02. CHG-012, un cambio de tipo `harness`, también espera a la entrega.
 
 RF-44 (tiempo real) ya no tenía tarea.
 
