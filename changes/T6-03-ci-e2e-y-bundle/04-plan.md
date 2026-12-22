@@ -22,7 +22,7 @@ Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los work
 
 - **Depende de:** P1
 - **Ficheros:** `scripts/harness/test/ci-bundle.test.ts`, `.github/workflows/bundle.yml`
-- **Pruebas:** HT-33
+- **Pruebas:** HT-33, AT-36
 - **Comando:** `node --test scripts/harness/test/ci-bundle.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.7
@@ -82,7 +82,7 @@ Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los work
 
 - **Depende de:** P1, P2, P3, P4, P5, P6, P7
 - **Ficheros:** `changes/T6-03-ci-e2e-y-bundle/07-verification.md`
-- **Pruebas:** HV-08
+- **Pruebas:** HV-08, VER-09
 - **Comando:** `gh run list --branch t6-03-ci-e2e-y-bundle --limit 4`
 - **TDD:** no aplica: verificación en GitHub, sin código nuevo
 - **DoD:** §2
