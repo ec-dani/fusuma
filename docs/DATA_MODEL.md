@@ -207,7 +207,7 @@ La señal de baja confianza no se materializa: se calcula en la consulta como `c
 | `SummaryTable` | `rows` (una por responsable con rol `owner`, por nombre, y por cualquier responsable presente en los datos: `assignee`, `byStatus` con las cuatro claves, `total`), `unclassified` (número), `totalsByStatus` y `total` |
 | `FilterOptions` | `categories` (`code`, `name`, por `sort_order`) y `assignees` (`id`, `name`, rol `owner`, por nombre) |
 
-Las cuatro lecturas son `getBoard`, `listTickets`, `getTicketDetail` (`null` si el ticket no existe o RLS no lo deja ver, sin distinguirlos) y `getSummary`, más `getFilterOptions`. `unclassified` es `classification_status` en `pending` o `failed`; `lowConfidence` es la fórmula de arriba. «Sin clasificar» con estado, categoría, responsable o baja confianza da una lista vacía. Un error de la base se traduce a un error de lectura con código genérico y sin contenido de correos (SEC-13, SEC-14).
+Los campos que en la tabla de origen pueden ser nulos (`categoryCode`, `status`, `assignee` y las columnas del modelo de un ticket sin clasificar) son `null` en C-08; `modelConfidence` es `number | null` (la lectura convierte el `numeric` de PostgREST, que puede llegar como texto) y `TicketListItem` no la incluye. Las cuatro lecturas son `getBoard`, `listTickets`, `getTicketDetail` (`null` si el ticket no existe o RLS no lo deja ver, sin distinguirlos) y `getSummary`, más `getFilterOptions`. `unclassified` es `classification_status` en `pending` o `failed`; `lowConfidence` es la fórmula de arriba. «Sin clasificar» con estado, categoría, responsable o baja confianza da una lista vacía. Un error de la base se traduce a un error de lectura con código genérico y sin contenido de correos (SEC-13, SEC-14).
 
 ## 5. Funciones
 

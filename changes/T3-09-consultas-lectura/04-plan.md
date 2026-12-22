@@ -16,7 +16,7 @@ Las lecturas se construyen de dentro afuera: primero la forma de datos (C-08), l
 - **Comando:** `npm run test:unit -- tests/unit/tickets/read`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
-- **Hecho cuando:** CA-2, CA-13 y CA-14 en verde. Los tipos de C-08 existen; los mapeadores convierten las filas (snake_case) a `TicketCard`, `TicketListItem`, `TicketDetail` y `TicketEventView` con `lowConfidence` calculado con `isLowConfidence`; un error de la base se traduce a un error de lectura de código genérico sin copiar su mensaje; una prueba comprueba que ningún fichero de `read/` importa `next/*`, `server-only`, `system-client` ni la clave secreta.
+- **Hecho cuando:** CA-14 (parte de importaciones) y la parte de traducción de errores de CA-13 en verde. Los tipos de C-08 existen; los mapeadores convierten las filas (snake_case) a `TicketCard`, `TicketListItem`, `TicketDetail` y `TicketEventView`, con `lowConfidence` calculado con `isLowConfidence`, `null` en los campos opcionales y `modelConfidence` como número (también si llega como texto); el traductor lanza un error de lectura con código genérico sin copiar el mensaje de la base; una prueba comprueba que ningún fichero de `read/` importa `next/*`, `server-only`, `system-client` ni la clave secreta, y se vuelve a ejecutar con cada lectura nueva. La tarjeta de CA-2 sale del mapeador.
 
 ### P2 · Filtros y umbral validados
 
@@ -26,47 +26,47 @@ Las lecturas se construyen de dentro afuera: primero la forma de datos (C-08), l
 - **Comando:** `npm run test:unit -- tests/unit/tickets/read/filters.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
-- **Hecho cuando:** CA-8 en verde. `parseFilters` y `parseThreshold` aceptan los valores válidos (listas cerradas de `src/domain/`, `uuid`, umbral en (0, 1) exclusivos) y lanzan `invalid_input` con cualquier otro, sin consultar la base de datos.
+- **Hecho cuando:** La parte de validación de CA-8 en verde (las pruebas con cliente espía de cada lectura llegan en P4 y P5). `parseFilters` y `parseThreshold` aceptan los valores válidos (listas cerradas de `src/domain/`, `uuid`, umbral en (0, 1) exclusivos) y lanzan `invalid_input` con cualquier otro, sin consultar la base de datos.
 
 ### P3 · Tablero
 
 - **Depende de:** P1
-- **Ficheros:** `src/server/tickets/read/board.ts`, `tests/db/tickets/read-board.test.ts`
-- **Pruebas:** AT-19
-- **Comando:** `npm run test:db -- tests/db/tickets/read-board.test.ts`
+- **Ficheros:** `src/server/tickets/read/board.ts`, `tests/db/tickets/read-board.test.ts`, `tests/unit/tickets/read/board.test.ts`
+- **Pruebas:** AT-19, AT-31, AT-24
+- **Comando:** `npm run test:unit -- tests/unit/tickets/read/board.test.ts` y `npm run test:db -- tests/db/tickets/read-board.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
-- **Hecho cuando:** CA-1 en verde. `getBoard(client)` (un solo parámetro) devuelve las cuatro columnas en el orden de `BOARD_COLUMNS`, solo con los tickets que el cliente de Lucía puede ver, por `received_at` descendente, sin ningún ticket sin clasificar y con las tarjetas de CA-2.
+- **Hecho cuando:** CA-1, CA-2 y CA-16 (en `getBoard`) y la parte de `getBoard` de CA-13 y CA-14 en verde. `getBoard(client)` (un solo parámetro) devuelve las cuatro columnas en el orden de `BOARD_COLUMNS`, solo con tickets que el cliente de Lucía puede ver, por `received_at` descendente, sin sin-clasificar y con las tarjetas de CA-2; con un cliente que devuelve error lanza el error de lectura; con el cliente `anon` no devuelve tickets. Las pruebas DB fijan `received_at` con `overrides`, asertan sobre ids propios y, como toda prueba DB, corren bajo el candado de la base.
 
 ### P4 · Lista, filtros y opciones de filtro
 
 - **Depende de:** P1, P2
-- **Ficheros:** `src/server/tickets/read/list.ts`, `src/server/tickets/read/options.ts`, `tests/db/tickets/read-list.test.ts`, `tests/db/tickets/read-options.test.ts`
-- **Pruebas:** AT-24, AT-28
-- **Comando:** `npm run test:db -- tests/db/tickets/read-list.test.ts tests/db/tickets/read-options.test.ts`
+- **Ficheros:** `src/server/tickets/read/list.ts`, `src/server/tickets/read/options.ts`, `tests/db/tickets/read-list.test.ts`, `tests/db/tickets/read-options.test.ts`, `tests/unit/tickets/read/list.test.ts`
+- **Pruebas:** AT-24, AT-28, AT-31
+- **Comando:** `npm run test:unit -- tests/unit/tickets/read/list.test.ts` y `npm run test:db -- tests/db/tickets/read-list.test.ts tests/db/tickets/read-options.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
-- **Hecho cuando:** CA-3, CA-4, CA-5, CA-6, CA-7 y CA-15 en verde. `listTickets(client, filters, threshold)` aplica los filtros con AND en la consulta, la marca `lowConfidence` coincide con `isLowConfidence` para umbral 0,70 y 0,8, y `getFilterOptions(client)` devuelve categorías y responsables.
+- **Hecho cuando:** CA-3, CA-4, CA-5, CA-6, CA-7, CA-15, CA-16 (en `listTickets`) y la parte de `listTickets` y `getFilterOptions` de CA-8, CA-13 y CA-14 en verde. `listTickets(client, filters, threshold)` aplica los filtros con AND en la consulta y la marca `lowConfidence` coincide con `isLowConfidence` para 0,70 y 0,8; con un filtro o un umbral inválidos lanza `invalid_input` sin tocar el cliente espía; con un cliente que devuelve error lanza el error de lectura; `getFilterOptions(client)` devuelve categorías y responsables. El ticket «0,69 revisado» se crea con la factoría rellenando `reviewed_at` y `reviewed_by` (`tickets_review_pair`) y las comprobaciones de conjunto usan los ids creados en la prueba.
 
 ### P5 · Detalle con historial
 
 - **Depende de:** P1
-- **Ficheros:** `src/server/tickets/read/detail.ts`, `tests/db/tickets/read-detail.test.ts`
-- **Pruebas:** AT-22, AT-31, AT-33
-- **Comando:** `npm run test:db -- tests/db/tickets/read-detail.test.ts`
+- **Ficheros:** `src/server/tickets/read/detail.ts`, `tests/db/tickets/read-detail.test.ts`, `tests/unit/tickets/read/detail.test.ts`
+- **Pruebas:** AT-22, AT-31, AT-24
+- **Comando:** `npm run test:unit -- tests/unit/tickets/read/detail.test.ts` y `npm run test:db -- tests/db/tickets/read-detail.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
-- **Hecho cuando:** CA-9 y CA-10 en verde. `getTicketDetail(client, id, threshold)` devuelve el ticket y sus eventos en orden cronológico con los nombres, `null` igual para un ticket inexistente que para uno ajeno, y el responsable anterior deja de verlo tras una reasignación hecha con la factoría.
+- **Hecho cuando:** CA-9, CA-10 y CA-16 (en `getTicketDetail`) y la parte de `getTicketDetail` de CA-8, CA-13 y CA-14 en verde. `getTicketDetail(client, id, threshold)` devuelve el ticket y sus eventos en orden cronológico (eventos insertados con `secretClient()` y `created_at` desordenado, y un empate por `id`) con los nombres; `null` igual para un ticket inexistente que para uno ajeno; el responsable anterior deja de verlo y el nuevo lo ve completo tras cambiar `assignee_id` con `secretClient()`; con un id que no es `uuid` o un umbral inválido lanza `invalid_input` sin tocar el cliente; con un cliente que devuelve error lanza el error de lectura; con `anon` devuelve `null`.
 
 ### P6 · Resumen y punto de entrada
 
 - **Depende de:** P1
-- **Ficheros:** `src/server/tickets/read/summary.ts`, `src/server/tickets/read/index.ts`, `tests/db/tickets/read-summary.test.ts`
-- **Pruebas:** AT-25
-- **Comando:** `npm run test:db -- tests/db/tickets/read-summary.test.ts`
+- **Ficheros:** `src/server/tickets/read/summary.ts`, `src/server/tickets/read/index.ts`, `tests/db/tickets/read-summary.test.ts`, `tests/unit/tickets/read/summary.test.ts`
+- **Pruebas:** AT-25, AT-31, AT-24
+- **Comando:** `npm run test:unit -- tests/unit/tickets/read/summary.test.ts` y `npm run test:db -- tests/db/tickets/read-summary.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
-- **Hecho cuando:** CA-11 y CA-12 en verde. `getSummary(client)` arma la tabla cruzada desde `ticket_summary` y `profiles` y coincide con un recuento SQL de la misma prueba; `index.ts` reexporta las lecturas y los tipos de C-08.
+- **Hecho cuando:** CA-11, CA-12 y CA-16 (en `getSummary`) y la parte de `getSummary` de CA-13 y CA-14 en verde. `getSummary(client)` arma la tabla cruzada desde `ticket_summary` y `profiles` y coincide con un recuento SQL hecho en la misma prueba (el oráculo es `query()` del arnés sobre toda la tabla, con un responsable `owner` del seed sin tickets para el caso de ceros); con un cliente que devuelve error lanza el error de lectura; con `anon` no devuelve tickets; `index.ts` reexporta las lecturas y los tipos de C-08.
 
 ## 3. Orden y paralelismo
 
@@ -86,4 +86,4 @@ P1 → P2 → P3 → P4 → P5 → P6, en serie (una tarea en curso por cambio).
 
 ## 6. Revisión previa
 
-Pendiente.
+Veredicto: cambios necesarios en la primera pasada (R1 a R6 bloqueantes, O1 a O12 observaciones). Aplicados: R1 (encabezado `## 7.` sobrante borrado); R2 (partes U y DB anotadas en las filas de TEST_PLAN de AT-19, AT-24 y AT-31, CA-10 pasa a AT-31, DA-6); R3 (P1 solo traductor e importaciones, y cada lectura repite CA-13 y CA-14 con una prueba U de cliente con error); R4 (prueba U con cliente espía en P4 y P5); R5 (CA-10: reasignar con `secretClient()`); R6 (CA-9: eventos con `secretClient()` y `created_at` desordenado); O1 (versiones reales), O2 y O4 (comprobaciones sobre ids de la prueba y `received_at` fijado), O3 (`tickets_review_pair`), O5 (oráculo SQL y responsable sin tickets), O6 (nulos y `modelConfidence` en C-08), O7 (el rango (0, 1) exclusivo ya es el de C-03), O10 (T3-08 está en `main`: PR 27), O11 (CA-16 con `anon`), O12 (candado en P3). O8 queda como DA-3 para la puerta. O9 (partir P1) descartada: P1 ya solo tiene tipos, mapeadores y traductor. Segunda pasada pendiente.
