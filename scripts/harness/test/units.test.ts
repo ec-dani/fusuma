@@ -532,7 +532,7 @@ test('TP-19 HT-25 NEXT_ACTION describe el recorrido del nivel y no dice que cual
   for (const v of Object.values(NEXT_ACTION)) assert.doesNotMatch(v, /cualquier cambio.*invalida/i);
 });
 
-// HT-30 · selección de pruebas del harness para `verify` (HARNESS_SPEC §6.3).
+// HT-32 · selección de pruebas del harness para `verify` (HARNESS_SPEC §6.3).
 const T = 'scripts/harness/test/';
 const ALL_TESTS = ['units', 'suite', 'ci-quality', 'repo', 'flow'].map((n) => `${T}${n}.test.ts`);
 const SOURCES: Record<string, string> = {
@@ -546,24 +546,24 @@ const SOURCES: Record<string, string> = {
 const reader = (p: string): string | null => SOURCES[p] ?? null;
 const light = [`${T}ci-quality.test.ts`, `${T}suite.test.ts`, `${T}units.test.ts`];
 
-test('HT-30 un cambio solo en lib/zones.ts selecciona las ligeras y ninguna pesada', () => {
+test('HT-32 un cambio solo en lib/zones.ts selecciona las ligeras y ninguna pesada', () => {
   const r = selectHarnessTests(['scripts/harness/lib/zones.ts'], ALL_TESTS, reader);
   assert.deepEqual(r.run, light);
   assert.deepEqual(r.omitted, [`${T}flow.test.ts`, `${T}repo.test.ts`]);
 });
 
-test('HT-30 un cambio en lib/repo.ts añade repo.test.ts y no flow.test.ts', () => {
+test('HT-32 un cambio en lib/repo.ts añade repo.test.ts y no flow.test.ts', () => {
   const r = selectHarnessTests(['scripts/harness/lib/repo.ts'], ALL_TESTS, reader);
   assert.deepEqual(r.run, [...light, `${T}repo.test.ts`].sort());
   assert.deepEqual(r.omitted, [`${T}flow.test.ts`]);
 });
 
-test('HT-30 un cambio en test/helpers.ts selecciona los ficheros que lo importan', () => {
+test('HT-32 un cambio en test/helpers.ts selecciona los ficheros que lo importan', () => {
   const r = selectHarnessTests([`${T}helpers.ts`], ALL_TESTS, reader);
   assert.deepEqual(r.run, [...light, `${T}flow.test.ts`, `${T}repo.test.ts`].sort());
 });
 
-test('HT-30 un fichero de prueba cambiado se incluye y uno fuera de las ligeras es pesado', () => {
+test('HT-32 un fichero de prueba cambiado se incluye y uno fuera de las ligeras es pesado', () => {
   const r = selectHarnessTests([`${T}flow.test.ts`], ALL_TESTS, reader);
   assert.deepEqual(r.run, [...light, `${T}flow.test.ts`].sort());
   const nuevo = `${T}verify-gate.test.ts`;
@@ -572,21 +572,21 @@ test('HT-30 un fichero de prueba cambiado se incluye y uno fuera de las ligeras 
   assert.deepEqual(s.omitted.includes(nuevo), true);
 });
 
-test('HT-30 sin cambios en scripts/harness ni en workflows no selecciona nada', () => {
+test('HT-32 sin cambios en scripts/harness ni en workflows no selecciona nada', () => {
   const r = selectHarnessTests(['src/app/page.tsx', 'docs/HARNESS_SPEC.md'], ALL_TESTS, reader);
   assert.deepEqual(r, { run: [], omitted: [] });
   const w = selectHarnessTests(['.github/workflows/quality.yml'], ALL_TESTS, reader);
   assert.deepEqual(w.run, light);
 });
 
-test('HT-30 la selección no depende del orden de entrada', () => {
+test('HT-32 la selección no depende del orden de entrada', () => {
   const changed = ['scripts/harness/lib/repo.ts', 'scripts/harness/lib/zones.ts'];
   const a = selectHarnessTests(changed, ALL_TESTS, reader);
   const b = selectHarnessTests([...changed].reverse(), [...ALL_TESTS].reverse(), reader);
   assert.deepEqual(a, b);
 });
 
-test('HT-30 los ficheros de prueba borrados o inexistentes no se seleccionan', () => {
+test('HT-32 los ficheros de prueba borrados o inexistentes no se seleccionan', () => {
   const borrado = `${T}old.test.ts`;
   const r = selectHarnessTests([borrado, 'scripts/harness/lib/zones.ts'], [...ALL_TESTS, borrado], reader);
   assert.equal(r.run.includes(borrado), false);
@@ -595,13 +595,13 @@ test('HT-30 los ficheros de prueba borrados o inexistentes no se seleccionan', (
   assert.deepEqual(vacio, { run: [], omitted: [] });
 });
 
-test('HT-30 el indicador full selecciona todos los ficheros existentes', () => {
+test('HT-32 el indicador full selecciona todos los ficheros existentes', () => {
   const r = selectHarnessTests(['src/app/page.tsx'], ALL_TESTS, reader, true);
   assert.deepEqual(r.run, [...ALL_TESTS].sort());
   assert.deepEqual(r.omitted, []);
 });
 
-test('HT-30 la selección sigue imports transitivos y no se queda en bucle con un ciclo de imports', () => {
+test('HT-32 la selección sigue imports transitivos y no se queda en bucle con un ciclo de imports', () => {
   const sources: Record<string, string> = {
     [`${T}units.test.ts`]: '',
     [`${T}suite.test.ts`]: '',

@@ -846,7 +846,7 @@ test('TP-19 HT-28 en done con un commit verificado inexistente, las ayudas de HC
   }
 });
 
-// HT-31 · gate `harness-tests` de `verify` (HARNESS_SPEC §6.2 y §6.3).
+// HT-33 · gate `harness-tests` de `verify` (HARNESS_SPEC §6.2 y §6.3).
 const SYNTHETIC_TESTS = ['units', 'suite', 'ci-quality', 'repo', 'flow'];
 
 /** Sustituye en el repositorio de ejemplo las pruebas reales del harness por unas sintéticas y rápidas. */
@@ -865,7 +865,7 @@ function toVerificationAgain(r: TestRepo): void {
   assert.equal(o.status, 0, o.stdout + o.stderr);
 }
 
-test('TP-19 HT-31 verify registra harness-tests con las pruebas afectadas y lista las omitidas', () => {
+test('TP-19 HT-33 verify registra harness-tests con las pruebas afectadas y lista las omitidas', () => {
   const r = TestRepo.create();
   try {
     syntheticHarnessTests(r);
@@ -891,7 +891,7 @@ test('TP-19 HT-31 verify registra harness-tests con las pruebas afectadas y list
   }
 });
 
-test('TP-19 HT-31 --full-harness ejecuta todas las pruebas, un fichero que falla deja el gate en falla y HC-09 exige el gate si la rama toca el harness', () => {
+test('TP-19 HT-33 --full-harness ejecuta todas las pruebas, un fichero que falla deja el gate en falla y HC-09 exige el gate si la rama toca el harness', () => {
   const r = TestRepo.create();
   try {
     syntheticHarnessTests(r, ['flow']);
@@ -917,7 +917,7 @@ test('TP-19 HT-31 --full-harness ejecuta todas las pruebas, un fichero que falla
   }
 });
 
-test('TP-19 HT-31 harness.yml conserva la suite completa en la CI y git push y gh pr create siguen en la regla ask', () => {
+test('TP-19 HT-33 harness.yml conserva la suite completa en la CI y git push y gh pr create siguen en la regla ask', () => {
   const root = KIT_ROOT.replace(/\\/g, '/');
   const workflow = readFileSync(`${root}/.github/workflows/harness.yml`, 'utf8');
   assert.ok(workflow.includes('node --test "scripts/harness/test/*.test.ts"'), 'harness-consistency ejecuta la suite completa');

@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:20:29Z
 created_at: 2026-12-21T17:45:07Z
-updated_at: 2026-12-22T10:29:46Z
+updated_at: 2026-12-22T10:36:12Z
 ---
 # Estado del cambio
 
@@ -31,7 +31,7 @@ updated_at: 2026-12-22T10:29:46Z
 | P4 | Skills y CLAUDE.md: CI en verde y permiso de push | done | #13 CHECK |
 | P5 | Permisos de push intactos | done | #14 CHECK |
 | P6 | Ajustes de la revisión de código | done | #15 CHECK |
-| P7 | Renumerar los ids de prueba tras integrar main | pending | — |
+| P7 | Renumerar los ids de prueba tras integrar main | done | #16 CHECK |
 
 ## Historial
 

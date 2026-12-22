@@ -19,3 +19,4 @@
 | 13 | 2026-12-21T20:01:23Z | P4 | CHECK | `grep -c "test:harness" CLAUDE.md` | exit 0 | — | 3358696+ |
 | 14 | 2026-12-21T20:01:46Z | P5 | CHECK | `git diff --exit-code origin/main...HEAD -- .claude/settings.json .githooks scripts/harness/lib/bashguard.ts scripts/harness/lib/hooks.ts` | exit 0 | — | d2a6e93+ |
 | 15 | 2026-12-21T22:05:20Z | P6 | CHECK | `node --test scripts/harness/test/units.test.ts` | exit 0 | — | 4f25c1b+ |
+| 16 | 2026-12-22T10:36:12Z | P7 | CHECK | `node --test --test-name-pattern="HT-3[23]" scripts/harness/test/units.test.ts scripts/harness/test/flow.test.ts` | exit 0 | — | a9e4730+ |
