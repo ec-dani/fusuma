@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T16:57:30Z
 created_at: 2026-12-22T16:46:43Z
-updated_at: 2026-12-22T18:07:09Z
+updated_at: 2026-12-22T18:07:36Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-22T18:07:09Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Opción del Gateway fija y enviada en cada llamada | red | #1 RED |
+| P1 | Opción del Gateway fija y enviada en cada llamada | green | #2 GREEN |
 
 ## Historial
 
