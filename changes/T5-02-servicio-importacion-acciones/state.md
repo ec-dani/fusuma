@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:40:23Z
 created_at: 2026-12-22T02:24:12Z
-updated_at: 2026-12-22T05:53:55Z
+updated_at: 2026-12-22T06:26:52Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-22T05:53:55Z
 | --- | --- | --- | --- |
 | P1 | `importEmails`: validación, llamada a la base e informe | done | #3 CHECK |
 | P2 | Puerto de lectura del sistema e importación contra la base | done | #6 CHECK |
-| P3 | Importación con fallos y con un corte previo | pending | — |
+| P3 | Importación con fallos y con un corte previo | done | #9 CHECK |
 | P4 | `retryClassification`: estados que se aceptan | pending | — |
 | P5 | Reintento contra la base | pending | — |
 | P6 | Núcleo de las acciones: guarda primero, errores genéricos | pending | — |
