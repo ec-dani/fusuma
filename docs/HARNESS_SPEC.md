@@ -495,7 +495,7 @@ Pruebas con `node:test` en `scripts/harness/test/*.test.ts`, sobre repositorios 
 | HT-31 | La concurrencia de `harness.yml` es `harness-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}` con `cancel-in-progress: true`, como en `quality.yml` y `db.yml`; un texto de ejemplo con el grupo solo por rama falla; `harness.yml` conserva los jobs `harness-consistency` y `harness-ready` y la suite completa. | `ci-quality.test.ts` |
 | HV-05 | Manual, en el PR de T1-06 en GitHub: el run del check `quality` termina en verde y muestra los siete pasos de HT-29. Evidencia: salida literal de `gh run view` en `08-completion.md`. | — |
 | HV-06 | Manual, en el PR de T2-09 en GitHub: el run del check `db` termina en verde y muestra los cuatro pasos de HT-30, con `supabase db reset` y el seed sin errores y las pruebas DB en verde; y `db` figura como check obligatorio en el ruleset de `main`. Evidencia: salida literal de `gh run view` y de `gh api` del ruleset en `08-completion.md`. | — |
-| HV-07 | Manual, en el PR de CHG-011 en GitHub: tras el primer push y la apertura del PR, `gh run list --workflow harness --branch <rama>` muestra un run de `push` y otro de `pull_request` sin cancelar y en verde. Evidencia: salida literal en el PR. | Dani |
+| HV-07 | Manual, en el PR de CHG-011 en GitHub: tras el primer push y la apertura del PR, `gh run list --workflow harness --branch <rama>` muestra un run de `push` y otro de `pull_request` sin cancelar y con `harness-consistency` en verde. Evidencia: salida literal de `gh run list` en el hilo o en el PR. | Dani |
 
 ## 13. Límites y riesgos residuales
 
