@@ -4,18 +4,18 @@ title: "Formulario de alta manual"
 type: feature
 level: light
 source: backlog
-phase: specification
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t6-12-formulario-alta-manual
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: c66ee0ac786c039de250424391c6d3d023b084fe894bf50d1c408a6d2b89f4dc
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T16:31:59Z
 created_at: 2026-12-22T16:28:02Z
-updated_at: 2026-12-22T16:28:02Z
+updated_at: 2026-12-22T16:31:59Z
 ---
 # Estado del cambio
 
@@ -25,12 +25,16 @@ updated_at: 2026-12-22T16:28:02Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Vista del formulario de alta manual | pending | — |
+| P2 | Página `/admin/tickets/new` | pending | — |
+| P3 | AT-12 y AT-26 en E2E | pending | — |
 
 ## Historial
 
 | Fecha (UTC) | De | A | Actor | Nota |
 | --- | --- | --- | --- | --- |
 | 2026-12-22T16:28:02Z | — | specification | Claude | Cambio creado |
+| 2026-12-22T16:31:59Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación c66ee0ac) |
 
 ## Bitácora
 
