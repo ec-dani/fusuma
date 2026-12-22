@@ -4,7 +4,7 @@ title: "Detalle del ticket"
 type: feature
 level: full
 source: backlog
-phase: completion
+phase: done
 blocked: false
 blocked_reason: ""
 branch: t6-06-detalle-ticket-y-correccion-categoria
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T17:46:14Z
 created_at: 2026-12-22T17:36:46Z
-updated_at: 2026-12-22T22:30:28Z
+updated_at: 2026-12-22T22:51:00Z
 ---
 # Estado del cambio
 
@@ -53,6 +53,7 @@ updated_at: 2026-12-22T22:30:28Z
 | 2026-12-22T21:16:01Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-22T21:20:17Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-22T22:30:28Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-22T22:51:00Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
