@@ -9,18 +9,18 @@ Resultado de `node scripts/harness/cli.ts verify T6-04`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 21.9 |
-| lint | `npm run lint` | ok | 29.4 |
-| format | `npm run format:check` | ok | 11.6 |
-| unit | `npm run test:unit` | ok | 72 |
+| typecheck | `npm run typecheck` | ok | 35.4 |
+| lint | `npm run lint` | ok | 39.2 |
+| format | `npm run format:check` | ok | 13.9 |
+| unit | `npm run test:unit` | ok | 76.6 |
 | db | `npm run test:db (sin pruebas relacionadas)` | no aplica | 0 |
-| e2e | `npm run test:e2e` | ok | 35.6 |
-| build | `npm run build` | ok | 20.5 |
-| audit | `npm audit --audit-level=high` | ok | 9.4 |
+| e2e | `npm run test:e2e` | ok | 123.6 |
+| build | `npm run build` | ok | 36.5 |
+| audit | `npm audit --audit-level=high` | ok | 13.1 |
 | harness-tests | `node --test (sin pruebas afectadas)` | no aplica | 0 |
-| harness | `node scripts/harness/cli.ts check --change T6-04` | ok | 10.4 |
+| harness | `node scripts/harness/cli.ts check --change T6-04` | ok | 7.4 |
 
-Commit verificado: `168025aa3def` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T19:07:24Z
+Commit verificado: `e48a160db736` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T19:24:59Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
