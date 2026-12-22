@@ -8,7 +8,6 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T6-03](T6-03-ci-e2e-y-bundle/state.md) | Arnés E2E y job de CI | harness | completion | — | — | `t6-03-ci-e2e-y-bundle` |
 
 ## Cambios cerrados
 
@@ -46,6 +45,7 @@
 | [T4-06](T4-06-classifier-retry-fake-prompt/state.md) | Política de reintentos | done | https://github.com/ec-dani/fusuma/pull/21 |
 | [T4-09](T4-09-classifier-synthetic-cases/state.md) | Conjunto sintético de 32 casos | done | https://github.com/ec-dani/fusuma/pull/25 |
 | [T4-10](T4-10-eval-classifier/state.md) | Script de evaluación `eval:classifier` | done | https://github.com/ec-dani/fusuma/pull/32 |
+| [T6-03](T6-03-ci-e2e-y-bundle/state.md) | Arnés E2E y job de CI | done | https://github.com/ec-dani/fusuma/pull/36 |
 
 ## Progreso del backlog
 

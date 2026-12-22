@@ -32,4 +32,4 @@ Fichas T2-14 y T6-03 de TASK_BREAKDOWN marcadas como hechas en el cambio T6-03. 
 
 ## 7. Pull request
 
-Pendiente: se añade al abrir el PR, con el título `ci(harness): job E2E y prueba de bundle sin secretos [T6-03]`.
+https://github.com/ec-dani/fusuma/pull/36 · `ci(harness): job E2E y prueba de bundle sin secretos [T6-03]`
