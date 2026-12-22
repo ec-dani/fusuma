@@ -32,11 +32,11 @@ Cambio agrupado (DM-10) con una tarea P por comportamiento visible, de lo puro a
 
 - **Depende de:** P2
 - **Ficheros:** `src/app/board/load-board.ts`, `src/app/board/page.tsx`, `tests/unit/app/board/load-board.test.ts`
-- **Pruebas:** AT-19 (CA-1), SEC-14 (CA-12)
+- **Pruebas:** AT-19 (CA-1, CA-12)
 - **Comando:** `npm run test:unit -- tests/unit/app/board/load-board.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
-- **Hecho cuando:** RED: «AT-19 sin sesión redirige a /login», «AT-19 el administrador redirige a /admin y no llama a getBoard», «AT-19 el responsable llama a getBoard con el cliente de usuario y recibe el tablero», «SEC-14 una ReadError se propaga sin capturarla», «AT-19 un rol desconocido o un perfil ilegible redirige a /login sin leer». Requiere T6-01 (`getCurrentUser` y el límite de error, que recoge la ReadError). GREEN: función con dependencias inyectadas y `page.tsx` fino.
+- **Hecho cuando:** RED: «AT-19 sin sesión redirige a /login», «AT-19 el administrador redirige a /admin y no llama a getBoard», «AT-19 el responsable llama a getBoard con el cliente de usuario y recibe el tablero», «AT-19 una ReadError se propaga sin capturarla (SEC-14)», «AT-19 un rol desconocido o un perfil ilegible redirige a /login sin leer». Requiere T6-01 (`getCurrentUser` y el límite de error, que recoge la ReadError). GREEN: función con dependencias inyectadas y `page.tsx` fino.
 
 ### P4 · Tabla de la lista de administración
 
@@ -72,11 +72,11 @@ Cambio agrupado (DM-10) con una tarea P por comportamiento visible, de lo puro a
 
 - **Depende de:** P4, P5, P6
 - **Ficheros:** `src/components/admin/admin-view.tsx`, `src/app/admin/load-admin.ts`, `src/app/admin/page.tsx`, `tests/unit/app/admin/load-admin.test.ts`
-- **Pruebas:** AT-23 (CA-5, CA-13), AT-24 (CA-9, CA-10, CA-18), SEC-14 (CA-12)
+- **Pruebas:** AT-23 (CA-5, CA-13), AT-24 (CA-9, CA-10, CA-18), AT-23 (CA-12)
 - **Comando:** `npm run test:unit -- tests/unit/app/admin/load-admin.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
-- **Hecho cuando:** RED: «AT-23 sin sesión redirige a /login y el responsable a /board sin llamar a ninguna lectura», «AT-24 el administrador llama a listTickets con los filtros parseados y el umbral de la configuración, y a getFilterOptions y getSummary», «AT-24 Sin clasificar con estado, categoría, responsable o Baja confianza muestra el aviso de lista vacía y sin esa combinación no hay aviso», «AT-24 un filtro ignorado se avisa con el nombre del parámetro escapado», «AT-23 el nodo de importación se pinta entre el resumen y la lista», «SEC-14 una ReadError se propaga». Requiere T6-01 (aviso, `getCurrentUser`, límite de error). GREEN: función con dependencias inyectadas y `page.tsx` fino.
+- **Hecho cuando:** RED: «AT-23 sin sesión redirige a /login y el responsable a /board sin llamar a ninguna lectura», «AT-24 el administrador llama a listTickets con los filtros parseados y el umbral de la configuración, y a getFilterOptions y getSummary», «AT-24 Sin clasificar con estado, categoría, responsable o Baja confianza muestra el aviso de lista vacía y sin esa combinación no hay aviso», «AT-24 un filtro ignorado se avisa con el nombre del parámetro escapado», «AT-23 el nodo de importación se pinta entre el resumen y la lista», «AT-23 una ReadError se propaga (SEC-14)». Requiere T6-01 (aviso, `getCurrentUser`, límite de error). GREEN: función con dependencias inyectadas y `page.tsx` fino.
 
 ### P8 · E2E del tablero
 
@@ -84,7 +84,7 @@ Cambio agrupado (DM-10) con una tarea P por comportamiento visible, de lo puro a
 - **Ficheros:** `tests/e2e/board.spec.ts`
 - **Pruebas:** AT-19 (CA-14), AT-22 (CA-14), AT-18 (CA-14)
 - **Comando:** `npm run test:e2e -- tests/e2e/board.spec.ts`
-- **TDD:** no aplica
+- **TDD:** no aplica: sin código de producción, solo tests/e2e (DA-6)
 - **DoD:** §2, §3.4
 - **Hecho cuando:** Lucía ve cuatro columnas en orden con solo sus tickets y ninguno sin clasificar, la tarjeta con fecha de Madrid y la marca Reasignado; el administrador que abre /board acaba en /admin. Requiere T6-03 fusionada. Sin TDD (DA-6): no crea código de producción, solo `tests/e2e/**`; la pantalla se probó en U con RED (P2, P3) y T6-03 aún no existe, así que no hay RED posible. Datos según DD-7.
 
@@ -94,7 +94,7 @@ Cambio agrupado (DM-10) con una tarea P por comportamiento visible, de lo puro a
 - **Ficheros:** `tests/e2e/admin.spec.ts`
 - **Pruebas:** AT-23 (CA-15), AT-24 (CA-16), AT-25 (CA-17), AT-28 (CA-17)
 - **Comando:** `npm run test:e2e -- tests/e2e/admin.spec.ts`
-- **TDD:** no aplica
+- **TDD:** no aplica: sin código de producción, solo tests/e2e (DA-6)
 - **DoD:** §2, §3.4
 - **Hecho cuando:** El administrador ve 50 filas con el pool importado y un responsable que abre /admin acaba en /board; los filtros se combinan en la URL, la combinación vacía muestra el aviso y Limpiar vuelve a la lista; el resumen coincide con un recuento SQL y el umbral 0,70 separa 0,69 de 0,70. Requiere T6-03. Sin TDD por el mismo motivo que P8 (DA-6). Datos y recuento SQL según DD-7.
 
