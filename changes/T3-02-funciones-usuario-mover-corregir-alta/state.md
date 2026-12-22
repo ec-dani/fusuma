@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:39:39Z
 created_at: 2026-12-22T02:29:27Z
-updated_at: 2026-12-22T06:03:58Z
+updated_at: 2026-12-22T06:25:20Z
 ---
 # Estado del cambio
 
@@ -29,7 +29,7 @@ updated_at: 2026-12-22T06:03:58Z
 | P2 | `move_ticket`: marca «Reasignado», errores y concurrencia | done | #6 CHECK |
 | P3 | `mark_ticket_seen` | done | #9 CHECK |
 | P4 | `correct_ticket_category`: corrección, responsable, revisión y visibilidad | done | #12 CHECK |
-| P5 | `correct_ticket_category`: reapertura de un Resuelto y misma categoría | pending | — |
+| P5 | `correct_ticket_category`: reapertura de un Resuelto y misma categoría | done | #15 CHECK |
 | P6 | `correct_ticket_category`: errores, mismo responsable, marca y concurrencia | pending | — |
 | P7 | `create_manual_ticket` | pending | — |
 

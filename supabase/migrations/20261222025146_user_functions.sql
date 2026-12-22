@@ -109,23 +109,49 @@ declare
   v_uid uuid := (select auth.uid());
   v_ticket public.tickets;
   v_owner uuid;
+  v_status public.ticket_status;
 begin
   select * into v_ticket from public.tickets where id = p_ticket_id;
   select owner_id into v_owner from public.categories where code = p_category;
 
+  -- La misma categoría gana a la comprobación de la opción: es idempotente ante un doble envío (DD-3).
+  if v_ticket.category_code = p_category then
+    return false;
+  end if;
+
+  -- La opción viene si y solo si el ticket está Resuelto.
+  if v_ticket.status = 'resolved' and p_resolved_action is null then
+    raise exception using errcode = 'P0001', message = 'resolved_action_required';
+  end if;
+  if v_ticket.status <> 'resolved' and p_resolved_action is not null then
+    raise exception using errcode = 'P0001', message = 'resolved_action_not_allowed';
+  end if;
+
+  v_status := case p_resolved_action
+    when 'reopen_in_progress' then 'in_progress'::public.ticket_status
+    when 'reopen_new' then 'new'::public.ticket_status
+    else v_ticket.status
+  end;
+
   update public.tickets
      set category_code = p_category,
          assignee_id = v_owner,
+         status = v_status,
          reviewed_by = v_uid,
          reviewed_at = now(),
          reassigned_unseen = true
    where id = p_ticket_id;
 
   insert into public.ticket_events
-    (ticket_id, type, actor_id, from_category_code, to_category_code, from_assignee_id, to_assignee_id)
+    (ticket_id, type, actor_id, from_category_code, to_category_code, from_assignee_id, to_assignee_id,
+     from_status, to_status, details)
   values
     (p_ticket_id, 'category_corrected', v_uid, v_ticket.category_code, p_category,
-     v_ticket.assignee_id, v_owner);
+     v_ticket.assignee_id, v_owner,
+     case when v_status is distinct from v_ticket.status then v_ticket.status end,
+     case when v_status is distinct from v_ticket.status then v_status end,
+     case when p_resolved_action is not null
+          then jsonb_build_object('resolved_action', p_resolved_action) end);
 
   return true;
 end
