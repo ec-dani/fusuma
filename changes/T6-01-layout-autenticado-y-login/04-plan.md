@@ -101,12 +101,12 @@ Cambio agrupado de T6-01 y T6-02 (DM-10). Todo el comportamiento se prueba en ni
 ### P10 · AT-30 en E2E
 
 - **Depende de:** P5, P6, P8
-- **Ficheros:** `tests/e2e/login.spec.ts`
+- **Ficheros:** `tests/e2e-db/login.spec.ts` (el arnés de T6-03, ya en `main`, vive en `tests/e2e-db/`; así AT-30 corre en el job `e2e` de la CI sin un cambio posterior)
 - **Pruebas:** AT-30 (CA-12)
-- **Comando:** `npm run test:e2e -- tests/e2e/login.spec.ts`
+- **Comando:** `npm run test:e2e:db -- tests/e2e-db/login.spec.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
-- **Hecho cuando:** Se ejecuta en local con Supabase local y el seed (`npm run seed`); el job de CI es de T6-03 (DA-1). RED: «AT-30 los cinco usuarios inician sesión y llegan a su pantalla», «AT-30 una contraseña incorrecta muestra el mismo mensaje para un usuario inexistente», «AT-30 cerrar sesión devuelve a /login». Puede pasar de entrada porque las tareas anteriores ya cumplen el comportamiento; entonces se anota como regresión con `note`.
+- **Hecho cuando:** Se ejecuta con la pila local de Supabase (el arnés siembra los usuarios demo y reinicia datos) y corre también en el job `e2e` de T6-03, ya fusionado (DA-1 queda superada). RED: «AT-30 los cinco usuarios inician sesión y llegan a su pantalla», «AT-30 una contraseña incorrecta muestra el mismo mensaje para un usuario inexistente», «AT-30 cerrar sesión devuelve a /login». Puede pasar de entrada porque las tareas anteriores ya cumplen el comportamiento; entonces se anota como regresión con `note`.
 
 ## 3. Orden y paralelismo
 
