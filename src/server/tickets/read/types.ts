@@ -108,3 +108,9 @@ export type FilterOptions = {
   categories: { code: CategoryCode; name: string }[];
   assignees: PersonRef[];
 };
+
+/** Resultado de `getTicketDetail`: el ticket y su historial cronológico. */
+export type TicketDetailView = {
+  ticket: TicketDetail;
+  events: TicketEventView[];
+};
