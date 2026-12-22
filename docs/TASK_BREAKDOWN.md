@@ -648,6 +648,8 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11**
 
 #### T2-14 · Prueba de no filtración de secretos en el bundle
 
+**Estado:** hecha en el cambio T6-03 el 22/12/2026 (`changes/T6-03-ci-e2e-y-bundle/`).
+
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-11**
 
 **Cambio:** de tipo `harness`, con un fichero de workflow por job (DM-06).
@@ -1327,6 +1329,8 @@ Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T6-01, T6-03**
 **Cubre:** RF-26, RF-27, RF-39, SEC-14, SEC-19
 
 #### T6-03 · Arnés E2E y job de CI
+
+**Estado:** hecha en el cambio T6-03 el 22/12/2026 (`changes/T6-03-ci-e2e-y-bundle/`).
 
 Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T2-09, T2-13, T4-04**
 
