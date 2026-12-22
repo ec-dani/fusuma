@@ -1,6 +1,16 @@
 // Selección de las pruebas del harness que `verify` ejecuta en local (docs/HARNESS_SPEC.md §6.3).
 // Función pura: depende solo de los ficheros cambiados, de la lista de pruebas y del lector de texto.
-import { matchesAny } from './util.ts';
+import { statSync } from 'node:fs';
+import { matchesAny, readTextIfExists } from './util.ts';
+
+/** Lector de ficheros para la selección: un directorio (import `@/server/config` → `config/index.ts`) no es un fichero y devuelve `null`. */
+export function readFileIfFile(path: string): string | null {
+  try {
+    return statSync(path).isFile() ? readTextIfExists(path) : null;
+  } catch {
+    return null;
+  }
+}
 
 /** Pruebas ligeras: no lanzan el CLI por caso y corren siempre que la rama toca el harness. */
 export const LIGHT_TESTS: readonly string[] = ['units.test.ts', 'suite.test.ts', 'ci-quality.test.ts', 'ci-db.test.ts'];

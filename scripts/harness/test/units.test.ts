@@ -16,7 +16,7 @@ import { parseVitest, parsePlaywright, evaluate, type Outcome } from '../lib/tdd
 import { spec, plan, lightSpec } from './helpers.ts';
 import { selectHarnessTests } from '../lib/harnesstests.ts';
 import * as ht from '../lib/harnesstests.ts';
-import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
 const baseState = (): State => ({
@@ -714,4 +714,23 @@ test('HT-36 un cambio que solo borra una prueba DB deja la selección vacía', (
   const r = ht.selectDbTests([borrada], [...DB_TESTS, borrada], dbReader);
   assert.deepEqual(r.run, []);
   assert.deepEqual(r.omitted, [...DB_TESTS].sort());
+});
+
+test('HT-36 un import de directorio con index.ts se resuelve con el lector real sin lanzar EISDIR', () => {
+  const root = mkdtempSync(`${tmpdir()}/db-sel-`);
+  try {
+    mkdirSync(`${root}/tests/db`, { recursive: true });
+    mkdirSync(`${root}/src/server/config`, { recursive: true });
+    writeFileSync(`${root}/tests/db/uses-config.test.ts`, 'import { env } from "@/server/config";\n');
+    writeFileSync(`${root}/tests/db/other.test.ts`, '\n');
+    writeFileSync(`${root}/src/server/config/index.ts`, 'export const env = 1;\n');
+    const reader = (p: string): string | null => ht.readFileIfFile(`${root}/${p}`);
+    const tests = ['tests/db/uses-config.test.ts', 'tests/db/other.test.ts'];
+    const r = ht.selectDbTests(['src/server/config/index.ts'], tests, reader);
+    assert.deepEqual(r.run, ['tests/db/uses-config.test.ts']);
+    assert.deepEqual(r.omitted, ['tests/db/other.test.ts']);
+    assert.equal(ht.readFileIfFile(`${root}/src/server/config`), null);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

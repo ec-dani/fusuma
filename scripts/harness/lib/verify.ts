@@ -6,7 +6,7 @@ import { HarnessError, readText, readTextIfExists, writeText, run, runShell, mat
 import { firstTable } from './md.ts';
 import { extractGatesBlock, replaceGatesBlock, readTemplate, instantiate } from './artifacts.ts';
 import { loadState } from './state.ts';
-import { selectHarnessTests, selectDbTests } from './harnesstests.ts';
+import { selectHarnessTests, selectDbTests, readFileIfFile } from './harnesstests.ts';
 import type { Repo, ChangeRef } from './repo.ts';
 
 export type GateResult = 'ok' | 'falla' | 'no disponible' | 'no aplica';
@@ -46,7 +46,7 @@ function scripts(repo: Repo): Record<string, string> {
 function harnessTestsGate(repo: Repo, changedFiles: readonly string[], full: boolean): GateSpec {
   const dir = 'scripts/harness/test';
   const testFiles = existsSync(repo.abs(dir)) ? readdirSync(repo.abs(dir)).filter((n) => n.endsWith('.test.ts')).map((n) => `${dir}/${n}`) : [];
-  const sel = selectHarnessTests(changedFiles, testFiles, (p) => readTextIfExists(repo.abs(p)), full);
+  const sel = selectHarnessTests(changedFiles, testFiles, (p) => readFileIfFile(repo.abs(p)), full);
   const applies = sel.run.length > 0;
   return { gate: 'harness-tests', command: applies ? `node --test ${sel.run.join(' ')}` : 'node --test (sin pruebas afectadas)', applies, available: true, omitted: sel.omitted };
 }
@@ -66,7 +66,7 @@ function listTests(repo: Repo, dir: string): string[] {
 /** Gate `db` (§6.2): en local solo las pruebas DB relacionadas con la rama; la suite completa es del job `db` de la CI. */
 function dbGate(repo: Repo, changedFiles: readonly string[], available: boolean, fullDb: boolean): GateSpec {
   const triggered = changedFiles.some((f) => matchesAny(f, DB_GLOBS) && !matchesAny(f, DB_EXCLUDED));
-  const sel = selectDbTests(changedFiles, listTests(repo, 'tests/db'), (p) => readTextIfExists(repo.abs(p)), fullDb);
+  const sel = selectDbTests(changedFiles, listTests(repo, 'tests/db'), (p) => readFileIfFile(repo.abs(p)), fullDb);
   const applies = triggered && (fullDb || sel.run.length > 0);
   const command = !applies ? 'npm run test:db (sin pruebas relacionadas)' : sel.omitted.length === 0 ? 'npm run test:db' : `npm run test:db -- ${sel.run.join(' ')}`;
   return { gate: 'db', command, applies, available, omitted: applies ? sel.omitted : listTests(repo, 'tests/db') };

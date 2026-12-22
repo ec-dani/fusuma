@@ -51,9 +51,20 @@ Paso 0: CHG-009 ya está fusionado (PR 33) ; el primer paso tras la aprobación 
 - **DoD:** §2 y §3 (harness)
 - **Hecho cuando:** la skill `verification` y `CLAUDE.md` dicen que en local solo se ejecutan las pruebas DB relacionadas, cuándo se ejecuta la suite completa (`--full-db`), que la CI `db` es obligatoria y que su fallo se corrige con `back`; ningún permiso de push cambia.
 
+### P5 · Imports de directorio en la selección de pruebas DB
+
+- **Depende de:** P4
+- **Ficheros:** `scripts/harness/lib/harnesstests.ts`, `scripts/harness/lib/verify.ts`, `scripts/harness/test/units.test.ts`, `scripts/harness/test/flow.test.ts`
+- **Pruebas:** TP-19, HT-36, HT-37
+- **Comando:** `node --test --test-name-pattern="HT-3[67] (un import de directorio|verify resuelve)" scripts/harness/test/units.test.ts scripts/harness/test/flow.test.ts`
+- **TDD:** obligatorio
+- **Ciclo:** RED: un import sin extensión que apunta a un directorio con `index.ts` (`@/server/config`) lanza EISDIR en el lector real de `verify` y se cae el gate `db`; GREEN: el lector devuelve `null` para directorios y el candidato `/index.ts` se resuelve; REFACTOR: el mismo lector para `harness-tests`
+- **DoD:** §2 y §3 (harness)
+- **Hecho cuando:** un cambio en `src/server/config/index.ts` selecciona las pruebas DB que lo importan por el alias, sin excepción en el sistema de ficheros real (hallazgo B1 del `code-reviewer`).
+
 ## 3. Orden y paralelismo
 
-P1 a P4 en secuencia: cada una usa lo de la anterior.
+P1 a P5 en secuencia: cada una usa lo de la anterior.
 
 ## 4. Riesgos del plan
 
