@@ -20,7 +20,7 @@ No aplica a SEC: el workflow mantiene `permissions: contents: read`, sin secreto
 
 ## Clasificador IA
 
-No aplica.
+No aplica: el cambio no toca el contrato, el prompt, el esquema ni el modelo del clasificador.
 
 ## Funcionalidades afectadas
 
