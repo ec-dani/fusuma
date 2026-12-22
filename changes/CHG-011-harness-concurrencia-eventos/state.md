@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:43:08Z
 created_at: 2026-12-22T02:34:31Z
-updated_at: 2026-12-22T02:44:54Z
+updated_at: 2026-12-22T02:47:27Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-22T02:44:54Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Prueba HT-31 de la concurrencia | pending | — |
+| P1 | Prueba HT-31 de la concurrencia | done | #3 CHECK |
 | P2 | Concurrencia por evento y rama en `harness.yml` | pending | — |
 
 ## Historial
@@ -42,3 +42,5 @@ updated_at: 2026-12-22T02:44:54Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-22T02:46:37Z · Plan ajustado sin reabrir: P2 se funde en P1 (HC-08 exige cerrar en verde tras el RED y la prueba de CA-1 solo pasa con harness.yml cambiado). Criterios intactos.

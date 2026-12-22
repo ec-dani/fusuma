@@ -4,33 +4,33 @@
 
 ## 1. Estrategia
 
-Cambio de una línea en `harness.yml` guiado por una prueba. P1 escribe la prueba de nivel U (HT-31) y la ve fallar contra el workflow actual; P2 cambia el grupo de concurrencia y la deja en verde. HV-07 (REV-03) es manual y se hace en completion con el PR.
+Cambio de una línea en `harness.yml` guiado por una prueba. P1 escribe la prueba de nivel U (HT-31), la ve fallar contra el workflow actual, cambia el grupo de concurrencia y la deja en verde (P1); P2 solo añade un comentario. HV-07 (REV-03) es manual y se hace en completion con el PR.
 
 ## 2. Tareas
 
-### P1 · Prueba HT-31 de la concurrencia
+### P1 · Prueba HT-31 y concurrencia por evento y rama en `harness.yml`
 - **Depende de:** ninguna
-- **Ficheros:** `scripts/harness/test/ci-quality.test.ts`
-- **Pruebas:** TP-19, HT-31
+- **Ficheros:** `scripts/harness/test/ci-quality.test.ts`, `.github/workflows/harness.yml`
+- **Pruebas:** TP-19, HT-31, REV-03 (HV-07, manual en completion)
 - **Comando:** `node --test --test-name-pattern="HT-31" scripts/harness/test/ci-quality.test.ts`
 - **TDD:** obligatorio
 - **Ciclo:** RED solo en la prueba de CA-1 (el fichero real sin el grupo con evento); las de CA-2 (texto de ejemplo), CA-3 (conservación) y CA-4 (HARNESS_SPEC ya lo describe desde la especificación) son de salvaguarda y pasan desde el principio, así que `tdd red` se registra sobre la de CA-1. RED: la prueba `TP-19 HT-31 …` lee `.github/workflows/harness.yml` y falla porque el grupo es solo por rama; añade además las pruebas con textos de ejemplo (grupo solo por rama, sin `cancel-in-progress`) y la de conservación de jobs y de los grupos de `quality.yml` y `db.yml`
 - **DoD:** §2 y §3 (harness)
-- **Hecho cuando:** existe `checkHarnessConcurrency(texto)` exportada en la prueba, las pruebas de texto de ejemplo pasan y la del fichero real falla por la razón correcta (grupo sin evento).
+- **Hecho cuando:** `ci-quality.test.ts` pasa entero y `harness.yml` solo cambia en la línea del grupo y su comentario; el RED se registró con la prueba de CA-1 fallando por el grupo sin evento. P1 y el cambio del workflow van en una sola tarea porque HC-08 exige cerrar en verde tras el RED y la prueba de CA-1 solo pasa con el workflow cambiado.
 
-### P2 · Concurrencia por evento y rama en `harness.yml`
+### P2 · Comentario del motivo junto al grupo de concurrencia
+
 - **Depende de:** P1
 - **Ficheros:** `.github/workflows/harness.yml`
-- **Pruebas:** TP-19, HT-31, REV-03 (HV-07, manual en completion)
-- **Comando:** `node --test scripts/harness/test/ci-quality.test.ts`
-- **TDD:** obligatorio
-- **Ciclo:** GREEN: `group: harness-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}`; REFACTOR: comentario del motivo junto al grupo
+- **Pruebas:** TP-19, HT-31
+- **Comando:** `node --test --test-name-pattern="HT-31" scripts/harness/test/ci-quality.test.ts`
+- **TDD:** no aplica: solo un comentario YAML sin comportamiento; HT-31 sigue en verde
 - **DoD:** §2 y §3 (harness)
-- **Hecho cuando:** `ci-quality.test.ts` pasa entero y `harness.yml` solo cambia en esa línea y su comentario.
+- **Hecho cuando:** `harness.yml` explica en un comentario por qué el grupo incluye el evento y HT-31 pasa.
 
 ## 3. Orden y paralelismo
 
-P1 y P2 en secuencia; no hay paralelismo (un solo fichero de prueba y uno de workflow).
+P1 y P2 en secuencia.
 
 ## 4. Riesgos del plan
 
