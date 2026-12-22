@@ -4,7 +4,7 @@ title: "CLI `import:emails`"
 type: feature
 level: light
 source: backlog
-phase: implementation
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: t5-03-import-emails-cli
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T15:41:22Z
 created_at: 2026-12-22T15:21:32Z
-updated_at: 2026-12-22T17:09:23Z
+updated_at: 2026-12-22T17:09:50Z
 ---
 # Estado del cambio
 
@@ -39,6 +39,7 @@ updated_at: 2026-12-22T17:09:23Z
 | 2026-12-22T15:56:51Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-22T16:55:35Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-22T17:08:29Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
+| 2026-12-22T17:09:50Z | implementation | verification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
