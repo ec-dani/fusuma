@@ -57,6 +57,27 @@ describe("Intento real: la llamada a AI SDK", () => {
     expect(JSON.stringify(call.prompt)).not.toContain("t-7");
   });
 
+  it("AT-06 cada llamada, también la de un reintento, lleva gateway.disallowPromptTraining a true y ningún parámetro de muestreo", async () => {
+    const model = mockModel();
+    const classifier = createLiveClassifier(
+      { model, reasoning: "low" },
+      { generate: generateText },
+    );
+
+    await classifier.classify(HOSTILE, CONTEXT);
+    await classifier.classify(HOSTILE, CONTEXT);
+
+    expect(model.doGenerateCalls).toHaveLength(2);
+    for (const call of model.doGenerateCalls) {
+      expect(call.providerOptions).toEqual({
+        gateway: { disallowPromptTraining: true },
+      });
+      expect(call.temperature).toBeUndefined();
+      expect(call.topP).toBeUndefined();
+      expect(call.seed).toBeUndefined();
+    }
+  });
+
   it("AT-06 un acierto da categoría, confianza y motivo normalizados, con el modelo que respondió", async () => {
     const model = mockModel({
       modelId: "anthropic/respondio",

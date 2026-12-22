@@ -1019,7 +1019,7 @@ Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T1-05, T4-02, T
 
 **Criterios de aceptación:**
 
-- [ ] `generateText` con `Output.object`; modelo `CLASSIFIER_MODEL`; `reasoning` de la configuración; `maxOutputTokens` 2.000; `maxRetries: 0`; `timeout` 30 s; sin parámetros de muestreo; `providerOptions` desde un único módulo vacío por defecto.
+- [ ] `generateText` con `Output.object`; modelo `CLASSIFIER_MODEL`; `reasoning` de la configuración; `maxOutputTokens` 2.000; `maxRetries: 0`; `timeout` 30 s; sin parámetros de muestreo; `providerOptions` desde un único módulo (desde T4-12 fija `gateway.disallowPromptTraining: true`; antes estaba vacío).
 - [ ] `model_id` tomado de la respuesta; `warnings` del SDK registrados.
 - [ ] Errores traducidos a `invalid_output`, `timeout`, `rate_limited` (con `retry-after`), `provider_error`, `refused` y `config_error` usando los tipos y la `finishReason` de AI SDK.
 - [ ] Pruebas con el modelo simulado de AI SDK: AT-06 completa, AT-43 (paso del id y `model_id`) y un caso por código de error.
@@ -1149,6 +1149,8 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T2-08, T4-02**
 **Cubre:** RF-08
 
 #### T4-12 · Elección del modelo (D-07)
+
+**Estado:** hecha el 22/12/2026 en el cambio T4-12 (`changes/T4-12-modelo-gateway/`), con un resto de Dani por confirmar (VER-03): modelo `openai/gpt-5-mini` elegido por Dani, opción `disallowPromptTraining` implementada y documentada. Falta que Dani confirme el acceso al Gateway y el límite de gasto (VER-03); la validación con el modelo real es T4-13.
 
 Fase F4 · Tamaño **S** · Responsable: Dani · Depende de: **—**
 
