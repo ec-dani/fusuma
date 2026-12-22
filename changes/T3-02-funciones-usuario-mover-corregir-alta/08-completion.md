@@ -28,4 +28,4 @@ Decisión de calidad de dato abierta (S4 de la revisión de seguridad): el recor
 
 ## 7. Pull request
 
-Pendiente: se abre tras el permiso de Dani para el push. Título propuesto: `feat(db): funciones de usuario mover, marcar visto, corregir categoría y alta manual [T3-02]` (cita T3-03 y T3-05 en el cuerpo).
+[PR 30](https://github.com/ec-dani/fusuma/pull/30) · `feat(db): funciones de usuario mover, marcar visto, corregir categoría y alta manual [T3-02]` (cita T3-03 y T3-05 en el cuerpo).
