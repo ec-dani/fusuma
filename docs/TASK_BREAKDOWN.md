@@ -30,6 +30,7 @@ Dos reglas de [MVP_SCOPE](MVP_SCOPE.md) cambian cómo se abren algunos cambios:
 - **Cambios agrupados (DM-10).** T2-01, T2-02 y T2-03 se hacen en un solo cambio, `T2-01`; T2-04, T2-05 y T2-06, en otro, `T2-04`. El plan del cambio tiene una tarea P por cada tarea del backlog, con su TDD y su propia migración (DP-02). Los commits y el PR citan el id del cambio y nombran las demás en el cuerpo. Al cerrar, las fichas absorbidas quedan con «**Estado:** hecha en el cambio T2-01» (o T2-04).
 - **Cambio agrupado del carril L2 (21/12/2026).** Por petición de Dani, T4-06, T4-04 y T4-03 se hacen en un solo cambio, `T4-06`, con las mismas reglas que DM-10: una tarea P por cada tarea del backlog, commits y PR que citan el id del cambio y nombran las demás, y fichas absorbidas con «**Estado:** hecha en el cambio T4-06».
 - **Segundo cambio agrupado del carril L2 (21/12/2026).** T4-05, T4-07 y T4-08 se hacen en el cambio `T4-05`, con las mismas reglas y fichas absorbidas «hecha en el cambio T4-05».
+- **Tercer cambio agrupado del carril L2 (21/12/2026).** T3-06, T3-08 y T4-11 se hacen en el cambio `T3-06`, con las mismas reglas y fichas absorbidas «hecha en el cambio T3-06».
 
 ## 2. Índice
 
@@ -586,6 +587,8 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
 
 #### T2-11 · Clientes de Supabase y guardas de sesión
 
+**Estado:** hecha en el cambio T2-11 el 22/12/2026 (`changes/T2-11-sesion-clientes-guardas/`).
+
 Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
 
 **Referencias:** ARCHITECTURE §1, §6 · AD-02 · AD-03 · AD-05 · SECURITY_SPEC §2, §3.1
@@ -604,6 +607,8 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
 
 #### T2-12 · `proxy.ts`: refresco de sesión y redirección a login
 
+**Estado:** hecha en el cambio T2-11 el 22/12/2026 (`changes/T2-11-sesion-clientes-guardas/`).
+
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11**
 
 **Referencias:** ARCHITECTURE §6 · RF-39 · DP-05
@@ -621,6 +626,8 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11**
 **Cubre:** RF-39, SEC-06
 
 #### T2-13 · Acciones de inicio y cierre de sesión
+
+**Estado:** hecha en el cambio T2-11 el 22/12/2026 (`changes/T2-11-sesion-clientes-guardas/`).
 
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11**
 
@@ -762,6 +769,8 @@ Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 
 #### T3-06 · Función de sistema `import_email_tickets`
 
+**Estado:** hecha en el cambio T3-06 el 22/12/2026 (`changes/T3-06-db-import-summary-categories/`).
+
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 
 **Referencias:** DATA_MODEL §5.2 · RF-03 · INV-06 · R-08
@@ -803,6 +812,8 @@ Fase F3 · Tamaño **M** · Responsable: Agente · Depende de: **T2-10**
 
 
 #### T3-08 · Vista `ticket_summary`
+
+**Estado:** hecha en el cambio T3-06 el 22/12/2026 (`changes/T3-06-db-import-summary-categories/`).
 
 Fase F3 · Tamaño **S** · Responsable: Agente · Depende de: **T2-10**
 
@@ -1086,6 +1097,8 @@ Fase F4 · Tamaño **M** · Responsable: Agente + revisión de Dani · Depende d
 
 #### T4-10 · Script de evaluación `eval:classifier`
 
+**Estado:** hecha en el cambio T4-10 el 22/12/2026 (`changes/T4-10-eval-classifier/`).
+
 Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T4-08, T4-09**
 
 **Referencias:** AI_SPECIFICATION §9 · DP-06
@@ -1104,6 +1117,8 @@ Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T4-08, T4-09**
 **Cubre:** Habilitadora (sin requisito propio)
 
 #### T4-11 · Prueba de correspondencia de categorías
+
+**Estado:** hecha en el cambio T3-06 el 22/12/2026 (`changes/T3-06-db-import-summary-categories/`).
 
 Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T2-08, T4-02**
 
