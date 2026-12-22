@@ -31,4 +31,4 @@ Ninguno. Queda pendiente T3-09 (depende de T2-11, aún sin fusionar), que será 
 
 ## 7. Pull request
 
-<!-- RELLENAR: enlace al PR y título con el formato de DP-08. -->
+[PR 32](https://github.com/ec-dani/fusuma/pull/32) · `feat(eval): script eval:classifier de evaluación del clasificador [T4-10]` (formato de DP-08).
