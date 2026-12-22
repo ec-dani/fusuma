@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:20:27Z
 created_at: 2026-12-22T02:09:21Z
-updated_at: 2026-12-22T04:19:27Z
+updated_at: 2026-12-22T04:30:53Z
 ---
 # Estado del cambio
 
@@ -32,7 +32,7 @@ updated_at: 2026-12-22T04:19:27Z
 | P5 | Dominio del acceso: mensaje genérico y destino por rol (T2-13) | done | #13 CHECK |
 | P6 | Server Actions `signIn` y `signOut` (T2-13) | done | #16 CHECK |
 | P7 | Acceso por ruta y `matcher` del proxy (T2-12) | done | #19 CHECK |
-| P8 | `proxy.ts`: refresco de sesión y redirección (T2-12) | pending | — |
+| P8 | `proxy.ts`: refresco de sesión y redirección (T2-12) | done | #22 CHECK |
 
 ## Historial
 
