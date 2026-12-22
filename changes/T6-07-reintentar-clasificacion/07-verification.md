@@ -9,18 +9,18 @@ Resultado de `node scripts/harness/cli.ts verify T6-07`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 47.2 |
-| lint | `npm run lint` | ok | 66.9 |
-| format | `npm run format:check` | ok | 31.3 |
-| unit | `npm run test:unit` | falla | 71.9 |
+| typecheck | `npm run typecheck` | ok | 32.7 |
+| lint | `npm run lint` | ok | 47.8 |
+| format | `npm run format:check` | ok | 27.5 |
+| unit | `npm run test:unit` | ok | 105 |
 | db | `npm run test:db (sin pruebas relacionadas)` | no aplica | 0 |
-| e2e | `npm run test:e2e` | ok | 48.6 |
-| build | `npm run build` | ok | 37.3 |
-| audit | `npm audit --audit-level=high` | ok | 16 |
+| e2e | `npm run test:e2e` | ok | 174.4 |
+| build | `npm run build` | ok | 75.2 |
+| audit | `npm audit --audit-level=high` | ok | 23 |
 | harness-tests | `node --test (sin pruebas afectadas)` | no aplica | 0 |
-| harness | `node scripts/harness/cli.ts check --change T6-07` | ok | 4.9 |
+| harness | `node scripts/harness/cli.ts check --change T6-07` | ok | 10.9 |
 
-Commit verificado: `ef0f014f2cf2` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T23:39:57Z
+Commit verificado: `9849a20e9c0b` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T23:49:56Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
