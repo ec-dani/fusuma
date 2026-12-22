@@ -4,7 +4,7 @@ title: "Elección del modelo (D-07)"
 type: feature
 level: full
 source: backlog
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: t4-12-modelo-gateway
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-22T16:46:43Z
-updated_at: 2026-12-22T16:51:07Z
+updated_at: 2026-12-22T16:52:50Z
 ---
 # Estado del cambio
 
@@ -33,6 +33,7 @@ updated_at: 2026-12-22T16:51:07Z
 | 2026-12-22T16:46:43Z | — | discovery | Claude | Cambio creado |
 | 2026-12-22T16:50:09Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-22T16:51:07Z | impact | specification | Claude | Criterios de salida comprobados |
+| 2026-12-22T16:52:50Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 

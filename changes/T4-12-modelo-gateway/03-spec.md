@@ -51,7 +51,6 @@ Usa, sin cambiarlos: C-03 (`CLASSIFIER_MODEL` con la forma `creador/modelo`) y C
 | `docs/AI_SPECIFICATION.md` | Borrador v3 | pendiente | D-07 resuelto con el modelo elegido y su motivo; §3 y §3.1: `providerOptions` lleva `gateway.disallowPromptTraining: true`; §7: el 400 sin proveedor que cumpla es `config_error` |
 | `docs/TEST_PLAN.md` | Borrador v1.9 | pendiente | Filas AT-06, AT-09 y AT-43: este cambio añade pruebas (T4-12) |
 | `docs/DEPLOYMENT_PLAN.md` | (según su cabecera) | pendiente | Valor de `CLASSIFIER_MODEL` en Production |
-| `docs/TASK_BREAKDOWN.md` | (registro, sin versión) | — | (al cerrar) Ficha T4-12: criterios de código hechos; quedan los de Dani |
 
 ## 8. Decisiones abiertas
 
