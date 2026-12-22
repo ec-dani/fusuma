@@ -31,5 +31,5 @@ describe("import_email_tickets: concurrencia", () => {
         first.map((row) => row.ticket_id),
       );
     }
-  });
+  }, 240_000);
 });

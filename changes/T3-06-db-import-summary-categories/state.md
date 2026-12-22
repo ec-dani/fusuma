@@ -4,7 +4,7 @@ title: "Función de sistema `import_email_tickets`"
 type: feature
 level: full
 source: backlog
-phase: verification
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t3-06-db-import-summary-categories
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-21T21:55:50Z
 created_at: 2026-12-21T21:42:26Z
-updated_at: 2026-12-21T23:49:14Z
+updated_at: 2026-12-22T00:10:27Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-21T23:49:14Z
 | P5 | [T3-08] Vista `ticket_summary` | done | #14 CHECK |
 | P6 | [T4-11] Correspondencia de categorías (AT-42) | done | #15 CHECK |
 | P7 | [T3-06] Ajustes de la revisión de código (I1, I2, I3, M3) | done | #16 CHECK |
+| P8 | [T3-06] Tiempo de la prueba de concurrencia | done | #17 CHECK |
 
 ## Historial
 
@@ -49,6 +50,7 @@ updated_at: 2026-12-21T23:49:14Z
 | 2026-12-21T23:29:13Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-21T23:41:54Z | verification | implementation | Claude | Revisión de código: ajustes I1, I2, I3 y M3 (P7) |
 | 2026-12-21T23:49:14Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-22T00:03:08Z | verification | implementation | Claude | verify: AT-03 supera los 60 s (71 s); P8 sube su tiempo máximo |
 
 ## Bitácora
 

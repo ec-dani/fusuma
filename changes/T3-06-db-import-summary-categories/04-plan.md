@@ -78,9 +78,19 @@ Orden del carril: función de importación (T3-06, P1 a P4), vista (T3-08, P5) y
 - **DoD:** §2
 - **Hecho cuando:** las tres pruebas en verde y el hallazgo I1 resuelto.
 
+### P8 · [T3-06] Tiempo de la prueba de concurrencia
+
+- **Depende de:** P7
+- **Ficheros:** `tests/db/functions/import-concurrent.test.ts`
+- **Pruebas:** CA-4
+- **Comando:** `npm run test:db -- tests/db/functions/import-concurrent.test.ts`
+- **TDD:** no aplica: solo sube el tiempo máximo de una prueba que ya pasa; en `verify` tardó 71 s frente al límite de 60 s porque cada una de las diez rondas vacía las tablas con el CLI de Supabase
+- **DoD:** §2
+- **Hecho cuando:** CA-4 en verde dentro del límite nuevo.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7, en serie: dentro de un cambio va una tarea en curso a la vez. P5 y P6 no dependen de P1 a P4 y podrían ir antes si la función se bloqueara; P2 y P3 amplían la misma migración que crea P1 (un solo fichero para la función, escrito en pasos mientras esté sin fusionar; DP-02 prohíbe editarla ya fusionada).
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8, en serie: dentro de un cambio va una tarea en curso a la vez. P5 y P6 no dependen de P1 a P4 y podrían ir antes si la función se bloqueara; P2 y P3 amplían la misma migración que crea P1 (un solo fichero para la función, escrito en pasos mientras esté sin fusionar; DP-02 prohíbe editarla ya fusionada).
 
 ## 4. Riesgos del plan
 
