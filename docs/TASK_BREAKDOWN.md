@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.7, 20/12/2026 (T1-05: TP-21 en su ficha; T1-05 hecha). v1.6, 20/12/2026 (T1-04: TP-20 y REV-08 como pruebas propias; T1-04 hecha). v1.5, 19/12/2026 (CHG-001, alcance del MVP: ajustes de [MVP_SCOPE](MVP_SCOPE.md) §4 por DM-02 a DM-06, DM-08 y DM-10; T3-12 y T6-13 nuevas con lo recortado de T3-11 y T6-07; marca «Fuera del MVP»; oleadas recalculadas. v1.4: T1-01 hecha: casillas, VER-09 y REV-04. v1.3: T1-02 hecha en la base inicial; T1-09 valida el kit del harness. v1.2: decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
+| Estado | Borrador v1.8, 22/12/2026 (CHG-013: DM-11: T5-06 nueva; T6-11 y T7-01 fuera del MVP; T6-05 y T6-07 recortadas; dependencias de T8-01, T8-05 y T8-06). v1.7, 20/12/2026 (T1-05: TP-21 en su ficha; T1-05 hecha). v1.6, 20/12/2026 (T1-04: TP-20 y REV-08 como pruebas propias; T1-04 hecha). v1.5, 19/12/2026 (CHG-001, alcance del MVP: ajustes de [MVP_SCOPE](MVP_SCOPE.md) §4 por DM-02 a DM-06, DM-08 y DM-10; T3-12 y T6-13 nuevas con lo recortado de T3-11 y T6-07; marca «Fuera del MVP»; oleadas recalculadas. v1.4: T1-01 hecha: casillas, VER-09 y REV-04. v1.3: T1-02 hecha en la base inicial; T1-09 valida el kit del harness. v1.2: decisiones de planificación cerradas; T1-11 hecha; nota de pausa de Supabase en T8-08) |
 | Fuentes | Las 8 especificaciones de `docs/`; decisiones D-01 a D-07 y riesgos R-01 a R-16 de `analisis/` |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [TEST_PLAN](TEST_PLAN.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
-85 tareas pequeñas: 82 del núcleo en ocho fases y 3 opcionales. El MVP son 77 de ellas ([MVP_SCOPE](MVP_SCOPE.md) §2); las 8 restantes llevan la marca **Fuera del MVP** en su ficha y en el índice, y se hacen después de la entrega en el orden de MVP_SCOPE §3.1. Cada tarea dice qué hacer, a qué especificación remite por identificador, de qué depende, cómo se acepta y qué pruebas deja escritas. No repite el contenido de las especificaciones: cuando una tarea dice «DATA_MODEL §3.3», el detalle está allí.
+86 tareas pequeñas: 83 del núcleo en ocho fases y 3 opcionales. El MVP son 76 de ellas ([MVP_SCOPE](MVP_SCOPE.md) §2); las 10 restantes llevan la marca **Fuera del MVP** en su ficha y en el índice, y se hacen después de la entrega en el orden de MVP_SCOPE §3.1. Cada tarea dice qué hacer, a qué especificación remite por identificador, de qué depende, cómo se acepta y qué pruebas deja escritas. No repite el contenido de las especificaciones: cuando una tarea dice «DATA_MODEL §3.3», el detalle está allí.
 
 ## 1. Cómo leer una tarea
 
@@ -91,30 +91,31 @@ Dos reglas de [MVP_SCOPE](MVP_SCOPE.md) cambian cómo se abren algunos cambios:
 | T5-03 | CLI `import:emails` | F5 | S | Agente | T5-02 | 13 |
 | T5-04 | Server Actions de importar y reintentar | F5 | S | Agente | T2-11, T5-02 | 13 |
 | T5-05 | Server Action de alta manual | F5 | S | Agente | T2-11, T3-05, T5-01 | 12 |
+| T5-06 | El script de importación rechaza el clasificador falso fuera de local | F5 | S | Agente | T5-03 | — |
 | T6-01 | Layout autenticado y utilidades de presentación | F6 | S | Agente | T2-12, T2-13, T3-01 | 11 |
 | T6-02 | Pantalla de inicio de sesión | F6 | S | Agente | T6-01, T6-03 | 12 |
 | T6-03 | Arnés E2E y job de CI | F6 | M | Agente | T2-09, T2-13, T4-04 | 11 |
 | T6-04 | Tablero de solo lectura | F6 | M | Agente | T3-09, T6-01, T6-03 | 12 |
 | T6-05 | Mover tarjetas con arrastre, teclado y actualización optimista | F6 | M | Agente | T3-10, T6-04 | 13 |
 | T6-06 | Detalle del ticket | F6 | M | Agente | T3-09, T3-10, T6-01, T6-03 | 12 |
-| T6-07 | Acciones del detalle: estado y reintentar | F6 | S | Agente | T5-04, T6-06 | 14 |
+| T6-07 | Acciones del detalle: reintentar | F6 | S | Agente | T5-04, T6-06 | 14 |
 | T6-08 | Corrección de categoría y modal de Resuelto | F6 | M | Agente | T3-11, T6-06 | 13 |
 | T6-09 | Lista de administración con filtros | F6 | M | Agente | T3-09, T6-01, T6-03 | 12 |
 | T6-10 | Resumen estado × responsable | F6 | S | Agente | T6-09 | 13 |
-| T6-11 | Importación desde administración | F6 | S | Agente | T5-04, T6-09 | 14 |
+| T6-11 | Importación desde administración (fuera del MVP) | F6 | S | Agente | T5-04, T6-09 | — |
 | T6-12 | Formulario de alta manual | F6 | S | Agente | T5-05, T6-01, T6-03 | 13 |
 | T6-13 | Acciones de revisión del detalle: confirmar y asignar (fuera del MVP) | F6 | S | Agente | T3-12, T6-07 | — |
-| T7-01 | Cierre de la suite de aceptación automatizada | F7 | M | Agente | T1-07, T2-14, T4-11, T5-03, T6-05, T6-07, T6-08, T6-10, T6-11, T6-12 | 15 |
+| T7-01 | Cierre de la suite de aceptación automatizada (fuera del MVP) | F7 | M | Agente | T1-07, T2-14, T4-11, T5-03, T6-05, T6-07, T6-08, T6-10, T6-11, T6-12 | — |
 | T7-02 | Auditoría de seguridad (fuera del MVP) | F7 | S | Agente | T7-01 | — |
 | T7-03 | Accesibilidad y navegadores (fuera del MVP) | F7 | S | Agente | T7-01 | — |
 | T7-04 | Validación con el pool (AT-39) | F7 | S | Agente con la clave de Dani | T4-13 | 12 |
 | T7-05 | Ensayo general local con el modelo real | F7 | S | Agente con la clave de Dani | T5-03, T7-04 | 14 |
-| T8-01 | Proyecto Supabase de producción | F8 | S | Dani | T1-07, T2-14, T4-11, T5-03, T6-05, T6-07, T6-08, T6-10, T6-11, T6-12 | 15 |
+| T8-01 | Proyecto Supabase de producción | F8 | S | Dani | T2-06 | 15 |
 | T8-02 | Migraciones en producción | F8 | S | Dani + agente | T8-01 | 16 |
 | T8-03 | Seed de producción | F8 | S | Dani | T8-02 | 17 |
 | T8-04 | Configuración de Vercel para producción | F8 | S | Dani | T1-08, T4-12, T8-01 | 16 |
-| T8-05 | Despliegue de producción | F8 | S | Dani + agente | T7-01, T7-05, T8-03, T8-04 | 18 |
-| T8-06 | Importación del pool en producción | F8 | S | Dani | T8-05 | 19 |
+| T8-05 | Despliegue de producción | F8 | S | Dani + agente | T1-07, T2-14, T4-11, T5-03, T6-05, T6-07, T6-08, T6-10, T6-12, T7-05, T8-03, T8-04 | 18 |
+| T8-06 | Importación del pool en producción | F8 | S | Dani | T5-06, T8-05 | 19 |
 | T8-07 | Pruebas de humo en producción (AT-40) | F8 | S | Dani + agente | T8-06 | 20 |
 | T8-08 | README final y entrega | F8 | S | Agente + revisión de Dani | T8-07 | 21 |
 | T8-09 | Comprobación del día de entrega | F8 | S | Dani | T8-08 | 22 |
@@ -1296,6 +1297,24 @@ Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-05, T
 **Cubre:** RF-05, RF-12, RF-23, SEC-07, SEC-15
 
 
+#### T5-06 · El script de importación rechaza el clasificador falso fuera de local
+
+Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T5-03**
+
+**Referencias:** ARCHITECTURE §5.1, §7.1 · RF-02 · RF-06 · DM-11
+
+**Alcance:** Guarda en `scripts/import-emails.ts`. La importación de producción se hace por terminal, donde `VERCEL_ENV` no está definida, así que un `CLASSIFIER_MODE=fake` por error llenaría la base de clasificaciones falsas que la importación no vuelve a clasificar.
+
+**Criterios de aceptación:**
+
+- [ ] Con `CLASSIFIER_MODE=fake` y una URL de Supabase cuyo host no es `localhost`, `127.0.0.1` ni `[::1]`, el script termina con código 2 antes de leer el pool o crear tickets y explica el motivo sin imprimir valores (TP-24).
+- [ ] Con `fake` y base local, y con `live` contra cualquier base, se comporta como hasta ahora (TP-24).
+- [ ] README: la guarda, junto al uso del script.
+
+**Pruebas:** TP-24
+
+**Cubre:** RF-02, RF-06
+
 ### F6. Frontend
 
 #### T6-01 · Layout autenticado y utilidades de presentación
@@ -1392,7 +1411,7 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-10, T6-04**
 
 **Criterios de aceptación:**
 
-- [ ] `@dnd-kit` con sensores de puntero y teclado; menú «Mover a…» en cada tarjeta.
+- [ ] Menú «Mover a…» en cada tarjeta, manejable con puntero y teclado. Sin arrastre ni `@dnd-kit` (DM-11).
 - [ ] Cambio optimista; si el servidor rechaza, la tarjeta vuelve y aparece un aviso.
 - [ ] Persiste tras recargar; foco visible en todo momento.
 - [ ] AT-20 y AT-21 en E2E.
@@ -1422,25 +1441,25 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T3-10, T
 
 **Cubre:** RF-09, RF-19, RF-36, RF-40, RNF-12, SEC-11
 
-#### T6-07 · Acciones del detalle: estado y reintentar
+#### T6-07 · Acciones del detalle: reintentar
 
 Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T5-04, T6-06**
 
-**Referencias:** RF-25 · RF-35 · D-05
+**Referencias:** RF-25 · DM-11
 
-**Alcance:** Controles de trabajo en el detalle según el rol. «Confirmar» y «Asignar categoría» pasan a T6-13, fuera del MVP (DM-02).
+**Alcance:** «Reintentar» en el detalle. El selector de estado queda fuera (DM-11): el responsable mueve sus tickets desde el tablero (T6-05). «Confirmar» y «Asignar categoría» pasan a T6-13, fuera del MVP (DM-02).
 
 **Criterios de aceptación:**
 
-- [ ] Selector de estado para el responsable (sus tickets) y el administrador (todos).
 - [ ] Solo administrador: «Reintentar» solo en «Sin clasificar».
 - [ ] Los controles que el rol no puede usar no se muestran.
+- [ ] `export const maxDuration = 300` (literal) en la ruta que aloja la acción de reintentar, con una prueba que lo compara con `INGEST_MAX_DURATION_SECONDS` (viene de T6-11, DM-11).
 - [ ] Deja un hueco de componente para las acciones de revisión de T6-13.
 - [ ] AT-10 en E2E.
 
 **Pruebas:** AT-10 (E2E)
 
-**Cubre:** RF-25, RF-35
+**Cubre:** RF-25
 
 #### T6-08 · Corrección de categoría y modal de Resuelto
 
@@ -1504,6 +1523,8 @@ Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T6-09**
 
 #### T6-11 · Importación desde administración
 
+**Fuera del MVP** (DM-11): el script de T5-03 cubre RF-02. En pausa, con P1 y P2 hechas en la rama `t6-11-importacion-admin`, sin fusionar. El criterio de `maxDuration` del reintento pasa a T6-07.
+
 Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T5-04, T6-09**
 
 **Referencias:** RF-02 · RF-37
@@ -1566,6 +1587,8 @@ Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T3-12, T6-07**
 
 Fase F7 · Tamaño **M** · Responsable: Agente · Depende de: **T1-07, T2-14, T4-11, T5-03, T6-05, T6-07, T6-08, T6-10, T6-11, T6-12**
 
+**Fuera del MVP** (DM-11): la sustituye una ejecución de CI en verde sobre `main` antes de desplegar (T8-05).
+
 **Referencias:** ACCEPTANCE_TESTS §1 a §9 · TEST_PLAN §6
 
 **Alcance:** Comprobar que las pruebas automáticas del MVP existen, se trazan por id y pasan de forma estable.
@@ -1624,6 +1647,8 @@ Fase F7 · Tamaño **S** · Responsable: Agente · Depende de: **T7-01**
 
 Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende de: **T4-13**
 
+**Se ejecuta en un solo cambio con T7-05** (DM-11): el cambio toma el id `T7-04`, con una sola ejecución con el modelo real.
+
 **Referencias:** AI_SPECIFICATION §9 · AT-39 · D-07
 
 **Alcance:** Medir una sola vez el clasificador final contra la clasificación esperada del pool.
@@ -1641,6 +1666,8 @@ Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende 
 #### T7-05 · Ensayo general local con el modelo real
 
 Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende de: **T5-03, T7-04** (no espera a T7-01, DM-04)
+
+**Se ejecuta en el cambio de T7-04** (DM-11). La importación de este ensayo es la única ejecución: el acierto de AT-39 se cuenta comparando `model_category_code` de la base local con `tests/fixtures/pool-expected.json`.
 
 **Referencias:** RNF-10 · RNF-13 · ARCHITECTURE §9
 
@@ -1661,11 +1688,11 @@ Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende 
 
 #### T8-01 · Proyecto Supabase de producción
 
-Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T1-07, T2-14, T4-11, T5-03, T6-05, T6-07, T6-08, T6-10, T6-11, T6-12** (las mismas que T7-01, DM-04)
+Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T2-06** (DM-11)
 
 **Referencias:** ARCHITECTURE §8 · SECURITY_SPEC §2 · DEPLOYMENT_PLAN §5 · DP-11 · R-01
 
-**Alcance:** Crear el proyecto Supabase Free lo más tarde posible para no consumir la ventana de pausa: en paralelo al cierre de la suite (T7-01), no después (DM-04).
+**Alcance:** Crear el proyecto Supabase Free lo más tarde posible para no consumir la ventana de pausa: en paralelo al resto de tareas, no después (DM-04, DM-11).
 
 **Criterios de aceptación:**
 
@@ -1738,7 +1765,7 @@ Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T1-08, T4-12, T8-
 
 #### T8-05 · Despliegue de producción
 
-Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T7-01, T7-05, T8-03, T8-04** (sin T7-02 ni T7-03, DM-03)
+Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T1-07, T2-14, T4-11, T5-03, T6-05, T6-07, T6-08, T6-10, T6-12, T7-05, T8-03, T8-04** (sin T6-11 ni T7-01, DM-11; sin T7-02 ni T7-03, DM-03)
 
 **Referencias:** DEPLOYMENT_PLAN §7 · RNF-04
 
@@ -1756,7 +1783,7 @@ Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T7-01, T
 
 #### T8-06 · Importación del pool en producción
 
-Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T8-05**
+Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T5-06, T8-05**
 
 **Referencias:** RF-06 · RNF-10 · DEPLOYMENT_PLAN §6 · DP-12
 
@@ -1764,10 +1791,10 @@ Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T8-05**
 
 **Criterios de aceptación:**
 
-- [ ] Importación desde `/admin`: 50 creados, 50 clasificados, 0 fallidos y duración < 120 s según el informe.
+- [ ] Importación por terminal (`npm run import:emails`, `live`) contra producción: el destino impreso es el de producción; 50 creados, 50 clasificados, 0 fallidos y duración < 120 s según el informe (DM-11).
 - [ ] Si hay fallidos: «Reintentar» hasta dejar 0 «Sin clasificar».
 - [ ] Volcado `supabase db dump --data-only` guardado fuera del repositorio (VER-06).
-- [ ] Logs de Vercel revisados sin contenido de correos (REV-02).
+- [ ] Salida del script y logs de Vercel revisados sin contenido de correos (REV-02).
 
 **Pruebas:** VER-06, REV-02
 

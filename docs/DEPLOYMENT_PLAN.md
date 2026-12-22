@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.3, 19/12/2026 (CHG-001, alcance del MVP: los pasos 1 a 4 de §7 empiezan en paralelo al cierre de la suite, DM-04; T7-02 y T7-03 no bloquean el despliegue, DM-03; despliegue de lo posterior al MVP, MR-03). v1.2: DP-13 decidida, sin mecanismo para mantener activo el proyecto, solo nota |
+| Estado | Borrador v1.4, 22/12/2026 (CHG-013: DM-11: el pool se importa por terminal). v1.3, 19/12/2026 (CHG-001, alcance del MVP: los pasos 1 a 4 de §7 empiezan en paralelo al cierre de la suite, DM-04; T7-02 y T7-03 no bloquean el despliegue, DM-03; despliegue de lo posterior al MVP, MR-03). v1.2: DP-13 decidida, sin mecanismo para mantener activo el proyecto, solo nota |
 | Fuentes | [ARCHITECTURE](ARCHITECTURE.md) §7, §8, §9 · [DATA_MODEL](DATA_MODEL.md) §7, §8 · [SECURITY_SPEC](SECURITY_SPEC.md) §4 · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) AT-40 y §10 · `analisis/05-riesgos.md` (R-01, R-02, R-09) · documentación de Vercel y Supabase citada al final |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [MVP_SCOPE](MVP_SCOPE.md) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) (T1-08, F8) · [TEST_PLAN](TEST_PLAN.md) §3.2 (VER-xx) |
 
@@ -28,9 +28,9 @@ Las variables y su significado están en [ARCHITECTURE](ARCHITECTURE.md) §7; aq
 | `NEXT_PUBLIC_SUPABASE_URL` | URL local | URL local | — | Sí | Temporal (§5) |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clave local | Clave local | — | Sí | Temporal |
 | `SUPABASE_SECRET_KEY` | Clave local | Clave local | **Nunca** | Sí, solo en Production (VER-01) | Temporal |
-| `AI_GATEWAY_API_KEY` | Sí, para `live` y evaluación | **Nunca** | **Nunca** | **No**: OIDC (AI_SPECIFICATION §2.1) | Solo si se importa por CLI |
-| `CLASSIFIER_MODE` | `fake` o `live` | `fake` | — | `live` | — |
-| `CLASSIFIER_MODEL` | Sí, en `live` | — | — | Sí (T4-12) | — |
+| `AI_GATEWAY_API_KEY` | Sí, para `live` y evaluación | **Nunca** | **Nunca** | **No**: OIDC (AI_SPECIFICATION §2.1) | Temporal, para importar (T8-06) |
+| `CLASSIFIER_MODE` | `fake` o `live` | `fake` | — | `live` | `live` |
+| `CLASSIFIER_MODEL` | Sí, en `live` | — | — | Sí (T4-12) | El mismo |
 | `CLASSIFIER_REASONING`, `CLASSIFIER_CONCURRENCY`, `LOW_CONFIDENCE_THRESHOLD` | Por defecto | Por defecto | — | Por defecto salvo que la validación diga otra cosa | — |
 | `DEMO_PASSWORD` | Sí | Cualquier valor | — | **Nunca** | Temporal, solo para el seed |
 
@@ -113,15 +113,15 @@ El despliegue de Vercel y `supabase db push` no son atómicos. Para que la versi
 | Dato | Cómo | Cuándo | Verificación |
 | --- | --- | --- | --- |
 | Usuarios demo y categorías | `npm run seed` contra producción (T8-03) | Tras las migraciones | Los 5 usuarios inician sesión; las categorías tienen su responsable |
-| Pool de 50 correos | Importación desde `/admin` (T8-06) | Tras el primer despliegue con configuración | Informe: 50 creados, 50 clasificados, 0 fallidos, duración < 120 s (RNF-10, DP-10) |
+| Pool de 50 correos | `npm run import:emails` contra producción (T8-06) | Tras el primer despliegue con configuración | Informe: 50 creados, 50 clasificados, 0 fallidos, duración < 120 s (RNF-10, DP-10) |
 | Fallidos, si los hay | «Reintentar» desde el detalle | Inmediatamente | 0 «Sin clasificar» (RF-06) |
 | Copia | `supabase db dump --data-only` | Tras la importación | VER-06 |
 
-La importación se hace desde `/admin` y no por CLI porque así ejercita el camino real de producción: OIDC de AI Gateway, límite de duración de la función y región. La CLI (`npm run import:emails`) queda como alternativa si la acción fallara por tiempo; necesitaría `AI_GATEWAY_API_KEY` y la clave secreta en local.
+La importación se hace por terminal (DM-11), con la clave secreta y `AI_GATEWAY_API_KEY` en un fichero local no versionado que se borra al terminar y `CLASSIFIER_MODE=live`. Antes hace falta T5-06, que impide guardar clasificaciones falsas en una base que no sea local. Así no se ejercita en producción el OIDC de AI Gateway con 50 llamadas: lo comprueban el alta manual o «Reintentar» tras el despliegue.
 
 ## 7. Puesta en producción paso a paso
 
-**Condiciones de partida:** los pasos 1 a 4 (T8-01 a T8-04) empiezan cuando están fusionadas las dependencias de T7-01, en paralelo al cierre de la suite (DM-04); el paso 5 (T8-05) espera al hito H7, es decir, a T7-01 y al ensayo general T7-05. Si después del paso 2 se fusiona en `main` una migración nueva (por ejemplo, una corrección que salga de T7-01 o de T7-05), antes del paso 5 se repite el paso 2 con su verificación (VER-04, TP-04). Además: DP-04 decidida (DP-16 ya lo está; la región, DP-11, se elige en el paso 1); modelo elegido (T4-12) y AT-39 en verde (T7-04). La auditoría de seguridad (T7-02) y la accesibilidad con axe (T7-03) no bloquean el despliegue: van después del MVP (DM-03).
+**Condiciones de partida:** los pasos 1 a 4 (T8-01 a T8-04) van en paralelo al resto de tareas (DM-04, DM-11); el paso 5 (T8-05) espera al hito H7, es decir, a sus dependencias fusionadas, a una ejecución de CI en verde sobre `main` y al ensayo general T7-05. Si después del paso 2 se fusiona en `main` una migración nueva (por ejemplo, una corrección que salga de T7-05), antes del paso 5 se repite el paso 2 con su verificación (VER-04, TP-04). Además: DP-04 decidida (DP-16 ya lo está; la región, DP-11, se elige en el paso 1); modelo elegido (T4-12) y AT-39 en verde (T7-04). La auditoría de seguridad (T7-02) y la accesibilidad con axe (T7-03) no bloquean el despliegue: van después del MVP (DM-03).
 
 | # | Tarea | Acción | Verificación | Si falla |
 | --- | --- | --- | --- | --- |
@@ -130,7 +130,7 @@ La importación se hace desde `/admin` y no por CLI porque así ejercita el cami
 | 3 | T8-03 | Seed de producción (§6). | Los 5 usuarios inician sesión. | El seed es idempotente: corregir y repetir. |
 | 4 | T8-04 | Variables, región y control de gasto en Vercel (§2, §5). | VER-01, VER-03, VER-05. | Corregir las variables. |
 | 5 | T8-05 | Redesplegar `main` para que tome las variables. | Arranque sin error de configuración; TP-03 contra la URL; login de los 5 usuarios. | Instant Rollback o corregir variables y redesplegar (§9). |
-| 6 | T8-06 | Importar el pool y volcar los datos (§6). | Informe correcto; 0 sin clasificar; VER-06; REV-02 en los logs. | Reintentar los fallidos; si la acción supera el tiempo, la importación es reanudable: repetirla o usar la CLI. |
+| 6 | T8-06 | Importar el pool y volcar los datos (§6). | Informe correcto; 0 sin clasificar; VER-06; REV-02 en los logs. | Reintentar los fallidos con «Reintentar»; si el script se corta, repetirlo clasifica los pendientes. |
 | 7 | T8-07 | Pruebas de humo contra la URL pública. | AT-40 en verde. | Según el fallo, §9. |
 | 8 | T8-08 | README final, lista de ACCEPTANCE_TESTS §10 y nota sobre la pausa de Supabase para el correo de entrega. | REV-01. | |
 | 9 | T8-09 | Comprobación del día de entrega (§10). | VER-07. | Restaurar el proyecto Supabase desde el panel y repetir los pasos 5 y 7. |

@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.1, 19/12/2026 (D-07) |
+| Estado | Borrador v1.2, 22/12/2026 (CHG-013: DM-11: la importación se lanza por script). v1.1, 19/12/2026 (D-07) |
 | Fuentes | Enunciado `Prueba técnica Fusuma.pdf`; análisis en `analisis/00` a `analisis/06` |
 | Documentos relacionados | [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) · [DOMAIN_MODEL](DOMAIN_MODEL.md) · [ARCHITECTURE](ARCHITECTURE.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) |
 
@@ -88,7 +88,7 @@ flowchart LR
 | Inicio de sesión | `/login` | Todos | Email y contraseña. Sin registro. |
 | Tablero | `/board` | Responsable | Kanban de cuatro columnas con sus tickets. Tarjeta: asunto, remitente, fecha y marca «Reasignado» si aplica. |
 | Detalle de ticket | `/tickets/[id]` | Responsable (los suyos) y administrador | Correo completo, clasificación (categoría vigente y propuesta por el modelo, confianza, motivo), estado, historial. Acciones según rol. |
-| Administración | `/admin` | Administrador | Resumen estado × responsable, lista filtrable de todos los tickets, acceso a importación y alta. |
+| Administración | `/admin` | Administrador | Resumen estado × responsable, lista filtrable de todos los tickets, acceso al alta. La importación se lanza por script (DM-11). |
 | Alta manual | `/admin/tickets/new` | Administrador | Formulario de remitente (nombre y email), asunto y cuerpo. |
 | Aciertos del modelo | `/admin/accuracy` | Administrador | Opcional: correcciones frente a propuestas del modelo. |
 
