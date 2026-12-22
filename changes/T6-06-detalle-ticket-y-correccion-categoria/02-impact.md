@@ -24,7 +24,7 @@ No aplica: solo se muestran los resultados guardados (categoría del modelo, con
 
 ## Funcionalidades afectadas
 
-Nuevas: `/tickets/[id]` (detalle, historial, marca de visto, corrección de categoría con modal). Existentes: `src/app/tickets/layout.tsx` (T6-01) envuelve la página sin cambios. T6-04, T6-09 y T6-12 enlazan a esta ruta. Pruebas que deben seguir en verde: TP-11, AT-30, AT-33 (`/tickets/<id>` sin sesión va a `/login`), AT-15 y AT-16 de base de datos.
+Nuevas: `/tickets/[id]` (detalle, historial, marca de visto, corrección de categoría con modal). Existentes: `src/app/tickets/layout.tsx` (T6-01) envuelve la página sin cambios. T6-04, T6-09 y T6-12 enlazan a esta ruta. Pruebas que deben seguir en verde: TP-11, AT-30, AT-33 (`/tickets/<id>` sin sesión va a `/login`), AT-15 y AT-16 de base de datos. Los E2E nuevos comparten base de datos y puerto con `auth-redirects.spec.ts` (AT-33); cada spec nueva reinicia los datos con `resetData()` en `beforeAll` y se ejecuta con el candado `.worktrees/.db-lock`.
 
 ## Dependencias y contratos
 

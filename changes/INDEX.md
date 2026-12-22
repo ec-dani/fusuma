@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T6-06](T6-06-detalle-ticket-y-correccion-categoria/state.md) | Detalle del ticket | feature | planning | — | — | `t6-06-detalle-ticket-y-correccion-categoria` |
+| [T6-06](T6-06-detalle-ticket-y-correccion-categoria/state.md) | Detalle del ticket | feature | specification | — | — | `t6-06-detalle-ticket-y-correccion-categoria` |
 
 ## Cambios cerrados
 
