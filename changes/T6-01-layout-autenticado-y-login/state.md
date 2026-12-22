@@ -4,7 +4,7 @@ title: "Layout autenticado y utilidades de presentación"
 type: feature
 level: full
 source: backlog
-phase: verification
+phase: completion
 blocked: false
 blocked_reason: ""
 branch: t6-01-layout-autenticado-y-login
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:27:46Z
 created_at: 2026-12-22T12:39:07Z
-updated_at: 2026-12-22T15:48:08Z
+updated_at: 2026-12-22T17:19:43Z
 ---
 # Estado del cambio
 
@@ -47,6 +47,7 @@ updated_at: 2026-12-22T15:48:08Z
 | 2026-12-22T13:27:46Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación c8295f70) |
 | 2026-12-22T14:50:02Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-22T15:21:19Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-22T17:19:43Z | verification | completion | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
