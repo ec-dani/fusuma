@@ -4,7 +4,7 @@ title: "Script de evaluación `eval:classifier`"
 type: feature
 level: full
 source: backlog
-phase: impact
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: t4-10-eval-classifier
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-22T02:55:56Z
-updated_at: 2026-12-22T02:57:04Z
+updated_at: 2026-12-22T02:58:02Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-22T02:57:04Z
 | --- | --- | --- | --- | --- |
 | 2026-12-22T02:55:56Z | — | discovery | Claude | Cambio creado |
 | 2026-12-22T02:57:04Z | discovery | impact | Claude | Criterios de salida comprobados |
+| 2026-12-22T02:58:02Z | impact | specification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
