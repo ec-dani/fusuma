@@ -9,17 +9,17 @@ Resultado de `node scripts/harness/cli.ts verify T3-07`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 18.5 |
-| lint | `npm run lint` | ok | 25.7 |
-| format | `npm run format:check` | ok | 6 |
-| unit | `npm run test:unit` | ok | 27.2 |
-| db | `npm run test:db` | ok | 138 |
+| typecheck | `npm run typecheck` | ok | 31.1 |
+| lint | `npm run lint` | ok | 30.3 |
+| format | `npm run format:check` | ok | 8.7 |
+| unit | `npm run test:unit` | ok | 39.4 |
+| db | `npm run test:db` | ok | 199 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 20.4 |
-| audit | `npm audit --audit-level=high` | ok | 10.7 |
-| harness | `node scripts/harness/cli.ts check --change T3-07` | ok | 3.6 |
+| build | `npm run build` | ok | 23.6 |
+| audit | `npm audit --audit-level=high` | ok | 11.5 |
+| harness | `node scripts/harness/cli.ts check --change T3-07` | ok | 4.9 |
 
-Commit verificado: `dae14e206fae` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T00:31:13Z
+Commit verificado: `860df9952d72` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T02:10:10Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
@@ -108,4 +108,3 @@ Hallazgos menores, sin aplicar en este cambio:
 - `tests/db/schema/at-41-migrations.test.ts`: añade `classification_functions` a la lista esperada de migraciones (P8, hallazgo de `verify`).
 - `tests/db/schema/tp-04-trigger-functions.test.ts`: limita su selección a funciones de trigger (P8). Decisión propuesta, para tu revisión (ver `08-completion.md`).
 - `tests/unit/tickets/doubles.ts` y `tests/db/functions/helpers.ts`: ayudas compartidas de las pruebas de P1 a P7, añadidas al plan.
-
