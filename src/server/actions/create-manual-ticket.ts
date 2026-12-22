@@ -69,6 +69,11 @@ export async function createManualTicket(
     },
   );
   if (!created.ok) return created;
+  // La función devuelve el id (uuid): cualquier otra cosa es un fallo interno y no se clasifica.
+  if (typeof created.data !== "string" || created.data === "") {
+    logFailure("createManualTicket", "internal_error");
+    return fail("internal_error");
+  }
 
   // El ticket ya existe: si la clasificación falla se informa, no se deshace (DD-5).
   const classification = await classifyCreated({

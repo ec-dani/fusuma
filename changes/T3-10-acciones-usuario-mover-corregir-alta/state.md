@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:48:30Z
 created_at: 2026-12-22T10:38:15Z
-updated_at: 2026-12-22T11:18:59Z
+updated_at: 2026-12-22T11:20:22Z
 ---
 # Estado del cambio
 
@@ -35,6 +35,7 @@ updated_at: 2026-12-22T11:18:59Z
 | P8 | `createManualTicket`: rol y validación | done | #24 CHECK |
 | P9 | `createManualTicket`: clasificación, fallo y log sin contenido | done | #27 CHECK |
 | P10 | Contrato de los ficheros de acciones | done | #28 CHECK |
+| P11 | Endurecimiento por la revisión: id devuelto por la función y contrato de exportaciones | done | #31 CHECK |
 
 ## Historial
 
@@ -62,3 +63,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-22T11:15:09Z · P9: en el RED solo falló la prueba de classified; las de unclassified y la del log sin contenido pasaron de entrada (el código mínimo ya devolvía unclassified y no registraba contenido) y quedan como regresión de CA-13 y CA-15. La acción usa getClassifier() de @/server/classifier (que equivale a createClassifier(getConfig().classifier) con caché), no createClassifier directamente (DD-8).
 - 2026-12-22T11:16:15Z · P10: el contrato de los ficheros de acciones (solo el alta importa el cliente de sistema; use server y solo funciones asíncronas) pasa de entrada porque P2 a P9 ya lo cumplen; no hay RED natural, queda como regresión de CA-16 leyendo el código fuente.
 - 2026-12-22T11:17:08Z · CA-6 dice «una de las cinco» categorías pero CATEGORY_CODES tiene cuatro (reservas, facturacion, incidencias, acceso). Cambiar el texto del criterio invalida la aprobación (HC-06), así que se deja y la prueba y el código usan las cuatro reales; corregir en la consolidación.
+- 2026-12-22T11:20:21Z · P11: la parte del contrato de exportaciones (S3 de seguridad) pasó de entrada porque los ficheros ya cumplen; la prueba sintética demuestra que la regla detecta export con llaves, por defecto y reexportaciones. Revisión de seguridad: S1 (alta sin límite de frecuencia ni idempotencia) se acepta en el MVP y se propone deshabilitar el botón en T6-12; S2 (ticketId en el log del clasificador) se descarta porque SEC-13 prohíbe contenido de correos y respuestas del modelo, no ids; S4 (revalidar con false) y S5 (VER del Origin en POST) se anotan.

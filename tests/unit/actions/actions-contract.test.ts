@@ -15,6 +15,13 @@ function source(file: string): string {
   return readFileSync(join(DIR, file), "utf8");
 }
 
+/** Exportaciones que no son `export async function` ni `export type`: podrían quedar expuestas como acción. */
+function disallowedExports(code: string): string[] {
+  return [
+    ...code.matchAll(/^export\s+(?!async function\b|type\b)[^\n]*/gm),
+  ].map((match) => match[0]);
+}
+
 describe("ficheros de acciones de usuario", () => {
   it("TP-10 solo create-manual-ticket.ts importa el cliente de sistema", () => {
     const importing = FILES.filter((file) =>
@@ -29,13 +36,26 @@ describe("ficheros de acciones de usuario", () => {
     for (const file of FILES) {
       const code = source(file);
       expect(code.startsWith('"use server";'), file).toBe(true);
-      const exports = [
-        ...code.matchAll(/^export\s+(?!type\b)(\w+(?:\s+\w+)?)/gm),
-      ].map((match) => match[1]);
-      expect(exports.length, file).toBeGreaterThan(0);
-      for (const kind of exports) {
-        expect(kind, file).toMatch(/^async function/);
-      }
+      expect(code, file).toMatch(/^export async function /m);
+      expect(disallowedExports(code), file).toEqual([]);
     }
+  });
+
+  it("TP-10 el contrato detecta export con llaves, por defecto, de reexportación, constantes y funciones síncronas", () => {
+    for (const code of [
+      "export { helper };",
+      "export default function () {}",
+      'export * from "./otro";',
+      "export const LIMIT = 3;",
+      "export function sync() {}",
+      "export class Algo {}",
+    ]) {
+      expect(disallowedExports(code), code).toHaveLength(1);
+    }
+    expect(
+      disallowedExports(
+        "export async function ok() {}\nexport type Estado = string;",
+      ),
+    ).toEqual([]);
   });
 });

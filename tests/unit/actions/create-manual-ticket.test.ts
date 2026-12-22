@@ -385,3 +385,30 @@ describe("createManualTicket: clasificación", () => {
     }
   });
 });
+
+describe("createManualTicket: respuesta de la función", () => {
+  it("AT-12 createManualTicket con una función que no devuelve un id de ticket da internal_error, no crea el cliente de sistema y no clasifica", async () => {
+    for (const data of [null, undefined, 42, true, { id: NEW_ID }, ""]) {
+      const d = installDoubles({
+        who: "admin",
+        rpcResult: { data, error: null },
+      });
+      const { createManualTicket } = await load();
+
+      const result = await createManualTicket(null, validForm());
+
+      expect(result).toEqual({
+        ok: false,
+        error: "internal_error",
+        message: GENERIC_ERROR_MESSAGE,
+      });
+      expect(createSystemClient).not.toHaveBeenCalled();
+      expect(classifyTickets).not.toHaveBeenCalled();
+      expect(JSON.stringify(d.consoleError.mock.calls)).toContain(
+        "[actions] createManualTicket falló: internal_error",
+      );
+      resetDoubles();
+      createSystemClient.mockClear();
+    }
+  });
+});
