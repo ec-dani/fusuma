@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t4-13-validacion-sintetico
 security_review: required
-current_task: ""
+current_task: P1
 request_spec_sha256: a246f86ba02893c947d70ce258c551a4c7c3000303973b31f7d7877ccb4ea9e2
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T21:09:05Z
 created_at: 2026-12-22T21:03:07Z
-updated_at: 2026-12-22T22:46:53Z
+updated_at: 2026-12-22T23:11:26Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-22T22:46:53Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Primera llamada real con un correo inventado | pending | — |
+| P1 | Primera llamada real con un correo inventado | in-progress | — |
 | P2 | Evaluación sintética de 32 casos | pending | — |
 
 ## Historial
@@ -42,3 +42,6 @@ updated_at: 2026-12-22T22:46:53Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-22T22:51:19Z · 22/12/2026 P1 bloqueada: la clave del Gateway es válida pero la cuenta responde 403 «To use free AI Gateway credit, add a credit card» (con y sin disallowPromptTraining), así que el modelo no se ha llegado a ejecutar. Hace falta que Dani añada una tarjeta en el panel del Gateway.
+- 2026-12-22T23:11:26Z · P1 hecha: tras añadir Dani la tarjeta al Gateway, la clasificación de un correo inventado con openai/gpt-5-mini y disallowPromptTraining sale ok: {"ok":true,"category":"reservas","confidence":0.95,"modelId":"openai/gpt-5-mini","attempts":1,"latencyMs":5351,"usage":{"inputTokens":847,"outputTokens":113},"promptVersion":"clasificador-v1"}. Antes, dos intentos dieron 403 «add a credit card» (cuenta, no código).

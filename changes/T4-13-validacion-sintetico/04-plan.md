@@ -13,7 +13,7 @@ La validación es una ejecución, no código: no hay pruebas nuevas ni código d
 - **Depende de:** —
 - **Ficheros:** ninguno (la salida se guarda en `07-verification.md` en verification)
 - **Pruebas:** AT-38 (CA-3)
-- **Comando:** `npx tsx --env-file-if-exists=.env.local -e "<clasificación de un correo inventado con createClassifier y parseClassifierConfig; sale 0 si hay resultado válido y 1 si no>"`
+- **Comando:** `npx tsx --env-file-if-exists=.env.local C:/Users/jorge/AppData/Local/Temp/claude/s/598346284011/scratchpad/probe413.mts` (script de un solo uso fuera del repositorio; sale 0 si hay resultado válido y 1 si no, sin imprimir configuración ni credenciales)
 - **TDD:** no aplica: ejecución EVAL contra el modelo real, sin código de producción ni fichero nuevo.
 - **DoD:** §2.4, §3.6
 - **Hecho cuando:** sale con código 0, sin 400 del Gateway; si responde 400, 401 o 429 persistente se para y se informa a Dani.
