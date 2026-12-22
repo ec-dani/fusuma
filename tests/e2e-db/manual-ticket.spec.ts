@@ -62,7 +62,9 @@ test.describe("AT-12 alta manual", () => {
     page,
   }) => {
     const before = Date.now();
-    await page.goto(FORM);
+    await page.goto("/admin");
+    await page.getByRole("link", { name: "Nuevo ticket" }).click();
+    await page.waitForURL(`**${FORM}`);
     await fill(page, VALID);
     await page.getByRole("button", { name: "Crear ticket" }).click();
     await page.waitForURL(TICKET_URL);

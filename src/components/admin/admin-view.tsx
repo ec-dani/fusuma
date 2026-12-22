@@ -15,6 +15,14 @@ export function AdminView({ data, importSlot }: Props) {
   return (
     <div>
       <h1 className="text-2xl font-semibold">Administración</h1>
+      <p>
+        <a
+          href="/admin/tickets/new"
+          className="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+        >
+          Nuevo ticket
+        </a>
+      </p>
       <section aria-label="Resumen">
         <SummaryTable table={data.summary} />
       </section>

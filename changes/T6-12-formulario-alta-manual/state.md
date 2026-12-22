@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T16:37:54Z
 created_at: 2026-12-22T16:28:02Z
-updated_at: 2026-12-22T17:58:33Z
+updated_at: 2026-12-22T20:55:02Z
 ---
 # Estado del cambio
 
@@ -28,7 +28,7 @@ updated_at: 2026-12-22T17:58:33Z
 | P1 | Vista del formulario de alta manual | done | #3 CHECK |
 | P2 | Página `/admin/tickets/new` | done | #6 CHECK |
 | P3 | AT-12 y AT-26 en E2E | done | #7 CHECK |
-| P4 | Enlace «Nuevo ticket» en la pantalla de administración | pending | — |
+| P4 | Enlace «Nuevo ticket» en la pantalla de administración | done | #10 CHECK |
 
 ## Historial
 
@@ -45,3 +45,4 @@ updated_at: 2026-12-22T17:58:33Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-22T16:44:09Z · Dato de L2 para P4: AdminView lo crea P7 de T6-04 en src/components/admin/admin-view.tsx (rama t6-04-pantallas-lectura, worktree .worktrees/t6-04), tras T6-01 en main; sus huecos están en el CA-13 de 03-spec.md de T6-04. Al implementar P4, usar esa ruta y no la supuesta src/components/admin-view.tsx; no se toca la spec.
+- 2026-12-22T19:53:03Z · P4: ruta real de AdminView (T6-04, PR 41): src/components/admin/admin-view.tsx; ajustados los Ficheros y el Comando de P4 en 03-spec.md (la tarea se ajusta sin reaprobar; criterios sin cambios). L2 toca AdminView a la vez para el botón de importar (T6-11): este cambio solo añade el enlace.
