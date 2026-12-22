@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T15:41:22Z
 created_at: 2026-12-22T15:21:32Z
-updated_at: 2026-12-22T17:08:29Z
+updated_at: 2026-12-22T17:09:23Z
 ---
 # Estado del cambio
 
@@ -28,6 +28,7 @@ updated_at: 2026-12-22T17:08:29Z
 | P1 | Script `import-emails`: arranque, informe y códigos de salida | done | #3 CHECK |
 | P2 | El script deja lo mismo que la acción, contra la base real | done | #6 CHECK |
 | P3 | Script de `package.json` y README | done | #9 CHECK |
+| P4 | Destino antes de escribir (hallazgo de la revisión de seguridad) | done | #12 CHECK |
 
 ## Historial
 

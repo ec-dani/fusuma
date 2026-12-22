@@ -54,9 +54,8 @@ export const defaultDependencies: Dependencies = {
 };
 
 /** Solo recuentos y duración: nada del contenido de los correos (SEC-13). */
-function renderReport(target: string, report: ImportReport): string {
+function renderReport(report: ImportReport): string {
   return [
-    `Destino: ${target}`,
     `Correos leídos: ${report.read}`,
     `Tickets creados: ${report.created}`,
     `Ya existían: ${report.skipped}`,
@@ -95,6 +94,8 @@ export async function main(
     return 2;
   }
 
+  // Antes de escribir nada: solo el origen, sin usuario, clave ni ruta de la URL.
+  deps.stdout(`Destino: ${new URL(config.supabase.url).origin}\n`);
   try {
     const result = await deps.run(
       {
@@ -113,7 +114,7 @@ export async function main(
       deps.stderr(`${GENERIC_FAILURE}\n`);
       return 2;
     }
-    deps.stdout(renderReport(config.supabase.url, result.report));
+    deps.stdout(renderReport(result.report));
     if (result.report.stoppedBy === "config_error") {
       deps.stderr(
         "La clasificación se cortó por config_error: los tickets restantes siguen pendientes y se clasifican al volver a importar.\n",

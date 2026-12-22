@@ -180,4 +180,35 @@ describe("script import:emails", () => {
       /Asunto privado|Cuerpo privado|marta\.privada|Marta Privada|MAIL-001/,
     );
   });
+
+  it("AT-04 CLI: el destino se imprime antes de llamar al servicio y solo con su origen, sin credenciales de la URL", async () => {
+    const s = setup();
+    const seenAtRun: string[] = [];
+    s.deps.run.mockImplementation(async () => {
+      seenAtRun.push(s.stdout());
+      return { ok: true, report };
+    });
+
+    const code = await main(
+      [],
+      {
+        ...env,
+        NEXT_PUBLIC_SUPABASE_URL:
+          "https://usuario:clave@proyecto.supabase.co/rest/v1?x=1",
+      },
+      s.deps,
+    );
+
+    expect(code).toBe(0);
+    expect(seenAtRun[0]).toBe("Destino: https://proyecto.supabase.co\n");
+    expect(s.stdout() + s.stderr()).not.toMatch(/usuario|clave|rest\/v1/);
+  });
+
+  it("AT-04 CLI: un argumento de más sale con 2", async () => {
+    const s = setup();
+
+    expect(await main(["--json"], env, s.deps)).toBe(2);
+    expect(s.stderr()).toMatch(/no admite argumentos/);
+    expect(s.run).not.toHaveBeenCalled();
+  });
 });
