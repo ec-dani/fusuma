@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T3-10](T3-10-acciones-usuario-mover-corregir-alta/state.md) | Server Actions de mover y marcar como visto | feature | awaiting-approval | — | — | `t3-10-acciones-usuario-mover-corregir-alta` |
+| [T3-10](T3-10-acciones-usuario-mover-corregir-alta/state.md) | Server Actions de mover y marcar como visto | feature | implementation | — | — | `t3-10-acciones-usuario-mover-corregir-alta` |
 
 ## Cambios cerrados
 
