@@ -17,6 +17,17 @@ function webServerEnv(): Record<string, string> {
   for (const [name, value] of Object.entries(process.env)) {
     if (value !== undefined) inherited[name] = value;
   }
+  // Sin pila local, el proxy y la configuración necesitan valores con la forma correcta (T6-03, DA-7):
+  // son de relleno, nunca claves, y no pisan los definidos. Las pruebas con base de datos usan
+  // `playwright.db.config.ts`.
+  const placeholders: Record<string, string> = {
+    NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
+    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test123",
+    SUPABASE_SECRET_KEY: "sb_secret_test123",
+  };
+  for (const [name, value] of Object.entries(placeholders)) {
+    if (!inherited[name]) inherited[name] = value;
+  }
   return { ...inherited, CLASSIFIER_MODE: "fake" };
 }
 
@@ -27,6 +38,7 @@ const config: PlaywrightTestConfig = {
   use: {
     baseURL: externalBaseURL ?? localBaseURL,
     trace: "retain-on-failure",
+    video: "retain-on-failure",
   },
   projects: [
     {
