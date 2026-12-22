@@ -93,3 +93,5 @@ Usa, sin cambiarlos: C-01 (tablas y `CHECK`), C-02 (arnés de pruebas DB), C-03 
 > **DA-5.** T2-11 (L3) aún no está en `main`. **Propuesta:** mantener T5-04 en este cambio y esperar; si T2-11 se retrasa más que T3-06, `reopen` y separar T5-04 en su propio cambio. Alternativa: separarlo ya, a costa de otra aprobación.
 
 > **DA-6.** El resultado de las acciones debe alinearse con C-09 (T3-10, T2-11). **Propuesta:** `{ ok: true, ... } | { ok: false, error }` como arriba y, si T3-10 fija otra forma antes de fusionar, adoptar la suya en una tarea del plan sin reabrir. Alternativa: congelar ya la nuestra.
+
+> **DA-7.** Las pruebas DB de P3 y P5 prueban un servicio que ya cumple lo pedido tras P2 y P4. **Propuesta:** darles un RED con la expectativa invertida a propósito (como DA-6 de T3-07 y DA-7 de T2-07) y corregirla en el GREEN, para dejar registrado un RED real. Alternativa: marcarlas sin TDD, que perdería el registro.

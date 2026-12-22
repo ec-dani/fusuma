@@ -4,7 +4,7 @@ title: "Servicio de importación"
 type: feature
 level: full
 source: backlog
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: t5-02-servicio-importacion-acciones
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-22T02:24:12Z
-updated_at: 2026-12-22T02:33:20Z
+updated_at: 2026-12-22T02:35:56Z
 ---
 # Estado del cambio
 
@@ -33,6 +33,7 @@ updated_at: 2026-12-22T02:33:20Z
 | 2026-12-22T02:24:12Z | — | discovery | Claude | Cambio creado |
 | 2026-12-22T02:32:08Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:33:20Z | impact | specification | Claude | Criterios de salida comprobados |
+| 2026-12-22T02:35:56Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
