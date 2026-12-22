@@ -1300,6 +1300,8 @@ Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-05, T
 
 #### T6-01 · Layout autenticado y utilidades de presentación
 
+**Estado:** hecha en el cambio T6-01 el 22/12/2026 (`changes/T6-01-layout-autenticado-y-login/`).
+
 Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T2-12, T2-13, T3-01**
 
 **Referencias:** PRODUCT_SPEC §6 · RNF-11 · RNF-12
@@ -1317,6 +1319,8 @@ Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T2-12, T2-13, T
 **Cubre:** RF-39, RNF-12, SEC-19
 
 #### T6-02 · Pantalla de inicio de sesión
+
+**Estado:** hecha en el cambio T6-01 el 22/12/2026 (`changes/T6-01-layout-autenticado-y-login/`).
 
 Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T6-01, T6-03**
 
