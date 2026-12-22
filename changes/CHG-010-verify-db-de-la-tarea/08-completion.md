@@ -28,4 +28,4 @@ Tres. (1) P3 pasó de «TDD obligatorio» a «no aplica»: el parseo de `--full-
 
 ## 7. Pull request
 
-Pendiente: se abre con permiso expreso de Dani. Título previsto: `ci(harness): verify local solo con las pruebas de base de datos de la tarea [CHG-010]`.
+PR 38: https://github.com/ec-dani/fusuma/pull/38 (`ci(harness): verify local solo con las pruebas de base de datos de la tarea [CHG-010]`).
