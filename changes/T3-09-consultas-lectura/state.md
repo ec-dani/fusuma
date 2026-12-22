@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:12:31Z
 created_at: 2026-12-22T10:02:03Z
-updated_at: 2026-12-22T10:47:51Z
+updated_at: 2026-12-22T10:49:07Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-22T10:47:51Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Forma de los datos (C-08), mapeadores y errores de lectura | done | #3 CHECK |
-| P2 | Filtros y umbral validados | red | #4 RED |
+| P2 | Filtros y umbral validados | green | #5 GREEN |
 | P3 | Tablero | pending | — |
 | P4 | Lista, filtros y opciones de filtro | pending | — |
 | P5 | Detalle con historial | pending | — |
