@@ -8,7 +8,6 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T2-09](T2-09-ci-db-job/state.md) | Job de CI con base de datos | harness | completion | — | — | `t2-09-ci-db-job` |
 
 ## Cambios cerrados
 
@@ -30,6 +29,7 @@
 | [T2-01](T2-01-supabase-local-esquema-base/state.md) | Supabase local, tipos enumerados, profiles y categories | done | https://github.com/ec-dani/fusuma/pull/11 |
 | [T2-04](T2-04-supabase-tablas-tickets-rls/state.md) | Tablas tickets y ticket_events, esquema private y RLS | done | #18 |
 | [T2-07](T2-07-seed-arnes-pruebas-db/state.md) | Script de seed | done | https://github.com/ec-dani/fusuma/pull/23 |
+| [T2-09](T2-09-ci-db-job/state.md) | Job de CI con base de datos | done | https://github.com/ec-dani/fusuma/pull/26 |
 | [T3-01](T3-01-domain-types/state.md) | Tipos y reglas puras del dominio | done | #10 |
 | [T4-01](T4-01-classifier-contract/state.md) | Contrato del clasificador | done | https://github.com/ec-dani/fusuma/pull/13 |
 | [T4-02](T4-02-classifier-schema/state.md) | Esquema de salida y normalización | done | https://github.com/ec-dani/fusuma/pull/16 |
