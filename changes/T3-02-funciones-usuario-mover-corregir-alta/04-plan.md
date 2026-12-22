@@ -94,9 +94,19 @@ El RED de cada tarea es «la función (o la rama) no existe»: la llamada devuel
 - **DoD:** §2, §3.1
 - **Hecho cuando:** las pruebas anteriores y las de P1 a P7 siguen en verde con la visibilidad en el `WHERE`, y existen las pruebas de I1, M2 y M3 (CA-4, CA-5, CA-14, CA-1).
 
+### P9 · Formato de las pruebas y ubicación de una aserción (hallazgo de `verify`)
+
+- **Depende de:** P8
+- **Ficheros:** `tests/db/functions/at-15-correct-category.test.ts`, `tests/db/functions/at-16-correct-resolved.test.ts`, `tests/db/functions/at-29-admin-move.test.ts`, `tests/db/functions/at-18-mark-seen.test.ts`
+- **Pruebas:** AT-15, AT-16, AT-18, AT-29, TP-01
+- **Comando:** `npm run format:check`
+- **TDD:** no aplica: solo formato con Prettier y mover una aserción ya existente a la prueba que corresponde (la de la clave secreta sin usuario de `mark_ticket_seen`, que quedó en la prueba del administrador); no cambia ningún comportamiento ni se quita ninguna aserción. `verify` falló en `format` y, por la prueba TP-01 CA-1, en `unit`.
+- **DoD:** §2
+- **Hecho cuando:** `npm run format:check` termina sin avisos y las pruebas de los cuatro ficheros siguen pasando en la siguiente `verify`.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8, en serie: todas amplían la misma migración y los mismos ficheros de lista (AT-41, TP-04); `task start` admite una sola tarea en curso. Las pruebas DB comparten la pila local con los demás carriles: se toma `.worktrees/.db-lock` (si existe, se espera; se borra solo el propio) para `test:db` y `db reset`, y durante las tareas solo se ejecutan las pruebas de la tarea; la suite completa y `verify` se ejecutan una sola vez, al final.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9, en serie: todas amplían la misma migración y los mismos ficheros de lista (AT-41, TP-04); `task start` admite una sola tarea en curso. Las pruebas DB comparten la pila local con los demás carriles: se toma `.worktrees/.db-lock` (si existe, se espera; se borra solo el propio) para `test:db` y `db reset`, y durante las tareas solo se ejecutan las pruebas de la tarea; la suite completa y `verify` se ejecutan una sola vez, al final.
 
 ## 4. Riesgos del plan
 
