@@ -194,6 +194,21 @@ Ambas con `security_invoker = true`, de modo que aplican el RLS de quien consult
 
 La señal de baja confianza no se materializa: se calcula en la consulta como `classification_source = 'llm' AND model_confidence < umbral AND reviewed_at IS NULL`, con el umbral de la configuración del servidor.
 
+**Forma de los datos de lectura (C-08).** Las lecturas de T3-09 viven en `src/server/tickets/read/`, reciben el cliente de Supabase de quien consulta y el umbral, y devuelven estos tipos (camelCase; las fechas son texto ISO 8601, su presentación en hora de Madrid es de la interfaz, RNF-12). La autorización es solo RLS: ninguna lectura recibe ni compara el usuario.
+
+| Tipo | Campos |
+| --- | --- |
+| `TicketCard` | `id`, `subject`, `fromName`, `receivedAt`, `categoryCode`, `status`, `reassignedUnseen` |
+| `BoardColumn` | `status` (uno de los cuatro de `BOARD_COLUMNS`, en ese orden, aunque esté vacía) y `tickets: TicketCard[]` por `received_at` descendente (empate por `id`) |
+| `TicketListItem` | `id`, `subject`, `fromName`, `fromEmail`, `receivedAt`, `categoryCode`, `status`, `assignee` (`{ id, name }` o `null`), `classificationStatus`, `unclassified`, `lowConfidence`, `reassignedUnseen`; lista por `received_at` descendente (empate por `id`) |
+| `TicketFilters` | `status?`, `categoryCode?`, `assigneeId?`, `unclassified?`, `lowConfidence?`; todos opcionales, combinados con AND; un valor fuera de las listas cerradas o un `assigneeId` que no es `uuid` es `invalid_input` |
+| `TicketDetail` | `id`, `source`, `fromName`, `fromEmail`, `subject`, `body`, `receivedAt`, `classificationStatus`, `classificationSource`, `categoryCode`, `status`, `assignee`, `modelCategoryCode`, `modelConfidence`, `modelReason`, `modelId`, `promptVersion`, `classifiedAt`, `reviewedBy` (`{ id, name }` o `null`), `reviewedAt`, `reassignedUnseen`, `lowConfidence`, `unclassified` |
+| `TicketEventView` | `id`, `type`, `actor` (`{ id, name }`; `null` = sistema), `fromStatus`, `toStatus`, `fromCategoryCode`, `toCategoryCode`, `fromAssignee`, `toAssignee` (`{ id, name }` o `null`), `details`, `createdAt`; por `created_at` y `id` ascendentes |
+| `SummaryTable` | `rows` (una por responsable con rol `owner`, por nombre, y por cualquier responsable presente en los datos: `assignee`, `byStatus` con las cuatro claves, `total`), `unclassified` (número), `totalsByStatus` y `total` |
+| `FilterOptions` | `categories` (`code`, `name`, por `sort_order`) y `assignees` (`id`, `name`, rol `owner`, por nombre) |
+
+Las cuatro lecturas son `getBoard`, `listTickets`, `getTicketDetail` (`null` si el ticket no existe o RLS no lo deja ver, sin distinguirlos) y `getSummary`, más `getFilterOptions`. `unclassified` es `classification_status` en `pending` o `failed`; `lowConfidence` es la fórmula de arriba. «Sin clasificar» con estado, categoría, responsable o baja confianza da una lista vacía. Un error de la base se traduce a un error de lectura con código genérico y sin contenido de correos (SEC-13, SEC-14).
+
 ## 5. Funciones
 
 Todas son `SECURITY DEFINER` con `SET search_path = ''` y nombres totalmente cualificados. Bloquean la fila con `SELECT … FOR UPDATE` antes de comprobar precondiciones, así que dos llamadas simultáneas sobre el mismo ticket se serializan. Si el ticket no existe o el usuario no puede verlo, devuelven el mismo error (`ticket_not_found`) para no revelar su existencia.
