@@ -4,7 +4,7 @@ title: "Clientes de Supabase y guardas de sesión"
 type: feature
 level: full
 source: backlog
-phase: verification
+phase: completion
 blocked: false
 blocked_reason: ""
 branch: t2-11-sesion-clientes-guardas
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:20:27Z
 created_at: 2026-12-22T02:09:21Z
-updated_at: 2026-12-22T06:07:18Z
+updated_at: 2026-12-22T06:21:01Z
 ---
 # Estado del cambio
 
@@ -51,6 +51,7 @@ updated_at: 2026-12-22T06:07:18Z
 | 2026-12-22T05:40:22Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-22T05:58:11Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-22T06:07:18Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-22T06:21:01Z | verification | completion | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
