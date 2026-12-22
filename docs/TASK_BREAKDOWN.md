@@ -541,6 +541,8 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-06, T2-07**
 
 #### T2-09 · Job de CI con base de datos
 
+**Estado:** hecha el 22/12/2026 (cambio `changes/T2-09-ci-db-job/`); falta que Dani añada `db` como check obligatorio en el ruleset de `main` (segundo criterio).
+
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-08**
 
 **Cambio:** de tipo `harness`, con un fichero de workflow por job (DM-06).
@@ -551,9 +553,9 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T1-06, T2-08**
 
 **Criterios de aceptación:**
 
-- [ ] Instala Supabase CLI, `supabase start`, `db reset`, seed y `test:db`.
+- [x] Instala Supabase CLI, `supabase start`, `db reset`, seed y `test:db`.
 - [ ] Obligatorio para fusionar en `main`.
-- [ ] Solo usa las claves locales que genera Supabase CLI.
+- [x] Solo usa las claves locales que genera Supabase CLI.
 
 **Pruebas:** AT-41
 
