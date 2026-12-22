@@ -2,9 +2,9 @@
 
 > Fase 4. Especificación: [03-spec.md](03-spec.md).
 
-## 1. Resumen
+## 1. Estrategia
 
-Dos tareas con TDD: primero la prueba HT-31 (que falla con el workflow actual) y después el cambio de una línea en `harness.yml`.
+Cambio de una línea en `harness.yml` guiado por una prueba. P1 escribe la prueba de nivel U (HT-31) y la ve fallar contra el workflow actual; P2 cambia el grupo de concurrencia y la deja en verde. HV-07 (REV-03) es manual y se hace en completion con el PR.
 
 ## 2. Tareas
 
@@ -21,7 +21,7 @@ Dos tareas con TDD: primero la prueba HT-31 (que falla con el workflow actual) y
 ### P2 · Concurrencia por evento y rama en `harness.yml`
 - **Depende de:** P1
 - **Ficheros:** `.github/workflows/harness.yml`
-- **Pruebas:** TP-19, HT-31
+- **Pruebas:** TP-19, HT-31, REV-03 (HV-07, manual en completion)
 - **Comando:** `node --test scripts/harness/test/ci-quality.test.ts`
 - **TDD:** obligatorio
 - **Ciclo:** GREEN: `group: harness-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}`; REFACTOR: comentario del motivo junto al grupo
@@ -30,12 +30,17 @@ Dos tareas con TDD: primero la prueba HT-31 (que falla con el workflow actual) y
 
 ## 3. Orden y paralelismo
 
-P1 y P2 en secuencia.
+P1 y P2 en secuencia; no hay paralelismo (un solo fichero de prueba y uno de workflow).
 
-## 4. Verificación y entrega
+## 4. Riesgos del plan
 
-`verify CHG-011` (gate `harness`; el gate `harness-tests` solo existe tras CHG-009, así que aquí corre la suite a mano con `npm run test:harness` y se anota). Revisión con `code-reviewer`. En completion, con permiso expreso de Dani: push, PR y HV-07 (salida de `gh run list` en un comentario del PR, DA-1). Después, Dani decide el ruleset (DA-2).
+- El gate `harness-tests` aún no existe (llega con CHG-009), así que `verify` ejecuta la suite del harness completa. Se ejecuta con el candado `.worktrees/.db-lock` si lanza el gate de base de datos.
+- Si HV-07 descubre otro fallo de `harness-consistency`, se anota como trabajo nuevo (DA-3) y los checks no se hacen obligatorios.
 
-## 5. Riesgos
+## 5. Definition of Done aplicable
 
-El paso de `verify` completo en Windows tarda; se ejecuta con el candado `.worktrees/.db-lock` si lanza el gate de base de datos.
+§2 (común) y §3 de los cambios `harness`. CI en verde en el PR antes de darlo por verificado (§2.5, tras CHG-009).
+
+## 6. Revisión previa
+
+`spec-reviewer`: cambios necesarios en la primera pasada. R1 (REV-07 mal citado en CA-4 y CA-5): CA-4 pasa a TP-19/HT-31 y CA-5 cita REV-03 y HV-07. R2 (ids y versión frente a CHG-009): DA-4. O1 (CA-5 admite `harness-ready` en rojo): aplicada. O2 (solo CA-1 es RED): aplicada en P1. O3 (comando acotado con `--test-name-pattern`): aplicada en P1. O4 (quién publica la evidencia): DA-1. O5 (TP-19 no se toca): aceptada. O6 (CA-3 es salvaguarda): aceptada.
