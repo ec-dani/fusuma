@@ -99,7 +99,7 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 │   │   ├── classifier/             Prompt, esquema, llamada al modelo, reintentos
 │   │   ├── config/                 Esquema de configuración (C-03) y envoltorio server-only
 │   │   └── supabase/               Cliente de usuario y cliente de sistema
-│   └── components/                 Cabecera, aviso y formulario de login; kanban, tablas, filtros, modal
+│   └── components/                 Cabecera, aviso y formulario de login; detalle del ticket, historial y corrección de categoría con su modal; kanban, tablas, filtros
 ├── supabase/
 │   ├── migrations/                 Esquema, funciones y políticas
 │   └── config.toml                 Entorno local
