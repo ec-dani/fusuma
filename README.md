@@ -94,7 +94,11 @@ Todos comparten la contraseña de `DEMO_PASSWORD` (en local, la que pongas en `.
 
 ## Modelo elegido y motivo
 
-Pendiente (T4-12).
+**Modelo:** `openai/gpt-5-mini`, servido por Vercel AI Gateway y fijado en `CLASSIFIER_MODEL` (D-07). Lo eligió Dani el 22/12/2026 sin comparar candidatos, como pide el enunciado.
+
+**Motivo:** admite salida estructurada, su coste estimado es bajo (unos 0,06 USD por cada 50 correos, a confirmar en la validación) y encaja con el plan gratuito del Gateway. Los correos llevan datos personales, así que cada llamada envía `providerOptions.gateway.disallowPromptTraining: true`: el Gateway solo enruta a proveedores que no entrenan con los datos, y si ninguno lo cumple responde 400, que el clasificador trata como error de configuración y detiene el lote. Se descartó un modelo gratuito de otro creador porque registra prompts y respuestas para mejorar sus productos.
+
+**Pendiente:** la validación con el modelo real (acierto sobre el conjunto sintético y el pool, comprobación del idioma y del coste real) la hace T4-13 con la clave de Dani, y se anota aquí. El límite de gasto o alerta en el Gateway (VER-03) lo configura Dani.
 
 ## Diseño del prompt y del esquema
 

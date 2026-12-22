@@ -6,7 +6,7 @@
 | Fuentes | Enunciado §2, §4.2; [DOMAIN_MODEL](DOMAIN_MODEL.md) §2; `analisis/06-revision-emails.md`; documentación citada al final |
 | Documentos relacionados | [ARCHITECTURE](ARCHITECTURE.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) |
 
-Una llamada por ticket a través de Vercel AI SDK, con salida estructurada `{ motivo, categoría, confianza }` validada con Zod. **El modelo no se fija aquí:** se elegirá más adelante entre los disponibles en Vercel AI Gateway y se configura con `CLASSIFIER_MODEL` (D-07). El correo entra delimitado y declarado como dato; las reglas de desempate salen de las definiciones del enunciado; los errores se reintentan hasta tres veces y, si persisten, el ticket queda «Sin clasificar».
+Una llamada por ticket a través de Vercel AI SDK, con salida estructurada `{ motivo, categoría, confianza }` validada con Zod. **El modelo es `openai/gpt-5-mini`** (D-07, sección 2), servido por Vercel AI Gateway y configurado con `CLASSIFIER_MODEL`. El correo entra delimitado y declarado como dato; las reglas de desempate salen de las definiciones del enunciado; los errores se reintentan hasta tres veces y, si persisten, el ticket queda «Sin clasificar».
 
 ## 1. Contrato
 
@@ -38,7 +38,7 @@ El contrato vive en `src/server/classifier/contract.ts`, sin AI SDK ni Next, y l
 | | Qué |
 | --- | --- |
 | **Fijo** | Vercel AI SDK (`ai`) con Vercel AI Gateway como proveedor: `generateText` con `Output.object` y sus ajustes portables (`reasoning`, `maxOutputTokens`, `timeout`, `maxRetries`). El prompt, el esquema, la defensa frente a inyección y la política de errores no dependen del modelo. |
-| **Elegido (D-07)** | `openai/gpt-5-mini`, servido por Vercel AI Gateway, elegido por Dani el 22/12/2026 y configurado con `CLASSIFIER_MODEL`. Motivo: admite salida estructurada, entiende español, inglés y portugués y su coste es bajo (unos 0,06 USD por cada 50 correos). Se descartó un modelo gratuito de otro creador porque registra prompts y respuestas para mejorar sus productos, lo que incumple la condición de no entrenar. La validación de la sección 9 con este modelo la hace T4-13. |
+| **Elegido (D-07)** | `openai/gpt-5-mini`, servido por Vercel AI Gateway, elegido por Dani el 22/12/2026 y configurado con `CLASSIFIER_MODEL`. Motivo: admite salida estructurada y su coste es bajo (estimado en unos 0,06 USD por cada 50 correos, a confirmar en T4-13); que entiende español, inglés y portugués y que ningún proveedor entrena con los datos se comprueba en T4-13, la primera con la validación y la segunda con la opción `disallowPromptTraining` (sección 3.1). Se descartó un modelo gratuito de otro creador porque registra prompts y respuestas para mejorar sus productos, lo que incumple la condición de no entrenar. La validación de la sección 9 con este modelo la hace T4-13. |
 
 ### 2.1 Configuración
 

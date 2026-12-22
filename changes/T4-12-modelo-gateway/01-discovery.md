@@ -30,7 +30,4 @@ Ficha T4-12 de `docs/TASK_BREAKDOWN.md` (decisión de Dani) y petición del coor
 | # | Pregunta | Dónde se buscó | Qué pasa con ella |
 | --- | --- | --- | --- |
 | 1 | ¿Qué proveedores de `openai/gpt-5-mini` en el Gateway cumplen la condición de no entrenar? | Coordinador (ficha de Vercel solo muestra Azure) | No se puede confirmar sin la clave: prueba con un correo inventado antes de usar correos reales (DA-3 de la especificación). |
-| 2 | ¿Cómo se traduce el 400 del Gateway cuando ningún proveedor cumple? | `translateError` en AI_SPECIFICATION §7 (regla 6) | Ya es `config_error` y detiene el lote; se fija con una prueba (CA-3). |
-
-| # | Pregunta | Dónde se buscó | Qué pasa con ella |
-| --- | --- | --- | --- |
+| 2 | ¿Cómo se traduce el 400 del Gateway cuando ningún proveedor cumple? | `translateError` en AI_SPECIFICATION §7 (regla 6) y `live-errors.test.ts` | Ya es `config_error` y detiene el lote, y ya tiene prueba; no hace falta cambio (DD-2). |
