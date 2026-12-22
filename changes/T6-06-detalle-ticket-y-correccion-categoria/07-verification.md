@@ -66,7 +66,7 @@ Todas las pruebas U corren en el gate `unit`; las E2E, con `npm run test:e2e:db 
 
 ## 4. Revisión de código
 
-Veredicto de code-reviewer: aprobado, sin bloqueantes.
+Veredicto: aprobado (code-reviewer, sin bloqueantes).
 
 - I1 (importante, resuelto): Cancelar y Escape con la petición en curso volvían a habilitar el envío. Corregido con TDD en P10 (reductor y botón Cancelar deshabilitado con `pending`); RED #24 y GREEN #25 en `06-tdd-log.md`, y verify repetido sobre el código final.
 - I2 (importante, aceptado): el mock de configuración de `ticket-page.test.ts` tenía una forma errónea (`lowConfidenceThreshold` suelto) y no detectó el fallo de tipos que sí encontró `typecheck`; corregido en 87392ef. La prueba comprueba el valor 0,7 pasado a `getTicketDetail`; la forma real de `AppConfig` la cubre el typecheck de la página. Anotado con `note`.
@@ -74,7 +74,7 @@ Veredicto de code-reviewer: aprobado, sin bloqueantes.
 
 ## 5. Revisión de seguridad
 
-Veredicto de security-reviewer: aprobado, sin bloqueantes ni importantes (`security_review: required`, SEC-11 crítico).
+Veredicto: aprobado (security-reviewer, sin bloqueantes ni importantes) (`security_review: required`, SEC-11 crítico).
 
 - Cuerpo, asunto, remitente, motivo e historial como texto de React; sin `dangerouslySetInnerHTML`; el único enlace tiene destino fijo.
 - Lectura con el cliente de usuario y el mismo 404 para id inválido, ausente o ajeno (SEC-06).
