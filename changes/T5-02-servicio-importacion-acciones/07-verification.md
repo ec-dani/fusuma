@@ -27,23 +27,23 @@ Commit verificado: `2e2b83bb1172` · Árbol limpio: sí · Fecha (UTC): 2026-12-
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
-| CA-1 | AT-01 servicio de importación: un fichero inválido no llega a la base ni al clasificador (U) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-2 | AT-01 servicio de importación: llama a import_email_tickets con las seis claves y el id como external_id (U) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-3 | AT-05 servicio de importación: el informe suma lo importado, lo clasificado y la duración; y «solo envía al clasificador lo que devuelve la lectura de pendientes y con la concurrencia recibida» (U) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-4 | AT-05 servicio de importación: un error de la base devuelve database_error y no clasifica (U) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-5 | AT-05 servicio de importación: config_error deja los restantes pendientes y lo dice el informe (U) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-6 | AT-01 servicio con la base: el pool queda importado y clasificado con sus campos, eventos y responsable (DB) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-7 | AT-02 servicio con la base: importar otra vez no crea, no reclasifica y no llama al clasificador (DB) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-8 | AT-03 servicio con la base: dos importaciones simultáneas dejan 50 tickets y 50 eventos (DB) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-9 | AT-05 servicio con la base: 3 fallos dejan 47 clasificados y 3 sin clasificar con el informe (DB) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-10 | AT-05 servicio con la base: un ticket que quedó pendiente por un corte se clasifica al volver a importar (DB) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-11 | AT-04 acciones: sin sesión o con un responsable no se crea el cliente de sistema ni el clasificador (U) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-12 | AT-04 acciones: el administrador importa y recibe el informe tras la guarda; y «reintentar con un administrador crea el cliente y el clasificador solo tras la guarda» (U) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-13 | TP-10 acciones: un id de ticket que no es uuid se rechaza antes de crear nada (U) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-14 | AT-10 reintentar con la base: un ticket fallido queda clasificado, nuevo y asignado, y un fallo lo deja fallido con el nuevo código (DB); y AT-10 reintentar: un ticket pendiente o fallido se envía al clasificador (U) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-15 | AT-10 reintentar: un ticket clasificado o inexistente no llama al clasificador (U) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-16 | TP-10 acciones: un error interno devuelve el mensaje genérico sin detalles; y «un error de la base al reintentar o una excepción inesperada devuelven el mensaje genérico sin asunto, cuerpo ni ids» (U) | ok | gate `unit` o `db` del verify en 4f90619 |
-| CA-17 | TP-10 la duración máxima de las acciones de administración es de 300 segundos; TP-10 las acciones reales solo exportan importEmails y retryClassification y llaman a requireAdmin primero (U) | ok | gate `unit` o `db` del verify en 4f90619 |
+| CA-1 | AT-01 servicio de importación: un fichero inválido no llega a la base ni al clasificador (U) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-2 | AT-01 servicio de importación: llama a import_email_tickets con las seis claves y el id como external_id (U) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-3 | AT-05 servicio de importación: el informe suma lo importado, lo clasificado y la duración; y «solo envía al clasificador lo que devuelve la lectura de pendientes y con la concurrencia recibida» (U) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-4 | AT-05 servicio de importación: un error de la base devuelve database_error y no clasifica (U) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-5 | AT-05 servicio de importación: config_error deja los restantes pendientes y lo dice el informe (U) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-6 | AT-01 servicio con la base: el pool queda importado y clasificado con sus campos, eventos y responsable (DB) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-7 | AT-02 servicio con la base: importar otra vez no crea, no reclasifica y no llama al clasificador (DB) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-8 | AT-03 servicio con la base: dos importaciones simultáneas dejan 50 tickets y 50 eventos (DB) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-9 | AT-05 servicio con la base: 3 fallos dejan 47 clasificados y 3 sin clasificar con el informe (DB) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-10 | AT-05 servicio con la base: un ticket que quedó pendiente por un corte se clasifica al volver a importar (DB) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-11 | AT-04 acciones: sin sesión o con un responsable no se crea el cliente de sistema ni el clasificador (U) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-12 | AT-04 acciones: el administrador importa y recibe el informe tras la guarda; y «reintentar con un administrador crea el cliente y el clasificador solo tras la guarda» (U) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-13 | TP-10 acciones: un id de ticket que no es uuid se rechaza antes de crear nada (U) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-14 | AT-10 reintentar con la base: un ticket fallido queda clasificado, nuevo y asignado, y un fallo lo deja fallido con el nuevo código (DB); y AT-10 reintentar: un ticket pendiente o fallido se envía al clasificador (U) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-15 | AT-10 reintentar: un ticket clasificado o inexistente no llama al clasificador (U) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-16 | TP-10 acciones: un error interno devuelve el mensaje genérico sin detalles; y «un error de la base al reintentar o una excepción inesperada devuelven el mensaje genérico sin asunto, cuerpo ni ids» (U) | ok | gate `unit` o `db` del verify en 2e2b83b |
+| CA-17 | TP-10 la duración máxima de las acciones de administración es de 300 segundos; TP-10 las acciones reales solo exportan importEmails y retryClassification y llaman a requireAdmin primero (U) | ok | gate `unit` o `db` del verify en 2e2b83b |
 
 ## 3. Definition of Done
 
