@@ -6,7 +6,7 @@
 | Fuentes | Enunciado §2, §4.2; [DOMAIN_MODEL](DOMAIN_MODEL.md) §2; `analisis/06-revision-emails.md`; documentación citada al final |
 | Documentos relacionados | [ARCHITECTURE](ARCHITECTURE.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) |
 
-Una llamada por ticket a través de Vercel AI SDK, con salida estructurada `{ motivo, categoría, confianza }` validada con Zod. **El modelo no se fija aquí:** se elegirá más adelante entre los disponibles en Vercel AI Gateway y se configura con `CLASSIFIER_MODEL` (D-07). El correo entra delimitado y declarado como dato; las reglas de desempate salen de las definiciones del enunciado; los errores se reintentan hasta tres veces y, si persisten, el ticket queda «Sin clasificar».
+Una llamada por ticket a través de Vercel AI SDK, con salida estructurada `{ motivo, categoría, confianza }` validada con Zod. **El modelo es `openai/gpt-5-mini`** (D-07, sección 2), servido por Vercel AI Gateway y configurado con `CLASSIFIER_MODEL`. El correo entra delimitado y declarado como dato; las reglas de desempate salen de las definiciones del enunciado; los errores se reintentan hasta tres veces y, si persisten, el ticket queda «Sin clasificar».
 
 ## 1. Contrato
 
@@ -38,7 +38,7 @@ El contrato vive en `src/server/classifier/contract.ts`, sin AI SDK ni Next, y l
 | | Qué |
 | --- | --- |
 | **Fijo** | Vercel AI SDK (`ai`) con Vercel AI Gateway como proveedor: `generateText` con `Output.object` y sus ajustes portables (`reasoning`, `maxOutputTokens`, `timeout`, `maxRetries`). El prompt, el esquema, la defensa frente a inyección y la política de errores no dependen del modelo. |
-| **Abierto (D-07)** | El modelo. Se elegirá más adelante entre los disponibles en Vercel AI Gateway, sin comparar candidatos, y se configura con `CLASSIFIER_MODEL`. |
+| **Elegido (D-07)** | `openai/gpt-5-mini`, servido por Vercel AI Gateway, elegido por Dani el 22/12/2026 y configurado con `CLASSIFIER_MODEL`. Motivo: admite salida estructurada y su coste es bajo (estimado en unos 0,06 USD por cada 50 correos, a confirmar en T4-13); que entiende español, inglés y portugués y que ningún proveedor entrena con los datos se comprueba en T4-13, la primera con la validación y la segunda con la opción `disallowPromptTraining` (sección 3.1). Se descartó un modelo gratuito de otro creador porque registra prompts y respuestas para mejorar sus productos, lo que incumple la condición de no entrenar. La validación de la sección 9 con este modelo la hace T4-13. |
 
 ### 2.1 Configuración
 
@@ -66,7 +66,7 @@ Después se pasa una vez la validación de la sección 9 con ese modelo. No es u
 | Modelo | `CLASSIFIER_MODEL`, servido por Vercel AI Gateway | Sección 2.1 |
 | `reasoning` | `CLASSIFIER_REASONING`, `low` por defecto | Ajuste portable: cada proveedor lo traduce a su nivel nativo. Si el modelo no admite configurarlo, el SDK lo ignora y emite un aviso. Se sube a `medium` si la validación lo justifica |
 | Muestreo (`temperature`, `topP`, `seed`) | No se envía por defecto | Varios modelos de razonamiento actuales lo rechazan. Si el modelo elegido lo admite, se puede fijar temperatura 0 (sección 3.1) |
-| `providerOptions` | Ninguna por defecto | Solo si el modelo elegido necesita una opción propia (sección 3.1) |
+| `providerOptions` | `gateway.disallowPromptTraining: true`, siempre | Los correos llevan datos personales: el Gateway solo debe enrutar a proveedores que no entrenan con ellos (sección 3.1) |
 | `maxOutputTokens` | 2.000 | Margen para el razonamiento y el JSON |
 | `maxRetries` del SDK | 0 | Los reintentos los controla el clasificador (sección 7), para no multiplicarlos |
 | `timeout` | 30 s por intento | |
@@ -74,11 +74,11 @@ Después se pasa una vez la validación de la sección 9 con ese modelo. No es u
 
 Los avisos que devuelve el SDK (`warnings`: ajuste no admitido o redondeado a otro nivel) se registran en el log y aparecen en el informe de la validación.
 
-**Forma en código.** `src/server/classifier/live.ts` exporta `createLiveClassifier({ model, reasoning }, deps)`, un `Classifier` de **un** intento (los reintentos son de `retry.ts`). Llama a `generateText` con el mensaje de sistema `SYSTEM_PROMPT`, el mensaje de usuario `buildUserMessage`, `Output.object({ schema: classifierOutputSchema })`, `maxOutputTokens` 2.000, `timeout` 30 s, `maxRetries` 0, el `reasoning` recibido, sin parámetros de muestreo ni herramientas, y `providerOptions` de `src/server/classifier/provider-options.ts` (vacío por defecto, el único lugar para §3.1). El resultado pasa otra vez por `parseClassifierOutput`; `modelId` es el de la respuesta (`response.modelId`) y los tokens salen de `usage`. `deps` trae `now` (reloj), `generate` (`generateText`, para pruebas) y `onWarnings(tipos, contexto)`, que recibe los tipos de los avisos de `result.warnings` y el contexto de la llamada. No se pasa `onWarning` a AI SDK. `model` es un `LanguageModel` de AI SDK (una cadena `creador/modelo` o un modelo simulado) y `reasoning` es `ClassifierReasoning` de la configuración.
+**Forma en código.** `src/server/classifier/live.ts` exporta `createLiveClassifier({ model, reasoning }, deps)`, un `Classifier` de **un** intento (los reintentos son de `retry.ts`). Llama a `generateText` con el mensaje de sistema `SYSTEM_PROMPT`, el mensaje de usuario `buildUserMessage`, `Output.object({ schema: classifierOutputSchema })`, `maxOutputTokens` 2.000, `timeout` 30 s, `maxRetries` 0, el `reasoning` recibido, sin parámetros de muestreo ni herramientas, y `providerOptions` de `src/server/classifier/provider-options.ts` (con `gateway.disallowPromptTraining: true` fijo, el único lugar para §3.1). El resultado pasa otra vez por `parseClassifierOutput`; `modelId` es el de la respuesta (`response.modelId`) y los tokens salen de `usage`. `deps` trae `now` (reloj), `generate` (`generateText`, para pruebas) y `onWarnings(tipos, contexto)`, que recibe los tipos de los avisos de `result.warnings` y el contexto de la llamada. No se pasa `onWarning` a AI SDK. `model` es un `LanguageModel` de AI SDK (una cadena `creador/modelo` o un modelo simulado) y `reasoning` es `ClassifierReasoning` de la configuración.
 
 ### 3.1 Opciones propias del modelo
 
-Si el modelo elegido necesita opciones propias (por ejemplo, temperatura 0 o un presupuesto de razonamiento en tokens), van en `providerOptions` dentro de un único módulo. Por defecto no hay ninguna. Cambiarlas cuenta como cambio de modelo y obliga a repetir la validación.
+Si el modelo elegido necesita opciones propias (por ejemplo, temperatura 0 o un presupuesto de razonamiento en tokens), van en `providerOptions` dentro de un único módulo. La única fijada es `gateway: { disallowPromptTraining: true }`, que `live.ts` envía en toda llamada, sin variable de entorno que la apague. Si ningún proveedor del modelo la cumple, el Gateway responde 400 (`invalid_request_error`), que la regla 6 de la sección 7 traduce a `config_error` y detiene el lote: en ese caso no se quita la opción, se elige otro modelo. Cambiarlas cuenta como cambio de modelo y obliga a repetir la validación.
 
 ## 4. Esquema de salida
 
@@ -198,7 +198,7 @@ Se evalúa en este orden y la primera regla que cumple decide. Antes de leer `re
 3. `name` `GatewayAuthenticationError` o `GatewayError`: AI SDK convierte un fallo de credenciales del Gateway en un error con ese nombre y sin `statusCode` (en producción lo envuelve como `GatewayError`); → `config_error`. También `LoadAPIKeyError` y `NoSuchModelError`.
 4. `name` `TimeoutError`, `AbortError` o `GatewayTimeoutError`, o estado 408 → `timeout`.
 5. Estado 429 → `rate_limited`. `retryAfterMs` sale de las cabeceras en minúsculas `retry-after-ms` (milisegundos) o `retry-after` (segundos), leídas de `error.responseHeaders` y, si no están, de `error.cause.responseHeaders` (los errores del Gateway llevan la `APICallError` original en `cause`); es `null` si falta o no es un número finito y no negativo.
-6. Cualquier otro estado 4xx, menos 408, 409 y 429 → `config_error`. Incluye 402, 422 y 424 del Gateway (DA-7).
+6. Cualquier otro estado 4xx, menos 408, 409 y 429 → `config_error`. Incluye 400 (ningún proveedor cumple `disallowPromptTraining`), 402, 422 y 424 del Gateway (DA-7).
 7. Estado 409, 5xx, error de red o cualquier otro error → `provider_error`.
 
 El estado HTTP se lee de `statusCode` del error y, si no lo tiene, de `error.cause.statusCode`.

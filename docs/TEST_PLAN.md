@@ -62,7 +62,7 @@ Cuando una AT tiene varios niveles, cada tarea escribe la parte de su nivel. Ent
 | AT-03 | T3-06, T5-02 (servicio) |
 | AT-04 | T5-03 (CLI), T5-04 (U) |
 | AT-05 | T5-01 (servicio), T5-02 |
-| AT-06 | T4-03 (construcción), T4-05 |
+| AT-06 | T4-03 (construcción), T4-05, T4-12 (`providerOptions`) |
 | AT-07 | T3-07 (DB), T4-02 (U) |
 | AT-08 | T4-02 (esquema), T4-06, T4-07 (logs) |
 | AT-09 | T4-05 (traducción), T4-06 |
