@@ -4,7 +4,7 @@ title: "Servicio de importación"
 type: feature
 level: full
 source: backlog
-phase: completion
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: t5-02-servicio-importacion-acciones
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:40:23Z
 created_at: 2026-12-22T02:24:12Z
-updated_at: 2026-12-22T14:09:55Z
+updated_at: 2026-12-22T14:12:38Z
 ---
 # Estado del cambio
 
@@ -48,6 +48,7 @@ updated_at: 2026-12-22T14:09:55Z
 | 2026-12-22T10:13:15Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-22T10:16:49Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-22T14:09:55Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-22T14:12:38Z | completion | verification | Claude | Vuelta a verificación para reverificar tras integrar main |
 
 ## Bitácora
 
