@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:39:39Z
 created_at: 2026-12-22T02:29:27Z
-updated_at: 2026-12-22T06:41:38Z
+updated_at: 2026-12-22T06:45:31Z
 ---
 # Estado del cambio
 
@@ -43,6 +43,8 @@ updated_at: 2026-12-22T06:41:38Z
 | 2026-12-22T02:34:52Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:39:39Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 1beb9747) |
 | 2026-12-22T02:42:23Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
+| 2026-12-22T06:43:31Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-22T06:45:31Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 
 ## Bitácora
 

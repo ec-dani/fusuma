@@ -4,7 +4,7 @@
 
 ## 1. Estrategia
 
-Siete tareas para las tres del backlog, todas con TDD, todas contra la pila local con los clientes reales y la factoría de T2-08 (sin código de aplicación): `move_ticket` (P1, P2) y `mark_ticket_seen` (P3) para T3-02; `correct_ticket_category` en tres pasos, camino correcto, reapertura y errores (P4 a P6), para T3-03; y `create_manual_ticket` (P7) para T3-05. Orden por dependencia de las pruebas: la prueba de la marca «Reasignado» (CA-11) necesita `move_ticket`, `mark_ticket_seen` y la corrección a la vez, así que va en P6.
+Siete tareas (más una de endurecimiento, P8, añadida tras la revisión) para las tres del backlog, todas con TDD, todas contra la pila local con los clientes reales y la factoría de T2-08 (sin código de aplicación): `move_ticket` (P1, P2) y `mark_ticket_seen` (P3) para T3-02; `correct_ticket_category` en tres pasos, camino correcto, reapertura y errores (P4 a P6), para T3-03; y `create_manual_ticket` (P7) para T3-05. Orden por dependencia de las pruebas: la prueba de la marca «Reasignado» (CA-11) necesita `move_ticket`, `mark_ticket_seen` y la corrección a la vez, así que va en P6.
 
 Las tareas P1 a P5 implementan el **código mínimo** de su prueba: sin bloqueo `FOR UPDATE`, sin comprobar rol ni visibilidad, sin validar argumentos y con `reassigned_unseen = true` en toda corrección; esas garantías nacen con su RED en P2 y P6 (así cada RED de P2 y P6 es real). Si una carrera no falla de forma natural sin el bloqueo, la prueba repite 10 veces el par de llamadas y, si aun así pasa, se aplica el criterio de DA-6 de T3-07 (expectativa invertida a propósito, RED registrado, expectativa corregida).
 
@@ -22,7 +22,7 @@ El RED de cada tarea es «la función (o la rama) no existe»: la llamada devuel
 - **Comando:** `npm run test:db -- tests/db/functions/at-20-move-ticket.test.ts tests/db/functions/at-32-user-functions.test.ts tests/db/schema/at-41-migrations.test.ts tests/db/security/tp-04-catalog.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.1
-- **Hecho cuando:** RED: «AT-41 db reset aplica exactamente las migraciones esperadas, en orden y con prefijo de fecha» (con `user_functions` ya en la lista), «AT-20 el responsable mueve su ticket y queda un evento status_changed con su usuario», «AT-20 mover al mismo estado no cambia nada ni crea evento», «AT-20 se permite cualquier par de estados, también reabrir un Resuelto» y «AT-32 move_ticket: anon recibe 42501 y solo authenticated y service_role ejecutan» fallan porque la migración y la función no existen. GREEN: la migración crea `move_ticket` (`SECURITY DEFINER`, `search_path` vacío, actor `auth.uid()`, evento `status_changed`, `EXECUTE` revocado de `public` y `anon`, concedido a `authenticated`), con código mínimo (sin bloqueo, rol ni visibilidad) y «mismo estado → `false`»; `tp-04-catalog` con `public.move_ticket` en la lista permitida y en verde (CA-1 parcial, CA-2, CA-4, CA-17).
+- **Hecho cuando:** RED: «AT-41 db reset aplica exactamente las migraciones esperadas, en orden y con prefijo de fecha» (con `user_functions` ya en la lista), «AT-20 el responsable mueve su ticket y queda un evento status_changed con su usuario», «AT-20 mover al mismo estado no cambia nada ni crea evento», «AT-20 se permite cualquier par de estados, también reabrir un Resuelto» y «AT-32 las funciones de usuario las ejecuta authenticated y no public ni anon» y «AT-32 anon recibe 42501 al llamar a las funciones de usuario» fallan porque la migración y la función no existen. GREEN: la migración crea `move_ticket` (`SECURITY DEFINER`, `search_path` vacío, actor `auth.uid()`, evento `status_changed`, `EXECUTE` revocado de `public` y `anon`, concedido a `authenticated`), con código mínimo (sin bloqueo, rol ni visibilidad) y «mismo estado → `false`»; `tp-04-catalog` con `public.move_ticket` en la lista permitida y en verde (CA-1 parcial, CA-2, CA-4, CA-17).
 
 ### P2 · `move_ticket`: marca «Reasignado», errores y concurrencia
 
@@ -84,9 +84,19 @@ El RED de cada tarea es «la función (o la rama) no existe»: la llamada devuel
 - **DoD:** §2, §3.1
 - **Hecho cuando:** RED: «AT-12 el administrador crea un ticket manual pending con created_by, received_at y un evento created», «AT-12 los campos inválidos o nulos dan invalid_input y no crean nada, y los límites exactos se aceptan» y «AT-32 create_manual_ticket: un responsable recibe forbidden aunque los datos sean inválidos, la clave secreta sin usuario también y anon recibe 42501» fallan porque la función no existe. GREEN: la función con rol de administrador, recorte de espacios, límites de los `CHECK` de `tickets`, `INSERT` con `created_by = auth.uid()`, `received_at = now()` y evento `created` con `details` nulo, devolviendo el `uuid`; `tp-04-catalog` con las cuatro funciones permitidas y en verde (CA-1, CA-14, CA-15, CA-16).
 
+### P8 · Endurecimiento por la revisión: visibilidad antes del bloqueo y pruebas que faltaban
+
+- **Depende de:** P7
+- **Ficheros:** `supabase/migrations/` (la de P1), `tests/db/functions/at-18-mark-seen.test.ts`, `tests/db/functions/at-20-move-ticket.test.ts`, `tests/db/functions/at-12-create-manual-ticket.test.ts`
+- **Pruebas:** AT-12, AT-18, AT-20, AT-32
+- **Comando:** `npm run test:db -- tests/db/functions/at-18-mark-seen.test.ts tests/db/functions/at-20-move-ticket.test.ts tests/db/functions/at-12-create-manual-ticket.test.ts`
+- **TDD:** no aplica: tarea añadida tras la revisión de código y de seguridad; endurece sin cambiar el comportamiento observable (S1: `move_ticket` y `mark_ticket_seen` filtran la visibilidad en el `WHERE` del `FOR UPDATE`, para que un responsable no bloquee tickets ajenos) y añade pruebas de regresión de comportamiento que ya cumple el código (I1: clave secreta sin usuario en `mark_ticket_seen`; M2: mover al mismo estado no quita la marca; M3: recorte de email y cuerpo; M1: título). No hay RED natural; el comando demuestra que todo sigue en verde.
+- **DoD:** §2, §3.1
+- **Hecho cuando:** las pruebas anteriores y las de P1 a P7 siguen en verde con la visibilidad en el `WHERE`, y existen las pruebas de I1, M2 y M3 (CA-4, CA-5, CA-14, CA-1).
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7, en serie: todas amplían la misma migración y los mismos ficheros de lista (AT-41, TP-04); `task start` admite una sola tarea en curso. Las pruebas DB comparten la pila local con los demás carriles: se toma `.worktrees/.db-lock` (si existe, se espera; se borra solo el propio) para `test:db` y `db reset`, y durante las tareas solo se ejecutan las pruebas de la tarea; la suite completa y `verify` se ejecutan una sola vez, al final.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8, en serie: todas amplían la misma migración y los mismos ficheros de lista (AT-41, TP-04); `task start` admite una sola tarea en curso. Las pruebas DB comparten la pila local con los demás carriles: se toma `.worktrees/.db-lock` (si existe, se espera; se borra solo el propio) para `test:db` y `db reset`, y durante las tareas solo se ejecutan las pruebas de la tarea; la suite completa y `verify` se ejecutan una sola vez, al final.
 
 ## 4. Riesgos del plan
 
