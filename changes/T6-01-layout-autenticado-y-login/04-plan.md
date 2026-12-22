@@ -4,7 +4,7 @@
 
 ## 1. Estrategia
 
-Cambio agrupado de T6-01 y T6-02 (DM-10). Todo el comportamiento se prueba en nivel U con Vitest, sin dependencias nuevas (DD-6): lo puro (`formatDateTime`), lo de servidor con dobles (`getCurrentUser`, `redirect`) y los componentes con `renderToStaticMarkup`. Los componentes se parten en una vista pura y un envoltorio mínimo con estado para poder probarlos (DD-5). Orden: primero las piezas sin dependencias (P1 a P3), después los componentes y las páginas que las usan (P4 a P9) y, al final, AT-30 en E2E (P10), que espera a que T6-03 esté fusionada (DA-1).
+Cambio agrupado de T6-01 y T6-02 (DM-10). Todo el comportamiento se prueba en nivel U con Vitest, sin dependencias nuevas (DD-6): lo puro (`formatDateTime`), lo de servidor con dobles (`getCurrentUser`, `redirect`) y los componentes con `renderToStaticMarkup`. Los componentes se parten en una vista pura y un envoltorio mínimo con estado para poder probarlos (DD-5). Las técnicas de prueba de componentes están en DD-6 de la especificación. Orden: primero las piezas sin dependencias (P1 a P3), después los componentes y las páginas que las usan (P4 a P9) y, al final, AT-30 en E2E (P10), que se escribe y ejecuta en local; el job de CI lo aporta T6-03 (DA-1).
 
 ## 2. Tareas
 
@@ -26,7 +26,7 @@ Cambio agrupado de T6-01 y T6-02 (DM-10). Todo el comportamiento se prueba en ni
 - **Comando:** `npm run test:unit -- tests/unit/components/notice.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
-- **Hecho cuando:** RED: «TP-11 un aviso de error usa role alert y los demás role status», «TP-11 cada tipo lleva su prefijo de texto visible». Primera prueba de un componente: confirma que Vitest compila `.tsx` y `renderToStaticMarkup` (DD-6); si no compilara, el componente se escribe con `createElement` sin tocar la configuración de Vitest (es de L3) y se anota con `note`.
+- **Hecho cuando:** RED: «TP-11 un aviso de error usa role alert y los demás role status», «TP-11 cada tipo lleva su prefijo de texto visible». Primer paso de P2: una prueba mínima que importa un `.tsx` y lo renderiza, para confirmar que Vitest lo compila (DD-6) antes de escribir el aviso; si no compilara, todos los componentes pasan a `createElement` sin JSX, con extensión `.ts`, sin tocar la configuración de Vitest (es de L3), y se anota con `note`.
 
 ### P3 · `getCurrentUser`
 
@@ -46,7 +46,7 @@ Cambio agrupado de T6-01 y T6-02 (DM-10). Todo el comportamiento se prueba en ni
 - **Comando:** `npm run test:unit -- tests/unit/components/login-form.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
-- **Hecho cuando:** RED: «AT-30 el formulario tiene correo y contraseña con label asociado, tipo y autocomplete correctos, y botón Entrar», «AT-30 el formulario no tiene enlace ni texto de registro», «AT-30 el error se muestra con role alert y el texto único de login», «AT-30 con el envío en curso el botón está deshabilitado»; `LoginFormView` pura y `LoginForm` de cliente con `useActionState(signIn, null)` (DD-5).
+- **Hecho cuando:** RED: «AT-30 el formulario tiene correo y contraseña con label asociado, tipo y autocomplete correctos, y botón Entrar», «AT-30 el formulario no tiene enlace ni texto de registro», «AT-30 no existe ninguna ruta de registro en src/app», «AT-30 el error se muestra con role alert y el texto único de login», «AT-30 con el envío en curso el botón está deshabilitado»; `LoginFormView` pura y `LoginForm` de cliente con `useActionState(signIn, null)` (DD-5).
 
 ### P5 · Página `/`
 
@@ -96,17 +96,17 @@ Cambio agrupado de T6-01 y T6-02 (DM-10). Todo el comportamiento se prueba en ni
 - **Comando:** `npm run test:unit -- tests/unit/app/error-pages.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
-- **Hecho cuando:** RED: «TP-11 error muestra un texto genérico y un botón Reintentar que llama a reset», «TP-11 error no muestra el mensaje ni el digest del error», «TP-11 not-found muestra Página no encontrada y un enlace a /».
+- **Hecho cuando:** RED: «TP-11 error muestra un texto genérico y un botón Reintentar que llama a reset», «TP-11 error no muestra el mensaje ni el digest del error», «TP-11 not-found muestra Página no encontrada y un enlace Volver al inicio a /».
 
 ### P10 · AT-30 en E2E
 
-- **Depende de:** P5, P6, P8 y T6-03 fusionada
+- **Depende de:** P5, P6, P8
 - **Ficheros:** `tests/e2e/login.spec.ts`
 - **Pruebas:** AT-30 (CA-12)
 - **Comando:** `npm run test:e2e -- tests/e2e/login.spec.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
-- **Hecho cuando:** No se empieza hasta que T6-03 esté fusionada y `main` integrado en la rama (DA-1, DM-08). RED: «AT-30 los cinco usuarios inician sesión y llegan a su pantalla», «AT-30 una contraseña incorrecta muestra el mismo mensaje para un usuario inexistente», «AT-30 cerrar sesión devuelve a /login». Puede pasar de entrada porque las tareas anteriores ya cumplen el comportamiento; entonces se anota como regresión con `note`.
+- **Hecho cuando:** Se ejecuta en local con Supabase local y el seed (`npm run seed`); el job de CI es de T6-03 (DA-1). RED: «AT-30 los cinco usuarios inician sesión y llegan a su pantalla», «AT-30 una contraseña incorrecta muestra el mismo mensaje para un usuario inexistente», «AT-30 cerrar sesión devuelve a /login». Puede pasar de entrada porque las tareas anteriores ya cumplen el comportamiento; entonces se anota como regresión con `note`.
 
 ## 3. Orden y paralelismo
 
@@ -117,9 +117,13 @@ P1, P2 y P3 no dependen entre sí; P4 a P9 siguen las dependencias de cada tarea
 - **Vitest no compila `.tsx` o los componentes:** se detecta en el RED de P2. Mitigación: componentes con `createElement` y nota; la configuración de Vitest no se toca (es de L3).
 - **Next 16 distinto del esperado (R-14):** se lee `node_modules/next/dist/docs/` antes de P5, P6, P8 y P9 (`redirect`, `layout`, `error.tsx`, `useActionState`).
 - **Doble de `redirect` que no refleje a Next:** `redirect` lanza `NEXT_REDIRECT`; el doble lanza un centinela y el E2E de P10 lo comprueba de verdad.
-- **T6-03 tarda en fusionarse:** P10 queda en espera y el cambio no pasa a verification. Si dani lo prefiere, DA-1 permite sacar CA-12 a una tarea posterior.
+- **E2E sin el job de CI de T6-03:** P10 se verifica en local; hasta que T6-03 se fusione, AT-30 no corre en CI. Se anota en `07-verification.md`.
 - **Hallazgo de revisión:** se añade una tarea al plan sin reabrir, según las reglas.
 
 ## 5. Definition of Done aplicable
 
-DEFINITION_OF_DONE §2 (común) y §3.4 (interfaz): español, Europe/Madrid, teclado y etiquetas, estados de error previstos, sin `dangerouslySetInnerHTML`, botón deshabilitado en curso y AT en E2E (P10). La comprobación de teclado, foco y contraste se hace a mano y se anota en `07-verification.md`. Sin excepciones de §4. Revisión de seguridad voluntaria (DA-2).
+DEFINITION_OF_DONE §2 (común) y §3.4 (interfaz): español, Europe/Madrid, teclado y etiquetas, estados de error previstos, sin `dangerouslySetInnerHTML`, botón deshabilitado en curso y AT en E2E (P10). La comprobación de teclado, foco y contraste se hace a mano y se anota en `07-verification.md`. Sin excepciones de §4. Revisión de seguridad obligatoria (`security_review: required`).
+
+## 6. Revisión previa
+
+Veredicto de `spec-reviewer`: cambios necesarios, sin bloqueantes de fondo; resueltos antes de la puerta: R1 (AT-30 ya no espera a T6-03: DA-1 con opción A), R2 (la revisión de seguridad es obligatoria, no decisión abierta), R3 (técnicas de prueba de componentes en DD-6), R4 (CA-4 amplía submit y ausencia de ruta de registro), R5 (nota sobre «AT-30 parte U»), R6 (primer paso de P2), R7 (enlace «Volver al inicio»), R8 (tablas de plantilla borradas), R10 (formato literal en CA-8) y R11 (motivo de la doble lectura en DD-2).

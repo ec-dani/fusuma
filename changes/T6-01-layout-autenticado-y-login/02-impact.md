@@ -16,7 +16,7 @@ No aplica: no hay migraciones ni funciones nuevas. Solo se lee `profiles` (`full
 
 ## Seguridad
 
-Toca SEC-14 (el error del login es el único texto de `LOGIN_ERROR_MESSAGE`, sin pistas), SEC-19 (el botón «Cerrar sesión» llama a `signOut` con alcance global y lleva a `/login`) y SEC-06 (la página `/` y el layout comprueban sesión y rol con las guardas, no confían en el proxy). La clave secreta no entra. Hay una superficie nueva: una pantalla pública que recibe credenciales. Criticidad de SEC-14: Alto; de SEC-19: Medio. La revisión de seguridad no es obligatoria por el estado actual (`not-required`), pero se propone pedirla igualmente por ser la superficie de autenticación: decisión abierta para dani en la especificación (DA). Ningún HTML del usuario se interpreta; el nombre se escapa por React.
+Toca SEC-14 (el error del login es el único texto de `LOGIN_ERROR_MESSAGE`, sin pistas), SEC-19 (el botón «Cerrar sesión» llama a `signOut` con alcance global y lleva a `/login`) y SEC-06 (la página `/` y el layout comprueban sesión y rol con las guardas, no confían en el proxy). La clave secreta no entra. Hay una superficie nueva: una pantalla pública que recibe credenciales. Criticidad de SEC-14: Alto; de SEC-19: Medio. La revisión de seguridad es obligatoria (`security_review: required`: se toca `src/server/supabase/**` y la superficie de autenticación). Ningún HTML del usuario se interpreta; el nombre se escapa por React.
 
 ## Clasificador IA
 
@@ -38,4 +38,4 @@ T2-12 y T2-13 (en `main`, T2-11), T3-01 (en `main`) para T6-01. T6-02 depende ad
 
 ## Skills aplicadas
 
-`sdd-workflow` (ids y trazabilidad), `coding-standards` (`nextjs-react.md`: Server Components por defecto, `'use client'` mínimo, estados de error en español) y `supabase-security` (lectura de `profiles`, guardas, SEC-14 y SEC-19). Gracias a ellas: el layout no consulta el rol del proxy, el formulario deshabilita el botón mientras envía (DEFINITION_OF_DONE §3.4) y se propone la revisión de seguridad.
+`sdd-workflow` (ids y trazabilidad), `coding-standards` (`nextjs-react.md`: Server Components por defecto, `'use client'` mínimo, estados de error en español) y `supabase-security` (lectura de `profiles`, guardas, SEC-14 y SEC-19). Gracias a ellas: el layout no consulta el rol del proxy, el formulario deshabilita el botón mientras envía (DEFINITION_OF_DONE §3.4); la revisión de seguridad es obligatoria.
