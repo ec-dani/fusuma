@@ -4,7 +4,7 @@ title: "Verificación local rápida: la suite completa del harness pasa a la CI"
 type: harness
 level: full
 source: ad-hoc
-phase: awaiting-approval
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: chg-009-verify-local-rapido
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:20:29Z
 created_at: 2026-12-21T17:45:07Z
-updated_at: 2026-12-22T10:20:29Z
+updated_at: 2026-12-22T10:29:46Z
 ---
 # Estado del cambio
 
@@ -49,6 +49,7 @@ updated_at: 2026-12-22T10:20:29Z
 | 2026-12-22T10:19:39Z | verification | specification | Claude | Reapertura: Al integrar main (CHG-011, T2-09) los ids HT-30, HT-31 y HV-06 ya existen con otro significado: se renumeran a HT-32, HT-33 y HV-08 en los criterios, el plan y las pruebas. Los criterios de aceptación no cambian de contenido. |
 | 2026-12-22T10:20:23Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-22T10:20:29Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación da4e3c52) |
+| 2026-12-22T10:29:46Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
