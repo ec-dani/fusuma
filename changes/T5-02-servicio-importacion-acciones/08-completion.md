@@ -34,4 +34,4 @@ Fichas T5-02 y T5-04 de TASK_BREAKDOWN con «**Estado:** hecha en el cambio T5-0
 
 ## 7. Pull request
 
-<!-- RELLENAR: enlace al PR y título con el formato de DP-08. -->
+[PR 37](https://github.com/ec-dani/fusuma/pull/37) · `feat(import): servicio de importación y acciones de administrador [T5-02]`
