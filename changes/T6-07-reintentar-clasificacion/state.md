@@ -4,18 +4,18 @@ title: "Acciones del detalle: estado y reintentar"
 type: feature
 level: light
 source: backlog
-phase: specification
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t6-07-reintentar-clasificacion
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 3671aef9cad48feee0f6115f704bf5a54ca707537c9e50cc89dbda0d23aa1aa9
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T22:54:37Z
 created_at: 2026-12-22T22:52:25Z
-updated_at: 2026-12-22T22:52:25Z
+updated_at: 2026-12-22T22:54:37Z
 ---
 # Estado del cambio
 
@@ -25,12 +25,15 @@ updated_at: 2026-12-22T22:52:25Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Vista y lógica pura del reintento | pending | — |
+| P2 | Cableado en el detalle y E2E | pending | — |
 
 ## Historial
 
 | Fecha (UTC) | De | A | Actor | Nota |
 | --- | --- | --- | --- | --- |
 | 2026-12-22T22:52:25Z | — | specification | Claude | Cambio creado |
+| 2026-12-22T22:54:37Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 3671aef9) |
 
 ## Bitácora
 
