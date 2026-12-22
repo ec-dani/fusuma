@@ -99,7 +99,7 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 │   │   ├── classifier/             Prompt, esquema, llamada al modelo, reintentos
 │   │   ├── config/                 Esquema de configuración (C-03) y envoltorio server-only
 │   │   └── supabase/               Cliente de usuario y cliente de sistema
-│   └── components/                 Kanban, tablas, filtros, modal
+│   └── components/                 Cabecera, aviso y formulario de login; kanban, tablas, filtros, modal
 ├── supabase/
 │   ├── migrations/                 Esquema, funciones y políticas
 │   └── config.toml                 Entorno local
@@ -216,6 +216,7 @@ Las acciones de comando de usuario (`moveTicket`, `markTicketSeen`, `correctTick
 - El proxy no consulta la base de datos. Llevar a cada usuario a la pantalla de su rol lo hacen la acción de inicio de sesión y la página `/`, que ya tienen que leer `profiles` (DP-05).
 - Todo código de servidor que decide permisos usa `supabase.auth.getClaims()`, que verifica la firma del token. Nunca `getSession()`, que lee la cookie sin validarla.
 - El rol se lee de la tabla `profiles`, no de los metadatos del usuario.
+- Pantallas autenticadas (T6-01, T6-02): `/` lee el rol con `getCurrentUser()` y lleva al administrador a `/admin` y al responsable a `/board`; `/login` hace lo mismo si ya hay sesión válida. Una sesión sin perfil válido va a `/login`, que muestra el formulario sin redirigir (en un render no se escriben cookies, así que no se cierra ahí). `board/`, `admin/` y `tickets/` tienen un `layout.tsx` fino que exige sesión y envuelve la página en `AuthenticatedShell` (cabecera con nombre, rol y «Cerrar sesión», enlace «Saltar al contenido»). La comprobación de rol de cada pantalla sigue siendo de la propia página, no del layout.
 - Cada Server Action vuelve a comprobar sesión y rol aunque la ruta ya esté protegida, porque las Server Actions se invocan como POST y el proxy no es una barrera fiable para ellas. La base de datos vuelve a comprobarlo (RLS y funciones).
 
 Detalle en [SECURITY_SPEC](SECURITY_SPEC.md).
