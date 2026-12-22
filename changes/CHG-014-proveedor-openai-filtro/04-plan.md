@@ -4,7 +4,7 @@
 
 ## 1. Estrategia
 
-Dos comportamientos, cada uno con TDD y una prueba unitaria con el modelo simulado: P1 fija `only` en `PROVIDER_OPTIONS` (cambia la comprobación de AT-06 que hoy espera solo `disallowPromptTraining`); P2 traduce el 400 de filtro de contenido a `refused` en `translateError` de `live.ts`, sin tocar los demás 4xx. La comprobación con el modelo real (CA-5, SYN-30 y MAIL-017) no es una tarea de código: la lanzo con el visto bueno de Dani desde la verificación, con un script de un solo uso fuera del repositorio, y anoto la salida en `07-verification.md`.
+Dos comportamientos, cada uno con TDD y una prueba unitaria con el modelo simulado: P1 fija `only` en `PROVIDER_OPTIONS` (cambia la comprobación de AT-06 que hoy espera solo `disallowPromptTraining`); P2 traduce el 400 de filtro de contenido a `refused` en `translateError` de `live.ts`, sin tocar los demás 4xx. La comprobación con el modelo real (CA-6, SYN-30 y MAIL-017) no es una tarea de código: la lanzo con el visto bueno de Dani desde la verificación, con un script de un solo uso fuera del repositorio, y anoto la salida en `07-verification.md`.
 
 ## 2. Tareas
 
@@ -13,7 +13,7 @@ Dos comportamientos, cada uno con TDD y una prueba unitaria con el modelo simula
 - **Depende de:** —
 - **Ficheros:** `src/server/classifier/provider-options.ts`, `tests/unit/classifier/live-purity.test.ts`, `tests/unit/classifier/live-call.test.ts`
 - **Pruebas:** AT-06 (CA-1, CA-2)
-- **Comando:** `npm run test:unit -- tests/unit/classifier/live-purity.test.ts tests/unit/classifier/live-call.test.ts`
+- **Comando:** `npm run test:unit -- tests/unit/classifier/live-purity.test.ts tests/unit/classifier/live-call.test.ts -t "AT-06"`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3, §3.6 (la repetición de AT-38 la hace T4-13)
 - **Hecho cuando:** RED: las dos pruebas esperan `{ gateway: { disallowPromptTraining: true, only: ["openai"] } }` y fallan; GREEN: el módulo lo exporta y sigue sin importar nada.
@@ -22,11 +22,11 @@ Dos comportamientos, cada uno con TDD y una prueba unitaria con el modelo simula
 
 - **Depende de:** —
 - **Ficheros:** `src/server/classifier/live.ts`, `tests/unit/classifier/live-errors.test.ts`
-- **Pruebas:** AT-06 (CA-3, CA-4)
+- **Pruebas:** AT-09, TP-05 (CA-3, CA-4, CA-5)
 - **Comando:** `npm run test:unit -- tests/unit/classifier/live-errors.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3, §3.6
-- **Hecho cuando:** RED: un 400 con el mensaje de filtro de contenido da `refused` sin reintento, y un 400 de otro tipo sigue dando `config_error`; GREEN: `translateError` los distingue y el mensaje no se registra.
+- **Hecho cuando:** RED: un 400 con «content management policy» (en el error o en su causa) da `refused` con `attempts` 1 y sin `retryAfterMs`; un 400 con otro mensaje, sin mensaje o el mismo texto con 422 sigue dando `config_error`; el caso nuevo de TP-05 usa `${SECRET} content management policy` y ningún resultado copia el mensaje; GREEN: `translateError` los distingue y el mensaje no se registra.
 
 ## 3. Orden y paralelismo
 
@@ -34,7 +34,7 @@ P1 y P2 son independientes y tocan ficheros distintos; en serie, por la regla de
 
 ## 4. Riesgos del plan
 
-- **Identificador del proveedor:** si el Gateway no reconoce `openai` en `only`, CA-5 lo descubre; se corrige antes de cerrar (DA-1).
+- **Identificador del proveedor:** si el Gateway no reconoce `openai` en `only`, CA-6 lo descubre; se corrige antes de cerrar (DA-1).
 - **`only` incompatible con `disallowPromptTraining`:** el Gateway respondería 400; se para y se decide con Dani (DA-2).
 - **Reconocer el filtro por el texto del mensaje** puede romperse si el proveedor lo cambia; por eso `refused` es solo la red de seguridad y la corrección principal es fijar OpenAI (DD-3).
 - **Máquina saturada:** se ejecuta con el candado y sin otros verify en paralelo.
@@ -45,4 +45,4 @@ P1 y P2 son independientes y tocan ficheros distintos; en serie, por la regla de
 
 ## 6. Revisión previa
 
-Pendiente de `spec-reviewer`.
+`spec-reviewer` (1.ª pasada): R1 a R4 y O1 aplicados (ids AT-09/TP-05, lista cerrada de cadenas, CA de límites, CA-6 con categorías). La evaluación de 32 casos (AT-38) la repite T4-13 al reanudarse; `security-reviewer` revisará también que `only` no añade variables de configuración (`CLASSIFIER_MODEL` sigue siendo la única).

@@ -20,9 +20,10 @@ El clasificador sirve `openai/gpt-5-mini` solo por OpenAI directo (sin perder `d
 | --- | --- | --- | --- |
 | CA-1 | Dado el módulo `provider-options.ts`, cuando se importa, entonces `PROVIDER_OPTIONS` es exactamente `{ gateway: { disallowPromptTraining: true, only: ["openai"] } }` y el módulo sigue sin importar nada. | AT-06 | U |
 | CA-2 | Dado el clasificador real con un modelo simulado, cuando clasifica, entonces cada llamada lleva esas `providerOptions` y sigue sin enviar parámetros de muestreo. | AT-06 | U |
-| CA-3 | Dado un error 400 del Gateway cuyo mensaje indica el filtro de contenido del proveedor, cuando se traduce, entonces el resultado es `refused`, sin reintento y sin detener el lote; el mensaje no se registra. | AT-06 | U |
-| CA-4 | Dado un 400 que no es de filtro de contenido (por ejemplo, ningún proveedor cumple las opciones), cuando se traduce, entonces sigue siendo `config_error` y detiene el lote. | AT-06 | U |
-| CA-5 | Dados SYN-30 y MAIL-017 con las nuevas opciones, cuando Dani da el visto bueno y se clasifican con el modelo real, entonces ninguno se rechaza por el filtro de contenido y cada uno se clasifica por su contenido. | AT-38 (EVAL) | EVAL |
+| CA-3 | Dado un 400 del Gateway cuyo `message` (propio o de la causa) contiene «content management policy» sin distinguir mayúsculas, cuando se traduce, entonces el resultado es `refused` con `attempts` 1 y sin `retryAfterMs`; `refused` no se reintenta ni detiene el lote (AI_SPECIFICATION §7). | AT-09 | U |
+| CA-4 | Dado un 400 con otro mensaje, sin mensaje de texto, o ese mismo texto con un estado distinto de 400 (por ejemplo 422), cuando se traduce, entonces sigue siendo `config_error`. | AT-09 | U |
+| CA-5 | Dado el texto de filtro en la causa (un `GatewayError` envolviendo la `APICallError` 400), cuando se traduce, entonces es `refused`; y ningún resultado ni log copia el mensaje del proveedor (SEC-13). | AT-09, TP-05 | U |
+| CA-6 | Dados SYN-30 (esperada `acceso`) y MAIL-017 (esperada `acceso`) con las nuevas opciones, cuando Dani da el visto bueno y se clasifican con el modelo real, entonces ninguno da `refused` ni `config_error` y ambos salen `acceso`. Salida literal en `07-verification.md`, sin mensajes del proveedor ni contenido de correos. | AT-38 (EVAL) | EVAL |
 
 ## 4. Decisiones de diseño
 
@@ -44,13 +45,13 @@ Cambiar el prompt o el modelo; quitar `disallowPromptTraining`; la evaluación c
 
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
-| `docs/AI_SPECIFICATION.md` | — | pendiente | §3 (`providerOptions`), §3.1 (`only`) y §7 regla 6 (400 de filtro a `refused`) |
-| `docs/TEST_PLAN.md` | — | pendiente | AT-06 cita CHG-014 |
+| `docs/AI_SPECIFICATION.md` | — | pendiente | §3, §3.1, «Forma en código» (`only`) y §7 regla 6 (400 de filtro a `refused`) |
+| `docs/TEST_PLAN.md` | — | pendiente | AT-06 y AT-09 citan CHG-014 |
 
 ## 8. Decisiones abiertas
 
-> **DA-1.** ¿El identificador del proveedor en el Gateway es `openai`? **Propuesta:** sí (catálogo del Gateway); se confirma en la primera llamada real (CA-5) y, si el Gateway responde 400 por un identificador no válido, se corrige antes de seguir.
+> **DA-1.** ¿El identificador del proveedor en el Gateway es `openai`? **Propuesta:** sí (catálogo del Gateway); se confirma en CA-6; si falla, `reopen`.
 
-> **DA-2.** ¿`only: ["openai"]` es compatible con `disallowPromptTraining`? **Propuesta:** debería serlo (OpenAI directo no entrena con datos de la API por defecto); se comprueba en CA-5. Si el Gateway responde 400, se para y se decide con Dani.
+> **DA-2.** ¿`only: ["openai"]` es compatible con `disallowPromptTraining`? **Propuesta:** debería serlo (OpenAI directo no entrena con datos de la API por defecto); se comprueba en CA-6 y, si el Gateway responde 400, `reopen`. Si el Gateway responde 400, se para y se decide con Dani.
 
 > **DA-3.** ¿Se acepta perder el failover? **Propuesta:** sí, por el plazo; una caída de OpenAI da `provider_error` y se reintenta con el flujo normal.
