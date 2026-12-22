@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t4-13-validacion-sintetico
 security_review: required
-current_task: P1
+current_task: ""
 request_spec_sha256: a246f86ba02893c947d70ce258c551a4c7c3000303973b31f7d7877ccb4ea9e2
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T21:09:05Z
 created_at: 2026-12-22T21:03:07Z
-updated_at: 2026-12-22T23:11:26Z
+updated_at: 2026-12-22T23:12:51Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-22T23:11:26Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Primera llamada real con un correo inventado | in-progress | — |
+| P1 | Primera llamada real con un correo inventado | done | #1 CHECK |
 | P2 | Evaluación sintética de 32 casos | pending | — |
 
 ## Historial
