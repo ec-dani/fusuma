@@ -105,7 +105,8 @@ Cambio agrupado de T6-06 y T6-08 (DM-10). El comportamiento se prueba sobre todo
 - **Ficheros:** `src/components/category-correction-view.tsx`, `tests/unit/components/category-correction-view.test.ts`
 - **Pruebas:** AT-16 (CA-9, CA-11)
 - **Comando:** `npm run test:unit -- tests/unit/components/category-correction-view.test.ts`
-- **TDD:** obligatorio: el reductor y la vista deben ignorar «Cancelar» y Escape mientras `pending` es true; hoy `cancel` devuelve el estado inicial y vuelve a habilitar los botones con la petición viva (permitía un segundo envío).
+- **TDD:** obligatorio
+- **Motivo:** el reductor y la vista deben ignorar «Cancelar» y Escape mientras `pending` es true; hoy `cancel` devuelve el estado inicial y vuelve a habilitar los botones con la petición viva (permitía un segundo envío).
 - **DoD:** §2, §3.4
 - **Hecho cuando:** «AT-16 cancelar con la petición en curso no cambia el estado» en verde y el botón Cancelar deshabilitado con `pending`.
 
