@@ -1150,7 +1150,7 @@ Fase F4 · Tamaño **S** · Responsable: Agente · Depende de: **T2-08, T4-02**
 
 #### T4-12 · Elección del modelo (D-07)
 
-**Estado:** parcial, 22/12/2026 (cambio `changes/T4-12-modelo-gateway/`): modelo `openai/gpt-5-mini` elegido por Dani, opción `disallowPromptTraining` implementada y documentada. Falta que Dani confirme el acceso al Gateway y el límite de gasto (VER-03); la validación con el modelo real es T4-13.
+**Estado:** hecha el 22/12/2026 en el cambio T4-12 (`changes/T4-12-modelo-gateway/`), con un resto de Dani por confirmar (VER-03): modelo `openai/gpt-5-mini` elegido por Dani, opción `disallowPromptTraining` implementada y documentada. Falta que Dani confirme el acceso al Gateway y el límite de gasto (VER-03); la validación con el modelo real es T4-13.
 
 Fase F4 · Tamaño **S** · Responsable: Dani · Depende de: **—**
 

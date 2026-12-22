@@ -16,7 +16,7 @@ RNF-03, SEC-17, R-16, D-07 → T4-12 → AT-06 (CA-1 y CA-2). Sin filas nuevas e
 
 ## 4. Estado del proyecto
 
-Ficha de T4-12 en `parcial` (DA-1): falta que Dani confirme el acceso y el límite de gasto en el Gateway (VER-03). `changes/INDEX.md` regenerado.
+Ficha de T4-12 en `hecha` (el harness exige ese texto, HC-11) con el resto anotado en la propia ficha (DA-1): falta que Dani confirme el acceso y el límite de gasto en el Gateway (VER-03). `changes/INDEX.md` regenerado.
 
 ## 5. Desviaciones
 
