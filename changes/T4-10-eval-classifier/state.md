@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T03:03:27Z
 created_at: 2026-12-22T02:55:56Z
-updated_at: 2026-12-22T03:10:44Z
+updated_at: 2026-12-22T03:11:22Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-22T03:10:44Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Referencia del pool `pool-expected.json` | done | #3 CHECK |
-| P2 | Métricas del informe | red | #4 RED |
+| P2 | Métricas del informe | green | #5 GREEN |
 | P3 | Criterios de AI_SPECIFICATION §9 | pending | — |
 | P4 | Ejecución de la evaluación | pending | — |
 | P5 | Informe impreso sin contenido | pending | — |
