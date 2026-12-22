@@ -19,6 +19,7 @@
 | [CHG-006](CHG-006-reverificar-desde-done/state.md) | Reverificar un cambio en done con el PR sin fusionar | done | https://github.com/ec-dani/fusuma/pull/12 |
 | [CHG-008](CHG-008-ci-lint-format/state.md) | CI: lint, format:check y typecheck en cada push y PR | done | #19 |
 | [CHG-009](CHG-009-verify-local-rapido/state.md) | Verificación local rápida: la suite completa del harness pasa a la CI | done | https://github.com/ec-dani/fusuma/pull/33 |
+| [CHG-010](CHG-010-verify-db-de-la-tarea/state.md) | Verificación local: solo las pruebas de base de datos de la tarea, la suite completa en la CI | done | https://github.com/ec-dani/fusuma/pull/38 |
 | [CHG-011](CHG-011-harness-concurrencia-eventos/state.md) | CI: la concurrencia del workflow harness distingue push y pull request | done | https://github.com/ec-dani/fusuma/pull/31 |
 | [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | done | #2 |
 | [T1-03](T1-03-lint-arquitectura/state.md) | Lint, formato y reglas de arquitectura | done | https://github.com/ec-dani/fusuma/pull/17 |
