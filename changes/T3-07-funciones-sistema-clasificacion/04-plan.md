@@ -82,9 +82,19 @@ Nivel DB de Vitest contra la pila local, con clientes reales y la factoría de T
 - **DoD:** §2, §3.3
 - **Hecho cuando:** RED (DA-6): «AT-05 servicio con la base: 50 tickets con 3 fallos quedan 47 clasificados y 3 sin clasificar» «AT-05 servicio con la base: un ticket que quedó pendiente se clasifica al volver a ejecutar» (primer lote sin él, segundo con él) y «AT-10 servicio con la base: un ticket fallido se reclasifica y una segunda ejecución lo ignora» con expectativas invertidas a propósito fallan; GREEN: con las expectativas correctas pasan, con el cliente de la clave secreta, la factoría y el clasificador falso de T4-04 (CA-15, CA-16).
 
+### P8 · Listas de pruebas existentes: migraciones esperadas y funciones de `public` (hallazgo de `verify`)
+
+- **Depende de:** P7
+- **Ficheros:** `tests/db/schema/at-41-migrations.test.ts`, `tests/db/schema/tp-04-trigger-functions.test.ts`
+- **Pruebas:** AT-41, TP-04
+- **Comando:** `npm run test:db -- tests/db/schema/at-41-migrations.test.ts tests/db/schema/tp-04-trigger-functions.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2
+- **Hecho cuando:** RED: con la migración y las dos funciones de P1 a P3, «AT-41 db reset aplica exactamente las migraciones esperadas, en orden y con prefijo de fecha» y «TP-04 las funciones de trigger de public tienen search_path vacío y EXECUTE cerrado» fallan tal como están (listan solo lo anterior y TP-04 exige que toda función de `public` sea `SECURITY DEFINER` falso); GREEN: AT-41 añade `classification_functions` a la lista y TP-04 limita su alcance a las funciones de trigger, como dice su título, porque las dos funciones de sistema son `SECURITY DEFINER` por diseño y ya las cubren AT-32 y `tp-04-catalog`. No se quita ninguna aserción ni se relaja ninguna comprobación sobre las funciones de trigger.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7, en serie: P2 y P3 amplían la migración de P1; el servicio de P4 se prueba contra las funciones de P3; P5 y P6 amplían el mismo fichero. Las pruebas DB comparten la pila local y el proyecto `db` corre sus ficheros en serie.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8, en serie: P2 y P3 amplían la migración de P1; el servicio de P4 se prueba contra las funciones de P3; P5 y P6 amplían el mismo fichero. Las pruebas DB comparten la pila local y el proyecto `db` corre sus ficheros en serie.
 
 ## 4. Riesgos del plan
 
