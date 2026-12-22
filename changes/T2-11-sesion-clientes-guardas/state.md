@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t2-11-sesion-clientes-guardas
 security_review: required
-current_task: P7
+current_task: ""
 request_spec_sha256: e977ab93db75787df575102d85566a8eeb0f3f7bd6a5993df2fbb85adbf8be85
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:20:27Z
 created_at: 2026-12-22T02:09:21Z
-updated_at: 2026-12-22T04:11:41Z
+updated_at: 2026-12-22T04:19:27Z
 ---
 # Estado del cambio
 
@@ -31,7 +31,7 @@ updated_at: 2026-12-22T04:11:41Z
 | P4 | Prueba DB de que `user_metadata` no concede nada (T2-11) | done | #10 CHECK |
 | P5 | Dominio del acceso: mensaje genérico y destino por rol (T2-13) | done | #13 CHECK |
 | P6 | Server Actions `signIn` y `signOut` (T2-13) | done | #16 CHECK |
-| P7 | Acceso por ruta y `matcher` del proxy (T2-12) | in-progress | — |
+| P7 | Acceso por ruta y `matcher` del proxy (T2-12) | done | #19 CHECK |
 | P8 | `proxy.ts`: refresco de sesión y redirección (T2-12) | pending | — |
 
 ## Historial
