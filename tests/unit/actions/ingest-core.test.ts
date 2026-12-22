@@ -165,4 +165,48 @@ describe("acciones de ingesta (núcleo)", () => {
     });
     expect(classified.classify).not.toHaveBeenCalled();
   });
+
+  it("TP-10 acciones: un error de la base al reintentar o una excepción inesperada devuelven el mensaje genérico sin asunto, cuerpo ni ids", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const secret = `Asunto privado Cuerpo privado ${TICKET_ID} secreto-interno`;
+    const failing = setup();
+    const throwing = createIngestActions({
+      authorize: () => Promise.resolve({ ok: true }),
+      createDb: () => {
+        throw new Error(secret);
+      },
+      createClassifier: () => failing.createClassifier(),
+      loadPool: () => [poolEmail(1, { subject: "Asunto privado" })],
+      concurrency: 1,
+    });
+    const stateError = createIngestActions({
+      authorize: () => Promise.resolve({ ok: true }),
+      createDb: () => ({
+        rpc: () => Promise.resolve({ data: true, error: null }),
+        listPendingEmailTickets: () =>
+          Promise.resolve({ data: [], error: null }),
+        getTicketState: () =>
+          Promise.resolve({ data: null, error: { message: secret } }),
+      }),
+      createClassifier: () => failing.createClassifier(),
+      loadPool: () => [],
+      concurrency: 1,
+    });
+
+    const results = [
+      await throwing.importEmails(),
+      await throwing.retryClassification(TICKET_ID),
+      await stateError.retryClassification(TICKET_ID),
+    ];
+
+    for (const result of results) {
+      expect(result).toEqual({
+        ok: false,
+        error: "internal_error",
+        message: GENERIC_ERROR_MESSAGE,
+      });
+    }
+    const exposed = JSON.stringify([results, spy.mock.calls]);
+    expect(exposed).not.toMatch(/privado|secreto-interno|5b0c7a6e/);
+  });
 });

@@ -161,6 +161,8 @@ sequenceDiagram
 
 **Informe de importación (C-10).** `importEmails` devuelve `{ read, created, skipped, classified, failed, alreadyClassified, notSaved, notAttempted, stoppedBy, durationMs }`: correos leídos del fichero, tickets creados y omitidos por existir, los recuentos del servicio de clasificación (`ClassifyReport`) y la duración total en milisegundos (RF-37, DP-10). Un fichero no válido o un error de la base se devuelven sin informe (`invalid_input`, `database_error`). Las Server Actions de importar y reintentar (`src/server/actions/ingest.ts`) devuelven `{ ok: true, report }` o `{ ok: false, error }` con el mensaje genérico de C-04, y llaman a `requireAdmin()` antes de crear el cliente de sistema o el clasificador. La constante `INGEST_MAX_DURATION_SECONDS = 300` es la `maxDuration` de la ruta que las aloja (§9).
 
+**Resultado de las acciones de ingesta.** `importEmails` y `retryClassification` (`src/server/actions/ingest.ts`) devuelven `{ ok: true, report }` o `{ ok: false, error, message }`. `error` es un código de C-04 (`forbidden`, `invalid_input`, `ticket_not_found`, `ticket_already_classified`) o `internal_error`, un código interno que cubre los errores de la base y las excepciones; `message` es el texto de `domainErrorMessage` o el genérico (`GENERIC_ERROR_MESSAGE`), nunca el detalle del error. La guarda `requireAdmin` va antes de crear el cliente de sistema y el clasificador.
+
 El script `npm run import:emails` ejecuta exactamente el mismo servicio. Los tickets que hayan quedado pendientes por un corte anterior se clasifican en la siguiente importación; los fallidos se recuperan con «Reintentar» (RF-25).
 
 ### 5.2 Clasificación de un ticket
