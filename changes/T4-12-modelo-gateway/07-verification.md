@@ -9,25 +9,25 @@ Resultado de `node scripts/harness/cli.ts verify T4-12`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 17.2 |
-| lint | `npm run lint` | ok | 21.5 |
-| format | `npm run format:check` | ok | 11 |
-| unit | `npm run test:unit` | ok | 57.8 |
-| db | `npm run test:db (sin pruebas relacionadas)` | no aplica | 0 |
+| typecheck | `npm run typecheck` | ok | 41.1 |
+| lint | `npm run lint` | ok | 52.9 |
+| format | `npm run format:check` | ok | 25.6 |
+| unit | `npm run test:unit` | ok | 96.6 |
+| db | `npm run test:db -- tests/db/tickets/import-cli.test.ts` | ok | 79.2 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 24.9 |
-| audit | `npm audit --audit-level=high` | ok | 9.8 |
+| build | `npm run build` | ok | 29.9 |
+| audit | `npm audit --audit-level=high` | ok | 12.4 |
 | harness-tests | `node --test (sin pruebas afectadas)` | no aplica | 0 |
-| harness | `node scripts/harness/cli.ts check --change T4-12` | ok | 3.7 |
+| harness | `node scripts/harness/cli.ts check --change T4-12` | ok | 4.3 |
 
-Commit verificado: `bb86f00fd8d6` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T18:15:11Z
+Commit verificado: `09a88f0cafbd` · Árbol limpio: sí · Fecha (UTC): 2026-12-22T21:16:20Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
-| CA-1 | AT-06 `tests/unit/classifier/live-purity.test.ts` («provider-options.ts no importa nada y fija gateway.disallowPromptTraining a true») | ok | RED #1 y GREEN #2 en `06-tdd-log.md`; gate unit sobre `bb86f00fd8d6` |
+| CA-1 | AT-06 `tests/unit/classifier/live-purity.test.ts` («provider-options.ts no importa nada y fija gateway.disallowPromptTraining a true») | ok | RED #1 y GREEN #2 en `06-tdd-log.md`; gate unit sobre `09a88f0cafbd` |
 | CA-2 | AT-06 `tests/unit/classifier/live-call.test.ts` («cada llamada … lleva gateway.disallowPromptTraining a true y ningún parámetro de muestreo») | ok | ídem |
 
 AT-38 y AT-39 con el modelo real quedan aplazados a T4-13 (DA-2 aprobada): no se lanzan sin que Dani lo pida.
