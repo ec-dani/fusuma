@@ -4,7 +4,7 @@ title: "Clientes de Supabase y guardas de sesión"
 type: feature
 level: full
 source: backlog
-phase: implementation
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: t2-11-sesion-clientes-guardas
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:20:27Z
 created_at: 2026-12-22T02:09:21Z
-updated_at: 2026-12-22T04:30:53Z
+updated_at: 2026-12-22T04:31:30Z
 ---
 # Estado del cambio
 
@@ -44,7 +44,10 @@ updated_at: 2026-12-22T04:30:53Z
 | 2026-12-22T02:15:55Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:20:27Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación e977ab93) |
 | 2026-12-22T02:21:46Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
+| 2026-12-22T04:31:30Z | implementation | verification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-22T04:31:20Z · T5-04/T5-05: llamar a requireAdmin() antes de crear el cliente de sistema. T2-14: el E2E arranca la app con variables de Supabase ficticias (el proxy lee la configuración en cada petición y exige las tres). DA-5 aplicada: el proxy usa parseSupabaseConfig(process.env), el build pasa sin variables.
