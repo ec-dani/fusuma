@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:43:08Z
 created_at: 2026-12-22T02:34:31Z
-updated_at: 2026-12-22T02:47:27Z
+updated_at: 2026-12-22T02:47:41Z
 ---
 # Estado del cambio
 
@@ -25,8 +25,8 @@ updated_at: 2026-12-22T02:47:27Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Prueba HT-31 de la concurrencia | done | #3 CHECK |
-| P2 | Concurrencia por evento y rama en `harness.yml` | pending | — |
+| P1 | Prueba HT-31 y concurrencia por evento y rama en `harness.yml` | done | #3 CHECK |
+| P2 | Comentario del motivo junto al grupo de concurrencia | done | #4 CHECK |
 
 ## Historial
 
