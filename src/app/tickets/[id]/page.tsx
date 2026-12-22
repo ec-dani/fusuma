@@ -24,7 +24,7 @@ export default async function TicketPage({
     view = await getTicketDetail(
       client,
       id,
-      getConfig().lowConfidenceThreshold,
+      getConfig().classifier.lowConfidenceThreshold,
     );
   } catch (error) {
     if (error instanceof ReadError && error.code === "invalid_input")

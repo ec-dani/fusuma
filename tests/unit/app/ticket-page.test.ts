@@ -28,7 +28,7 @@ beforeEach(() => {
     createUserClient: async () => client,
   }));
   vi.doMock("@/server/config", () => ({
-    getConfig: () => ({ lowConfidenceThreshold: 0.7 }),
+    getConfig: () => ({ classifier: { lowConfidenceThreshold: 0.7 } }),
   }));
   vi.doMock("@/server/tickets/read", () => ({
     getTicketDetail,
