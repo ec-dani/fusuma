@@ -46,7 +46,7 @@ La primera ejecución de `verify` falló en `unit` sin cambios de código en la 
 
 ## 4. Revisión de código
 
-El subagente code-reviewer pidió cambios: tres bloqueantes (título de T6-05, paso de importación en ARCHITECTURE §8 y criterios de entrega de TEST_PLAN sin TP-24) y cuatro importantes (referencias a T6-11 en T5-04, recuento en DEFINITION_OF_DONE, orden de T6-11 y T7-01, y «cambio de estado» en PRODUCT_SPEC). Se corrigieron todos, además de M1, M2 y la referencia de SEC-07 en TEST_PLAN. Quedan sin tocar los restos de M3 en IMPLEMENTATION_PLAN (IR-08, IR-11 y C-10), que no inducen a error porque el aviso de DM-11 al principio del documento los marca como anteriores. Las correcciones las comprobó el autor y no se repitió la revisión.
+El subagente code-reviewer pidió cambios: tres bloqueantes (título de T6-05, paso de importación en ARCHITECTURE §8 y criterios de entrega de TEST_PLAN sin TP-24) y cuatro importantes (referencias a T6-11 en T5-04, recuento en DEFINITION_OF_DONE, orden de T6-11 y T7-01, y «cambio de estado» en PRODUCT_SPEC). Se corrigieron todos, además de M1, M2 y la referencia de SEC-07 en TEST_PLAN. Quedan sin tocar los restos de M3 en IMPLEMENTATION_PLAN (IR-08, IR-11 y C-10), que no inducen a error porque el aviso de DM-11 al principio del documento los marca como anteriores. Después hubo una segunda pasada de code-reviewer sobre las correcciones, con veredicto aprobado y sin bloqueantes. Dejó un detalle menor sin corregir: en MVP_SCOPE §3, T6-11 y T7-01 van detrás de las filas de §3.1, aunque T7-02 depende de T7-01. Solo afecta a lo posterior a la entrega.
 
 Veredicto: aprobado
 
