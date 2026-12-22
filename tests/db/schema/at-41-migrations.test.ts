@@ -11,6 +11,7 @@ const EXPECTED_MIGRATIONS = [
   "tickets",
   "ticket_events",
   "private_rls",
+  "classification_functions",
   "import_email_tickets",
   "ticket_summary",
 ];
