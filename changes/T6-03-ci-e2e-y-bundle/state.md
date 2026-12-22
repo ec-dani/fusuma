@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:21:20Z
 created_at: 2026-12-22T10:02:12Z
-updated_at: 2026-12-22T11:08:11Z
+updated_at: 2026-12-22T11:12:56Z
 ---
 # Estado del cambio
 
@@ -30,7 +30,7 @@ updated_at: 2026-12-22T11:08:11Z
 | P3 | `findBundleLeaks` (T2-14) | done | #12 CHECK |
 | P4 | `findPublicSecretNames`, `findUnignoredEnv` y la entrada de línea de órdenes (T2-14) | done | #16 CHECK |
 | P5 | Entorno de la pila local y configuración de Playwright (T6-03) | done | #20 CHECK |
-| P6 | Sesiones por API y rutas sin sesión, AT-33 (T6-03) | pending | — |
+| P6 | Sesiones por API y rutas sin sesión, AT-33 (T6-03) | done | #24 CHECK |
 | P7 | Reinicio de datos por suite (T6-03) | pending | — |
 | P8 | Evidencia remota de HV-09 (T6-03 y T2-14) | pending | — |
 
@@ -54,3 +54,5 @@ updated_at: 2026-12-22T11:08:11Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-22T11:10:51Z · P6 partida: P6 (cookies, vitest) y P9 (AT-33 E2E con candado) porque tdd solo registra el RED de comandos con un único runner; sin cambio de criterios.

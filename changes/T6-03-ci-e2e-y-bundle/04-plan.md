@@ -58,15 +58,15 @@ Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los work
 - **DoD:** §2, §3.4
 - **Hecho cuando:** cada uno con su RED: la función que interpreta `supabase status -o env` devuelve URL, clave publicable y secreta (con respaldo a `ANON_KEY` y `SERVICE_ROLE_KEY`) y rechaza una salida incompleta con un mensaje sin ningún valor; `playwright.db.config.ts` (script `test:e2e:db`, proyecto `e2e-db`) la invoca al cargarse, con un ejecutor de `supabase` inyectable, y no ejecuta `supabase` si `NEXT_PUBLIC_SUPABASE_URL` ya está definida; su `globalSetup` solo siembra con `runSeed`; `playwright.config.ts` pasa `video` y `trace` a `retain-on-failure`, conserva el reintento (uno en CI) y el `webServer` sobre `/favicon.ico` y añade los valores de relleno sin sobrescribir los definidos (CA-5, CA-6); las pruebas U de ambas configuraciones corren sin pila. Una prueba comprueba que ni la salida estándar ni los ficheros del arnés contienen los valores leídos.
 
-### P6 · Sesiones por API y rutas sin sesión, AT-33 (T6-03)
+### P6 · Cookies de sesión por API (T6-03)
 
 - **Depende de:** P5
-- **Ficheros:** `tests/e2e-db/harness/session.ts`, `tests/unit/e2e-harness/session.test.ts`, `tests/e2e-db/auth-redirects.spec.ts`
-- **Pruebas:** AT-33, TP-20
-- **Comando:** `npm run test:unit -- tests/unit/e2e-harness/session.test.ts && npm run test:e2e:db -- tests/e2e-db/auth-redirects.spec.ts`
+- **Ficheros:** `tests/e2e-db/harness/session.ts`, `tests/unit/e2e-harness/session.test.ts`
+- **Pruebas:** TP-20
+- **Comando:** `npm run test:unit -- tests/unit/e2e-harness/session.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
-- **Hecho cuando:** cada uno con su RED: la conversión de las cookies que escribe `@supabase/ssr` a cookies de Playwright tiene su prueba U; con el candado de la base tomado, sin sesión `/board`, `/admin` y `/tickets/<id>` acaban en `/login` (CA-7, parcial por DA-4) y con la sesión de un responsable y la de un administrador creadas por API `/` no acaba en `/login` (CA-8). `test-infra.spec.ts` y `security-headers.spec.ts` siguen en verde con `npm run test:e2e` (regresión de CA-14).
+- **Hecho cuando:** cada uno con su RED: la conversión de las cookies que escribe `@supabase/ssr` (troceadas, con `maxAge`, `sameSite`, `httpOnly`) a cookies de Playwright tiene su prueba U y descarta las que el cliente borra; `signInAs(context, email)` inicia sesión con `signInWithPassword` y la clave publicable usando el cliente de `@supabase/ssr` con un almacén de cookies en memoria y las añade al contexto (CA-8). Su comprobación contra la aplicación real es la de P9.
 
 ### P7 · Reinicio de datos por suite (T6-03)
 
@@ -78,9 +78,19 @@ Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los work
 - **DoD:** §2, §3.4
 - **Hecho cuando:** con el candado tomado, un ticket creado con la factoría de T2-08 desaparece tras el reinicio, junto con sus eventos, y siguen estando los usuarios demo, sus perfiles y las categorías, sin `db reset` (CA-9); se confirma que `TRUNCATE … RESTART IDENTITY CASCADE` por la conexión de superusuario no choca con los disparadores de inmutabilidad y, si choca, se usa `DELETE` y se anota (DA-3).
 
+### P9 · AT-33 en E2E: rutas sin sesión y con sesión por API (T6-03)
+
+- **Depende de:** P6, P7
+- **Ficheros:** `tests/e2e-db/auth-redirects.spec.ts`
+- **Pruebas:** AT-33
+- **Comando:** `npm run test:e2e:db -- tests/e2e-db/auth-redirects.spec.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.4
+- **Hecho cuando:** con el candado de la base tomado, sin sesión `/board`, `/admin` y `/tickets/<id>` acaban en `/login` (CA-7, parcial por DA-4) y con la sesión de un responsable y la de un administrador creadas por API `/` no acaba en `/login` (CA-8); `test-infra.spec.ts` y `security-headers.spec.ts` siguen en verde con `npm run test:e2e` (regresión de CA-14).
+
 ### P8 · Evidencia remota de HV-09 (T6-03 y T2-14)
 
-- **Depende de:** P1, P2, P3, P4, P5, P6, P7
+- **Depende de:** P1, P2, P3, P4, P5, P6, P7, P9
 - **Ficheros:** `changes/T6-03-ci-e2e-y-bundle/07-verification.md`
 - **Pruebas:** HV-09, VER-09
 - **Comando:** `gh run list --branch t6-03-ci-e2e-y-bundle --limit 4`
@@ -90,7 +100,7 @@ Dos jobs de CI y un arnés, de lo más barato de probar a lo más caro. Los work
 
 ## 3. Orden y paralelismo
 
-P1 a P8, en ese orden. Sin paralelismo: P1 y P2 son pares de pruebas con el mismo patrón, P3 y P4 amplían el mismo fichero, P5 a P7 comparten `playwright.config.ts` y el arnés, y P6 y P7 necesitan el candado de la base. Los subagentes solo revisan.
+P1 a P7, P9 y P8, en ese orden. Sin paralelismo: P1 y P2 son pares de pruebas con el mismo patrón, P3 y P4 amplían el mismo fichero, P5 a P7 comparten `playwright.config.ts` y el arnés, y P6 y P7 necesitan el candado de la base. Los subagentes solo revisan.
 
 ## 4. Riesgos del plan
 
