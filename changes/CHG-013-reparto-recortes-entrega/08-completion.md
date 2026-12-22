@@ -29,4 +29,4 @@ DEFINITION_OF_DONE no estaba en la especificación al aprobarla; se añadió a l
 
 ## 7. Pull request
 
-Título: `docs(alcance): reparto para la entrega y recortes del MVP [CHG-013]`. Pendiente del permiso de dani para el push y la PR.
+https://github.com/ec-dani/fusuma/pull/45 · `docs(alcance): reparto para la entrega y recortes del MVP [CHG-013]`
