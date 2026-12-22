@@ -4,7 +4,7 @@ title: "Clientes de Supabase y guardas de sesión"
 type: feature
 level: full
 source: backlog
-phase: implementation
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: t2-11-sesion-clientes-guardas
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:20:27Z
 created_at: 2026-12-22T02:09:21Z
-updated_at: 2026-12-22T06:06:53Z
+updated_at: 2026-12-22T06:07:18Z
 ---
 # Estado del cambio
 
@@ -50,9 +50,11 @@ updated_at: 2026-12-22T06:06:53Z
 | 2026-12-22T05:38:18Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-22T05:40:22Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-22T05:58:11Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
+| 2026-12-22T06:07:18Z | implementation | verification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-22T04:31:20Z · T5-04/T5-05: llamar a requireAdmin() antes de crear el cliente de sistema. T2-14: el E2E arranca la app con variables de Supabase ficticias (el proxy lee la configuración en cada petición y exige las tres). DA-5 aplicada: el proxy usa parseSupabaseConfig(process.env), el build pasa sin variables.
+- 2026-12-22T06:07:12Z · Revisión: security-reviewer aprobado sin bloqueantes (S1 matcher y extensiones -> DA-10; S2 getConfig completo en user-client; S3 rate limit de Auth y S4 Host en Vercel son VER manuales). code-reviewer: B1 (E2E de otras tareas) -> DA-9 para Dani; I1, I2, I3, M1, M2 aplicados en P10; I4 (conteos RED->GREEN en P6 y P8): las pruebas añadidas entre RED y GREEN cerraron mutantes que sobrevivían, se vieron fallar al mutar el código; M3 -> DA-10; M4 y M5 no se aplican.
