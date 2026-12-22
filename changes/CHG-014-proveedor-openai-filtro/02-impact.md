@@ -8,7 +8,7 @@ RF-11 y SEC-10: se refuerza que una inyección se clasifique por su contenido. R
 
 ## Arquitectura
 
-Sin cambios de arquitectura (AD-08, AD-11): solo el módulo `src/server/classifier/` (`provider-options.ts` y la traducción de errores de `live.ts`).
+Sin cambios de arquitectura (AD-08, AD-11): `src/server/classifier/` (`provider-options.ts`, `live.ts`, `pacing.ts` nuevo y `factory.ts`) y los scripts `scripts/import-emails.ts` y `scripts/eval-classifier.ts`. Sin cambios en `parseAppConfig` (C-03).
 
 ## Modelo de datos
 
@@ -37,3 +37,7 @@ R-16 (datos personales): `only: ['openai']` debe seguir siendo compatible con `d
 ## Skills aplicadas
 
 `ai-classification` (§1, §4 errores y reintentos, §6).
+
+## Choques y tiempos
+
+T5-06 (CHG-013, L4) también toca `scripts/import-emails.ts` y su test: propongo fusionar CHG-014 primero. Con 5 peticiones por minuto, la importación tarda unos 12,5 minutos; el umbral de 120 s y la importación de producción por terminal los resuelve CHG-013 (DA-4 y CA-3). Con ritmo, `latencyMs` incluye la espera (DA-6 de la especificación).

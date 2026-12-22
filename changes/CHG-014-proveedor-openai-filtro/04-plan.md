@@ -4,7 +4,7 @@
 
 ## 1. Estrategia
 
-Cuatro comportamientos, cada uno con TDD y una prueba unitaria con el modelo simulado: P1 fija `only` en `PROVIDER_OPTIONS` (cambia la comprobación de AT-06 que hoy espera solo `disallowPromptTraining`); P2 traduce el 400 de filtro de contenido a `refused` en `translateError` de `live.ts`, sin tocar los demás 4xx. La comprobación con el modelo real (CA-6, SYN-30 y MAIL-017) no es una tarea de código: la lanzo con el visto bueno de Dani desde la verificación, con un script de un solo uso fuera del repositorio, y anoto la salida en `07-verification.md`.
+Cuatro comportamientos con TDD y modelo simulado: P1 fija `only` en `PROVIDER_OPTIONS` (cambia la comprobación de AT-06), P2 traduce el 400 de filtro de contenido a `refused` en `translateError` (AT-09, TP-05), P3 añade `withPacing` y lo cablea en la factoría como `withRetries(withPacing(intento))`, y P4 hace que `import-emails.ts` y `eval-classifier.ts` lean `CLASSIFIER_RATE_PER_MINUTE`. P5 es la comprobación real (SYN-30 y MAIL-017, CA-6): sin código, solo con el visto bueno de Dani, con un script de un solo uso que hace un `generateText` con las opciones nuevas y las instrucciones del prompt real; la salida literal va a `07-verification.md`. CA-9 y CA-10 quedan en U; su prueba real con ritmo es la reanudación de T4-13 (`CLASSIFIER_RATE_PER_MINUTE=4 npm run eval:classifier -- --set synthetic`, unos 8 minutos).
 
 ## 2. Tareas
 
@@ -36,17 +36,17 @@ Cuatro comportamientos, cada uno con TDD y una prueba unitaria con el modelo sim
 - **Comando:** `npm run test:unit -- tests/unit/classifier/pacing.test.ts tests/unit/classifier/factory-pacing.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3, §3.6
-- **Hecho cuando:** RED: con reloj y espera simulados, `withPacing` deja 15 000 ms entre inicios (también con llamadas simultáneas) y `createClassifier` sin `perMinute` no espera; GREEN: `pacing.ts` y el cableado en la factoría, por intento.
+- **Hecho cuando:** RED: con reloj y espera simulados, `withPacing` deja 15 000 ms entre inicios (también con llamadas simultáneas, sin espera tras un ocioso largo y con error si `perMinute` no es entero de 1 a 60) y `createClassifier` sin `perMinute` no espera, con `fake` lo ignora; GREEN: `pacing.ts` y el cableado en la factoría, por intento.
 
 ### P4 · Los scripts leen `CLASSIFIER_RATE_PER_MINUTE`
 
 - **Depende de:** P3
 - **Ficheros:** `scripts/import-emails.ts`, `scripts/eval-classifier.ts`, `tests/unit/scripts/import-emails.test.ts`, `tests/unit/classifier/eval/cli.test.ts`
-- **Pruebas:** AT-04 (CA-9)
+- **Pruebas:** AT-04, AT-38 (CA-9, CA-10)
 - **Comando:** `npm run test:unit -- tests/unit/scripts/import-emails.test.ts tests/unit/classifier/eval/cli.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3, §3.6
-- **Hecho cuando:** RED: con la variable válida el clasificador recibe `perMinute`, con un valor no válido el script sale con 2 nombrando solo la variable, sin variable no hay ritmo; GREEN: los dos scripts la leen y validan.
+- **Hecho cuando:** RED: con la variable válida el clasificador recibe `perMinute` (el tipo de `createClassifier` en `Dependencies` pasa a `{ sink; perMinute?: number }`), con `0`, `61`, `4.5`, ` 4`, `04` o vacío el script sale con 2 nombrando solo la variable y antes de `Destino:`, sin variable no hay ritmo; GREEN: los dos scripts la leen y validan.
 
 ### P5 · Comprobación con el modelo real (SYN-30 y MAIL-017)
 
@@ -60,7 +60,7 @@ Cuatro comportamientos, cada uno con TDD y una prueba unitaria con el modelo sim
 
 ## 3. Orden y paralelismo
 
-P5 va al final y solo con el visto bueno de Dani; la importación real del pool a 4 por minuto la hacen T7-04 y T7-05 después, no este cambio. P1, P2 y P3 son independientes y tocan ficheros distintos; en serie, por la regla de una tarea en curso.
+P1, P2, P3, P4 y P5 en serie (una tarea en curso). P4 depende de P3. P5 solo con el visto bueno de Dani. La importación real del pool a 4 por minuto la hacen T7-04 y T7-05 después. **Choque:** T5-06 (CHG-013, L4) toca `scripts/import-emails.ts` y su test; CHG-014 es más pequeño, así que propongo fusionarlo antes y que T5-06 rebase.
 
 ## 4. Riesgos del plan
 
@@ -75,4 +75,4 @@ P5 va al final y solo con el visto bueno de Dani; la importación real del pool 
 
 ## 6. Revisión previa
 
-`spec-reviewer` (1.ª pasada, antes de añadir el ritmo; falta una 2.ª sobre CA-7 a CA-9): R1 a R4 y O1 aplicados (ids AT-09/TP-05, lista cerrada de cadenas, CA de límites, CA-6 con categorías). La evaluación de 32 casos (AT-38) la repite T4-13 al reanudarse; `security-reviewer` revisará también que `only` no añade variables de configuración (`CLASSIFIER_MODEL` sigue siendo la única).
+`spec-reviewer`: 1.ª pasada (R1 a R4 y O1 aplicados) y 2.ª pasada tras añadir el ritmo (R1 a R3 y O1 a O10 aplicados). `security-reviewer` revisará además que `only` y el ritmo no añaden variables a `parseAppConfig` (`CLASSIFIER_MODEL` sigue siendo la única del modelo) y que ningún log lleva el mensaje del proveedor.
