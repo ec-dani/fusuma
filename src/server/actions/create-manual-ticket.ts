@@ -9,9 +9,16 @@
 import { z } from "zod";
 
 import { fail, type ActionResult } from "@/domain/action-result";
+import { getClassifier } from "@/server/classifier";
+import { getConfig } from "@/server/config";
 import { requireAdmin } from "@/server/supabase/session";
+import { createSystemClient } from "@/server/supabase/system-client";
+import {
+  classifyTickets,
+  type TicketToClassify,
+} from "@/server/tickets/classify-tickets";
 
-import { callCommand } from "./command";
+import { callCommand, logFailure } from "./command";
 
 export type ManualTicketState = ActionResult<{
   ticketId: string;
@@ -62,8 +69,35 @@ export async function createManualTicket(
     },
   );
   if (!created.ok) return created;
-  return {
-    ok: true,
-    data: { ticketId: created.data, classification: "unclassified" },
-  };
+
+  // El ticket ya existe: si la clasificación falla se informa, no se deshace (DD-5).
+  const classification = await classifyCreated({
+    id: created.data,
+    subject: parsed.data.subject,
+    body: parsed.data.body,
+  });
+  return { ok: true, data: { ticketId: created.data, classification } };
+}
+
+/**
+ * Clasifica el ticket recién creado. La clave secreta entra aquí, después de `requireAdmin` y de
+ * crear el ticket (SEC-07, DD-4), y solo para este ticket.
+ */
+async function classifyCreated(
+  ticket: TicketToClassify,
+): Promise<"classified" | "unclassified"> {
+  try {
+    const report = await classifyTickets(
+      {
+        db: createSystemClient(),
+        classifier: getClassifier(),
+        concurrency: getConfig().classifier.concurrency,
+      },
+      [ticket],
+    );
+    return report.classified === 1 ? "classified" : "unclassified";
+  } catch {
+    logFailure("createManualTicket", "classification_failed");
+    return "unclassified";
+  }
 }

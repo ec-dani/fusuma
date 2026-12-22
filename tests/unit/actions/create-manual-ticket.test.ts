@@ -7,16 +7,48 @@ import { installDoubles, resetDoubles } from "./action-helpers";
 // con el cliente de usuario y después lo clasifica con el cliente de sistema (DD-4).
 const NEW_ID = "0c9d0b4e-5a53-4a5f-8c3e-2f7d9a6b1c22";
 
-const createSystemClient = vi.fn(() => ({ rpc: vi.fn() }));
+const systemClient = { rpc: vi.fn() };
+const createSystemClient = vi.fn(() => systemClient);
+const classifier = { classify: vi.fn() };
+const getClassifier = vi.fn(() => classifier);
+const getConfig = vi.fn(() => ({ classifier: { concurrency: 3 } }));
+const EMPTY_REPORT = {
+  classified: 0,
+  failed: 0,
+  alreadyClassified: 0,
+  notSaved: 0,
+  notAttempted: 0,
+  stoppedBy: null,
+  durationMs: 0,
+};
+const classifyTickets = vi.fn(async () => ({
+  ...EMPTY_REPORT,
+  classified: 1,
+}));
 
 afterEach(() => {
   resetDoubles();
-  createSystemClient.mockClear();
-  vi.doUnmock("@/server/supabase/system-client");
+  for (const fn of [
+    createSystemClient,
+    getClassifier,
+    getConfig,
+    classifyTickets,
+  ])
+    fn.mockClear();
+  for (const name of [
+    "@/server/supabase/system-client",
+    "@/server/classifier",
+    "@/server/config",
+    "@/server/tickets/classify-tickets",
+  ])
+    vi.doUnmock(name);
 });
 
 async function load() {
   vi.doMock("@/server/supabase/system-client", () => ({ createSystemClient }));
+  vi.doMock("@/server/classifier", () => ({ getClassifier }));
+  vi.doMock("@/server/config", () => ({ getConfig }));
+  vi.doMock("@/server/tickets/classify-tickets", () => ({ classifyTickets }));
   return import("@/server/actions/create-manual-ticket");
 }
 
@@ -215,5 +247,141 @@ describe("createManualTicket: creación", () => {
     });
     expect(createSystemClient).not.toHaveBeenCalled();
     expect(d.revalidatePath).not.toHaveBeenCalled();
+  });
+});
+
+describe("createManualTicket: clasificación", () => {
+  it("AT-12 createManualTicket crea el cliente de sistema solo tras crear el ticket, clasifica con el clasificador y la concurrencia de la configuración y devuelve classified si el informe tiene classified igual a 1", async () => {
+    const d = installDoubles({
+      who: "admin",
+      rpcResult: { data: NEW_ID, error: null },
+    });
+    const { createManualTicket } = await load();
+
+    const result = await createManualTicket(null, validForm());
+
+    expect(result).toEqual({
+      ok: true,
+      data: { ticketId: NEW_ID, classification: "classified" },
+    });
+    expect(createSystemClient).toHaveBeenCalledTimes(1);
+    expect(d.rpc.mock.invocationCallOrder[0]).toBeLessThan(
+      createSystemClient.mock.invocationCallOrder[0] ?? 0,
+    );
+    expect(classifyTickets).toHaveBeenCalledTimes(1);
+    expect(classifyTickets).toHaveBeenCalledWith(
+      { db: systemClient, classifier, concurrency: 3 },
+      [
+        {
+          id: NEW_ID,
+          subject: "No puedo acceder a mi cuenta",
+          body: "Desde ayer no consigo iniciar sesión.",
+        },
+      ],
+    );
+    expect(d.revalidatePath).toHaveBeenCalledWith("/", "layout");
+  });
+
+  it("AT-12 si el informe no tiene classified igual a 1 o el servicio lanza, devuelve ok con unclassified y conserva el ticket", async () => {
+    const reports = [
+      { ...EMPTY_REPORT, failed: 1 },
+      { ...EMPTY_REPORT, notSaved: 1 },
+      { ...EMPTY_REPORT, alreadyClassified: 1 },
+      { ...EMPTY_REPORT, notAttempted: 1, stoppedBy: "config" },
+    ];
+    for (const report of reports) {
+      const d = installDoubles({
+        who: "admin",
+        rpcResult: { data: NEW_ID, error: null },
+      });
+      classifyTickets.mockResolvedValueOnce(report as never);
+      const { createManualTicket } = await load();
+
+      const result = await createManualTicket(null, validForm());
+
+      expect(result).toEqual({
+        ok: true,
+        data: { ticketId: NEW_ID, classification: "unclassified" },
+      });
+      expect(d.revalidatePath).toHaveBeenCalledTimes(1);
+      resetDoubles();
+    }
+
+    // El servicio lanza, o falla la configuración o el cliente de sistema: el ticket ya existe.
+    const breakers: Array<() => void> = [
+      () => classifyTickets.mockRejectedValueOnce(new Error("modelo caído")),
+      () =>
+        getConfig.mockImplementationOnce(() => {
+          throw new Error("configuración inválida");
+        }),
+      () =>
+        createSystemClient.mockImplementationOnce(() => {
+          throw new Error("sin clave");
+        }),
+    ];
+    for (const breakIt of breakers) {
+      const d = installDoubles({
+        who: "admin",
+        rpcResult: { data: NEW_ID, error: null },
+      });
+      breakIt();
+      const { createManualTicket } = await load();
+
+      const result = await createManualTicket(null, validForm());
+
+      expect(result).toEqual({
+        ok: true,
+        data: { ticketId: NEW_ID, classification: "unclassified" },
+      });
+      expect(d.revalidatePath).toHaveBeenCalledTimes(1);
+      resetDoubles();
+    }
+  });
+
+  it("TP-10 con valores centinela en los cuatro campos y fallos forzados, ninguna llamada a console.error, warn o log los contiene", async () => {
+    const sentinels = {
+      fromName: "CENTINELA_NOMBRE",
+      fromEmail: "centinela_correo@example.com",
+      subject: "CENTINELA_ASUNTO",
+      body: "CENTINELA_CUERPO",
+    };
+    const spies = [
+      vi.spyOn(console, "warn").mockImplementation(() => {}),
+      vi.spyOn(console, "log").mockImplementation(() => {}),
+    ];
+
+    // 1) La función de Postgres falla con un texto que repite el contenido.
+    const first = installDoubles({
+      who: "admin",
+      rpcResult: {
+        data: null,
+        error: { message: `fallo con ${sentinels.body} ${sentinels.subject}` },
+      },
+    });
+    const { createManualTicket } = await load();
+    await createManualTicket(null, validForm(sentinels));
+    const calls = [...first.consoleError.mock.calls];
+    resetDoubles();
+
+    // 2) El ticket se crea y la clasificación lanza con el contenido en el mensaje.
+    const second = installDoubles({
+      who: "admin",
+      rpcResult: { data: NEW_ID, error: null },
+    });
+    classifyTickets.mockRejectedValueOnce(
+      new Error(`modelo: ${sentinels.fromName} ${sentinels.fromEmail}`),
+    );
+    const reloaded = await load();
+    await reloaded.createManualTicket(null, validForm(sentinels));
+    calls.push(...second.consoleError.mock.calls);
+
+    const logged = JSON.stringify([
+      ...calls,
+      ...spies.flatMap((spy) => spy.mock.calls),
+    ]);
+    expect(calls.length).toBeGreaterThan(0);
+    for (const value of Object.values(sentinels)) {
+      expect(logged).not.toContain(value);
+    }
   });
 });

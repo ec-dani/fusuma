@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T10:48:30Z
 created_at: 2026-12-22T10:38:15Z
-updated_at: 2026-12-22T11:12:13Z
+updated_at: 2026-12-22T11:15:10Z
 ---
 # Estado del cambio
 
@@ -33,7 +33,7 @@ updated_at: 2026-12-22T11:12:13Z
 | P6 | `correctTicketCategory`: rol y entrada | done | #18 CHECK |
 | P7 | `createManualTicket`: creación y error de la función | done | #21 CHECK |
 | P8 | `createManualTicket`: rol y validación | done | #24 CHECK |
-| P9 | `createManualTicket`: clasificación, fallo y log sin contenido | pending | — |
+| P9 | `createManualTicket`: clasificación, fallo y log sin contenido | done | #27 CHECK |
 | P10 | Contrato de los ficheros de acciones | pending | — |
 
 ## Historial
@@ -57,3 +57,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-22T11:10:28Z · P7: la prueba de que no se crea el cliente de sistema en un error de la función pasó ya en el RED mínimo (el código aún no clasifica); queda como regresión para P9.
 - 2026-12-22T11:10:52Z · Corrección de la nota de P7: el RED de P7 falló en las tres pruebas (módulo inexistente), ninguna pasó de entrada. La comprobación de que no se crea el cliente de sistema se reforzará en P9, cuando exista la clasificación.
 - 2026-12-22T11:12:11Z · P8: la prueba de que un campo category y los $ACTION_ se ignoran pasó ya en el RED (el código mínimo leía solo los cuatro campos); queda como regresión de RF-12.
+- 2026-12-22T11:15:09Z · P9: en el RED solo falló la prueba de classified; las de unclassified y la del log sin contenido pasaron de entrada (el código mínimo ya devolvía unclassified y no registraba contenido) y quedan como regresión de CA-13 y CA-15. La acción usa getClassifier() de @/server/classifier (que equivale a createClassifier(getConfig().classifier) con caché), no createClassifier directamente (DD-8).
