@@ -32,13 +32,13 @@ El administrador puede pulsar «Reintentar» en el detalle de un ticket «Sin cl
 
 ### P2 · Cableado en el detalle y E2E
 
-- **Depende de:** P1 y que T6-06 esté fusionada en main (hueco `StatusActions`)
+- **Depende de:** P1
 - **Ficheros:** `src/components/retry-classification.tsx`, `src/components/ticket-status-actions.tsx`, `tests/unit/components/ticket-status-actions.test.ts`, `tests/e2e-db/retry-classification.spec.ts`
 - **Pruebas:** AT-10
 - **Comando:** `npm run test:e2e:db -- tests/e2e-db/retry-classification.spec.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.4
-- **Hecho cuando:** RED (el hueco no pinta nada): «AT-10 el administrador reintenta un ticket sin clasificar desde el detalle y queda clasificado, en Nuevo, asignado y con evento classified» y «AT-10 el administrador no ve Reintentar en un ticket clasificado», más «AT-10 StatusActions pinta el reintento solo al administrador en un ticket sin clasificar» en unitarias. GREEN con el envoltorio de cliente (`useRouter().refresh()`), que importa `retryClassification` de `src/server/actions/ingest.ts`, y `StatusActions` sustituyendo el hueco. Los E2E van con el candado de la base y la pila local.
+- **Hecho cuando:** RED (el hueco no pinta nada): «AT-10 el administrador reintenta un ticket sin clasificar desde el detalle y queda clasificado, en Nuevo, asignado y con evento classified» y «AT-10 el administrador no ve Reintentar en un ticket clasificado», más «AT-10 StatusActions pinta el reintento solo al administrador en un ticket sin clasificar» en unitarias. Esta tarea no empieza hasta que T6-06 esté en main (DA-5: hueco `StatusActions`). GREEN con el envoltorio de cliente (`useRouter().refresh()`), que importa `retryClassification` de `src/server/actions/ingest.ts`, y `StatusActions` sustituyendo el hueco. Los E2E van con el candado de la base y la pila local.
 
 ## 4. Fuera de alcance
 
