@@ -77,11 +77,19 @@ admin.spec.ts  (Running 7 tests using 1 worker)
 
 ## 4. Revisión de código
 
-Subagente `code-reviewer` (contexto limpio), 22/12/2026: **aprobado**, sin bloqueantes. Importantes: I1 (secciones de este fichero sin rellenar) e I2 (pegar la salida literal de los E2E con base de datos y citar la CI): resueltos en esta versión. Menores sin bloquear: M1 `selected` en `<option>` de `filter-form.tsx` (React recomienda `defaultValue` en el `select`; el resultado en servidor es el mismo y está probado): **no se cambia** para no invalidar `verify`; queda anotado como trabajo nuevo en `08-completion.md` §6. M2 `AdminData` se importa como tipo desde `src/app/admin/load-admin` en un componente: solo es `import type`, se mueve si crece. M3 mencionar el ajuste de ruta de los E2E y de CA-15 en §6: hecho.
+Subagente `code-reviewer` (contexto limpio), 22/12/2026.
+
+Veredicto: aprobado
+
+Sin bloqueantes. Importantes: I1 (secciones de este fichero sin rellenar) e I2 (pegar la salida literal de los E2E con base de datos y citar la CI): resueltos en esta versión. Menores sin bloquear: M1 `selected` en `<option>` de `filter-form.tsx` (React recomienda `defaultValue` en el `select`; el resultado en servidor es el mismo y está probado): **no se cambia** para no invalidar `verify`; queda anotado como trabajo nuevo en `08-completion.md` §6. M2 `AdminData` se importa como tipo desde `src/app/admin/load-admin` en un componente: solo es `import type`, se mueve si crece. M3 mencionar el ajuste de ruta de los E2E y de CA-15 en §6: hecho.
 
 ## 5. Revisión de seguridad
 
-Subagente `security-reviewer` (contexto limpio), 22/12/2026: **aprobado**, sin bloqueantes ni importantes. Comprobado: control de acceso por rol antes de cualquier lectura (SEC-06; el administrador no llega a `getBoard`, el responsable no llega a `/admin`, un rol desconocido va a `/login`; la barrera real sigue siendo RLS), solo el cliente de usuario (sin cliente de sistema ni clave secreta, SEC-07), filtros validados con Zod estricto y los inválidos ignorados sin reflejar su valor (SEC-15, SEC-19), `ReadError` sin capturar hasta el límite de error genérico (SEC-14), textos del correo escapados sin `dangerouslySetInnerHTML`, y E2E sin leer `.env` ni imprimir claves. Menores: S1 es el mismo `selected` de M1; S2 el arnés de pruebas usa el cliente de sistema solo contra Supabase local, fuera de `src/`. Verificación manual propuesta (redirecciones con los tres usuarios): la cubren `board.spec.ts` y `admin.spec.ts`.
+Subagente `security-reviewer` (contexto limpio), 22/12/2026.
+
+Veredicto: aprobado
+
+Sin bloqueantes ni importantes. Comprobado: control de acceso por rol antes de cualquier lectura (SEC-06; el administrador no llega a `getBoard`, el responsable no llega a `/admin`, un rol desconocido va a `/login`; la barrera real sigue siendo RLS), solo el cliente de usuario (sin cliente de sistema ni clave secreta, SEC-07), filtros validados con Zod estricto y los inválidos ignorados sin reflejar su valor (SEC-15, SEC-19), `ReadError` sin capturar hasta el límite de error genérico (SEC-14), textos del correo escapados sin `dangerouslySetInnerHTML`, y E2E sin leer `.env` ni imprimir claves. Menores: S1 es el mismo `selected` de M1; S2 el arnés de pruebas usa el cliente de sistema solo contra Supabase local, fuera de `src/`. Verificación manual propuesta (redirecciones con los tres usuarios): la cubren `board.spec.ts` y `admin.spec.ts`.
 
 ## 6. Ficheros fuera del alcance del plan
 
