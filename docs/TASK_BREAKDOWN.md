@@ -1097,6 +1097,8 @@ Fase F4 · Tamaño **M** · Responsable: Agente + revisión de Dani · Depende d
 
 #### T4-10 · Script de evaluación `eval:classifier`
 
+**Estado:** hecha en el cambio T4-10 el 22/12/2026 (`changes/T4-10-eval-classifier/`).
+
 Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T4-08, T4-09**
 
 **Referencias:** AI_SPECIFICATION §9 · DP-06

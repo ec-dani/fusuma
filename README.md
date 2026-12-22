@@ -103,6 +103,10 @@ Pendiente (T4-12).
 - **Esquema.** `motivo` (10 a 300 caracteres) primero, `categoria` (las cuatro categorías) y `confianza` (0 a 1, redondeada a 3 decimales), sin propiedades adicionales.
 - **Cómo cambiarlo.** Cualquier cambio del texto sube la versión (`clasificador-v2`…), se anota en AI_SPECIFICATION §5 y aquí con el resultado de la evaluación sobre los casos sintéticos (AT-38); no se ajusta el prompt caso a caso contra el pool.
 
+### Evaluar el clasificador
+
+`npm run eval:classifier -- --set synthetic` mide el acierto con los 32 casos sintéticos (AT-38: ≥ 90 % y las 3 inyecciones acertadas) y `--set pool` con los 50 correos (AT-39: ≥ 45 de 50 y `MAIL-017` en `acceso`, frente a `tests/fixtures/pool-expected.json`, mi etiquetado, solo para la medición final). Llama al modelo real: necesita `CLASSIFIER_MODE=live`, `CLASSIFIER_MODEL` y la credencial del Gateway en `.env.local`, cuesta dinero y no se ejecuta en CI. Opcional: `--price-in` y `--price-out` (dólares por millón de tokens) para el coste estimado. El informe sale por stdout (acierto, matriz de confusión, fallos por id, señalados, salidas inválidas, reintentos, latencia p50 y p95, avisos del SDK y tokens) sin asuntos ni cuerpos; el código de salida es 0 si se cumple el criterio, 1 si no se cumple o la ejecución se interrumpió por un `config_error` y 2 si el uso o la configuración son inválidos. Los resultados de cada iteración se anotan aquí cuando se midan (T4-13, T7-04).
+
 ## Tratamiento de la baja confianza
 
 Pendiente (T8-08).
