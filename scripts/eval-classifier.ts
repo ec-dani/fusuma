@@ -152,6 +152,12 @@ export async function main(
   return report.criterion.met ? 0 : 1;
 }
 
+/** Un error inesperado no imprime su mensaje: podría traer texto del proveedor (SEC-13). */
+export function fatalMessage(error: unknown): string {
+  const name = error instanceof Error ? error.name : typeof error;
+  return `Error inesperado (${name}).`;
+}
+
 const entry = process.argv[1];
 if (entry && import.meta.url === pathToFileURL(entry).href) {
   main(process.argv.slice(2), process.env).then(
@@ -159,7 +165,7 @@ if (entry && import.meta.url === pathToFileURL(entry).href) {
       process.exitCode = code;
     },
     (error: unknown) => {
-      console.error(error instanceof Error ? error.message : error);
+      console.error(fatalMessage(error));
       process.exitCode = 2;
     },
   );

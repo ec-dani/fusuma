@@ -44,7 +44,11 @@ function cost(metrics: EvalMetrics): string {
     .toFixed(4)
     .replace(/0+$/, "")
     .replace(/\.$/, "");
-  return `Coste estimado: ${trimmed.replace(".", ",")} USD`;
+  const partial =
+    metrics.tokens.missing > 0
+      ? ` (parcial: ${metrics.tokens.missing} ${metrics.tokens.missing === 1 ? "llamada" : "llamadas"} sin tokens)`
+      : "";
+  return `Coste estimado: ${trimmed.replace(".", ",")} USD${partial}`;
 }
 
 function confusion(metrics: EvalMetrics): string[] {
