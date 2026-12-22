@@ -28,7 +28,6 @@ Fichas T5-02 «Servicio de importación» (alcance: importar el pool de forma id
 
 ## Preguntas abiertas
 
-<!-- RELLENAR: una fila por pregunta que la documentación no responde. Si no hay, escribe «Ninguna.» -->
 
 | # | Pregunta | Dónde se buscó | Qué pasa con ella |
 | --- | --- | --- | --- |
