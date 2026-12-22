@@ -21,7 +21,7 @@ Ninguna migración ni cambio de tablas. Usa `import_email_tickets(p_emails jsonb
 
 ## Seguridad
 
-SEC-07 (crítico): `requireAdmin()` antes de crear el cliente de sistema o el clasificador, en ambas acciones, y el espía del clasificador registra 0 llamadas si falla (AT-04, TP-10). SEC-17 (reintento solo de tickets sin clasificar). SEC-06 (identidad con `getClaims`, ya en T2-11). Entra la clave secreta (cliente de sistema) y el modelo real desde una superficie nueva alcanzable por el navegador: **revisión de seguridad obligatoria** (`security_review: required`, HC-21: toca `src/server/actions/**` y `src/server/classifier/**`-adyacente). El fichero de correos entra validado con Zod (T1-10) y la base lo vuelve a restringir. Sin logs de asunto, cuerpo ni respuestas del modelo (SEC-13); los errores al usuario son genéricos (C-04).
+SEC-07 (crítico): `requireAdmin()` antes de crear el cliente de sistema o el clasificador, en ambas acciones, y el espía del clasificador registra 0 llamadas si falla (AT-04, TP-10). SEC-17 (control del gasto en el modelo: el reintento solo acepta tickets sin clasificar y el lote tiene concurrencia y duración acotadas). SEC-06 (identidad con `getClaims`, ya en T2-11). Entra la clave secreta (cliente de sistema) y el modelo real desde una superficie nueva alcanzable por el navegador: **revisión de seguridad obligatoria** (`security_review: required`, HC-21: toca `src/server/actions/**` y `src/server/classifier/**`-adyacente). El fichero de correos entra validado con Zod (T1-10) y la base lo vuelve a restringir. Sin logs de asunto, cuerpo ni respuestas del modelo (SEC-13); los errores al usuario son genéricos (C-04).
 
 ## Clasificador IA
 
