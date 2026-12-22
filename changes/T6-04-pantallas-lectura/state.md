@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t6-04-pantallas-lectura
 security_review: required
-current_task: ""
+current_task: P7
 request_spec_sha256: 7c568acc83b9f1ff1d10ed2fa195c5a2ba54f9ba1994ecffd1195ac6427bdb2c
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:31:21Z
 created_at: 2026-12-22T13:08:50Z
-updated_at: 2026-12-22T17:39:38Z
+updated_at: 2026-12-22T17:40:29Z
 ---
 # Estado del cambio
 
@@ -31,7 +31,7 @@ updated_at: 2026-12-22T17:39:38Z
 | P4 | Tabla de la lista de administración | done | #12 CHECK |
 | P5 | Formulario de filtros | done | #6 CHECK |
 | P6 | Tabla del resumen estado × responsable | done | #9 CHECK |
-| P7 | Vista y página de administración | pending | — |
+| P7 | Vista y página de administración | red | #13 RED |
 | P8 | E2E del tablero | pending | — |
 | P9 | E2E de la administración | pending | — |
 
