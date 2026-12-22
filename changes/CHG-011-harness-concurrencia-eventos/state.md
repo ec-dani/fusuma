@@ -4,18 +4,18 @@ title: "CI: la concurrencia del workflow harness distingue push y pull request"
 type: harness
 level: full
 source: ad-hoc
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: chg-011-harness-concurrencia-eventos
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 56a11b804c2d1ef9f386a7d600a915772dcd843b253bf5a15cd655a1ac7edf26
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T02:43:08Z
 created_at: 2026-12-22T02:34:31Z
-updated_at: 2026-12-22T02:38:35Z
+updated_at: 2026-12-22T02:43:08Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,8 @@ updated_at: 2026-12-22T02:38:35Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Prueba HT-31 de la concurrencia | pending | — |
+| P2 | Concurrencia por evento y rama en `harness.yml` | pending | — |
 
 ## Historial
 
@@ -34,6 +36,7 @@ updated_at: 2026-12-22T02:38:35Z
 | 2026-12-22T02:37:18Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:37:50Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-22T02:38:35Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-22T02:43:08Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 56a11b80) |
 
 ## Bitácora
 
