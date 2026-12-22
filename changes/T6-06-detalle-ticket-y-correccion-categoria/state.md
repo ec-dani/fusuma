@@ -4,18 +4,18 @@ title: "Detalle del ticket"
 type: feature
 level: full
 source: backlog
-phase: specification
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t6-06-detalle-ticket-y-correccion-categoria
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: ef7213b2f5a90a3b558c2c3674ed1436a82d46c150544209c700740e3cb42b8e
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T17:46:14Z
 created_at: 2026-12-22T17:36:46Z
-updated_at: 2026-12-22T17:45:22Z
+updated_at: 2026-12-22T17:46:14Z
 ---
 # Estado del cambio
 
@@ -31,8 +31,9 @@ updated_at: 2026-12-22T17:45:22Z
 | P4 | Marca de visto al montar | pending | — |
 | P5 | Zona de acciones del detalle | pending | — |
 | P6 | Vista del detalle | pending | — |
-| P7 | Página del detalle y E2E de lectura | pending | — |
-| P8 | E2E de la corrección de categoría | pending | — |
+| P7 | Página del detalle | pending | — |
+| P8 | E2E de lectura del detalle | pending | — |
+| P9 | E2E de la corrección de categoría | pending | — |
 
 ## Historial
 
@@ -44,6 +45,8 @@ updated_at: 2026-12-22T17:45:22Z
 | 2026-12-22T17:40:54Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-22T17:42:00Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación d15c118e) |
 | 2026-12-22T17:45:22Z | awaiting-approval | specification | Claude | Reapertura: Revisión previa del spec-reviewer: ajustar plan (P5, P7, P8), casos de error y límite en CA-6, CA-10, CA-11 y CA-7, DD-1 y DD-6, DA-2 y DA-3 |
+| 2026-12-22T17:46:05Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-22T17:46:14Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación ef7213b2) |
 
 ## Bitácora
 
