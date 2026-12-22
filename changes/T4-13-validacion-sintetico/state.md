@@ -4,18 +4,18 @@ title: "Primera validación con el conjunto sintético"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t4-13-validacion-sintetico
 security_review: required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: a246f86ba02893c947d70ce258c551a4c7c3000303973b31f7d7877ccb4ea9e2
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T21:09:05Z
 created_at: 2026-12-22T21:03:07Z
-updated_at: 2026-12-22T21:05:39Z
+updated_at: 2026-12-22T21:09:05Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,8 @@ updated_at: 2026-12-22T21:05:39Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Primera llamada real con un correo inventado | pending | — |
+| P2 | Evaluación sintética de 32 casos | pending | — |
 
 ## Historial
 
@@ -34,6 +36,7 @@ updated_at: 2026-12-22T21:05:39Z
 | 2026-12-22T21:03:40Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-22T21:04:13Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-22T21:05:39Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-22T21:09:05Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación a246f86b) |
 
 ## Bitácora
 
