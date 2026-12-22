@@ -99,9 +99,19 @@ Se construye de dentro afuera y cada tarea deja el repositorio en verde: primero
 - **DoD:** §2, §3.2
 - **Hecho cuando:** los valores ficticios de las claves en los tests de P1, P6 y P8 no coinciden con el patrón de REV-04 (`sb_publishable_test123`, como el resto del repositorio); `webServer.url` de Playwright apunta a `/favicon.ico` y los specs TP-20 y TP-03 esperan 307 a `/login` con `maxRedirects: 0` (DA-9); `verify T2-11` en verde.
 
+### P10 · Hallazgos de la revisión (T2-11)
+
+- **Depende de:** P9
+- **Ficheros:** `src/proxy.ts`, `src/server/supabase/guards.ts`, `src/server/supabase/session.ts`, `src/server/actions/auth.ts`, `tests/unit/proxy/proxy.test.ts`, `tests/unit/supabase/clients.test.ts`, `tests/unit/supabase/guards.test.ts`, `tests/e2e/security-headers.spec.ts`
+- **Pruebas:** TP-17, TP-10, TP-03
+- **Comando:** `npm run test:unit -- tests/unit/proxy tests/unit/supabase`
+- **TDD:** obligatorio (el RED es la prueba de que el proxy no acepta un token cuyo `role` no es `authenticated`)
+- **DoD:** §2, §3.2
+- **Hecho cuando:** el proxy exige `role === "authenticated"` además de un `sub` no vacío (alineado con CA-2); `GuardRole` es `UserRole` de `@/domain/enums` y el resultado `forbidden` es una única constante congelada que reutiliza `session.ts`; `signIn` valida el correo con `z.email()`; la prueba del `setAll` que lanza comprueba que `getClaims` sigue devolviendo los mismos claims; TP-03 recupera una comprobación de las cuatro cabeceras en un 404 que no pasa por el proxy (`/ruta-que-no-existe.txt`); `verify T2-11` en verde.
+
 ## 3. Orden y paralelismo
 
-P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9. Sin paralelismo: una tarea en curso a la vez y P6 necesita P3 y P5. P4 usa la base local: se ejecuta con el candado.
+P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9 → P10. Sin paralelismo: una tarea en curso a la vez y P6 necesita P3 y P5. P4 usa la base local: se ejecuta con el candado.
 
 ## 4. Riesgos del plan
 
