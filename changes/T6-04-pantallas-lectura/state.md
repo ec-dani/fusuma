@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T13:31:21Z
 created_at: 2026-12-22T13:08:50Z
-updated_at: 2026-12-22T17:49:07Z
+updated_at: 2026-12-22T17:49:41Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-22T17:49:07Z
 | --- | --- | --- | --- |
 | P1 | Lectura de los filtros de la URL | done | #3 CHECK |
 | P2 | Tarjeta y tablero (vista pura) | done | #18 CHECK |
-| P3 | Página del tablero con guarda de rol | red | #19 RED |
+| P3 | Página del tablero con guarda de rol | green | #20 GREEN |
 | P4 | Tabla de la lista de administración | done | #12 CHECK |
 | P5 | Formulario de filtros | done | #6 CHECK |
 | P6 | Tabla del resumen estado × responsable | done | #9 CHECK |
