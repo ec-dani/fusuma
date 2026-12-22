@@ -28,4 +28,4 @@ Dos. (1) Al integrar `main`, los ids HT-30, HT-31 y HV-06 ya existían con otro 
 
 ## 7. Pull request
 
-Pendiente: se abre con permiso expreso de Dani. Título previsto: `ci(harness): verify local rápido y suite completa del harness en la CI [CHG-009]`.
+PR 33: https://github.com/ec-dani/fusuma/pull/33 (`ci(harness): verify local rápido y suite completa del harness en la CI [CHG-009]`).
