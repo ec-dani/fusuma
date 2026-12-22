@@ -44,7 +44,7 @@ describe("Configuración de Playwright, proyecto e2e", () => {
     expect(config.use?.baseURL).toBe("http://localhost:3000");
     expect(config.webServer).toMatchObject({
       command: "npm run build && npm run start",
-      url: "http://localhost:3000",
+      url: "http://localhost:3000/favicon.ico",
       reuseExistingServer: true,
     });
   });

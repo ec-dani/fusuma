@@ -18,6 +18,7 @@
 | [CHG-005](CHG-005-reverificar-tras-main/state.md) | Reverificar un cambio en completion tras integrar main | done | https://github.com/ec-dani/fusuma/pull/9 |
 | [CHG-006](CHG-006-reverificar-desde-done/state.md) | Reverificar un cambio en done con el PR sin fusionar | done | https://github.com/ec-dani/fusuma/pull/12 |
 | [CHG-008](CHG-008-ci-lint-format/state.md) | CI: lint, format:check y typecheck en cada push y PR | done | #19 |
+| [CHG-011](CHG-011-harness-concurrencia-eventos/state.md) | CI: la concurrencia del workflow harness distingue push y pull request | done | https://github.com/ec-dani/fusuma/pull/31 |
 | [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | done | #2 |
 | [T1-03](T1-03-lint-arquitectura/state.md) | Lint, formato y reglas de arquitectura | done | https://github.com/ec-dani/fusuma/pull/17 |
 | [T1-04](T1-04-test-infra/state.md) | Infraestructura de pruebas | done | #5 |
@@ -30,6 +31,7 @@
 | [T2-04](T2-04-supabase-tablas-tickets-rls/state.md) | Tablas tickets y ticket_events, esquema private y RLS | done | #18 |
 | [T2-07](T2-07-seed-arnes-pruebas-db/state.md) | Script de seed | done | https://github.com/ec-dani/fusuma/pull/23 |
 | [T2-09](T2-09-ci-db-job/state.md) | Job de CI con base de datos | done | https://github.com/ec-dani/fusuma/pull/26 |
+| [T2-11](T2-11-sesion-clientes-guardas/state.md) | Clientes de Supabase y guardas de sesión | done | https://github.com/ec-dani/fusuma/pull/29 |
 | [T3-01](T3-01-domain-types/state.md) | Tipos y reglas puras del dominio | done | #10 |
 | [T3-02](T3-02-funciones-usuario-mover-corregir-alta/state.md) | Funciones move_ticket, mark_ticket_seen, correct_ticket_category y create_manual_ticket | done | https://github.com/ec-dani/fusuma/pull/30 |
 | [T3-06](T3-06-db-import-summary-categories/state.md) | Función de sistema `import_email_tickets` | done | https://github.com/ec-dani/fusuma/pull/27 |
@@ -39,17 +41,19 @@
 | [T4-05](T4-05-classifier-real-logs-factory/state.md) | Clasificador real sobre AI SDK y traducción de errores | done | https://github.com/ec-dani/fusuma/pull/24 |
 | [T4-06](T4-06-classifier-retry-fake-prompt/state.md) | Política de reintentos | done | https://github.com/ec-dani/fusuma/pull/21 |
 | [T4-09](T4-09-classifier-synthetic-cases/state.md) | Conjunto sintético de 32 casos | done | https://github.com/ec-dani/fusuma/pull/25 |
+| [T4-10](T4-10-eval-classifier/state.md) | Script de evaluación `eval:classifier` | done | https://github.com/ec-dani/fusuma/pull/32 |
 
 ## Progreso del backlog
 
 | Fase | Tareas | Hechas | En curso |
 | --- | --- | --- | --- |
 | F1. Foundation & tooling | 11 | 10 (T1-01, T1-02, T1-03, T1-04, T1-05, T1-06, T1-07, T1-09, T1-10, T1-11) | 0 |
-| F2. Database & authentication | 14 | 10 (T2-01, T2-02, T2-03, T2-04, T2-05, T2-06, T2-07, T2-08, T2-09, T2-10) | 0 |
+| F2. Database & authentication | 14 | 13 (T2-01, T2-02, T2-03, T2-04, T2-05, T2-06, T2-07, T2-08, T2-09, T2-10, T2-11, T2-12, T2-13) | 0 |
 | F3. Ticket domain | 12 | 7 (T3-01, T3-02, T3-03, T3-05, T3-06, T3-07, T3-08) | 0 |
-| F4. AI classification | 13 | 10 (T4-01, T4-02, T4-03, T4-04, T4-05, T4-06, T4-07, T4-08, T4-09, T4-11) | 0 |
+| F4. AI classification | 13 | 11 (T4-01, T4-02, T4-03, T4-04, T4-05, T4-06, T4-07, T4-08, T4-09, T4-10, T4-11) | 0 |
 | F5. Email import pipeline | 5 | 1 (T5-01) | 0 |
 | F6. Frontend | 13 | 0 | 0 |
 | F7. Integration & quality | 5 | 0 | 0 |
 | F8. Production deployment | 9 | 0 | 0 |
 | F9. Opcionales (C) | 3 | 0 | 0 |
+

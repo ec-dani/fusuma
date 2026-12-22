@@ -587,6 +587,8 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
 
 #### T2-11 · Clientes de Supabase y guardas de sesión
 
+**Estado:** hecha en el cambio T2-11 el 22/12/2026 (`changes/T2-11-sesion-clientes-guardas/`).
+
 Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
 
 **Referencias:** ARCHITECTURE §1, §6 · AD-02 · AD-03 · AD-05 · SECURITY_SPEC §2, §3.1
@@ -605,6 +607,8 @@ Fase F2 · Tamaño **M** · Responsable: Agente · Depende de: **T2-08**
 
 #### T2-12 · `proxy.ts`: refresco de sesión y redirección a login
 
+**Estado:** hecha en el cambio T2-11 el 22/12/2026 (`changes/T2-11-sesion-clientes-guardas/`).
+
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11**
 
 **Referencias:** ARCHITECTURE §6 · RF-39 · DP-05
@@ -622,6 +626,8 @@ Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11**
 **Cubre:** RF-39, SEC-06
 
 #### T2-13 · Acciones de inicio y cierre de sesión
+
+**Estado:** hecha en el cambio T2-11 el 22/12/2026 (`changes/T2-11-sesion-clientes-guardas/`).
 
 Fase F2 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11**
 
@@ -1096,6 +1102,8 @@ Fase F4 · Tamaño **M** · Responsable: Agente + revisión de Dani · Depende d
 **Cubre:** RF-11, SEC-10
 
 #### T4-10 · Script de evaluación `eval:classifier`
+
+**Estado:** hecha en el cambio T4-10 el 22/12/2026 (`changes/T4-10-eval-classifier/`).
 
 Fase F4 · Tamaño **M** · Responsable: Agente · Depende de: **T4-08, T4-09**
 
