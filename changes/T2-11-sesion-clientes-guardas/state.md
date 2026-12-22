@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T02:20:27Z
 created_at: 2026-12-22T02:09:21Z
-updated_at: 2026-12-22T02:39:31Z
+updated_at: 2026-12-22T03:49:11Z
 ---
 # Estado del cambio
 
@@ -28,7 +28,7 @@ updated_at: 2026-12-22T02:39:31Z
 | P1 | Clientes de usuario y de sistema (T2-11) | done | #3 CHECK |
 | P2 | Núcleo de las guardas con `getClaims` y `profiles` (T2-11) | done | #6 CHECK |
 | P3 | Envoltorios `requireUser` y `requireAdmin` (T2-11) | done | #9 CHECK |
-| P4 | Prueba DB de que `user_metadata` no concede nada (T2-11) | pending | — |
+| P4 | Prueba DB de que `user_metadata` no concede nada (T2-11) | done | #10 CHECK |
 | P5 | Dominio del acceso: mensaje genérico y destino por rol (T2-13) | pending | — |
 | P6 | Server Actions `signIn` y `signOut` (T2-13) | pending | — |
 | P7 | Acceso por ruta y `matcher` del proxy (T2-12) | pending | — |
