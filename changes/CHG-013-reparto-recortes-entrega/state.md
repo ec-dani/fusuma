@@ -4,18 +4,18 @@ title: "Reparto para la entrega: recortes del MVP y dependencias de T8"
 type: docs
 level: light
 source: ad-hoc
-phase: specification
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: chg-013-reparto-recortes-entrega
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 9dd846d2df87834186cb9a45e2543220c82e6316932c63c61110d21466ae918f
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-22T20:36:45Z
 created_at: 2026-12-22T20:26:23Z
-updated_at: 2026-12-22T20:32:05Z
+updated_at: 2026-12-22T20:36:45Z
 ---
 # Estado del cambio
 
@@ -25,12 +25,14 @@ updated_at: 2026-12-22T20:32:05Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Aplicar DM-11 en los documentos | pending | — |
 
 ## Historial
 
 | Fecha (UTC) | De | A | Actor | Nota |
 | --- | --- | --- | --- | --- |
 | 2026-12-22T20:26:23Z | — | specification | Claude | Cambio creado |
+| 2026-12-22T20:36:45Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 9dd846d2) |
 
 ## Bitácora
 

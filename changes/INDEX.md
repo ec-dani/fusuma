@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [CHG-013](CHG-013-reparto-recortes-entrega/state.md) | Reparto para la entrega: recortes del MVP y dependencias de T8 | docs | specification | — | — | `chg-013-reparto-recortes-entrega` |
+| [CHG-013](CHG-013-reparto-recortes-entrega/state.md) | Reparto para la entrega: recortes del MVP y dependencias de T8 | docs | awaiting-approval | — | — | `chg-013-reparto-recortes-entrega` |
 
 ## Cambios cerrados
 
