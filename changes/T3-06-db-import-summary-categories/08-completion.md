@@ -30,4 +30,4 @@ Ninguna respecto a lo aprobado. Durante la verificación se añadieron P7 (ajust
 
 ## 7. Pull request
 
-<!-- RELLENAR: enlace al PR y título con el formato de DP-08. -->
+https://github.com/ec-dani/fusuma/pull/27 · `feat(db): importación de sistema, resumen de tickets y AT-42 [T3-06]`
