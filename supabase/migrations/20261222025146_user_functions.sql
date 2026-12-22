@@ -95,3 +95,43 @@ $$;
 
 revoke execute on function public.mark_ticket_seen(uuid) from public, anon;
 grant execute on function public.mark_ticket_seen(uuid) to authenticated;
+
+create function public.correct_ticket_category(
+  p_ticket_id uuid,
+  p_category text,
+  p_resolved_action public.resolved_correction_action default null
+) returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_uid uuid := (select auth.uid());
+  v_ticket public.tickets;
+  v_owner uuid;
+begin
+  select * into v_ticket from public.tickets where id = p_ticket_id;
+  select owner_id into v_owner from public.categories where code = p_category;
+
+  update public.tickets
+     set category_code = p_category,
+         assignee_id = v_owner,
+         reviewed_by = v_uid,
+         reviewed_at = now(),
+         reassigned_unseen = true
+   where id = p_ticket_id;
+
+  insert into public.ticket_events
+    (ticket_id, type, actor_id, from_category_code, to_category_code, from_assignee_id, to_assignee_id)
+  values
+    (p_ticket_id, 'category_corrected', v_uid, v_ticket.category_code, p_category,
+     v_ticket.assignee_id, v_owner);
+
+  return true;
+end
+$$;
+
+revoke execute on function public.correct_ticket_category(uuid, text, public.resolved_correction_action)
+  from public, anon;
+grant execute on function public.correct_ticket_category(uuid, text, public.resolved_correction_action)
+  to authenticated;

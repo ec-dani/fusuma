@@ -21,6 +21,16 @@ const USER_FUNCTIONS = [
     name: "mark_ticket_seen",
     args: (ticketId: string) => ({ p_ticket_id: ticketId }),
   },
+  {
+    signature:
+      "public.correct_ticket_category(uuid, text, public.resolved_correction_action)",
+    name: "correct_ticket_category",
+    args: (ticketId: string) => ({
+      p_ticket_id: ticketId,
+      p_category: "facturacion",
+      p_resolved_action: null,
+    }),
+  },
 ];
 
 describe("EXECUTE de las funciones de usuario", () => {
