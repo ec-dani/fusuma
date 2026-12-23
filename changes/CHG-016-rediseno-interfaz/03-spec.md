@@ -62,7 +62,7 @@ Pasar la interfaz de HTML semántico casi sin estilo a una herramienta de soport
 ### P5 · Administración: cabecera, KPI, resumen, filtros y lista en tarjetas
 
 - **Depende de:** P1
-- **Ficheros:** `src/app/admin/page.tsx`, `src/components/admin/admin-view.tsx`, `src/components/admin/summary-table.tsx`, `src/components/admin/filter-form.tsx`, `src/components/admin/ticket-table.tsx`, `tests/unit/components/admin/*.test.ts`
+- **Ficheros:** `src/app/admin/page.tsx`, `src/components/admin/admin-view.tsx`, `src/components/admin/summary-table.tsx`, `src/components/admin/summary-kpis.tsx`, `src/components/badges.ts`, `src/components/admin/filter-form.tsx`, `src/components/admin/ticket-table.tsx`, `tests/unit/components/admin/*.test.ts`
 - **Pruebas:** AT-23 a AT-26 (partes unitarias existentes), TP-26
 - **Comando:** `npm run test:unit -- tests/unit/components/admin`
 - **TDD:** obligatorio

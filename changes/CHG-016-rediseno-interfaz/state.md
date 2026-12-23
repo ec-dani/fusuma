@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T10:39:37Z
+updated_at: 2026-12-23T10:43:55Z
 ---
 # Estado del cambio
 
@@ -29,7 +29,7 @@ updated_at: 2026-12-23T10:39:37Z
 | P2 | Cabecera, shell y avisos | done | #8 CHECK |
 | P3 | Tablero responsive, tarjeta y menú «Mover a…» en popover | done | #12 CHECK |
 | P4 | Arrastrar y soltar con `@dnd-kit/core` | done | #16 CHECK |
-| P5 | Administración: cabecera, KPI, resumen, filtros y lista en tarjetas | in-progress | — |
+| P5 | Administración: cabecera, KPI, resumen, filtros y lista en tarjetas | green | #18 GREEN |
 | P6 | Detalle del ticket, historial, clasificación y acciones | pending | — |
 | P7 | Login, alta manual, error y 404 | pending | — |
 | P8 | Revisión responsive y de contraste | pending | — |
@@ -48,3 +48,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 
 - 2026-12-23T10:14:13Z · P2: el mock de next/navigation de authenticated-shell.test.ts añade usePathname porque la cabecera ahora incluye la navegación con enlace activo; no cambia ninguna aserción. nav-links.test.ts y los ficheros nuevos brand/nav-links entran en P2.
 - 2026-12-23T10:22:18Z · P3: board-view.test e interactive-board.test leen el texto del título sin etiquetas porque el recuento va en una pastilla; los valores esperados («Nuevo (2)») no cambian.
+- 2026-12-23T10:43:53Z · P5: la prueba nueva de SummaryTable decodifica &amp; en el atributo class (error de la propia prueba). La casilla de filtro no lleva estilo has-[:checked] porque la prueba AT-24 exige que no aparezca «checked» sin filtros.
