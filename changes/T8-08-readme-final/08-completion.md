@@ -36,4 +36,4 @@ Ficha T8-08 marcada «hecha» en `TASK_BREAKDOWN`; `changes/INDEX.md` regenerado
 
 ## 7. Pull request
 
-<!-- RELLENAR: enlace al PR y título con el formato de DP-08. -->
+[PR 57](https://github.com/ec-dani/fusuma/pull/57) · `docs(readme): README final y entrega [T8-08]`
