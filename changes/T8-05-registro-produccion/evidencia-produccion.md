@@ -129,5 +129,6 @@ Son 12 minutos y 18 segundos, por el ritmo de 4 peticiones por minuto del plan g
 ## 8. Datos que no se conservan
 
 - Las salidas literales de la primera ejecución de `supabase db push` de las nueve primeras migraciones no se conservan; consta en `changes/T8-01-supabase-produccion-y-migraciones/evidencia-produccion.md`.
+- La línea `Destino:` que imprime `npm run import:emails` antes de escribir no se pegó; consta que la comprobación previa dio `url_produccion` en `True` y que los datos aparecieron en producción.
 - Los cinco recuentos de tickets por usuario (§6, paso 3) constan solo como confirmación de Dani.
 - No se guardaron capturas: la evidencia es el texto de este fichero.

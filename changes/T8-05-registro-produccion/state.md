@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T13:22:40Z
 created_at: 2026-12-23T13:19:22Z
-updated_at: 2026-12-23T13:25:51Z
+updated_at: 2026-12-23T13:26:32Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-23T13:25:51Z
 | --- | --- | --- | --- |
 | P1 | Evidencia de producción | done | #1 CHECK |
 | P2 | Alinear el umbral de 120 s | done | #2 CHECK |
-| P3 | Fichas y registro del proyecto | pending | — |
+| P3 | Fichas y registro del proyecto | done | #3 CHECK |
 
 ## Historial
 
