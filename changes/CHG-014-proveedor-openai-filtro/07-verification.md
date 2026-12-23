@@ -9,27 +9,27 @@ Resultado de `node scripts/harness/cli.ts verify CHG-014`. El bloque lo escribe 
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 46.9 |
-| lint | `npm run lint` | ok | 46 |
-| format | `npm run format:check` | ok | 14.3 |
-| unit | `npm run test:unit` | ok | 93.4 |
-| db | `npm run test:db -- tests/db/tickets/import-cli.test.ts` | ok | 62.2 |
+| typecheck | `npm run typecheck` | ok | 13 |
+| lint | `npm run lint` | ok | 16.4 |
+| format | `npm run format:check` | ok | 7.2 |
+| unit | `npm run test:unit` | ok | 96.7 |
+| db | `npm run test:db -- tests/db/tickets/import-cli.test.ts` | ok | 90.5 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 33.8 |
-| audit | `npm audit --audit-level=high` | ok | 4 |
+| build | `npm run build` | ok | 39.1 |
+| audit | `npm audit --audit-level=high` | ok | 10.3 |
 | harness-tests | `node --test (sin pruebas afectadas)` | no aplica | 0 |
-| harness | `node scripts/harness/cli.ts check --change CHG-014` | ok | 2.5 |
+| harness | `node scripts/harness/cli.ts check --change CHG-014` | ok | 5.5 |
 
-Commit verificado: `3178ebfa3ab9` · Árbol limpio: sí · Fecha (UTC): 2026-12-23T01:53:32Z
+Commit verificado: `5ac403fd14f8` · Árbol limpio: sí · Fecha (UTC): 2026-12-23T02:08:10Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
 
-Ejecución de §1 sobre `3178ebfa3ab9` (23/12/2026). Los CA unitarios los cubren las pruebas de abajo en el gate `unit` (todo en verde); CA-6 es EVAL y lo ejecutó Claude con la autorización de Dani en el hilo.
+Ejecución de §1 sobre `5ac403fd14f8` (23/12/2026), repetida tras integrar `main` con T5-06 (la primera, sobre `3178ebfa3ab9`, también en verde). Los CA unitarios los cubren las pruebas de abajo en el gate `unit` (todo en verde); CA-6 es EVAL y lo ejecutó Claude con la autorización de Dani en el hilo.
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
-| CA-1 | AT-06 `live-purity.test.ts` | cumple | gate unit, `3178ebfa3ab9` |
+| CA-1 | AT-06 `live-purity.test.ts` | cumple | gate unit, `5ac403fd14f8` |
 | CA-2 | AT-06 `live-call.test.ts` | cumple | gate unit |
 | CA-3 | AT-09 `live-errors.test.ts` (400 con «content management policy» → `refused`, `attempts` 1; en mayúsculas, en la causa y con el estado en la causa) | cumple | gate unit |
 | CA-4 | AT-09 `live-errors.test.ts` (422 con el texto, 400 con `content_filter`, 400 sin mensaje y con mensaje no textual → `config_error`) | cumple | gate unit |
