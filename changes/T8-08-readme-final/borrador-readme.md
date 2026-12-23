@@ -79,3 +79,43 @@ En este orden, el de [MVP_SCOPE](docs/MVP_SCOPE.md) §3.1:
 4. Accesibilidad con axe y pruebas en tres navegadores (T7-03).
 5. El botón de importar en `/admin`, con ritmo (T6-11), y cambiar el responsable de una categoría (RF-42).
 6. Para un uso real con correos de clientes, lo que no se hizo en esta prueba: acuerdo de tratamiento de datos con los proveedores, región y retención de los datos (SECURITY_SPEC §5).
+
+---
+
+# P2 · Datos de entrega
+
+Fuentes: `changes/T8-05-registro-produccion/evidencia-produccion.md` (rama `t8-05-registro-produccion`, a falta de fusionar; si la ruta cambia al fusionar, completion la actualiza), `changes/T4-13-*` y `changes/T7-04-validacion-pool-ensayo/`. Las cifras de AT-38 y AT-39 ya constan en el README (T4-13 y T7-04): 32 de 32 sintéticos y 50 de 50 del pool.
+
+## Cambios sobre secciones que ya existen
+
+1. **«Modelo elegido y motivo»**: sustituir los párrafos «Motivo» y «Pendiente», que han quedado obsoletos. Texto propuesto:
+
+   > **Motivo:** admite salida estructurada y su coste es bajo: la validación sobre los 50 correos del pool consumió 43340 tokens de entrada y 3564 de salida (T7-04). Los correos llevan datos personales, así que cada llamada envía `providerOptions.gateway.disallowPromptTraining: true`: el Gateway solo enruta a proveedores que no entrenan con los datos. **Resultados con este modelo y el prompt `clasificador-v1`:** AT-38, 32 de 32 casos sintéticos y 3 de 3 inyecciones (T4-13); AT-39, 50 de 50 correos del pool y `MAIL-017` en `acceso` (T7-04). Límite de gasto del Gateway: 5 USD (VER-03).
+
+   (Conservar de la sección actual el motivo del cambio desde `openai/gpt-5-mini` y el filtro contra entrenamiento; solo quitar «a confirmar», «pendiente de comprobar en T4-13» y el párrafo «Pendiente».)
+
+2. **«Despliegue: regiones y gasto»**: sustituir el último párrafo por la nota de la pausa:
+
+   > **Pausa de Supabase Free.** El plan Free pausa el proyecto tras 7 días sin actividad (R-01, DP-13); no se ha añadido ningún mecanismo para evitarlo. Si la URL deja de responder, avisa a Dani para que restaure el proyecto desde el panel de Supabase.
+
+## Sección nueva «Producción y estado de la entrega» (después de «Despliegue: regiones y gasto»)
+
+> ## Producción y estado de la entrega
+>
+> **URL pública:** <https://fusuma-rho.vercel.app>. Las cinco cuentas demo entran con la contraseña de `DEMO_PASSWORD` de producción, que Dani entrega por separado (no se versiona).
+>
+> | Qué | Resultado |
+> | --- | --- |
+> | Tickets en producción | 52: los 50 del pool, todos clasificados, y 2 altas manuales de prueba. Ninguno «Sin clasificar» |
+> | Reparto de los 50 por categoría | `reservas` 15, `facturacion` 12, `incidencias` 12, `acceso` 11 |
+> | Modelo y prompt | `openai/gpt-5.4-nano` y `clasificador-v1`, por OIDC en Vercel, sin `AI_GATEWAY_API_KEY` guardada |
+> | Importación de los 50 correos | `npm run import:emails` contra producción: 50 creados, 50 clasificados, 0 fallidos |
+> | Cabeceras de seguridad (TP-03) | 4 de 4 contra la URL pública |
+> | Registro público (VER-08) | Rechazado: `422 signup_disabled` |
+> | Humo en producción (AT-40) | **Hecha a mano**: no hay prueba automática. La URL carga (TP-20), los cinco usuarios entran y cada responsable ve solo sus tickets, y mover una tarjeta persiste. Automatizarla queda como mejora |
+>
+> **Desviación conocida: RNF-10.** La importación tardó 12 min 18 s, no menos de 2 minutos, por el ritmo de 4 peticiones por minuto del plan gratuito del Gateway (`CLASSIFIER_RATE_PER_MINUTE=4`). Sin ese ritmo no se ha medido con este modelo, así que no se afirma que el requisito se cumpla.
+>
+> **Incidente durante el despliegue.** La primera alta manual en producción quedó «Sin clasificar» porque `CLASSIFIER_MODEL` en Production tenía un valor antiguo (`openai/gpt-5-mini`); se corrigió y se redesplegó. El ticket quedó «Sin clasificar» con el botón «Reintentar», como está previsto.
+>
+> **Para un uso real** (SECURITY_SPEC §5), con datos que no son ficticios faltaría: un acuerdo de tratamiento de datos con el proveedor del modelo, decidir la región de procesamiento, una política de retención de los tickets y minimizar más el texto que se envía al modelo.

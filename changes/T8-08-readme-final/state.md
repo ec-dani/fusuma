@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T00:55:17Z
 created_at: 2026-12-23T00:51:33Z
-updated_at: 2026-12-23T13:27:42Z
+updated_at: 2026-12-23T13:29:04Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-23T13:27:42Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Secciones estables del README | done | #1 CHECK |
-| P2 | Datos de entrega | pending | — |
+| P2 | Datos de entrega | done | #2 CHECK |
 | P3 | Cierre de la entrega | pending | — |
 
 ## Historial
