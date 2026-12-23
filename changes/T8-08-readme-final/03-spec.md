@@ -62,9 +62,7 @@ Hoy el README tiene escritas las secciones de arranque, credenciales, modelo, de
 
 ## 5. Documentos de especificación afectados
 
-| Documento | Versión anterior | Versión nueva | Cambio |
-| --- | --- | --- | --- |
-| `docs/ACCEPTANCE_TESTS.md` | v1.5 | pendiente | Marcar la lista de §10; sin cambiar ningún criterio |
+Ninguno. Marcar las casillas de ACCEPTANCE_TESTS §10 (P3) es registro de estado, no cambia ningún criterio; ver DA-5.
 
 ## 6. Decisiones abiertas
 
@@ -75,3 +73,5 @@ Hoy el README tiene escritas las secciones de arranque, credenciales, modelo, de
 > **DA-3.** «Uso de asistentes de IA» describe un hecho del proceso. **Propuesta:** texto breve y factual (Claude Code con el harness de `CLAUDE.md`, especificación y plan aprobados por Dani, TDD, subagentes solo para revisar), que Dani revisa y corrige antes de aprobar P1.
 
 > **DA-4.** El correo de entrega no es un fichero del repositorio. **Propuesta:** dejar su texto, con la nota de la pausa, en `08-completion.md` §2 para que Dani lo copie; el cambio no lo envía.
+
+> **DA-5.** Marcar la lista de `docs/ACCEPTANCE_TESTS.md` §10 toca un documento de especificación sin cambiar sus criterios. **Propuesta:** hacerlo en P3 sin subir la versión, porque es estado y no contenido (como la marca «hecha» de TASK_BREAKDOWN); si el harness exige versión en ese momento, se sube con una línea de historial y se justifica en 07. Alternativa: dejar la lista sin marcar y registrar el cierre solo en `08-completion.md`.
