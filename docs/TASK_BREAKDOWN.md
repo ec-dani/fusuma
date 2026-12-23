@@ -1758,6 +1758,8 @@ Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T8-02**
 
 #### T8-04 · Configuración de Vercel para producción
 
+**Estado:** hecha el 23/12/2026 (cambio `changes/T8-04-region-vercel-produccion/`; la parte de código es la región `fra1` en `vercel.json` y el README; las variables y el límite de 5 USD los configuró Dani en los paneles).
+
 Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T1-08, T4-12, T8-01**
 
 **Referencias:** ARCHITECTURE §7 · SECURITY_SPEC §4 · DEPLOYMENT_PLAN §2 · DP-11

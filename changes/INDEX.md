@@ -53,10 +53,12 @@
 | [T6-01](T6-01-layout-autenticado-y-login/state.md) | Layout autenticado y utilidades de presentación | done | https://github.com/ec-dani/fusuma/pull/39 |
 | [T6-03](T6-03-ci-e2e-y-bundle/state.md) | Arnés E2E y job de CI | done | https://github.com/ec-dani/fusuma/pull/36 |
 | [T6-04](T6-04-pantallas-lectura/state.md) | Tablero de solo lectura | done | https://github.com/ec-dani/fusuma/pull/41 |
+| [T8-04](T8-04-region-vercel-produccion/state.md) | Configuración de Vercel para producción | done | — |
 | [T6-05](T6-05-mover-tarjetas-menu/state.md) | Mover tarjetas con arrastre, teclado y actualización optimista | done | https://github.com/ec-dani/fusuma/pull/47 |
 | [T6-06](T6-06-detalle-ticket-y-correccion-categoria/state.md) | Detalle del ticket | done | https://github.com/ec-dani/fusuma/pull/43 |
 | [T6-07](T6-07-reintentar-clasificacion/state.md) | Acciones del detalle: estado y reintentar | done | https://github.com/ec-dani/fusuma/pull/46 |
-| [T6-12](T6-12-formulario-alta-manual/state.md) | Formulario de alta manual | done | https://github.com/ec-dani/fusuma/pull/44 ||
+| [T6-12](T6-12-formulario-alta-manual/state.md) | Formulario de alta manual | done | https://github.com/ec-dani/fusuma/pull/44 |
+| [T8-04](T8-04-region-vercel-produccion/state.md) | Configuración de Vercel para producción | done | — |
 
 ## Progreso del backlog
 
@@ -69,5 +71,5 @@
 | F5. Email import pipeline | 6 | 5 (T5-01, T5-02, T5-03, T5-04, T5-05) | 0 |
 | F6. Frontend | 13 | 11 (T6-01, T6-02, T6-03, T6-04, T6-05, T6-06, T6-07, T6-08, T6-09, T6-10, T6-12) | 0 |
 | F7. Integration & quality | 5 | 0 | 0 |
-| F8. Production deployment | 9 | 0 | 0 |
+| F8. Production deployment | 9 | 1 (T8-04) | 0 |
 | F9. Opcionales (C) | 3 | 0 | 0 |
