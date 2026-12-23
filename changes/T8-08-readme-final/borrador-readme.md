@@ -49,8 +49,8 @@ Supuestos que más condicionan el comportamiento:
 El código, las pruebas y la documentación los ha escrito Claude Code (Anthropic) bajo la dirección de Dani, que decide, aprueba y fusiona cada cambio. Para que eso no sea improvisar, el repositorio lleva un harness de desarrollo ([CLAUDE.md](CLAUDE.md), [DEV_FLOW](docs/process/DEV_FLOW.md), [HARNESS_SPEC](docs/HARNESS_SPEC.md)):
 
 - Ningún cambio empieza sin una especificación y un plan que Dani aprueba, desde su terminal y por escrito en `changes/<id>/05-approval.md`; el asistente no puede aprobar ni fusionar.
-- Cada tarea se implementa con TDD, con el ciclo rojo, verde y refactor registrado, y se verifica con la CI antes de fusionar.
-- Subagentes de contexto limpio revisan el código y la seguridad de cada cambio; no implementan.
+- Las tareas de código se implementan con TDD, con el ciclo rojo, verde y refactor registrado; las de documentación y registro van sin TDD. Todos los cambios pasan por la CI antes de fusionar.
+- Subagentes de contexto limpio revisan el código de los cambios de código y, cuando el cambio toca seguridad, también la seguridad; no implementan.
 - Todo el estado vive en ficheros del repositorio (`changes/`), no en la conversación.
 
 Además, el clasificador usa un modelo de lenguaje en tiempo de ejecución, como pide el enunciado; sus llamadas, su esquema y sus defensas están en «Diseño del prompt y del esquema». Las especificaciones se redactaron con ayuda de un asistente y Dani las revisó y las aprobó.
