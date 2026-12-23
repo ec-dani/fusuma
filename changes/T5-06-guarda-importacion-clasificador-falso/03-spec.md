@@ -52,3 +52,5 @@ CHG-013 ya dejó la frase en ARCHITECTURE §5.1 y TP-24 en TEST_PLAN; el cambio 
 ## 8. Decisiones abiertas
 
 > **DA-1.** ¿El mensaje de rechazo debe repetir el origen no local para ayudar a depurar? **Propuesta:** no, solo los nombres de las variables (DD-4), porque el destino de una importación a producción es información que no hace falta en el registro. Alternativa: imprimir el origen como hace `Destino:`.
+
+> **DA-2.** ¿Se exige revisión de seguridad (`security_review: required`) por SEC-18, de criticidad alta? **Propuesta:** no (`not-required`): el cambio no toca base de datos, sesión, acciones ni clasificador, y la revisión de código mira expresamente los saltos de la guarda (hosts parecidos, credenciales en la URL, mayúsculas, punto final). Alternativa: marcarlo `required` y pasar `security-reviewer`.
