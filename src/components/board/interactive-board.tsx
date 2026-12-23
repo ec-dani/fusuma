@@ -171,7 +171,7 @@ export function InteractiveBoard({
 
   return (
     <div className="flex flex-col gap-3">
-      <div aria-live="polite" className="empty:hidden">
+      <div className="empty:hidden">
         {error ? <Notice kind="error">{error}</Notice> : null}
       </div>
       <PendingContext.Provider value={pending}>
