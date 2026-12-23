@@ -4,18 +4,18 @@ title: "Rediseño de la interfaz y arrastre en el tablero"
 type: feature
 level: light
 source: ad-hoc
-phase: specification
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: chg-016-rediseno-interfaz
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: a1388c57c8cacf78ce15c1e8e09bdcb8b1406ce3b71ac5928c4942fd6e9623e5
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T09:50:19Z
+updated_at: 2026-12-23T09:52:29Z
 ---
 # Estado del cambio
 
@@ -25,12 +25,21 @@ updated_at: 2026-12-23T09:50:19Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Tokens de diseño, tipografía de sistema y layout raíz | pending | — |
+| P2 | Cabecera, shell y avisos | pending | — |
+| P3 | Tablero responsive, tarjeta y menú «Mover a…» en popover | pending | — |
+| P4 | Arrastrar y soltar con `@dnd-kit/core` | pending | — |
+| P5 | Administración: cabecera, KPI, resumen, filtros y lista en tarjetas | pending | — |
+| P6 | Detalle del ticket, historial, clasificación y acciones | pending | — |
+| P7 | Login, alta manual, error y 404 | pending | — |
+| P8 | Revisión responsive y de contraste | pending | — |
 
 ## Historial
 
 | Fecha (UTC) | De | A | Actor | Nota |
 | --- | --- | --- | --- | --- |
 | 2026-12-23T09:50:19Z | — | specification | Claude | Cambio creado |
+| 2026-12-23T09:52:29Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación a1388c57) |
 
 ## Bitácora
 
