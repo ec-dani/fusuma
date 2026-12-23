@@ -30,4 +30,4 @@ CHG-015 no tiene ficha propia en TASK_BREAKDOWN. Desbloquea T8-02 (aplicar migra
 
 ## 7. Pull request
 
-Pendiente de abrir.
+https://github.com/ec-dani/fusuma/pull/51 · `fix(db): privilegios mínimos de service_role sobre las tablas [CHG-015]`
