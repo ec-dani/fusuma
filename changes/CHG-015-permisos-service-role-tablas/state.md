@@ -4,18 +4,18 @@ title: "Permisos mínimos de service_role sobre las tablas"
 type: fix
 level: full
 source: ad-hoc
-phase: impact
+phase: specification
 blocked: false
 blocked_reason: ""
 branch: chg-015-permisos-service-role-tablas
-security_review: not-required
+security_review: required
 current_task: ""
 request_spec_sha256: ""
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-23T02:20:37Z
-updated_at: 2026-12-23T02:21:41Z
+updated_at: 2026-12-23T02:22:40Z
 ---
 # Estado del cambio
 
@@ -32,6 +32,7 @@ updated_at: 2026-12-23T02:21:41Z
 | --- | --- | --- | --- | --- |
 | 2026-12-23T02:20:37Z | — | discovery | Claude | Cambio creado |
 | 2026-12-23T02:21:41Z | discovery | impact | Claude | Criterios de salida comprobados |
+| 2026-12-23T02:22:40Z | impact | specification | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
