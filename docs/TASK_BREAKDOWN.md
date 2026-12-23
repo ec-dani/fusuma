@@ -1696,7 +1696,7 @@ Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende 
 **Criterios de aceptación:**
 
 - [x] Base local recién creada y seed; `npm run import:emails` en modo `live`.
-- [ ] 50 de 50 clasificados, 0 fallidos, duración < 120 s según el informe; `MAIL-017` en `acceso` y en «Nuevo».
+- [x] 50 de 50 clasificados, 0 fallidos y la duración anotada según el informe (no bloquea si pasa de 120 s por el ritmo del plan gratuito, DA-4 de CHG-013); `MAIL-017` en `acceso` y en «Nuevo».
 - [x] Logs revisados: sin asuntos, cuerpos ni respuestas (REV-02); consumo anotado.
 
 **Pruebas:** REV-02
@@ -1817,7 +1817,7 @@ Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T5-06, T8-05**
 
 **Criterios de aceptación:**
 
-- [ ] Importación por terminal (`npm run import:emails`, `live`) contra producción: el destino impreso es el de producción; 50 creados, 50 clasificados, 0 fallidos y duración < 120 s según el informe (DM-11).
+- [ ] Importación por terminal (`npm run import:emails`, `live`) contra producción: el destino impreso es el de producción; 50 creados, 50 clasificados, 0 fallidos y la duración anotada según el informe; si pasa de 120 s por el ritmo del plan gratuito no bloquea (DM-11, DA-4 de CHG-013).
 - [ ] Si hay fallidos: «Reintentar» hasta dejar 0 «Sin clasificar».
 - [ ] Volcado `supabase db dump --data-only` guardado fuera del repositorio (VER-06).
 - [ ] Salida del script y logs de Vercel revisados sin contenido de correos (REV-02).
