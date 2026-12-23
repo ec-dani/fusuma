@@ -179,3 +179,34 @@ describe("ManualTicketFormView", () => {
     expect(html).toMatch(/focus-visible:outline/);
   });
 });
+
+describe("ManualTicketFormView rediseñado", () => {
+  it("TP-26 nombre y email comparten fila desde sm y el cuerpo se redimensiona en vertical", async () => {
+    const html = await render();
+    expect(html).toMatch(
+      /<div[^>]*class="[^"]*\bsm:grid-cols-2\b[^"]*"[^>]*>[\s\S]*?id="fromName"[\s\S]*?id="fromEmail"/,
+    );
+    expect(html).toMatch(
+      /<textarea[^>]*id="body"[^>]*class="[^"]*\bresize-y\b/,
+    );
+  });
+
+  it("TP-26 un campo inválido se pinta en rojo y cada campo indica su límite", async () => {
+    const html = await render();
+    expect(html).toMatch(
+      /<input[^>]*id="subject"[^>]*class="[^"]*aria-invalid:border-danger/,
+    );
+    for (const limit of ["120", "254", "200", "10.000"])
+      expect(html).toContain(`Máximo ${limit} caracteres`);
+  });
+
+  it("TP-26 Crear ticket ocupa todo el ancho en móvil y muestra un indicador mientras se envía", async () => {
+    expect(await render()).toMatch(
+      /<button[^>]*type="submit"[^>]*class="[^"]*\bw-full\b[^"]*\bsm:w-auto\b/,
+    );
+    expect(await render({ pending: true })).toMatch(
+      /<svg[^>]*aria-hidden="true"[^>]*class="[^"]*animate-spin/,
+    );
+    expect(await render()).not.toContain("animate-spin");
+  });
+});

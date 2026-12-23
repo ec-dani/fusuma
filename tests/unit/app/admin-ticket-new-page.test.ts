@@ -82,3 +82,21 @@ describe("página /admin/tickets/new", () => {
     expect(Number(match?.[1])).toBe(INGEST_MAX_DURATION_SECONDS);
   });
 });
+
+describe("página /admin/tickets/new rediseñada", () => {
+  it("TP-26 tiene enlace de vuelta a /admin y la nota de que la categoría la asigna el clasificador", async () => {
+    getCurrentUser.mockResolvedValue({
+      userId: "u1",
+      fullName: "Admin",
+      role: "admin",
+    });
+    const html = renderToStaticMarkup(await visit());
+    expect(html).toMatch(
+      /<a[^>]*href="\/admin"[^>]*>Volver a Administración<\/a>/,
+    );
+    expect(html).toContain(
+      "La categoría la asigna automáticamente el clasificador",
+    );
+    expect(html).toMatch(/class="[^"]*\bmax-w-2xl\b/);
+  });
+});

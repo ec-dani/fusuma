@@ -73,3 +73,14 @@ describe("página /login", () => {
     expect(html).toMatch(/<form/);
   });
 });
+
+describe("página /login rediseñada", () => {
+  it("TP-26 el formulario va en una tarjeta centrada con la marca Fusuma · Mesa de soporte", async () => {
+    getCurrentUser.mockResolvedValue(null);
+    const html = renderToStaticMarkup(await visit());
+    expect(html).toMatch(/class="[^"]*\brounded-2xl\b[^"]*"/);
+    expect(html).toMatch(/<svg[^>]*aria-hidden="true"/);
+    expect(html).toContain("Fusuma");
+    expect(html).toContain("Mesa de soporte");
+  });
+});

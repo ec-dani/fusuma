@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T10:54:26Z
+updated_at: 2026-12-23T10:56:58Z
 ---
 # Estado del cambio
 
@@ -31,7 +31,7 @@ updated_at: 2026-12-23T10:54:26Z
 | P4 | Arrastrar y soltar con `@dnd-kit/core` | done | #16 CHECK |
 | P5 | Administración: cabecera, KPI, resumen, filtros y lista en tarjetas | done | #20 CHECK |
 | P6 | Detalle del ticket, historial, clasificación y acciones | done | #24 CHECK |
-| P7 | Login, alta manual, error y 404 | in-progress | — |
+| P7 | Login, alta manual, error y 404 | red | #25 RED |
 | P8 | Revisión responsive y de contraste | pending | — |
 
 ## Historial

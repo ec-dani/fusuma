@@ -72,3 +72,16 @@ describe("not-found.tsx", () => {
     expect(html).toMatch(/<a[^>]*href="\/"[^>]*>Volver al inicio<\/a>/);
   });
 });
+
+describe("páginas de sistema rediseñadas", () => {
+  it("TP-26 error y not-found son tarjetas centradas con un icono decorativo", () => {
+    const pages = [
+      renderToStaticMarkup(ErrorPage({ error: failure("x"), reset: vi.fn() })),
+      renderToStaticMarkup(NotFoundPage()),
+    ];
+    for (const html of pages) {
+      expect(html).toMatch(/class="[^"]*\brounded-2xl\b/);
+      expect(html).toMatch(/<svg[^>]*aria-hidden="true"/);
+    }
+  });
+});

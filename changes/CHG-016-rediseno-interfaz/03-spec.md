@@ -82,9 +82,9 @@ Pasar la interfaz de HTML semántico casi sin estilo a una herramienta de soport
 ### P7 · Login, alta manual, error y 404
 
 - **Depende de:** P1
-- **Ficheros:** `src/app/login/page.tsx`, `src/components/login-form.tsx`, `src/app/admin/tickets/new/page.tsx`, `src/components/manual-ticket-form.tsx`, `src/app/error.tsx`, `src/app/not-found.tsx`, `tests/unit/components/login-form.test.ts`, `tests/unit/components/manual-ticket-form.test.ts`
+- **Ficheros:** `src/app/login/page.tsx`, `src/components/login-form.tsx`, `src/app/admin/tickets/new/page.tsx`, `src/components/manual-ticket-form.tsx`, `src/app/error.tsx`, `src/app/not-found.tsx`, `tests/unit/components/login-form.test.ts`, `tests/unit/components/manual-ticket-form.test.ts`, `tests/unit/app/login-page.test.ts`, `tests/unit/app/admin-ticket-new-page.test.ts`, `tests/unit/app/error-pages.test.ts`
 - **Pruebas:** AT-30 y AT-29 (partes unitarias existentes), TP-26
-- **Comando:** `npm run test:unit -- tests/unit/components/login-form.test.ts tests/unit/components/manual-ticket-form.test.ts`
+- **Comando:** `npm run test:unit -- tests/unit/components/login-form.test.ts tests/unit/components/manual-ticket-form.test.ts tests/unit/app/login-page.test.ts tests/unit/app/admin-ticket-new-page.test.ts tests/unit/app/error-pages.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
 - **Hecho cuando:** login centrado en tarjeta con marca y botón «Entrar» a ancho completo con estado de carga; alta en `max-w-2xl` con nota del clasificador, campos con error en rojo cuando `aria-invalid="true"` y botón «Crear ticket»; error y 404 en tarjetas coherentes con el login.
