@@ -110,7 +110,7 @@ Fuentes: `changes/T8-05-registro-produccion/evidencia-produccion.md` (ya en `mai
 > | Tickets en producción | 52: los 50 del pool, todos clasificados, y 2 altas manuales de prueba. Ninguno «Sin clasificar» |
 > | Reparto de los 50 por categoría | `reservas` 15, `facturacion` 12, `incidencias` 12, `acceso` 11 |
 > | Modelo y prompt | `openai/gpt-5.4-nano` y `clasificador-v1`, por OIDC en Vercel, sin `AI_GATEWAY_API_KEY` guardada |
-> | Importación de los 50 correos | `npm run import:emails` contra producción: 50 creados, 50 clasificados, 0 fallidos |
+> | Importación de los 50 correos | El script de importación de la línea de comandos contra producción: 50 creados, 50 clasificados, 0 fallidos |
 > | Cabeceras de seguridad (TP-03) | 4 de 4 contra la URL pública |
 > | Registro público (VER-08) | Rechazado: `422 signup_disabled` |
 > | Humo en producción (AT-40) | **Hecha a mano**: no hay prueba automática. La URL carga (TP-20), los cinco usuarios entran y cada responsable ve solo sus tickets, y mover una tarjeta persiste. Automatizarla queda como mejora |
