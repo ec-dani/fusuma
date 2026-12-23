@@ -2,15 +2,43 @@
  * Tablero (RF-17, CHG-016): una columna por estado en el orden de `BOARD_COLUMNS` con su
  * recuento. En móvil las columnas forman un carril horizontal con scroll-snap y un selector de
  * salto rápido; en tablet, dos columnas; en `xl`, cuatro. Vista pura sobre el resultado de
- * `getBoard` (C-08).
+ * `getBoard` (C-08). `ColumnComponent` y `CardComponent` dejan que el tablero interactivo
+ * envuelva columnas y tarjetas para el arrastre sin que esta vista dependa de @dnd-kit; deben ser
+ * componentes estables (definidos fuera del render) para no volver a montar el tablero.
  */
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 
 import { BOARD_COLUMNS } from "../../domain/board";
+import type { TicketStatus } from "../../domain/enums";
 import { TICKET_STATUS_LABELS } from "../../domain/labels";
 import type { BoardColumn, TicketCard } from "../../server/tickets/read/types";
 import { STATUS_STYLE } from "../status-style";
 import { TicketCardView } from "./ticket-card";
+
+export type ColumnProps = {
+  status: TicketStatus;
+  className: string;
+  children: ReactNode;
+};
+
+export type CardProps = { card: TicketCard; children: ReactNode };
+
+/** Columna sin arrastre: conserva el id del salto rápido y el título como nombre. */
+function StaticColumn({ status, className, children }: ColumnProps) {
+  return (
+    <section
+      id={`columna-${status}`}
+      aria-labelledby={`column-${status}`}
+      className={className}
+    >
+      {children}
+    </section>
+  );
+}
+
+function StaticCard({ children }: CardProps) {
+  return <>{children}</>;
+}
 
 /** Total de tarjetas con estado que pinta el tablero. */
 export function boardTotal(columns: readonly BoardColumn[]): number {
@@ -27,9 +55,15 @@ const COLUMN_CLASS =
 export function BoardView({
   columns,
   renderCardActions,
+  ColumnComponent = StaticColumn,
+  CardComponent = StaticCard,
 }: {
   columns: BoardColumn[];
   renderCardActions?: (card: TicketCard) => ReactNode;
+  /** Sustituye la columna; debe conservar `id="columna-<estado>"` y `aria-labelledby`. */
+  ColumnComponent?: ComponentType<ColumnProps>;
+  /** Envuelve cada tarjeta ya pintada. */
+  CardComponent?: ComponentType<CardProps>;
 }) {
   return (
     <div className="flex flex-col gap-3">
@@ -58,10 +92,9 @@ export function BoardView({
               .find((column) => column.status === status)
               ?.tickets.filter((card) => card.status !== null) ?? [];
           return (
-            <section
+            <ColumnComponent
               key={status}
-              id={`columna-${status}`}
-              aria-labelledby={`column-${status}`}
+              status={status}
               className={COLUMN_CLASS}
             >
               <h2
@@ -99,15 +132,17 @@ export function BoardView({
                 <ul className="flex flex-1 flex-col gap-2.5">
                   {cards.map((card) => (
                     <li key={card.id}>
-                      <TicketCardView
-                        card={card}
-                        actions={renderCardActions?.(card)}
-                      />
+                      <CardComponent card={card}>
+                        <TicketCardView
+                          card={card}
+                          actions={renderCardActions?.(card)}
+                        />
+                      </CardComponent>
                     </li>
                   ))}
                 </ul>
               )}
-            </section>
+            </ColumnComponent>
           );
         })}
       </div>

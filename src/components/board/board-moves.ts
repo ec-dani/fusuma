@@ -4,6 +4,7 @@
  * interfaz la usa `InteractiveBoard`.
  */
 import type { ActionResult } from "../../domain/action-result";
+import { BOARD_COLUMNS } from "../../domain/board";
 import type { TicketStatus } from "../../domain/enums";
 import { GENERIC_ERROR_MESSAGE } from "../../domain/errors";
 import type { BoardColumn, TicketCard } from "../../server/tickets/read/types";
@@ -82,4 +83,26 @@ export async function runMove(
   } catch {
     return { ok: false, message: GENERIC_ERROR_MESSAGE };
   }
+}
+
+/**
+ * Decide qué movimiento pide soltar una tarjeta arrastrada (CHG-016, TP-25). Devuelve `null` si
+ * no hay nada que mover: destino fuera de una columna o desconocido, la misma columna, una
+ * tarjeta sin estado o un movimiento en curso. El movimiento se hace después con `runMove`, igual
+ * que desde el menú «Mover a…».
+ */
+export function resolveDrop({
+  ticketId,
+  from,
+  to,
+  pending,
+}: {
+  ticketId: string;
+  from: TicketStatus | null;
+  to: string | null;
+  pending: boolean;
+}): MoveInput | null {
+  if (pending || from === null || to === null || to === from) return null;
+  const status = BOARD_COLUMNS.find((column) => column === to);
+  return status ? { ticketId, status } : null;
 }
