@@ -128,8 +128,8 @@ describe("script compare:pool: criterio del pool", () => {
   it("AT-39 los tickets sin clasificar cuentan como fallo y salen en la matriz", async () => {
     const s = setup(
       rowsWith({
-        "MAIL-001": { model_category_code: null, status: "unclassified" },
-        "MAIL-002": { model_category_code: null, status: "unclassified" },
+        "MAIL-001": { model_category_code: null, status: null },
+        "MAIL-002": { model_category_code: null, status: null },
       }),
     );
 
@@ -147,7 +147,6 @@ describe("script compare:pool: criterio del pool", () => {
 
     await main([], s.env, s.deps);
 
-    // MAIL-001 espera facturacion (índice 0 → reservas): ver `expected`.
     const rows = s.stdout().split("\n");
     const header = rows.findIndex((line) => line.startsWith("esperada"));
     const total = rows
