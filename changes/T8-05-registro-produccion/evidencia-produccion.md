@@ -125,6 +125,9 @@ Son 12 minutos y 18 segundos, por el ritmo de 4 peticiones por minuto del plan g
 | Importación en menos de 120 s (RNF-10, T8-06, AT-40) | 12 min 18 s con 4 peticiones por minuto | Desviación aceptada con DA-4 de CHG-013: se anota la duración y no bloquea. RNF-10 no cambia y no se afirma que se cumpla: con este modelo no se ha medido sin ritmo. |
 | AT-40, «50 tickets» | 52, por los dos manuales de prueba | Anotado; se dejan en producción. |
 | AT-40 automática | Hecha a mano | Mejora posterior a la entrega. |
+| T8-03, variables de producción en un fichero local que se borra | Se cargaron solo en la sesión de PowerShell, sin fichero | Cumple el fin del criterio con menos riesgo: no hubo fichero que borrar. |
+| T8-06, el destino impreso es el de producción | La línea `Destino:` no se pegó | Comprobado de forma indirecta: la comprobación previa dio `url_produccion` en `True` y los datos aparecieron en producción. |
+| T8-05, «CI en verde» | No se recogió ningún dato de CI en esta evidencia | Las fusiones a `main` exigen la CI en verde (DP-08); consta aquí solo que Vercel despliega `main`. |
 
 ## 8. Datos que no se conservan
 

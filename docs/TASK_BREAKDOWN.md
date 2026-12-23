@@ -1755,7 +1755,7 @@ Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T8-01**
 
 #### T8-03 · Seed de producción
 
-**Estado:** hecha el 23/12/2026 (cambio `changes/T8-05-registro-produccion/`): seed ejecutado por Dani en producción, cuatro categorías con su responsable, cinco perfiles y los cinco usuarios entran.
+**Estado:** hecha el 23/12/2026 (cambio `changes/T8-05-registro-produccion/`): seed ejecutado por Dani en producción, cuatro categorías con su responsable, cinco perfiles y los cinco usuarios entran. Las variables se cargaron solo en la sesión de PowerShell, sin fichero (desviación del primer criterio, sin riesgo añadido).
 
 Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T8-02**
 
@@ -1795,7 +1795,7 @@ Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T1-08, T4-12, T8-
 
 #### T8-05 · Despliegue de producción
 
-**Estado:** hecha el 23/12/2026 (cambio `changes/T8-05-registro-produccion/`): despliegue de `main` en Vercel, TP-03 contra la URL pública (4 de 4) y primera clasificación real por OIDC sin `AI_GATEWAY_API_KEY`, tras corregir el valor antiguo de `CLASSIFIER_MODEL`.
+**Estado:** hecha el 23/12/2026 (cambio `changes/T8-05-registro-produccion/`): despliegue de `main` en Vercel, TP-03 contra la URL pública (4 de 4) y primera clasificación real por OIDC sin `AI_GATEWAY_API_KEY`, tras corregir el valor antiguo de `CLASSIFIER_MODEL`. La evidencia no recoge un dato de CI aparte: la exige la fusión a `main`.
 
 Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T1-07, T2-14, T4-11, T5-03, T6-05, T6-07, T6-08, T6-10, T6-12, T7-05, T8-03, T8-04** (sin T6-11 ni T7-01, DM-11; sin T7-02 ni T7-03, DM-03)
 
@@ -1815,7 +1815,7 @@ Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T1-07, T
 
 #### T8-06 · Importación del pool en producción
 
-**Estado:** hecha el 23/12/2026 (cambio `changes/T8-05-registro-produccion/`): 50 creados, 50 clasificados, 0 fallidos, volcado fuera del repositorio y logs sin contenido de correos. Desviación aceptada con DA-4 de CHG-013: la importación tardó 12 min 18 s (737 526 ms) por el ritmo del plan gratuito.
+**Estado:** hecha el 23/12/2026 (cambio `changes/T8-05-registro-produccion/`): 50 creados, 50 clasificados, 0 fallidos, volcado fuera del repositorio y logs sin contenido de correos. Desviación aceptada con DA-4 de CHG-013: la importación tardó 12 min 18 s (737 526 ms) por el ritmo del plan gratuito. La línea `Destino:` no se conservó: el destino se comprobó de forma indirecta (comprobación previa de la URL y datos en producción).
 
 Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T5-06, T8-05**
 
