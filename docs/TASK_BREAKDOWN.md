@@ -1405,6 +1405,8 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T6-01, T
 
 #### T6-05 · Mover tarjetas con el menú «Mover a…» y actualización optimista
 
+**Estado:** hecha el 23/12/2026 en el cambio T6-05 (`changes/T6-05-mover-tarjetas-menu/`), sin arrastre: solo el menú «Mover a…» accesible por teclado (DA-1, recorte de entrega). El arrastre con `@dnd-kit` queda como trabajo nuevo propuesto (T6-05b).
+
 Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-10, T6-04**
 
 **Referencias:** RF-18 · AD-09 · RNF-09 · RNF-10 · RNF-11
@@ -1446,6 +1448,8 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T3-10, T
 **Cubre:** RF-09, RF-19, RF-36, RF-40, RNF-12, SEC-11
 
 #### T6-07 · Acciones del detalle: reintentar
+
+**Estado:** hecha el 23/12/2026 en el cambio T6-07 (`changes/T6-07-reintentar-clasificacion/`), solo «Reintentar»: el selector de estado del detalle (RF-35) y el hueco para T6-13 quedan fuera por recorte de entrega y se proponen como T6-07b.
 
 Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T5-04, T6-06**
 
@@ -1549,6 +1553,8 @@ Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T5-04, T6-09**
 **Cubre:** RF-01, RF-02, RF-37, SEC-07
 
 #### T6-12 · Formulario de alta manual
+
+**Estado:** hecha el 23/12/2026 en el cambio T6-12 (`changes/T6-12-formulario-alta-manual/`).
 
 Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T5-05, T6-01, T6-03**
 
@@ -1751,6 +1757,8 @@ Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T8-02**
 **Cubre:** RF-13, RF-26
 
 #### T8-04 · Configuración de Vercel para producción
+
+**Estado:** hecha el 23/12/2026 (cambio `changes/T8-04-region-vercel-produccion/`; la parte de código es la región `fra1` en `vercel.json` y el README; las variables y el límite de 5 USD los configuró Dani en los paneles).
 
 Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T1-08, T4-12, T8-01**
 
