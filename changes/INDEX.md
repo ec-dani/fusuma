@@ -8,6 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
+| [T8-08](T8-08-readme-final/state.md) | README final y entrega | docs | verification | — | — | `t8-08-readme-final` |
 
 ## Cambios cerrados
 
@@ -78,5 +79,5 @@
 | F5. Email import pipeline | 6 | 6 (T5-01, T5-02, T5-03, T5-04, T5-05, T5-06) | 0 |
 | F6. Frontend | 13 | 11 (T6-01, T6-02, T6-03, T6-04, T6-05, T6-06, T6-07, T6-08, T6-09, T6-10, T6-12) | 0 |
 | F7. Integration & quality | 5 | 2 (T7-04, T7-05) | 0 |
-| F8. Production deployment | 9 | 7 (T8-01, T8-02, T8-03, T8-04, T8-05, T8-06, T8-07) | 0 |
+| F8. Production deployment | 9 | 7 (T8-01, T8-02, T8-03, T8-04, T8-05, T8-06, T8-07) | 1 (T8-08) |
 | F9. Opcionales (C) | 3 | 0 | 0 |
