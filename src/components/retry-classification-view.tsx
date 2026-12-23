@@ -67,8 +67,21 @@ export function RetryClassificationView({
         disabled={pending}
         aria-busy={pending}
         onClick={onRetry}
-        className="self-start rounded border border-neutral-500 px-3 py-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:opacity-60"
+        className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-md bg-accent px-4 text-sm font-semibold text-on-accent shadow-xs transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-70"
       >
+        {pending ? (
+          <svg
+            viewBox="0 0 20 20"
+            aria-hidden="true"
+            focusable="false"
+            className="size-4 animate-spin"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path d="M10 2a8 8 0 1 1-8 8" strokeLinecap="round" />
+          </svg>
+        ) : null}
         {pending ? "Reintentando…" : "Reintentar clasificación"}
       </button>
     </div>
