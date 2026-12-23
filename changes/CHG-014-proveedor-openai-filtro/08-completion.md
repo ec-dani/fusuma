@@ -30,4 +30,4 @@ CHG-014 no es una ficha de TASK_BREAKDOWN: no hay que marcar nada como hecho. Co
 
 ## 7. Pull request
 
-Pendiente: se abre tras el permiso de Dani para el push.
+https://github.com/ec-dani/fusuma/pull/50 · «fix(clasificador): fijar OpenAI en el Gateway y tratar el filtro de contenido como refused [CHG-014]».
