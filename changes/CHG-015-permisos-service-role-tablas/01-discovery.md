@@ -16,7 +16,7 @@ La consulta Q10 de TP-04 ejecutada por Dani en producción dio que `service_role
 
 ## Origen
 
-Hallazgo de la ejecución de TP-04 en producción (23/12/2026, mensaje de Dani con las salidas de Q1 a Q9 y después Q10 y Q11), dentro del cierre de T8-02. Documentado en `changes/T8-01-supabase-produccion-y-migraciones/tp-04-produccion.md`.
+Hallazgo de la ejecución de TP-04 en producción (23/12/2026, mensaje de Dani con las salidas de Q1 a Q9 y después Q10 y Q11), dentro del cierre de T8-02. Salida literal de Q10 en producción (sin secretos): `categories` `["TRUNCATE"]`, `profiles` `["TRUNCATE"]`, `ticket_events` `[]`, `ticket_summary` `["TRUNCATE"]`, `tickets` `["TRUNCATE"]`; en local las cuatro tablas dan `SELECT`, `INSERT`, `UPDATE`, `DELETE` y `TRUNCATE` (menos `ticket_events`, sin `TRUNCATE`). Q11: `rls_auto_enable` devuelve `event_trigger`, propietario `postgres`, event trigger `ensure_rls` en `ddl_command_end`, habilitado, no de extensión. Las consultas están en el cambio `T8-01` (`tp-04-produccion.md`).
 
 ## Fuera de alcance
 
