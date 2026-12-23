@@ -4,18 +4,18 @@ title: "El script de importación rechaza el clasificador falso fuera de local"
 type: feature
 level: full
 source: backlog
-phase: planning
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t5-06-guarda-importacion-clasificador-falso
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: ce09dd0d0988b1b8f5d737409ad73ee2a850523dfaeb53f5ed944d678b1b921c
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-23T00:06:21Z
 created_at: 2026-12-22T23:57:53Z
-updated_at: 2026-12-23T00:02:24Z
+updated_at: 2026-12-23T00:48:46Z
 ---
 # Estado del cambio
 
@@ -25,6 +25,8 @@ updated_at: 2026-12-23T00:02:24Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Función `isLocalSupabaseUrl` | pending | — |
+| P2 | El script rechaza `fake` fuera de local | pending | — |
 
 ## Historial
 
@@ -34,6 +36,8 @@ updated_at: 2026-12-23T00:02:24Z
 | 2026-12-22T23:58:43Z | discovery | impact | Claude | Criterios de salida comprobados |
 | 2026-12-23T00:00:09Z | impact | specification | Claude | Criterios de salida comprobados |
 | 2026-12-23T00:02:24Z | specification | planning | Claude | Criterios de salida comprobados |
+| 2026-12-23T00:06:21Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación ce09dd0d) |
+| 2026-12-23T00:48:46Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
