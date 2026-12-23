@@ -24,7 +24,7 @@ No aplica: no cambia el contrato C-06, el prompt ni la configuración; solo deci
 
 ## Funcionalidades afectadas
 
-Solo el comando `npm run import:emails`: con `fake` y base no local sale con código 2 y un mensaje sin valores, antes de crear el cliente y de leer el pool. AT-04 y las pruebas de `tests/unit/scripts/import-emails.test.ts` (que usan `127.0.0.1`) siguen en verde; `live` contra cualquier base y `fake` en local no cambian.
+Solo el comando `npm run import:emails`: con `fake` y base no local sale con código 2 y un mensaje sin valores, antes de crear el cliente y de leer el pool. AT-04 y las pruebas de `tests/unit/scripts/import-emails.test.ts` siguen en verde: casi todas usan `127.0.0.1`, pero la de «el destino se imprime antes de llamar al servicio» usa una URL remota con `fake` y hay que pasarla a `live` (CA-6); `live` contra cualquier base y `fake` en local no cambian.
 
 ## Dependencias y contratos
 

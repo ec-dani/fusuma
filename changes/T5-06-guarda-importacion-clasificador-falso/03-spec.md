@@ -19,11 +19,12 @@
 
 | Id | Criterio | Prueba | Nivel |
 | --- | --- | --- | --- |
-| CA-1 | Dado `CLASSIFIER_MODE=fake` y una URL cuyo host no es `localhost`, `127.0.0.1` ni `[::1]`, cuando se ejecuta el script, entonces sale con código 2, no crea el cliente de sistema, no lee el pool ni llama al servicio, y su mensaje por la salida de errores nombra solo las variables (`CLASSIFIER_MODE`, `NEXT_PUBLIC_SUPABASE_URL`), sin ningún valor ni la URL. | TP-24 | U |
+| CA-1 | Dado `CLASSIFIER_MODE=fake` y una URL cuyo host no es `localhost`, `127.0.0.1` ni `[::1]`, cuando se ejecuta el script, entonces sale con código 2, no crea el cliente de sistema, no lee el pool ni llama al servicio, y su mensaje por la salida de errores nombra solo las variables como nombres (`CLASSIFIER_MODE` y `NEXT_PUBLIC_SUPABASE_URL`, sin `=` ni valor); ni `stdout` ni `stderr` contienen `fake`, la URL, su host ni la clave, y `stdout` no contiene `Destino:`. | TP-24 | U |
 | CA-2 | Dado `CLASSIFIER_MODE=fake` y una URL local (`localhost`, `127.0.0.1` o `[::1]`, con o sin puerto, con `http` o `https`), cuando se ejecuta el script, entonces se comporta como hasta ahora (código 0 con el informe). | TP-24 | U |
 | CA-3 | Dado `CLASSIFIER_MODE=live` y una URL de cualquier host, cuando se ejecuta el script, entonces la guarda no interviene. | TP-24 | U |
-| CA-4 | Dada una URL que parece local sin serlo (`localhost.evil.example`, `127.0.0.1.evil.example`, `localhost@evil.example`, `evil.example/localhost`, `127.0.0.2`, `0.0.0.0`) o una cadena que no se puede interpretar, cuando el modo es `fake`, entonces se trata como no local (código 2). | TP-24 | U |
-| CA-5 | Dado el README, cuando se lee la sección de `import:emails`, entonces explica la guarda y que no hay forma de saltarla. | REV (revisión) | REV |
+| CA-4 | Dada una URL que parece local sin serlo (`localhost.evil.example`, `127.0.0.1.evil.example`, `localhost@evil.example`, `evil.example/localhost`, `127.0.0.2`, `0.0.0.0`) una cadena que no se puede interpretar (también `evil.example/localhost` sin esquema) o un host con punto final (`localhost.`), cuando el modo es `fake`, entonces se trata como no local (código 2); `http://[::1]:54321` y `HTTP://LOCALHOST` sí son locales. | TP-24 | U |
+| CA-5 | Dado el README, cuando se lee la sección de `import:emails`, entonces explica la guarda, su código de salida 2 y que no hay forma de saltarla, y sustituye la frase actual «no lo hagas»; la cabecera de `scripts/import-emails.ts` describe el nuevo caso del código 2. | DEFINITION_OF_DONE §3.5 (sin id propio; evidencia: lectura de la sección y `grep` literal en `07-verification.md`) | REV |
+| CA-6 | Dada la prueba existente de T5-03 «AT-04 CLI: el destino se imprime antes de llamar al servicio y solo con su origen, sin credenciales de la URL», que usa una URL remota con `fake`, cuando se añade la guarda, entonces esa prueba pasa a `CLASSIFIER_MODE=live` (con `CLASSIFIER_MODEL` y `AI_GATEWAY_API_KEY` de prueba) y conserva sus aserciones: es la única prueba de otra tarea que cambia y su motivo es que la guarda hace imposible `fake` con esa URL. | AT-04 | U |
 
 ## 4. Decisiones de diseño
 
