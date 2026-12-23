@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T7-04](T7-04-validacion-pool-ensayo/state.md) | Validación con el pool (AT-39) | feature | verification | — | — | `t7-04-validacion-pool-ensayo` |
+| [T7-04](T7-04-validacion-pool-ensayo/state.md) | Validación con el pool (AT-39) | feature | completion | — | — | `t7-04-validacion-pool-ensayo` |
 
 ## Cambios cerrados
 
@@ -74,6 +74,6 @@
 | F4. AI classification | 13 | 13 (T4-01, T4-02, T4-03, T4-04, T4-05, T4-06, T4-07, T4-08, T4-09, T4-10, T4-11, T4-12, T4-13) | 0 |
 | F5. Email import pipeline | 6 | 6 (T5-01, T5-02, T5-03, T5-04, T5-05, T5-06) | 0 |
 | F6. Frontend | 13 | 11 (T6-01, T6-02, T6-03, T6-04, T6-05, T6-06, T6-07, T6-08, T6-09, T6-10, T6-12) | 0 |
-| F7. Integration & quality | 5 | 0 | 1 (T7-04) |
+| F7. Integration & quality | 5 | 2 (T7-04, T7-05) | 0 |
 | F8. Production deployment | 9 | 1 (T8-04) | 0 |
 | F9. Opcionales (C) | 3 | 0 | 0 |

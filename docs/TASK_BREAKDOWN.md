@@ -1661,6 +1661,8 @@ Fase F7 · Tamaño **S** · Responsable: Agente · Depende de: **T7-01**
 
 #### T7-04 · Validación con el pool (AT-39)
 
+**Estado:** hecha el 23/12/2026 en el cambio T7-04 (`changes/T7-04-validacion-pool-ensayo/`), con una sola ejecución con el modelo real: 50 de 50 clasificados y acertados, `MAIL-017` en `acceso` y «Nuevo»; resultado y matriz en el README. D-07 medida con el pool.
+
 Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende de: **T4-13**
 
 **Se ejecuta en un solo cambio con T7-05** (DM-11): el cambio toma el id `T7-04`, con una sola ejecución con el modelo real. El acierto se cuenta sobre la base local tras importar (ficha de T7-05), y la matriz de confusión se saca de esa misma comparación, sin otra ejecución.
@@ -1671,15 +1673,17 @@ Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende 
 
 **Criterios de aceptación:**
 
-- [ ] Una ejecución con el modelo y el prompt finales: ≥ 45 de 50 y `MAIL-017` en `acceso`.
-- [ ] Si no llega: análisis por tipo de error, corrección de una regla general, casos sintéticos nuevos, AT-38 otra vez y solo entonces AT-39 (máximo 2 ciclos antes de escalar a Dani).
-- [ ] Resultado y matriz de confusión en el README; D-07 queda cerrada.
+- [x] Una ejecución con el modelo y el prompt finales: ≥ 45 de 50 y `MAIL-017` en `acceso`.
+- [x] Si no llega: análisis por tipo de error, corrección de una regla general, casos sintéticos nuevos, AT-38 otra vez y solo entonces AT-39 (máximo 2 ciclos antes de escalar a Dani). (No hizo falta.)
+- [x] Resultado y matriz de confusión en el README; D-07 queda cerrada.
 
 **Pruebas:** AT-39, AT-11 (EVAL)
 
 **Cubre:** RF-11, SEC-10
 
 #### T7-05 · Ensayo general local con el modelo real
+
+**Estado:** hecha el 23/12/2026 en el cambio T7-04 (`changes/T7-04-validacion-pool-ensayo/`), con una sola ejecución con el modelo real: 50 de 50 clasificados y acertados, `MAIL-017` en `acceso` y «Nuevo»; resultado y matriz en el README. La duración fue de 12,3 min por el ritmo del plan gratuito (desviación, `08-completion.md` §5); falta alinear el umbral de 120 s en los documentos.
 
 Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende de: **T5-03, T7-04** (no espera a T7-01, DM-04)
 
@@ -1691,9 +1695,9 @@ Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende 
 
 **Criterios de aceptación:**
 
-- [ ] Base local recién creada y seed; `npm run import:emails` en modo `live`.
+- [x] Base local recién creada y seed; `npm run import:emails` en modo `live`.
 - [ ] 50 de 50 clasificados, 0 fallidos, duración < 120 s según el informe; `MAIL-017` en `acceso` y en «Nuevo».
-- [ ] Logs revisados: sin asuntos, cuerpos ni respuestas (REV-02); consumo anotado.
+- [x] Logs revisados: sin asuntos, cuerpos ni respuestas (REV-02); consumo anotado.
 
 **Pruebas:** REV-02
 
