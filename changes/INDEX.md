@@ -23,6 +23,7 @@
 | [CHG-011](CHG-011-harness-concurrencia-eventos/state.md) | CI: la concurrencia del workflow harness distingue push y pull request | done | https://github.com/ec-dani/fusuma/pull/31 |
 | [CHG-013](CHG-013-reparto-recortes-entrega/state.md) | Reparto para la entrega: recortes del MVP y dependencias de T8 | done | https://github.com/ec-dani/fusuma/pull/45 |
 | [CHG-014](CHG-014-proveedor-openai-filtro/state.md) | Fijar OpenAI en el Gateway y tratar el filtro de contenido como refused | done | https://github.com/ec-dani/fusuma/pull/50 |
+| [CHG-015](CHG-015-permisos-service-role-tablas/state.md) | Permisos mínimos de service_role sobre las tablas | done | https://github.com/ec-dani/fusuma/pull/51 |
 | [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | done | #2 |
 | [T1-03](T1-03-lint-arquitectura/state.md) | Lint, formato y reglas de arquitectura | done | https://github.com/ec-dani/fusuma/pull/17 |
 | [T1-04](T1-04-test-infra/state.md) | Infraestructura de pruebas | done | #5 |
