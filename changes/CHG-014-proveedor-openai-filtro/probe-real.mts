@@ -19,8 +19,8 @@ for (const c of wanted) {
     });
     console.log(c.id, "esperada", c.expected, "obtenida", JSON.stringify(r.output && { categoria: (r.output as {categoria?: string}).categoria, confianza: (r.output as {confianza?: number}).confianza }));
   } catch (e) {
-    const x = e as { name?: string; statusCode?: number; message?: string };
-    console.log(c.id, "error", x.name, x.statusCode, String(x.message).slice(0, 200));
+    const x = e as { name?: string; statusCode?: number };
+    console.log(c.id, "error", x.name, x.statusCode);
   }
   await new Promise((r) => setTimeout(r, 14000));
 }
