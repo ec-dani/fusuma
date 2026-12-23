@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: chg-016-rediseno-interfaz
 security_review: not-required
-current_task: P7
+current_task: P8
 request_spec_sha256: a1388c57c8cacf78ce15c1e8e09bdcb8b1406ce3b71ac5928c4942fd6e9623e5
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T11:01:02Z
+updated_at: 2026-12-23T11:03:54Z
 ---
 # Estado del cambio
 
@@ -31,8 +31,8 @@ updated_at: 2026-12-23T11:01:02Z
 | P4 | Arrastrar y soltar con `@dnd-kit/core` | done | #16 CHECK |
 | P5 | Administración: cabecera, KPI, resumen, filtros y lista en tarjetas | done | #20 CHECK |
 | P6 | Detalle del ticket, historial, clasificación y acciones | done | #24 CHECK |
-| P7 | Login, alta manual, error y 404 | green | #26 GREEN |
-| P8 | Revisión responsive y de contraste | pending | — |
+| P7 | Login, alta manual, error y 404 | done | #28 CHECK |
+| P8 | Revisión responsive y de contraste | in-progress | — |
 
 ## Historial
 
