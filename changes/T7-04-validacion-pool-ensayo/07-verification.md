@@ -9,23 +9,23 @@ Resultado de `node scripts/harness/cli.ts verify T7-04`. El bloque lo escribe el
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 48.1 |
-| lint | `npm run lint` | ok | 30.6 |
-| format | `npm run format:check` | ok | 26.3 |
-| unit | `npm run test:unit` | ok | 123.9 |
-| db | `npm run test:db` | ok | 522.4 |
+| typecheck | `npm run typecheck` | ok | 19.7 |
+| lint | `npm run lint` | ok | 26.9 |
+| format | `npm run format:check` | ok | 12 |
+| unit | `npm run test:unit` | ok | 54.3 |
+| db | `npm run test:db` | ok | 397.4 |
 | e2e | `npm run test:e2e` | no aplica | 0 |
-| build | `npm run build` | ok | 46.1 |
-| audit | `npm audit --audit-level=high` | ok | 19.4 |
+| build | `npm run build` | ok | 12.8 |
+| audit | `npm audit --audit-level=high` | ok | 3.3 |
 | harness-tests | `node --test (sin pruebas afectadas)` | no aplica | 0 |
-| harness | `node scripts/harness/cli.ts check --change T7-04` | ok | 5.2 |
+| harness | `node scripts/harness/cli.ts check --change T7-04` | ok | 1.5 |
 
-Commit verificado: `b36f7d90fa15` · Árbol limpio: sí · Fecha (UTC): 2026-12-23T12:05:59Z
+Commit verificado: `d187fc099a5f` · Árbol limpio: sí · Fecha (UTC): 2026-12-23T12:50:47Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
 
-Gates sobre `b36f7d90fa15` (23/12/2026), todos los aplicables en verde. Una pasada anterior falló en `db` (1081 s) con la base local cargada con los 50 tickets de la importación y la máquina saturada; se repitió sobre una base recién creada con seed y pasó. CA-3 a CA-5 son EVAL y REV: los ejecutó Claude con la autorización de Dani en el hilo.
+Gates sobre `d187fc099a5f` (23/12/2026, commit final con `main` integrado), todos los aplicables en verde. Dos pasadas anteriores fallaron solo en `db`: una sobre `b36f7d90fa15` (1081 s, con la base cargada con los 50 tickets de la importación) y otra sobre `d187fc099a5f` con la base recién creada. El gate no guarda qué prueba cayó y no se pudo determinar la causa. Lo comprobado después: `npm run test:db` aislado, con la máquina en silencio y la base recreada, pasó entero (57 ficheros, 153 pruebas, 4,7 min; salida fuera del repositorio), y el verify repetido pasó en verde sobre el mismo commit `d187fc099a5f`. La diferencia entre `b36f7d9` y `d187fc0` son solo documentos (`changes/T8-01-*`, `changes/INDEX.md`, `docs/TASK_BREAKDOWN.md`, `README.md`), que ninguna prueba de `tests/db` lee. La explicación más probable es la carga de la máquina o la interferencia de otro proceso sobre la base compartida, pero queda como hipótesis; si el rojo reaparece, `test:db` debe ejecutarse con la salida a fichero. CA-3 a CA-5 son EVAL y REV: los ejecutó Claude con la autorización de Dani en el hilo.
 
 | CA | Prueba | Resultado | Evidencia |
 | --- | --- | --- | --- |
