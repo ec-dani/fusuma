@@ -56,7 +56,7 @@ Cuatro comportamientos con TDD y modelo simulado: P1 fija `only` en `PROVIDER_OP
 - **Comando:** `npx tsx --env-file-if-exists=.env.local C:/Users/jorge/AppData/Local/Temp/claude/s/598346284011/scratchpad/probe014.mts`
 - **TDD:** no aplica: ejecución EVAL contra el modelo real, sin código de producción.
 - **DoD:** §2, §3.3, §3.6
-- **Hecho cuando:** con el visto bueno de Dani, SYN-30 y MAIL-017 salen `acceso`, sin `refused` ni `config_error`.
+- **Hecho cuando:** con el visto bueno de Dani, SYN-30 y MAIL-017 salen `acceso`, sin `refused` ni `config_error`. Las dos llamadas ya se hicieron el 23/12/2026 con `CLASSIFIER_MODEL=openai/gpt-5.4-nano` (SYN-30 `acceso` 0,97 y MAIL-017 `acceso` 0,95) y su salida está en la bitácora; P5 las repite una vez con el código final y `.env.local` actualizado a ese modelo, con una nueva autorización de Dani.
 
 ## 3. Orden y paralelismo
 
@@ -75,4 +75,4 @@ P1, P2, P3, P4 y P5 en serie (una tarea en curso). P4 depende de P3. P5 solo con
 
 ## 6. Revisión previa
 
-`spec-reviewer`: 1.ª pasada (R1 a R4 y O1 aplicados) y 2.ª pasada tras añadir el ritmo (R1 a R3 y O1 a O10 aplicados). `security-reviewer` revisará además que `only` y el ritmo no añaden variables a `parseAppConfig` (`CLASSIFIER_MODEL` sigue siendo la única del modelo) y que ningún log lleva el mensaje del proveedor.
+Cambio de modelo a `openai/gpt-5.4-nano` (23/12/2026) revisado en una 3.ª pasada. `spec-reviewer`: 1.ª pasada (R1 a R4 y O1 aplicados) y 2.ª pasada tras añadir el ritmo (R1 a R3 y O1 a O10 aplicados). `security-reviewer` revisará además que `only` y el ritmo no añaden variables a `parseAppConfig` (`CLASSIFIER_MODEL` sigue siendo la única del modelo) y que ningún log lleva el mensaje del proveedor.

@@ -4,7 +4,7 @@ title: "Fijar OpenAI en el Gateway y tratar el filtro de contenido como refused"
 type: fix
 level: full
 source: ad-hoc
-phase: specification
+phase: planning
 blocked: false
 blocked_reason: ""
 branch: chg-014-proveedor-openai-filtro
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: ""
 created_at: 2026-12-22T23:27:58Z
-updated_at: 2026-12-23T00:55:42Z
+updated_at: 2026-12-23T00:57:10Z
 ---
 # Estado del cambio
 
@@ -44,6 +44,7 @@ updated_at: 2026-12-23T00:55:42Z
 | 2026-12-22T23:40:51Z | specification | planning | Claude | Criterios de salida comprobados |
 | 2026-12-22T23:44:12Z | planning | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 5160361c) |
 | 2026-12-23T00:55:42Z | awaiting-approval | specification | Claude | Reapertura: Dani elige openai/gpt-5.4-nano sin crédito: gpt-5-mini solo existe en Azure y no admite only openai |
+| 2026-12-23T00:57:10Z | specification | planning | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
