@@ -4,7 +4,7 @@ title: "Mover tarjetas con arrastre, teclado y actualización optimista"
 type: feature
 level: light
 source: backlog
-phase: verification
+phase: completion
 blocked: false
 blocked_reason: ""
 branch: t6-05-mover-tarjetas-menu
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T19:58:43Z
 created_at: 2026-12-22T19:54:36Z
-updated_at: 2026-12-23T00:03:27Z
+updated_at: 2026-12-23T00:03:39Z
 ---
 # Estado del cambio
 
@@ -38,6 +38,7 @@ updated_at: 2026-12-23T00:03:27Z
 | 2026-12-22T19:58:43Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 912662be) |
 | 2026-12-22T20:00:46Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-22T23:35:41Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-23T00:03:39Z | verification | completion | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
