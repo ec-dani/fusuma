@@ -4,6 +4,8 @@
 
 ## 1. Objetivo
 
+Cambio de modelo (23/12/2026): `openai/gpt-5-mini` solo existe en Azure en el Gateway (el filtro `only: ["openai"]` da 400), así que Dani elige `openai/gpt-5.4-nano`, sin crédito; con él, SYN-30 y MAIL-017 salieron `acceso` (confianza 0,97 y 0,95) con `only: ["openai"]` y `disallowPromptTraining` (llamadas autorizadas por Dani el 23/12/2026).
+
 El clasificador sirve `openai/gpt-5-mini` solo por OpenAI directo (sin perder `disallowPromptTraining`) y, como red de seguridad, trata el 400 del filtro de contenido como `refused`. Ver [01-discovery.md](01-discovery.md).
 
 ## 2. Requisitos
@@ -12,7 +14,12 @@ El clasificador sirve `openai/gpt-5-mini` solo por OpenAI directo (sin perder `d
 | --- | --- | --- | --- |
 | RF-11 | Clasificación con LLM | Existente, sin cambios | `docs/FUNCTIONAL_REQUIREMENTS.md` |
 | SEC-10 | Defensa frente a inyección (crítico) | Existente, sin cambios | `docs/SECURITY_SPEC.md` |
-| AI_SPECIFICATION §3.1, §7 regla 6 y §7 «Ritmo opcional» (con `README.md`, que cambia pero es de registro) | `providerOptions` con `only`, 400 de filtro de contenido a `refused` y ritmo opcional para los scripts | Modificados | `docs/AI_SPECIFICATION.md` |
+| D-07 (modelo) | `openai/gpt-5.4-nano` sustituye a `openai/gpt-5-mini` | Modificado | `docs/PRODUCT_SPEC.md`, `docs/AI_SPECIFICATION.md` §2 |
+| AI_SPECIFICATION §3.1, §7 regla 6 y §7 «Ritmo opcional» (con `README.md`, que cambia pero es de registro) | `providerOptions` con `only`, 400 de filtro de contenido a `refused` y ritmo opcional para los scripts | Modificados | `docs/PRODUCT_SPEC.md` | — | pendiente | D-07: modelo |
+| `docs/ARCHITECTURE.md` | — | pendiente | AD-11: modelo |
+| `docs/FUNCTIONAL_REQUIREMENTS.md` | — | pendiente | RNF-03: modelo |
+| `docs/DEPLOYMENT_PLAN.md` | — | pendiente | `CLASSIFIER_MODEL` |
+| `docs/AI_SPECIFICATION.md` |
 
 ## 3. Criterios de aceptación
 
@@ -55,9 +62,11 @@ Pacing en la importación del administrador (/admin) y en «Reintentar»; cambia
 
 ## 8. Decisiones abiertas
 
-> **DA-1.** ¿El identificador del proveedor en el Gateway es `openai`? **Propuesta:** sí (catálogo del Gateway); se confirma en CA-6; si falla, `reopen`.
+> **DA-0 (resuelta).** El modelo pasa a `openai/gpt-5.4-nano` por decisión de Dani (23/12/2026); no se compra crédito. Si el modelo no pasa AT-38 en T4-13, se para y se decide con Dani.
 
-> **DA-2.** ¿`only: ["openai"]` es compatible con `disallowPromptTraining`? **Propuesta:** debería serlo (OpenAI directo no entrena con datos de la API por defecto); se comprueba en CA-6 y, si el Gateway responde 400, se para, `reopen` y se decide con Dani.
+> **DA-1 (resuelta).** El identificador del proveedor es `openai`: con `openai/gpt-5.4-nano` y `only: ["openai"]` el Gateway respondió sin error (23/12/2026). Con `openai/gpt-5-mini` daba 400 porque solo existe en Azure.
+
+> **DA-2 (resuelta).** `only: ["openai"]` es compatible con `disallowPromptTraining`: las dos llamadas de prueba pasaron con ambas opciones y sin 403 de crédito.
 
 > **DA-3.** ¿Se acepta perder el failover? **Propuesta:** sí, por el plazo; una caída de OpenAI da `provider_error` y se reintenta con el flujo normal.
 

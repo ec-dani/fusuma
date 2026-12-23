@@ -98,7 +98,7 @@ Las pruebas automáticas (opcional del §9) no son un requisito aparte: forman p
 | --- | --- | --- | --- |
 | RNF-01 | Next.js con TypeScript en modo `strict`. | §5 | Revisión de `tsconfig.json` y CI |
 | RNF-02 | Esquema de Supabase (Postgres) como migraciones SQL en el repositorio, recreable desde cero, con seed reproducible de categorías y usuarios demo. | §5 | AT-41 |
-| RNF-03 | Llamadas al LLM con Vercel AI SDK a través de Vercel AI Gateway. El modelo (`openai/gpt-5-mini`, D-07) se configura por variable de entorno y se justifica en el README. | §5, D-07 | AT-06, AT-43 |
+| RNF-03 | Llamadas al LLM con Vercel AI SDK a través de Vercel AI Gateway. El modelo (`openai/gpt-5.4-nano`, D-07) se configura por variable de entorno y se justifica en el README. | §5, D-07 | AT-06, AT-43 |
 | RNF-04 | Despliegue en Vercel con URL pública operativa durante la evaluación. | §5, D-06 | AT-40 |
 | RNF-05 | Claves del LLM y clave secreta de Supabase solo en servidor; fuera del repositorio; `.env.example` incluido. | §5 | AT-36 |
 | RNF-06 | Funciona en los planes gratuitos de Vercel y Supabase. | §5 | AT-40 |

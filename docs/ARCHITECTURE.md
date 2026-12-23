@@ -78,7 +78,7 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 | AD-08 | El clasificador está detrás de una interfaz propia, con una implementación sobre AI SDK y otra falsa para pruebas. Modelo (id de Vercel AI Gateway) y nivel de razonamiento por variable de entorno; las opciones propias del modelo, si hacen falta, en un único módulo. | Pruebas deterministas sin red; cambiar de modelo sin tocar código. | Llamar al SDK desde las acciones: imposible de probar sin coste. |
 | AD-09 | Sin tiempo real. Tras cada comando se revalida la ruta, y el kanban aplica el cambio de forma optimista y lo revierte si el servidor lo rechaza. | Cumple el requisito con menos piezas. El tiempo real es opcional (RF-44). | Supabase Realtime: más complejidad con RLS. |
 | AD-10 | Validación en tres capas: Zod en la entrada de las acciones, Zod en la salida del LLM y `CHECK`/FK en la base de datos. | Ningún dato inválido llega a la base de datos por ningún camino. | Validar solo en un punto. |
-| AD-11 | El LLM se usa a través de Vercel AI Gateway; el modelo es `openai/gpt-5-mini`, elegido el 22/12/2026 (D-07). | Cambiar de modelo, incluso de proveedor, es cambiar una variable. En Vercel se autentica con OIDC, sin clave guardada. | Paquete directo de un proveedor: obliga a elegir proveedor ya y a guardar su clave. |
+| AD-11 | El LLM se usa a través de Vercel AI Gateway; el modelo es `openai/gpt-5.4-nano`, elegido el 23/12/2026 (D-07, sustituye a gpt-5-mini). | Cambiar de modelo, incluso de proveedor, es cambiar una variable. En Vercel se autentica con OIDC, sin clave guardada. | Paquete directo de un proveedor: obliga a elegir proveedor ya y a guardar su clave. |
 
 ## 4. Estructura del repositorio
 

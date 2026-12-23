@@ -30,7 +30,7 @@ Las variables y su significado están en [ARCHITECTURE](ARCHITECTURE.md) §7; aq
 | `SUPABASE_SECRET_KEY` | Clave local | Clave local | **Nunca** | Sí, solo en Production (VER-01) | Temporal |
 | `AI_GATEWAY_API_KEY` | Sí, para `live` y evaluación | **Nunca** | **Nunca** | **No**: OIDC (AI_SPECIFICATION §2.1) | Solo si se importa por CLI |
 | `CLASSIFIER_MODE` | `fake` o `live` | `fake` | — | `live` | — |
-| `CLASSIFIER_MODEL` | Sí, en `live` | — | — | Sí: `openai/gpt-5-mini` (T4-12) | — |
+| `CLASSIFIER_MODEL` | Sí, en `live` | — | — | Sí: `openai/gpt-5.4-nano` (CHG-014) | — |
 | `CLASSIFIER_REASONING`, `CLASSIFIER_CONCURRENCY`, `LOW_CONFIDENCE_THRESHOLD` | Por defecto | Por defecto | — | Por defecto salvo que la validación diga otra cosa | — |
 | `DEMO_PASSWORD` | Sí | Cualquier valor | — | **Nunca** | Temporal, solo para el seed |
 
