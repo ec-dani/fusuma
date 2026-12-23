@@ -2,13 +2,15 @@
 // Ejecuta exactamente el mismo servicio que la acción del administrador (`importEmails`, T5-02),
 // pero con su propio cliente de sistema y su propio clasificador. Usa la clave secreta del entorno
 // (AD-05): nunca la imprime, y dice contra qué proyecto escribe. Sin `server-only` ni `next/*`.
-// Códigos de salida: 0 importado, 1 corte por `config_error`, 2 uso, entorno o error del servicio.
+// Códigos de salida: 0 importado, 1 corte por `config_error`, 2 uso, entorno o error del servicio, o
+// clasificador `fake` contra una base que no es local (T5-06: sin forma de saltarlo).
 import { createClient } from "@supabase/supabase-js";
 import { pathToFileURL } from "node:url";
 import type { Classifier } from "../src/server/classifier/contract";
 import { createClassifier } from "../src/server/classifier/factory";
 import type { LogSink } from "../src/server/classifier/log";
 import { parseRatePerMinute } from "../src/server/classifier/pacing";
+import { isLocalSupabaseUrl } from "../src/server/config/local-target";
 import {
   ConfigError,
   type ClassifierConfig,
@@ -91,6 +93,17 @@ export async function main(
     // Solo los nombres de las variables: ningún valor, ni siquiera en el motivo.
     deps.stderr(
       `Configuración no válida. Revisa: ${error.variables.join(", ")}.\n`,
+    );
+    return 2;
+  }
+
+  // T5-06 (DM-11): el clasificador falso nunca escribe en una base que no sea local. Sin valores.
+  if (
+    config.classifier.mode === "fake" &&
+    !isLocalSupabaseUrl(config.supabase.url)
+  ) {
+    deps.stderr(
+      "Importación rechazada: el clasificador falso solo se admite con una base local. Revisa CLASSIFIER_MODE y NEXT_PUBLIC_SUPABASE_URL.\n",
     );
     return 2;
   }

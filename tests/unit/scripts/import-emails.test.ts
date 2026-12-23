@@ -193,6 +193,10 @@ describe("script import:emails", () => {
       [],
       {
         ...env,
+        // `live`: con `fake` la guarda de T5-06 rechaza una URL que no es local (CA-6).
+        CLASSIFIER_MODE: "live",
+        CLASSIFIER_MODEL: "openai/gpt-5-mini",
+        AI_GATEWAY_API_KEY: "vck_prueba",
         NEXT_PUBLIC_SUPABASE_URL:
           "https://usuario:clave@proyecto.supabase.co/rest/v1?x=1",
       },
@@ -210,6 +214,93 @@ describe("script import:emails", () => {
     expect(await main(["--json"], env, s.deps)).toBe(2);
     expect(s.stderr()).toMatch(/no admite argumentos/);
     expect(s.run).not.toHaveBeenCalled();
+  });
+});
+
+describe("script import:emails: guarda de T5-06", () => {
+  const REMOTE = "https://proyecto-remoto.supabase.co";
+
+  it("TP-24 con fake y una base que no es local sale con 2 antes de crear nada y sin imprimir valores", async () => {
+    const s = setup();
+
+    const code = await main(
+      [],
+      { ...env, NEXT_PUBLIC_SUPABASE_URL: REMOTE },
+      s.deps,
+    );
+
+    expect(code).toBe(2);
+    expect(s.createDb).not.toHaveBeenCalled();
+    expect(s.createClassifier).not.toHaveBeenCalled();
+    expect(s.run).not.toHaveBeenCalled();
+    expect(s.stderr()).toContain("CLASSIFIER_MODE");
+    expect(s.stderr()).toContain("NEXT_PUBLIC_SUPABASE_URL");
+    const all = s.stdout() + s.stderr();
+    expect(all).not.toContain("Destino:");
+    expect(all).not.toContain("fake");
+    expect(all).not.toContain("proyecto-remoto");
+    expect(all).not.toContain(SECRET);
+    expect(all).not.toContain("=");
+  });
+
+  it("TP-24 el pool no se lee cuando la guarda rechaza", async () => {
+    const s = setup();
+    const loadPool = vi.fn(() => []);
+
+    await main(
+      [],
+      { ...env, NEXT_PUBLIC_SUPABASE_URL: REMOTE },
+      { ...s.deps, loadPool },
+    );
+
+    expect(loadPool).not.toHaveBeenCalled();
+  });
+
+  it("TP-24 con fake y una base local no cambia nada", async () => {
+    for (const url of ["http://localhost:54321", "http://[::1]:54321", URL]) {
+      const s = setup();
+      const code = await main(
+        [],
+        { ...env, NEXT_PUBLIC_SUPABASE_URL: url },
+        s.deps,
+      );
+      expect(code, url).toBe(0);
+      expect(s.run).toHaveBeenCalledTimes(1);
+    }
+  });
+
+  it("TP-24 con live y una base remota la guarda no interviene", async () => {
+    const s = setup();
+
+    const code = await main(
+      [],
+      {
+        ...env,
+        CLASSIFIER_MODE: "live",
+        CLASSIFIER_MODEL: "openai/gpt-5-mini",
+        AI_GATEWAY_API_KEY: "vck_prueba",
+        NEXT_PUBLIC_SUPABASE_URL: REMOTE,
+      },
+      s.deps,
+    );
+
+    expect(code).toBe(0);
+    expect(s.run).toHaveBeenCalledTimes(1);
+  });
+
+  it("TP-24 el README y la cabecera del script documentan la guarda y el código 2", () => {
+    const readme = readFileSync("README.md", "utf8");
+    const section = readme.slice(readme.indexOf("npm run import:emails"));
+    expect(section).toMatch(/CLASSIFIER_MODE=fake/);
+    expect(section).toMatch(/se niega|rechaza/);
+    expect(section).toMatch(/no hay forma de saltar|no se puede saltar/);
+    expect(section).not.toContain("no lo hagas");
+    const header = readFileSync("scripts/import-emails.ts", "utf8").slice(
+      0,
+      900,
+    );
+    expect(header).toMatch(/fake/);
+    expect(header).toMatch(/local/);
   });
 });
 

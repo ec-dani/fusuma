@@ -1301,6 +1301,8 @@ Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-05, T
 
 #### T5-06 · El script de importación rechaza el clasificador falso fuera de local
 
+**Estado:** hecha el 23/12/2026 en el cambio T5-06 (`changes/T5-06-guarda-importacion-clasificador-falso/`).
+
 Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T5-03**
 
 **Referencias:** ARCHITECTURE §5.1, §7.1 · RF-02 · RF-06 · DM-11
