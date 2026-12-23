@@ -1428,6 +1428,8 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T3-10, T
 
 #### T6-07 · Acciones del detalle: estado y reintentar
 
+**Estado:** hecha el 23/12/2026 en el cambio T6-07 (`changes/T6-07-reintentar-clasificacion/`), solo «Reintentar»: el selector de estado del detalle (RF-35) y el hueco para T6-13 quedan fuera por recorte de entrega y se proponen como T6-07b.
+
 Fase F6 · Tamaño **S** · Responsable: Agente · Depende de: **T5-04, T6-06**
 
 **Referencias:** RF-25 · RF-35 · D-05
