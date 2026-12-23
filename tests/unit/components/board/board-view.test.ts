@@ -178,6 +178,16 @@ describe("BoardView rediseñado", () => {
       expect(html).toContain(`bg-${token}`);
   });
 
+  it("TP-26 el título de cada columna lleva su nombre accesible exacto, «Nuevo (1)», aunque el recuento vaya en una pastilla", () => {
+    const html = full();
+    expect(html).toMatch(
+      /<h2[^>]*id="column-new"[^>]*aria-label="Nuevo \(1\)"/,
+    );
+    expect(html).toMatch(
+      /<h2[^>]*id="column-resolved"[^>]*aria-label="Resuelto \(0\)"/,
+    );
+  });
+
   it("TP-26 la columna vacía muestra Sin tickets en una caja punteada", () => {
     expect(full()).toMatch(
       /class="[^"]*border-dashed[^"]*"[^>]*>[\s\S]*?Sin tickets/,

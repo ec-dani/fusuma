@@ -97,8 +97,10 @@ export function BoardView({
               status={status}
               className={COLUMN_CLASS}
             >
+              {/* `aria-label` fija el nombre exacto: Chromium separa los paréntesis ocultos. */}
               <h2
                 id={`column-${status}`}
+                aria-label={`${TICKET_STATUS_LABELS[status]} (${cards.length})`}
                 className="mb-3 flex items-center gap-2 px-1 text-sm font-semibold text-fg"
               >
                 <span
