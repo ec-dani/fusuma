@@ -1,0 +1,7 @@
+# Registro TDD
+
+> Solo lo escribe el CLI (`tdd red|green|refactor`, `task done`). Nadie edita las filas anteriores.
+
+| # | Fecha (UTC) | Tarea | Paso | Comando | Salida | Pruebas | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-23T02:18:32Z | P1 | CHECK | `node scripts/harness/cli.ts check --change T8-01` | exit 0 | — | 98a7cb7+ |

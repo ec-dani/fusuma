@@ -125,6 +125,26 @@ select current_setting('server_version') as postgres, (select count(*) from pg_c
 
 Esperado: `postgres = 17.12`, `tablas_public = 4`, `funciones_public_private = 11`.
 
+## Consultas añadidas tras la primera ejecución en producción
+
+Producción devolvió una función de más (`public.rls_auto_enable`) y unos privilegios por defecto de `service_role` distintos de los de local. Estas dos consultas, también de solo lectura, los aclaran.
+
+### Q10 · Privilegios de `service_role` sobre las tablas
+
+```sql
+select c.relname as objeto, array_remove(array[case when has_table_privilege('service_role', c.oid, 'SELECT') then 'SELECT' end, case when has_table_privilege('service_role', c.oid, 'INSERT') then 'INSERT' end, case when has_table_privilege('service_role', c.oid, 'UPDATE') then 'UPDATE' end, case when has_table_privilege('service_role', c.oid, 'DELETE') then 'DELETE' end, case when has_table_privilege('service_role', c.oid, 'TRUNCATE') then 'TRUNCATE' end], null) as service_role from pg_catalog.pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p', 'v') order by c.relname
+```
+
+Esperado en local: `service_role` puede `SELECT`, `INSERT`, `UPDATE` y `DELETE` en las cinco tablas y la vista (y `TRUNCATE` salvo en `ticket_events`). Importa porque el cliente de sistema lee `tickets` directamente (`src/server/tickets/system-tickets.ts`): si en producción `service_role` no tiene `SELECT` en `tickets`, la importación y el reintento fallarían.
+
+### Q11 · La función `public.rls_auto_enable`
+
+```sql
+select p.proname as funcion, pg_catalog.format_type(p.prorettype, null) as devuelve, pg_get_userbyid(p.proowner) as propietario, p.prosecdef as security_definer, e.evtname as event_trigger, e.evtevent as evento, e.evtenabled::text as habilitado, exists (select 1 from pg_catalog.pg_depend d where d.objid = p.oid and d.deptype = 'e') as de_extension from pg_catalog.pg_proc p left join pg_catalog.pg_event_trigger e on e.evtfoid = p.oid where p.pronamespace = 'public'::regnamespace and p.proname = 'rls_auto_enable'
+```
+
+Esperado en local: ninguna fila (la función no existe en local). En producción debe ser una función de la plataforma: `devuelve = event_trigger`, propietario `postgres` o `supabase_admin`, con un event trigger asociado (`event_trigger` y `evento = ddl_command_end`) y `habilitado = O`. Si devuelve otro tipo o no tiene event trigger, no es de la plataforma y hay que revocar su `EXECUTE` con una migración.
+
 ## No incluido a propósito
 
 - Los bloques `tp-04-default-privileges.sql` y `tp-04-is-admin.sql` del repositorio **no se ejecutan en producción**: crean tablas, funciones y usuarios de prueba y los deshacen con una excepción. Q6 y Q4 los sustituyen en solo lectura.

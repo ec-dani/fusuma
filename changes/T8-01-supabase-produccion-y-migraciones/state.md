@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T02:01:06Z
 created_at: 2026-12-23T01:46:17Z
-updated_at: 2026-12-23T02:04:18Z
+updated_at: 2026-12-23T02:18:32Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-23T02:04:18Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Consultas de TP-04 y su referencia local | pending | — |
+| P1 | Consultas de TP-04 y su referencia local | done | #1 CHECK |
 | P2 | Evidencia de producción de T8-01 y T8-02 | pending | — |
 | P3 | Fichas y registro del proyecto | pending | — |
 
