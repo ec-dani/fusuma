@@ -21,7 +21,7 @@ La migración es corta y el riesgo está en la prueba, así que se escribe prime
 ### P2 · Regresión de la base de datos
 
 - **Depende de:** P1
-- **Ficheros:** —
+- **Ficheros:** `tests/db/schema/tp-04-service-role-grants.test.ts` (solo se ejecuta; la tarea no modifica ficheros)
 - **Pruebas:** AT-35, AT-41
 - **Comando:** `npm run test:db`
 - **TDD:** no aplica: no añade comportamiento ni código; comprueba que lo existente sigue en verde con la migración aplicada tras `supabase db reset` y el seed.
