@@ -31,4 +31,4 @@ Ficha de TASK_BREAKDOWN marcada como hecha. `changes/INDEX.md` regenerado.
 
 ## 7. Pull request
 
-Pendiente: título `feat(detalle): reintentar la clasificación desde el detalle [T6-07]`.
+[PR 46](https://github.com/ec-dani/fusuma/pull/46): `feat(detalle): reintentar la clasificación desde el detalle [T6-07]`.
