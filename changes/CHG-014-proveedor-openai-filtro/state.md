@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T01:00:32Z
 created_at: 2026-12-22T23:27:58Z
-updated_at: 2026-12-23T01:02:58Z
+updated_at: 2026-12-23T01:07:41Z
 ---
 # Estado del cambio
 
@@ -53,3 +53,4 @@ updated_at: 2026-12-23T01:02:58Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-23T00:57:33Z · 23/12/2026: llamadas autorizadas por Dani con openai/gpt-5.4-nano, only openai y disallowPromptTraining: SYN-30 acceso 0,97 y MAIL-017 acceso 0,95, sin error. Con gpt-5-mini el Gateway daba 400 (solo Azure).
+- 2026-12-23T01:07:41Z · 23/12/2026 01:06Z Dani autoriza en el hilo las llamadas que quedan (P5 y la eval con ritmo).
