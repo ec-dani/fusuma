@@ -4,7 +4,7 @@ title: "Rediseño de la interfaz y arrastre en el tablero"
 type: feature
 level: light
 source: ad-hoc
-phase: completion
+phase: done
 blocked: false
 blocked_reason: ""
 branch: chg-016-rediseno-interfaz
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T11:58:39Z
+updated_at: 2026-12-23T12:03:15Z
 ---
 # Estado del cambio
 
@@ -43,6 +43,7 @@ updated_at: 2026-12-23T11:58:39Z
 | 2026-12-23T09:58:02Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-23T11:45:39Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-23T11:58:39Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-23T12:03:15Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
