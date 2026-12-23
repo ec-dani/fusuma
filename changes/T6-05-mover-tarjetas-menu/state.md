@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T19:58:43Z
 created_at: 2026-12-22T19:54:36Z
-updated_at: 2026-12-22T23:35:41Z
+updated_at: 2026-12-23T00:03:27Z
 ---
 # Estado del cambio
 
@@ -42,3 +42,5 @@ updated_at: 2026-12-22T23:35:41Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-23T00:03:27Z · Revisión final: runMove(move, columns, ticketId, status) lleva columns para saltar el caso ya-en-columna (CA-4); la spec decía sin columns. Sin cambio de criterios. Propuesta de trabajo nuevo: aserción unitaria de data-move-toggle en MoveMenuView y T6-05b (arrastre con dnd-kit, DA-1).
