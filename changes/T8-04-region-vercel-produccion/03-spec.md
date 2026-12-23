@@ -25,15 +25,15 @@ Fijar en el repositorio la parte de T8-04 que es código: la región de las func
 - **DoD:** §2, §3.1
 - **Hecho cuando:** la prueba «VER-05 vercel.json fija la región fra1» falla sin el fichero y pasa con él; `npm run build` sigue en verde.
 
-### P2 · README: región, modelo y límite de gasto
+### P2 · Comprobar la configuración; el README se anota en `completion`
 
 - **Depende de:** P1
-- **Ficheros:** `README.md`
+- **Ficheros:** `vercel.json`
 - **Pruebas:** VER-05, VER-03
 - **Comando:** `npm run format:check`
-- **TDD:** no aplica: es documentación sin comportamiento ejecutable; se comprueba por revisión (CA-2).
+- **TDD:** no aplica: es una comprobación de formato y de build sin código nuevo.
 - **DoD:** §2
-- **Hecho cuando:** el README recoge las dos regiones, el modelo con su motivo y el límite de 5 USD, y `format:check` pasa.
+- **Hecho cuando:** `format:check` y el build pasan con `vercel.json`. El README (CA-2, VER-03) no se edita aquí: HR-22 solo permite editarlo en `specification`, `planning` o `completion`; se actualiza en `completion` con la región de Supabase y de Vercel y el límite de 5 USD (el modelo y su motivo ya los recogió T4-12, #42).
 
 ## 4. Fuera de alcance
 

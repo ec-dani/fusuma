@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-22T20:58:56Z
 created_at: 2026-12-22T20:55:27Z
-updated_at: 2026-12-23T00:04:47Z
+updated_at: 2026-12-23T00:05:50Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-23T00:04:47Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Región de las funciones en `vercel.json` | done | #4 CHECK |
-| P2 | README: región, modelo y límite de gasto | pending | — |
+| P2 | README: región, modelo y límite de gasto | done | #5 CHECK |
 
 ## Historial
 
