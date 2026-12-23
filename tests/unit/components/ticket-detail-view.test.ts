@@ -186,3 +186,58 @@ describe("TicketDetailView", () => {
     expect(admin).toMatch(/<a[^>]*href="\/admin"[^>]*>Volver a la lista<\/a>/);
   });
 });
+
+describe("TicketDetailView rediseñada", () => {
+  it("TP-26 en escritorio hay dos columnas: la principal y un lateral fijo con la clasificación", async () => {
+    const html = await render("admin");
+    expect(html).toMatch(/<article[^>]*class="[^"]*\blg:grid-cols-3\b/);
+    expect(html).toMatch(
+      /<aside[^>]*class="[^"]*\blg:col-start-3\b[\s\S]*?class="[^"]*\blg:sticky\b[\s\S]*?Clasificación/,
+    );
+  });
+
+  it("TP-26 en móvil el orden es cabecera, clasificación, correo e historial", async () => {
+    const html = await render("admin");
+    const order = ["<h1", "Clasificación", "Correo", "Historial"].map((text) =>
+      html.indexOf(text),
+    );
+    expect(order.every((index) => index > -1)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
+  it("TP-26 la confianza lleva una barra decorativa proporcional además del número", async () => {
+    const html = await render("owner");
+    expect(html).toContain("0,92");
+    expect(html).toMatch(
+      /<svg[^>]*aria-hidden="true"[^>]*>[\s\S]*?<rect[^>]*width="92"/,
+    );
+    expect(
+      await render("owner", { classificationSource: "manual_assignment" }),
+    ).not.toMatch(/<rect[^>]*width="92"/);
+  });
+
+  it("TP-26 las marcas y el estado son insignias de texto en la cabecera", async () => {
+    const html = await render("admin", { lowConfidence: true });
+    expect(html).toMatch(
+      /<span[^>]*class="[^"]*bg-warning-soft[^"]*"[^>]*>Baja confianza<\/span>/,
+    );
+    expect(html).toMatch(
+      /<span[^>]*class="[^"]*rounded-full[^"]*"[^>]*>En curso<\/span>/,
+    );
+    const pending = await render("admin", {
+      unclassified: true,
+      classificationStatus: "pending",
+      status: null,
+      categoryCode: null,
+    });
+    expect(pending).toMatch(
+      /<span[^>]*class="[^"]*bg-danger-soft[^"]*"[^>]*>Sin clasificar<\/span>/,
+    );
+  });
+
+  it("TP-26 el cuerpo del correo es legible y no desborda", async () => {
+    expect(await render("owner")).toMatch(
+      /class="[^"]*whitespace-pre-wrap[^"]*break-words[^"]*leading-relaxed[^"]*"[^>]*>Hola,/,
+    );
+  });
+});

@@ -191,3 +191,27 @@ describe("lógica de la corrección", () => {
     expect(state).toEqual(initialCorrectionState);
   });
 });
+
+describe("CategoryCorrectionView rediseñada", () => {
+  it("TP-26 el modal tiene ancho responsive y las opciones son tarjetas seleccionables", () => {
+    const html = render({ current: "reservas", selected: "facturacion" });
+    expect(html).toMatch(
+      /<dialog[^>]*class="[^"]*w-\[calc\(100%-2rem\)\][^"]*max-w-md/,
+    );
+    const labels =
+      html.match(
+        /<label[^>]*class="[^"]*has-\[:checked\]:border-accent[^"]*"[^>]*>[\s\S]*?<input[^>]*type="radio"/g,
+      ) ?? [];
+    expect(labels).toHaveLength(3);
+  });
+
+  it("TP-26 el selector y el botón ocupan el ancho del panel lateral", () => {
+    const html = render();
+    expect(html).toMatch(
+      /<select[^>]*id="correct-category"[^>]*class="[^"]*\bw-full\b/,
+    );
+    expect(html).toMatch(
+      /<button[^>]*type="submit"[^>]*class="[^"]*\bw-full\b/,
+    );
+  });
+});

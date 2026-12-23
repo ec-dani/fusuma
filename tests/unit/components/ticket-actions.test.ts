@@ -100,3 +100,22 @@ describe("TicketActions", () => {
     }
   });
 });
+
+describe("hasTicketActions", () => {
+  it("TP-26 hay acciones para el administrador en un ticket clasificado o sin clasificar, y nunca para el responsable", async () => {
+    const { hasTicketActions } = await import("@/components/ticket-actions");
+    expect(hasTicketActions(ticket(), "admin")).toBe(true);
+    expect(
+      hasTicketActions(
+        ticket({
+          unclassified: true,
+          classificationStatus: "failed",
+          categoryCode: null,
+          status: null,
+        }),
+        "admin",
+      ),
+    ).toBe(true);
+    expect(hasTicketActions(ticket(), "owner")).toBe(false);
+  });
+});
