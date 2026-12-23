@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T10:56:58Z
+updated_at: 2026-12-23T11:01:02Z
 ---
 # Estado del cambio
 
@@ -31,7 +31,7 @@ updated_at: 2026-12-23T10:56:58Z
 | P4 | Arrastrar y soltar con `@dnd-kit/core` | done | #16 CHECK |
 | P5 | Administración: cabecera, KPI, resumen, filtros y lista en tarjetas | done | #20 CHECK |
 | P6 | Detalle del ticket, historial, clasificación y acciones | done | #24 CHECK |
-| P7 | Login, alta manual, error y 404 | red | #25 RED |
+| P7 | Login, alta manual, error y 404 | green | #26 GREEN |
 | P8 | Revisión responsive y de contraste | pending | — |
 
 ## Historial
@@ -49,3 +49,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-23T10:14:13Z · P2: el mock de next/navigation de authenticated-shell.test.ts añade usePathname porque la cabecera ahora incluye la navegación con enlace activo; no cambia ninguna aserción. nav-links.test.ts y los ficheros nuevos brand/nav-links entran en P2.
 - 2026-12-23T10:22:18Z · P3: board-view.test e interactive-board.test leen el texto del título sin etiquetas porque el recuento va en una pastilla; los valores esperados («Nuevo (2)») no cambian.
 - 2026-12-23T10:43:53Z · P5: la prueba nueva de SummaryTable decodifica &amp; en el atributo class (error de la propia prueba). La casilla de filtro no lleva estilo has-[:checked] porque la prueba AT-24 exige que no aparezca «checked» sin filtros.
+- 2026-12-23T11:01:00Z · P7: el estilo de campo inválido usa aria-[invalid=true]: porque AT-26 exige que el texto aria-invalid no aparezca sin errores; la prueba TP-26 nueva se ajusta a esa clase.

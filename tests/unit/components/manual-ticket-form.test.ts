@@ -194,7 +194,7 @@ describe("ManualTicketFormView rediseñado", () => {
   it("TP-26 un campo inválido se pinta en rojo y cada campo indica su límite", async () => {
     const html = await render();
     expect(html).toMatch(
-      /<input[^>]*id="subject"[^>]*class="[^"]*aria-invalid:border-danger/,
+      /<input[^>]*id="subject"[^>]*class="[^"]*aria-\[invalid=true\]:border-danger/,
     );
     for (const limit of ["120", "254", "200", "10.000"])
       expect(html).toContain(`Máximo ${limit} caracteres`);

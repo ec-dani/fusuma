@@ -7,9 +7,11 @@ import { useActionState } from "react";
 import { signIn, type AuthState } from "@/server/actions/auth";
 
 import { Notice } from "./notice";
+import { Spinner } from "./spinner";
 
 const FIELD =
-  "w-full rounded border border-neutral-500 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700";
+  "h-11 w-full rounded-md border border-border-strong bg-surface px-3 text-fg shadow-xs focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
+const LABEL = "text-sm font-medium text-fg";
 
 export function LoginFormView({
   error,
@@ -21,10 +23,10 @@ export function LoginFormView({
   formAction: (formData: FormData) => void;
 }) {
   return (
-    <form action={formAction} className="flex w-full max-w-sm flex-col gap-4">
+    <form action={formAction} className="flex w-full flex-col gap-4">
       {error ? <Notice kind="error">{error}</Notice> : null}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="email" className="font-medium">
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="email" className={LABEL}>
           Correo electrónico
         </label>
         <input
@@ -36,8 +38,8 @@ export function LoginFormView({
           className={FIELD}
         />
       </div>
-      <div className="flex flex-col gap-1">
-        <label htmlFor="password" className="font-medium">
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="password" className={LABEL}>
           Contraseña
         </label>
         <input
@@ -52,9 +54,10 @@ export function LoginFormView({
       <button
         type="submit"
         disabled={pending}
-        className="rounded bg-blue-800 px-4 py-2 font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:opacity-60"
+        className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-accent px-4 font-semibold text-on-accent shadow-xs transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-70"
       >
-        Entrar
+        {pending ? <Spinner /> : null}
+        {pending ? "Entrando…" : "Entrar"}
       </button>
     </form>
   );
