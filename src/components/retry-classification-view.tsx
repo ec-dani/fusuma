@@ -6,6 +6,7 @@ import { GENERIC_ERROR_MESSAGE } from "@/domain/errors";
 import type { TicketDetail } from "@/server/tickets/read/types";
 
 import { Notice } from "./notice";
+import { Spinner } from "./spinner";
 
 export const NOT_CLASSIFIED_MESSAGE =
   "No se ha podido clasificar el ticket. Inténtalo de nuevo.";
@@ -69,19 +70,7 @@ export function RetryClassificationView({
         onClick={onRetry}
         className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-md bg-accent px-4 text-sm font-semibold text-on-accent shadow-xs transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-70"
       >
-        {pending ? (
-          <svg
-            viewBox="0 0 20 20"
-            aria-hidden="true"
-            focusable="false"
-            className="size-4 animate-spin"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path d="M10 2a8 8 0 1 1-8 8" strokeLinecap="round" />
-          </svg>
-        ) : null}
+        {pending ? <Spinner /> : null}
         {pending ? "Reintentando…" : "Reintentar clasificación"}
       </button>
     </div>
