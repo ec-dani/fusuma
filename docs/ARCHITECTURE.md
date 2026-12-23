@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.5, 20/12/2026 (T1-05: contrato C-03 en §7.1, rangos y reglas de validación; `src/server/config/` e `instrumentation.ts` en §4). v1.4, 20/12/2026 (T1-04: `tests/smoke/` y configuración de Vitest y Playwright en §4). v1.3, 19/12/2026 (producción se detecta con `VERCEL_ENV`, DP-04; el proxy no redirige por rol, DP-05) |
+| Estado | Borrador v1.6, 22/12/2026 (CHG-013: DM-11: sin @dnd-kit; guarda del script de importación). v1.5, 20/12/2026 (T1-05: contrato C-03 en §7.1, rangos y reglas de validación; `src/server/config/` e `instrumentation.ts` en §4). v1.4, 20/12/2026 (T1-04: `tests/smoke/` y configuración de Vitest y Playwright en §4). v1.3, 19/12/2026 (producción se detecta con `VERCEL_ENV`, DP-04; el proxy no redirige por rol, DP-05) |
 | Fuentes | Enunciado §5; [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md); [DOMAIN_MODEL](DOMAIN_MODEL.md); documentación oficial citada al final |
 | Documentos relacionados | [DATA_MODEL](DATA_MODEL.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) · [SECURITY_SPEC](SECURITY_SPEC.md) |
 
@@ -61,7 +61,7 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 | LLM | Vercel AI SDK (`ai`) con Vercel AI Gateway como proveedor; modelo por configuración (D-07) | 7.x |
 | Validación | Zod | 4.x |
 | Base de datos y Auth | `@supabase/supabase-js` y `@supabase/ssr`; Supabase CLI para migraciones y entorno local | 2.x, 0.12.x y 3.x |
-| UI | Tailwind CSS y componentes propios; `@dnd-kit` para arrastrar y soltar | 6.x para `@dnd-kit/core` |
+| UI | Tailwind CSS y componentes propios; sin biblioteca de arrastrar y soltar (DM-11) | — |
 | Pruebas | Vitest (unitarias y de base de datos) y Playwright (extremo a extremo) | 5.x y 1.x |
 
 ## 3. Decisiones de arquitectura
@@ -78,7 +78,7 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 | AD-08 | El clasificador está detrás de una interfaz propia, con una implementación sobre AI SDK y otra falsa para pruebas. Modelo (id de Vercel AI Gateway) y nivel de razonamiento por variable de entorno; las opciones propias del modelo, si hacen falta, en un único módulo. | Pruebas deterministas sin red; cambiar de modelo sin tocar código. | Llamar al SDK desde las acciones: imposible de probar sin coste. |
 | AD-09 | Sin tiempo real. Tras cada comando se revalida la ruta, y el kanban aplica el cambio de forma optimista y lo revierte si el servidor lo rechaza. | Cumple el requisito con menos piezas. El tiempo real es opcional (RF-44). | Supabase Realtime: más complejidad con RLS. |
 | AD-10 | Validación en tres capas: Zod en la entrada de las acciones, Zod en la salida del LLM y `CHECK`/FK en la base de datos. | Ningún dato inválido llega a la base de datos por ningún camino. | Validar solo en un punto. |
-| AD-11 | El LLM se usa a través de Vercel AI Gateway; el modelo es `openai/gpt-5-mini`, elegido el 22/12/2026 (D-07). | Cambiar de modelo, incluso de proveedor, es cambiar una variable. En Vercel se autentica con OIDC, sin clave guardada. | Paquete directo de un proveedor: obliga a elegir proveedor ya y a guardar su clave. |
+| AD-11 | El LLM se usa a través de Vercel AI Gateway; el modelo es `openai/gpt-5.4-nano`, elegido el 23/12/2026 (D-07, sustituye a gpt-5-mini). | Cambiar de modelo, incluso de proveedor, es cambiar una variable. En Vercel se autentica con OIDC, sin clave guardada. | Paquete directo de un proveedor: obliga a elegir proveedor ya y a guardar su clave. |
 
 ## 4. Estructura del repositorio
 
@@ -99,7 +99,7 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 │   │   ├── classifier/             Prompt, esquema, llamada al modelo, reintentos
 │   │   ├── config/                 Esquema de configuración (C-03) y envoltorio server-only
 │   │   └── supabase/               Cliente de usuario y cliente de sistema
-│   └── components/                 Cabecera, aviso y formulario de login; kanban (`board/`), tablas, filtros y resumen (`admin/`), modal
+│   └── components/                 Cabecera, aviso y formulario de login; detalle del ticket, historial y corrección de categoría con su modal; kanban (`board/`), tablas, filtros y resumen (`admin/`), modal
 ├── supabase/
 │   ├── migrations/                 Esquema, funciones y políticas
 │   └── config.toml                 Entorno local
@@ -163,7 +163,7 @@ sequenceDiagram
 
 **Resultado de las acciones de ingesta.** `importEmails` y `retryClassification` (`src/server/actions/ingest.ts`) devuelven `{ ok: true, report }` o `{ ok: false, error, message }`. `error` es un código de C-04 (`forbidden`, `invalid_input`, `ticket_not_found`, `ticket_already_classified`) o `internal_error`, un código interno que cubre los errores de la base y las excepciones; `message` es el texto de `domainErrorMessage` o el genérico (`GENERIC_ERROR_MESSAGE`), nunca el detalle del error. La guarda `requireAdmin` va antes de crear el cliente de sistema y el clasificador.
 
-El script `npm run import:emails` ejecuta exactamente el mismo servicio. Los tickets que hayan quedado pendientes por un corte anterior se clasifican en la siguiente importación; los fallidos se recuperan con «Reintentar» (RF-25).
+El script `npm run import:emails` ejecuta exactamente el mismo servicio. Los tickets que hayan quedado pendientes por un corte anterior se clasifican en la siguiente importación; los fallidos se recuperan con «Reintentar» (RF-25). El script no admite `CLASSIFIER_MODE=fake` si la base no es local (T5-06, DM-11).
 
 ### 5.2 Clasificación de un ticket
 
@@ -182,7 +182,7 @@ sequenceDiagram
     participant SA as Server Action
     participant DB as Postgres
 
-    R->>UI: Arrastra la tarjeta a En curso
+    R->>UI: Elige «Mover a… En curso»
     UI->>UI: Cambio optimista
     UI->>SA: moveTicket({ ticketId, status: in_progress })
     SA->>DB: move_ticket(id, in_progress) [cliente de usuario]
@@ -234,7 +234,7 @@ Detalle en [SECURITY_SPEC](SECURITY_SPEC.md).
 | `SUPABASE_SECRET_KEY` | **No** | Clave secreta (`sb_secret_…`) para el cliente de sistema y los scripts | |
 | `AI_GATEWAY_API_KEY` | **No** | Acceso a Vercel AI Gateway en local y en los scripts. En Vercel no hace falta: se usa OIDC | |
 | `CLASSIFIER_MODE` | No | `live` (AI SDK) o `fake` (solo pruebas). La aplicación no arranca con `fake` cuando `VERCEL_ENV` es `production`. Se usa `VERCEL_ENV` y no `NODE_ENV` porque las pruebas E2E corren sobre `next start`, que fija `NODE_ENV=production` (DP-04) | `live` |
-| `CLASSIFIER_MODEL` | No | Id del modelo en Vercel AI Gateway, con la forma `creador/modelo` ([AI_SPECIFICATION](AI_SPECIFICATION.md) §2.1). Obligatoria en modo `live` | Ninguno; en despliegue, `openai/gpt-5-mini` (D-07) |
+| `CLASSIFIER_MODEL` | No | Id del modelo en Vercel AI Gateway, con la forma `creador/modelo` ([AI_SPECIFICATION](AI_SPECIFICATION.md) §2.1). Obligatoria en modo `live` | Ninguno; en despliegue, `openai/gpt-5.4-nano` (D-07) |
 | `CLASSIFIER_REASONING` | No | Nivel de razonamiento portable de AI SDK: `provider-default`, `none`, `minimal`, `low`, `medium`, `high`, `xhigh` o `max` | `low` |
 | `CLASSIFIER_CONCURRENCY` | No | Clasificaciones en paralelo; entero de 1 a 20 | `5` |
 | `LOW_CONFIDENCE_THRESHOLD` | No | Umbral de baja confianza; número mayor que 0 y menor que 1 | `0.70` |
@@ -293,7 +293,7 @@ Puesta en producción:
 2. Aplicar las migraciones con `supabase db push`.
 3. Ejecutar `npm run seed` contra producción para crear los cinco usuarios y las categorías.
 4. Configurar en Vercel las variables de la sección 7 (las secretas solo en el entorno de servidor) y desplegar desde GitHub.
-5. Importar el pool desde `/admin` o con `npm run import:emails`.
+5. Importar el pool con `npm run import:emails` contra producción en `live` (DM-11; la guarda contra `fake` es T5-06).
 6. Comprobar que no queda ningún ticket sin clasificar y ejecutar las pruebas de humo de AT-40.
 
 **CI (recomendado):** GitHub Actions con comprobación de tipos, lint, pruebas unitarias y pruebas de base de datos en cada push. Las pruebas que llaman al modelo real no se ejecutan en CI.

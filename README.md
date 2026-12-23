@@ -94,11 +94,22 @@ Todos comparten la contraseña de `DEMO_PASSWORD` (en local, la que pongas en `.
 
 ## Modelo elegido y motivo
 
-**Modelo:** `openai/gpt-5-mini`, servido por Vercel AI Gateway y fijado en `CLASSIFIER_MODEL` (D-07). Lo eligió Dani el 22/12/2026 sin comparar candidatos, como pide el enunciado.
+**Modelo:** `openai/gpt-5.4-nano`, servido por Vercel AI Gateway solo por OpenAI directo y fijado en `CLASSIFIER_MODEL` (D-07). Lo eligió Dani el 23/12/2026 sin comparar candidatos, como pide el enunciado; sustituye a `openai/gpt-5-mini`, que solo existe ya en Azure y rechazaba correos con inyecciones.
 
 **Motivo:** admite salida estructurada, su coste estimado es bajo (unos 0,06 USD por cada 50 correos, a confirmar en la validación) y su encaje con el plan gratuito del Gateway está pendiente de comprobar en T4-13. Los correos llevan datos personales, así que cada llamada envía `providerOptions.gateway.disallowPromptTraining: true`: el Gateway solo enruta a proveedores que no entrenan con los datos, y si ninguno lo cumple responde 400, que el clasificador trata como error de configuración y detiene el lote. Se descartó un modelo gratuito de otro creador porque registra prompts y respuestas para mejorar sus productos.
 
-**Pendiente:** la validación con el modelo real (acierto sobre el conjunto sintético y el pool, comprobación del idioma y del coste real) la hace T4-13 con la clave de Dani, y se anota aquí. El límite de gasto o alerta en el Gateway (VER-03) lo configura Dani.
+**Pendiente:** la validación con el modelo real (acierto sobre el conjunto sintético y el pool, comprobación del idioma y del coste real) la hace T4-13 con la clave de Dani, y se anota aquí. El límite de gasto del Gateway (VER-03) está fijado en 5 USD (véase «Despliegue: regiones y gasto»).
+
+## Despliegue: regiones y gasto
+
+| Pieza | Valor |
+| --- | --- |
+| Base de datos y Auth | Supabase, plan Free, región `eu-central-1` (Frankfurt) |
+| Funciones de Vercel | Región `fra1` (Frankfurt), fijada en `vercel.json`: la más cercana a Supabase, para no añadir una travesía transatlántica a cada consulta. Hobby admite una sola región y, por defecto, usaría `iad1`. |
+| Modelo | `openai/gpt-5.4-nano` por Vercel AI Gateway, solo por OpenAI directo, autenticado por OIDC en Vercel (sin `AI_GATEWAY_API_KEY`) |
+| Control de gasto | Límite de 5 USD en AI Gateway |
+
+El proyecto Free de Supabase se pausa tras una semana sin actividad. Si la URL no responde, hay que restaurarlo desde el panel de Supabase.
 
 ## Diseño del prompt y del esquema
 
@@ -111,7 +122,7 @@ Todos comparten la contraseña de `DEMO_PASSWORD` (en local, la que pongas en `.
 
 ### Importar los correos desde la línea de comandos
 
-`npm run import:emails` importa el pool de 50 correos y clasifica los tickets pendientes con el mismo servicio que la acción de importar del administrador (RF-02, AT-04). No recibe argumentos. Necesita en `.env.local` (o en el entorno) `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` y `CLASSIFIER_MODE` (`fake` o `live`; con `live`, también el modelo y la credencial del Gateway). Escribe en el proyecto de Supabase al que apunta la URL: la primera línea de la salida, `Destino: <origen>`, lo dice y se imprime antes de escribir nada; si no es la pila local, interrumpe con Ctrl+C. Con `CLASSIFIER_MODE=fake` y un destino que no sea local guardaría clasificaciones falsas en esa base: no lo hagas. Imprime solo recuentos y la duración, nunca claves ni el contenido de los correos. Es idempotente: volver a ejecutarlo no duplica tickets y reintenta la clasificación de los pendientes.
+`npm run import:emails` importa el pool de 50 correos y clasifica los tickets pendientes con el mismo servicio que la acción de importar del administrador (RF-02, AT-04). No recibe argumentos. Con el plan gratuito del Gateway (que limitaba a unas 5 peticiones por minuto en la prueba con gpt-5-mini; el límite del modelo actual se mide en T4-13), define `CLASSIFIER_RATE_PER_MINUTE=4` (entero de 1 a 60) en `.env.local`: el script espacia las llamadas y los 50 correos tardan unos 12,5 minutos; sin la variable no hay ritmo. `npm run eval:classifier` la lee igual. La importación del administrador no usa ritmo. Necesita en `.env.local` (o en el entorno) `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` y `CLASSIFIER_MODE` (`fake` o `live`; con `live`, también el modelo y la credencial del Gateway). Escribe en el proyecto de Supabase al que apunta la URL: la primera línea de la salida, `Destino: <origen>`, lo dice y se imprime antes de escribir nada; si no es la pila local, interrumpe con Ctrl+C. Con `CLASSIFIER_MODE=fake` y un destino que no sea local (solo `localhost`, `127.0.0.1` y `[::1]` lo son) el script se niega a escribir y sale con código 2, sin leer el pool y sin imprimir valores; no hay forma de saltar esta guarda. Imprime solo recuentos y la duración, nunca claves ni el contenido de los correos. Es idempotente: volver a ejecutarlo no duplica tickets y reintenta la clasificación de los pendientes.
 
 Códigos de salida: `0` importado (aunque haya tickets fallidos, que el informe cuenta y se reintentan al volver a importar), `1` la clasificación se cortó por `config_error` (credencial o modelo mal configurados; los pendientes se clasifican al repetir) y `2` entorno inválido, argumentos de más o error del servicio.
 

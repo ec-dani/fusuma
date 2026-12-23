@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.5, 22/12/2026 (CHG-010: §2.5, la suite completa de DB es del job `db` de la CI). v1.4, 21/12/2026 (CHG-009: §2.5, «CI en verde» condiciona dar por verificado). v1.3, 20/12/2026 (CHG-004: §1, el rebase no reabre; §2.1, la versión de un documento compartido la sube la consolidación, no cada tarea). v1.2, 19/12/2026 (CHG-001, alcance del MVP: la condición de inicio es de la implementación, DM-08; excepción de los cambios agrupados, DM-10; T3-12 y T6-13; axe fuera del MVP, DM-03; entrega del MVP). v1.1: decisiones de planificación cerradas |
+| Estado | Borrador v1.6, 23/12/2026 (CHG-013: DM-11, el MVP son 76 tareas). v1.5, 22/12/2026 (CHG-010: §2.5, la suite completa de DB es del job `db` de la CI). v1.4, 21/12/2026 (CHG-009: §2.5, «CI en verde» condiciona dar por verificado). v1.3, 20/12/2026 (CHG-004: §1, el rebase no reabre; §2.1, la versión de un documento compartido la sube la consolidación, no cada tarea). v1.2, 19/12/2026 (CHG-001, alcance del MVP: la condición de inicio es de la implementación, DM-08; excepción de los cambios agrupados, DM-10; T3-12 y T6-13; axe fuera del MVP, DM-03; entrega del MVP). v1.1: decisiones de planificación cerradas |
 | Fuentes | [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) (RNF) · [ARCHITECTURE](ARCHITECTURE.md) · [DATA_MODEL](DATA_MODEL.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [MVP_SCOPE](MVP_SCOPE.md) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [TEST_PLAN](TEST_PLAN.md) |
 
@@ -151,6 +151,6 @@ Una fase se cierra cuando todas sus tareas del MVP están terminadas y se cumple
 ## 6. Condiciones de la entrega
 
 - [ ] Lista de [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) §10 completa.
-- [ ] Las 77 tareas del MVP cerradas ([MVP_SCOPE](MVP_SCOPE.md) §2); las de fuera del MVP (§3), cerradas o anotadas como no hechas en el README con su motivo (T8-08).
+- [ ] Las 76 tareas del MVP cerradas ([MVP_SCOPE](MVP_SCOPE.md) §2); las de fuera del MVP (§3), cerradas o anotadas como no hechas en el README con su motivo (T8-08).
 - [ ] Ninguna `DP-xx` sin decidir que afecte a lo entregado.
 - [ ] Hito H8 cumplido y comprobación del día de entrega (T8-09) hecha.

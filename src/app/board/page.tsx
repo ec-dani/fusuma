@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
-import { BoardView } from "@/components/board/board-view";
+import { InteractiveBoard } from "@/components/board/interactive-board";
+import { moveTicket } from "@/server/actions/move-ticket";
 import { getCurrentUser } from "@/server/supabase/current-user";
 import { createUserClient } from "@/server/supabase/user-client";
 import { getBoard } from "@/server/tickets/read/board";
@@ -16,7 +17,7 @@ export default async function BoardPage() {
   return (
     <div>
       <h1 className="text-2xl font-semibold">Tablero</h1>
-      <BoardView columns={columns} />
+      <InteractiveBoard columns={columns} move={moveTicket} />
     </div>
   );
 }

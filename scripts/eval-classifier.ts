@@ -21,6 +21,7 @@ import {
 } from "../src/server/classifier/eval/runner";
 import { createClassifier } from "../src/server/classifier/factory";
 import type { LogSink } from "../src/server/classifier/log";
+import { parseRatePerMinute } from "../src/server/classifier/pacing";
 import { PROMPT_VERSION } from "../src/server/classifier/prompt";
 import {
   ConfigError,
@@ -35,7 +36,7 @@ const USAGE =
 type Dependencies = {
   createClassifier: (
     config: ClassifierConfig,
-    deps: { sink: LogSink },
+    deps: { sink: LogSink; perMinute?: number },
   ) => Classifier;
   stdout: (text: string) => void;
   stderr: (text: string) => void;
@@ -110,6 +111,16 @@ export async function main(
     return 2;
   }
 
+  let perMinute: number | undefined;
+  try {
+    perMinute = parseRatePerMinute(env.CLASSIFIER_RATE_PER_MINUTE);
+  } catch {
+    deps.stderr(
+      `CLASSIFIER_RATE_PER_MINUTE no es válida: debe ser un entero de 1 a 60.\n${USAGE}\n`,
+    );
+    return 2;
+  }
+
   let cases;
   try {
     cases = args.set === "synthetic" ? loadSyntheticCases() : loadPoolCases();
@@ -120,7 +131,10 @@ export async function main(
   }
 
   const collector = createLogCollector((line) => deps.stderr(`${line}\n`));
-  const classifier = deps.createClassifier(config, { sink: collector.sink });
+  const classifier = deps.createClassifier(config, {
+    sink: collector.sink,
+    perMinute,
+  });
   const run = await runEvaluation(cases, classifier);
   const metrics = computeMetrics(run.outcomes, {
     lowConfidenceThreshold: config.lowConfidenceThreshold,
