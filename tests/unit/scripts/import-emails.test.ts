@@ -212,3 +212,52 @@ describe("script import:emails", () => {
     expect(s.run).not.toHaveBeenCalled();
   });
 });
+
+describe("script import:emails: ritmo CLASSIFIER_RATE_PER_MINUTE", () => {
+  const perMinuteOf = (s: ReturnType<typeof setup>) =>
+    (
+      (s.createClassifier.mock.calls[0] as unknown[])[1] as {
+        perMinute?: number;
+      }
+    ).perMinute;
+
+  it("AT-04 CLI: con la variable válida pasa perMinute al clasificador", async () => {
+    const s = setup();
+
+    const code = await main(
+      [],
+      { ...env, CLASSIFIER_RATE_PER_MINUTE: "4" },
+      s.deps,
+    );
+
+    expect(code).toBe(0);
+    expect(perMinuteOf(s)).toBe(4);
+  });
+
+  it("AT-04 CLI: sin la variable no hay ritmo", async () => {
+    const s = setup();
+
+    expect(await main([], env, s.deps)).toBe(0);
+    expect(perMinuteOf(s)).toBeUndefined();
+  });
+
+  it.each(["0", "61", "4.5", " 4", "04", "", "cuatro"])(
+    "AT-04 CLI: el valor %j sale con 2 nombrando solo la variable, antes del destino y de escribir nada",
+    async (value) => {
+      const s = setup();
+
+      const code = await main(
+        [],
+        { ...env, CLASSIFIER_RATE_PER_MINUTE: value },
+        s.deps,
+      );
+
+      expect(code).toBe(2);
+      expect(s.stderr()).toContain("CLASSIFIER_RATE_PER_MINUTE");
+      expect(s.stdout()).toBe("");
+      expect(s.createDb).not.toHaveBeenCalled();
+      expect(s.createClassifier).not.toHaveBeenCalled();
+      expect(s.run).not.toHaveBeenCalled();
+    },
+  );
+});
