@@ -37,4 +37,4 @@ Fichas de T1-08, T8-02, T8-03, T8-05, T8-06 y T8-07 marcadas como hechas el 23/1
 
 ## 7. Pull request
 
-<!-- RELLENAR: enlace al PR y título con el formato de DP-08. -->
+https://github.com/ec-dani/fusuma/pull/56 · `docs(despliegue): registro de producción de T1-08, T8-02, T8-03, T8-05, T8-06 y T8-07 [T8-05]`
