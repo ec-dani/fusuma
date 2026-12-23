@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T00:06:21Z
 created_at: 2026-12-22T23:57:53Z
-updated_at: 2026-12-23T00:50:45Z
+updated_at: 2026-12-23T00:54:47Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-23T00:50:45Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Función `isLocalSupabaseUrl` | done | #3 CHECK |
-| P2 | El script rechaza `fake` fuera de local | pending | — |
+| P2 | El script rechaza `fake` fuera de local | done | #6 CHECK |
 
 ## Historial
 
@@ -42,3 +42,5 @@ updated_at: 2026-12-23T00:50:45Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-23T00:51:53Z · P2: RED #4 fallaban 3 pruebas nuevas (CA-1, pool, README); la prueba existente de T5-03 «el destino se imprime…» se pasó a live en el mismo paso (CA-6), antes del RED, por lo que no se vio rojo. CA-2 y CA-3 pasan antes del código (regresión).
