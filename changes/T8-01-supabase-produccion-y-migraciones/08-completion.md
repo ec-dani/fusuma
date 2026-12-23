@@ -31,4 +31,4 @@ Ficha T8-01 marcada como hecha el 23/12/2026; T8-02 con su estado pendiente. `ch
 
 ## 7. Pull request
 
-Pendiente de abrir.
+https://github.com/ec-dani/fusuma/pull/53 · `chore(despliegue): registro de Supabase y migraciones en producción [T8-01]`

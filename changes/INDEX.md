@@ -8,7 +8,6 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T8-01](T8-01-supabase-produccion-y-migraciones/state.md) | Supabase de producción y migraciones (T8-01 y T8-02) | chore | completion | — | — | `t8-01-supabase-produccion-y-migraciones` |
 
 ## Cambios cerrados
 
@@ -62,6 +61,7 @@
 | [T6-06](T6-06-detalle-ticket-y-correccion-categoria/state.md) | Detalle del ticket | done | https://github.com/ec-dani/fusuma/pull/43 |
 | [T6-07](T6-07-reintentar-clasificacion/state.md) | Acciones del detalle: estado y reintentar | done | https://github.com/ec-dani/fusuma/pull/46 |
 | [T6-12](T6-12-formulario-alta-manual/state.md) | Formulario de alta manual | done | https://github.com/ec-dani/fusuma/pull/44 |
+| [T8-01](T8-01-supabase-produccion-y-migraciones/state.md) | Supabase de producción y migraciones (T8-01 y T8-02) | done | https://github.com/ec-dani/fusuma/pull/53 |
 | [T8-04](T8-04-region-vercel-produccion/state.md) | Configuración de Vercel para producción | done | — |
 
 ## Progreso del backlog
