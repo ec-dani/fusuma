@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T00:55:17Z
 created_at: 2026-12-23T00:51:33Z
-updated_at: 2026-12-23T10:02:54Z
+updated_at: 2026-12-23T13:24:05Z
 ---
 # Estado del cambio
 
@@ -41,3 +41,4 @@ updated_at: 2026-12-23T10:02:54Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-23T10:02:54Z · Datos recibidos (coordinación, 23/12 10:02Z), para P1/P2 tras la aprobación: (1) cifras de AT-38/AT-39 solo de las evidencias de T4-13 (PR 52) y T7-04, no del mensaje; (2) discrepancia confirmada leyendo src/server/tickets/system-tickets.ts:15-21: la importación solo recoge tickets en «pending»; los «failed» se recuperan con «Reintentar». El README lo dice mal en la sección del script de importación (línea ~127: «se reintentan al volver a importar»): corregir solo el texto, sin ampliar el alcance ni tocar docs/ (esa sección puede solaparse con T5-06/CHG-014: coordinar); (3) explicar en el README que la importación web del administrador no lleva ritmo y con el plan gratis puede chocar con el límite por minuto; reimportar los 50 ya clasificados no duplica ni llama al modelo (comprobarlo con el código antes de afirmarlo). Nada de esto cambia el plan: cabe en P1 y P2.
+- 2026-12-23T13:24:05Z · Datos de producción de L1 (23/12 13:23Z) para P2, de sus evidencias en t8-05-registro-produccion, no de este mensaje: importación de los 50 correos en 12 min 18 s a 4 llamadas/min, RNF-10 (<2 min) NO se cumple y debe constar como limitación; 52 tickets (50 de correo y 2 manuales de prueba); AT-40 hecha a mano, sin prueba automática. Anotarlo tal cual, sin maquillarlo. Rama rebasada sobre main (PR 49-55) sin tocar la especificación.
