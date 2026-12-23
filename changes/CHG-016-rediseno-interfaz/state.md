@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: chg-016-rediseno-interfaz
 security_review: not-required
-current_task: P1
+current_task: ""
 request_spec_sha256: a1388c57c8cacf78ce15c1e8e09bdcb8b1406ce3b71ac5928c4942fd6e9623e5
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T10:03:56Z
+updated_at: 2026-12-23T10:10:46Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-23T10:03:56Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Tokens de diseño, tipografía de sistema y layout raíz | green | #3 REFACTOR |
+| P1 | Tokens de diseño, tipografía de sistema y layout raíz | done | #4 CHECK |
 | P2 | Cabecera, shell y avisos | pending | — |
 | P3 | Tablero responsive, tarjeta y menú «Mover a…» en popover | pending | — |
 | P4 | Arrastrar y soltar con `@dnd-kit/core` | pending | — |
