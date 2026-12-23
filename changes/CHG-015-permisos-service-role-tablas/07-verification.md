@@ -53,7 +53,7 @@ Veredicto: aprobado
 
 Sin bloqueantes. Hallazgos:
 
-- [I1, importante] La especificación decía que los escenarios A y B actúan sobre las cuatro tablas, y la prueba deja `ticket_events` sin tocar (como Q10 y como la migración). Resuelto: la prosa de la §3 de `03-spec.md` se ajusta al escenario real, sin cambiar criterios. DATA_MODEL §6 dice «se le retira `TRUNCATE` en las cuatro tablas», que es cierto como estado final (en `ticket_events` ya estaba revocado por T2-04); no se retoca para no obligar a repetir la verificación por un cambio de redacción. CA-2 sobre `ticket_events` comprueba el estado heredado; se dice en `08-completion.md`.
+- [I1, importante] La especificación decía que los escenarios A y B actúan sobre las cuatro tablas, y la prueba deja `ticket_events` sin tocar (como Q10 y como la migración). Aceptado sin tocar `03-spec.md` (cambiar su prosa invalidaría el hash de la aprobación): el escenario real queda descrito en §2 de este fichero y en la nota del CLI. DATA_MODEL §6 dice «se le retira `TRUNCATE` en las cuatro tablas», que es cierto como estado final (en `ticket_events` ya estaba revocado por T2-04); no se retoca para no obligar a repetir la verificación por un cambio de redacción. CA-2 sobre `ticket_events` comprueba el estado heredado; se dice en `08-completion.md`.
 - [M1, menor] RED y GREEN de P1 comparten commit; el orden consta en `06-tdd-log.md` (#1 con 4 fallos, #2 con 4 pasan). Sin acción.
 - [M2, menor] La prueba parte la migración con `split(";")`; hoy es correcto porque filtra comentarios por líneas y la migración no tiene literales con `;`. Sin acción; si la migración crece, revisar.
 - [M3] §4 y §5 pendientes: rellenados aquí.

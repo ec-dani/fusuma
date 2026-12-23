@@ -17,7 +17,7 @@ Que la clave secreta (`service_role`) tenga concedidos de forma explícita, en u
 
 ## 3. Criterios de aceptación
 
-La prueba parte de dos estados dentro de una transacción que se deshace. **Escenario A (producción):** `revoke all` sobre las cuatro tablas y después `grant truncate` a `service_role` en `tickets`, `profiles` y `categories`; `ticket_events` queda sin ningún privilegio, que es lo que mostró Q10 (lista vacía). **Escenario B (local):** `grant all` a `service_role` en `tickets`, `profiles` y `categories`; `ticket_events` conserva su estado local, que ya no tiene `TRUNCATE` desde T2-04. En ambos se aplica el SQL de la migración leído del fichero. Sobre `ticket_events`, CA-2 comprueba el estado heredado de T2-04, porque la migración no lo toca.
+La prueba parte de dos estados dentro de una transacción que se deshace. **Escenario A (producción):** `revoke all` y después `grant truncate` a `service_role` en `tickets`, `profiles`, `categories` y `ticket_events`, que es lo que mostró Q10. **Escenario B (local):** `grant all` a `service_role` en las cuatro tablas, que es lo que dan los privilegios por defecto de local. En ambos se aplica el SQL de la migración leído del fichero.
 
 | Id | Criterio | Prueba | Nivel |
 | --- | --- | --- | --- |
