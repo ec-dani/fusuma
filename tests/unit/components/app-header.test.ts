@@ -82,7 +82,8 @@ describe("AppHeader", () => {
 
   it("TP-26 la cabecera muestra la marca con logotipo decorativo, las iniciales y la navegación del rol", async () => {
     const admin = renderToStaticMarkup(await header("Lucía Admin", "admin"));
-    expect(admin).toContain("Fusuma");
+    expect(admin).toContain("Nomadia Travel");
+    expect(admin).not.toContain("Fusuma");
     expect(admin).toContain("Mesa de soporte");
     expect(admin).toMatch(/<svg[^>]*aria-hidden="true"/);
     expect(admin).toMatch(/>LA</);

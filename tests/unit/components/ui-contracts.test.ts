@@ -54,6 +54,12 @@ describe("contratos de la interfaz", () => {
     }
   });
 
+  it("TP-26 el título de la pestaña lleva la marca Nomadia Travel", () => {
+    const layout = read("src/app/layout.tsx");
+    expect(layout).toContain('title: "Nomadia Travel · Mesa de soporte"');
+    expect(layout).not.toContain("Fusuma");
+  });
+
   it("TP-15 el layout raíz no carga fuentes remotas", () => {
     expect(read("src/app/layout.tsx")).not.toContain("next/font");
     const css = read("src/app/globals.css");
