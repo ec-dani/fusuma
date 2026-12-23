@@ -8,7 +8,6 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T8-05](T8-05-registro-produccion/state.md) | Despliegue de producción | docs | completion | — | — | `t8-05-registro-produccion` |
 
 ## Cambios cerrados
 
@@ -66,6 +65,7 @@
 | [T7-04](T7-04-validacion-pool-ensayo/state.md) | Validación con el pool (AT-39) | done | https://github.com/ec-dani/fusuma/pull/55 |
 | [T8-01](T8-01-supabase-produccion-y-migraciones/state.md) | Supabase de producción y migraciones (T8-01 y T8-02) | done | https://github.com/ec-dani/fusuma/pull/53 |
 | [T8-04](T8-04-region-vercel-produccion/state.md) | Configuración de Vercel para producción | done | — |
+| [T8-05](T8-05-registro-produccion/state.md) | Despliegue de producción | done | https://github.com/ec-dani/fusuma/pull/56 |
 
 ## Progreso del backlog
 
