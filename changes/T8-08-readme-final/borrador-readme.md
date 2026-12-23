@@ -62,7 +62,7 @@ Se recortó lo que el enunciado no exige para llegar a la entrega, con la decisi
 | Qué no está | Por qué | Cómo se cubre |
 | --- | --- | --- |
 | Asignar a mano un «Sin clasificar» y «Confirmar» un ticket de baja confianza (T3-04, T3-12, T6-13; DM-02) | El enunciado no lo pide, y asignar a mano roza el «nadie elige la categoría a mano» del §3 | «Reintentar» para los «Sin clasificar»; la señal de baja confianza se limpia al corregir la categoría |
-| Selector de estado en el detalle del ticket (parte de T6-07; DM-11) | Queda solo «Reintentar» en el detalle | Los estados se mueven desde el tablero, con el menú «Mover a…» |
+| Selector de estado en el detalle del ticket (parte de T6-07; DM-11) | Queda solo «Reintentar» en el detalle | Los estados se mueven desde el tablero, arrastrando la tarjeta o con el menú «Mover a…» |
 | Botón de importar en `/admin` (T6-11; DM-11) | El enunciado admite un script (§4.1) | `npm run import:emails`; la acción de importar existe pero sin botón. No lleva ritmo (`CLASSIFIER_RATE_PER_MINUTE` solo lo leen los scripts), así que con el plan gratis chocaría con el límite por minuto. Reimportar los 50 ya clasificados no duplica nada ni llama al modelo: se ignoran por identificador y solo se clasifican los pendientes |
 | Cierre de la suite de pruebas (T7-01; DM-11) | Sustituido por una ejecución de CI en verde sobre `main` antes de desplegar | La CI ejecuta pruebas unitarias, de base de datos y E2E |
 | Auditoría SEC-01 a SEC-19 con tabla de evidencias (T7-02; DM-03) | Lo que comprueba ya corre en cada tarea (RLS en CI, una prueba por Server Action, `npm audit`, revisión de seguridad por cambio); solo faltaba la tabla | Las pruebas de seguridad de cada cambio |
@@ -126,9 +126,9 @@ Fuentes: `changes/T8-05-registro-produccion/evidencia-produccion.md` (rama `t8-0
 
 ## REV-01 · Revisión del historial de `main` (23/12/2026, sobre `origin/main`)
 
-Resultado de `git log origin/main --first-parent`: 56 commits, todos fusiones squash de un PR con el formato `tipo(ámbito): descripción [id]`.
+Resultado de `git log origin/main --first-parent`: 57 commits, todos fusiones squash de un PR con el formato `tipo(ámbito): descripción [id]`.
 
-- **Con id, uno por PR:** 55 de 56. El id del título es el de la tarea o el del cambio (`CHG-xxx`).
+- **Con id, uno por PR:** 56 de 57. El id del título es el de la tarea o el del cambio (`CHG-xxx`).
 - **Sin id:** `fcdcd08 chore(agents): cambiar modelo del agente a sonnet (#6)`, un ajuste manual de Dani de la configuración de los agentes (20/12/2026); se hizo a mano y sin cambio del harness.
 - **Cambios agrupados**, con las tareas citadas en el cuerpo del PR y detalladas en `changes/`: `T2-01` (con T2-02 y T2-03, PR 11) y `T2-04` (con T2-05 y T2-06, PR 18), que son la excepción de DM-10 que REV-01 admite; **y además** `T3-06` (con T3-08 y T4-11, PR 27), `T6-03` (con T2-14, PR 36) y `T7-04` (con T7-05, PR 55), agrupados con la aprobación de Dani para ahorrar puertas de aprobación, que REV-01 no recoge todavía.
 
