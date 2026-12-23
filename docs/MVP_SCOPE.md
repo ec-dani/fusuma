@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | v1.2, 20/12/2026 (CHG-002: una sola ruta de worktree, `.worktrees/<id>`, y motivo completo de `npm ci` en §6.1; el paso 4 de §6.2 es CHG-002). v1.1, 19/12/2026 (CHG-001: entra al repositorio; DM-10 aceptada con la opción B; los ajustes de §4 quedan aplicados en [TASK_BREAKDOWN](TASK_BREAKDOWN.md) v1.5 y en los documentos que lista la especificación de CHG-001, que además añade T3-12 y T6-13 para lo recortado de T3-11 y T6-07, deja a T7-02 sin dependencia de T8-05, admite worktrees en `.worktrees/` y pide un cambio `harness` antes de abrir los carriles, §6.2). v1.0, 19/12/2026: **aceptado por Dani el 19/12/2026**, DM-01 a DM-09 con la propuesta de cada una |
+| Estado | v1.3, 22/12/2026 (CHG-013: reparto para la entrega, DM-11). v1.2, 20/12/2026 (CHG-002: una sola ruta de worktree, `.worktrees/<id>`, y motivo completo de `npm ci` en §6.1; el paso 4 de §6.2 es CHG-002). v1.1, 19/12/2026 (CHG-001: entra al repositorio; DM-10 aceptada con la opción B; los ajustes de §4 quedan aplicados en [TASK_BREAKDOWN](TASK_BREAKDOWN.md) v1.5 y en los documentos que lista la especificación de CHG-001, que además añade T3-12 y T6-13 para lo recortado de T3-11 y T6-07, deja a T7-02 sin dependencia de T8-05, admite worktrees en `.worktrees/` y pide un cambio `harness` antes de abrir los carriles, §6.2). v1.0, 19/12/2026: **aceptado por Dani el 19/12/2026**, DM-01 a DM-09 con la propuesta de cada una |
 | Fuentes | De la v1.0: enunciado `Prueba técnica Fusuma.pdf` (§4, §5, §8, §9) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) v1.3 · [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) v1.2 · [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) v1.4 · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) v1.2 · [HARNESS_SPEC](HARNESS_SPEC.md) v1.2 |
 | Documentos relacionados | [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [TEST_PLAN](TEST_PLAN.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) |
 | Dónde vive | `docs/` del repositorio desde CHG-001 (`changes/CHG-001-mvp-scope/`). La v1.0 se escribió en la carpeta del proyecto |
@@ -130,6 +130,8 @@ Van más allá del enunciado, pero quitarlas cuesta más que hacerlas.
 | T7-02 | Auditoría de SEC-01 a SEC-19 con tabla de evidencias | Lo que comprueba ya corre en cada tarea: TP-04 en CI desde T2-10, TP-10 en cada Server Action, `npm audit` desde T1-06 y el subagente `security-reviewer` en la verificación de cada cambio. Lo que añade es la tabla de evidencias | DM-03 |
 | T7-03 | axe y pruebas en tres navegadores | RNF-11 y RNF-14 son inferidos, no del enunciado. La accesibilidad de teclado del kanban se queda (T6-05, AT-21) | DM-03 |
 | T9-01, T9-02, T9-03 | Opcionales RF-41 a RF-43 | §9 | — |
+
+DM-11 (§8) añade a esta lista T6-11 y T7-01. Van después de la entrega, detrás de las filas de §3.1: T6-11 primero, porque T7-01 depende de ella, y después T7-01, de la que dependen T7-02, T7-03, T9-01 y T9-02. CHG-012, un cambio de tipo `harness`, también espera a la entrega.
 
 RF-44 (tiempo real) ya no tenía tarea.
 
@@ -310,6 +312,23 @@ Complementan IR-01 a IR-16 de IMPLEMENTATION_PLAN §7.
 > **Qué rompe.** DP-08 (un PR por tarea), REV-01 (un commit por tarea) y DEFINITION_OF_DONE §2.1 («no incluye trabajo de otra tarea») pasan a admitir esta excepción, documentada. El segundo grupo pesa 2,5 unidades, por encima del tamaño máximo M del backlog: es un PR más grande de revisar.
 >
 > **Propuesta:** B, solo en la cadena de base de datos, aplicada en el mismo cambio `docs` de §9. Con esperas de media jornada ahorra unas 2 unidades de calendario y 4 puertas. **Alternativas:** C si prefieres revisar la RLS (T2-06) en un PR propio; o mantener los 8 cambios.
+
+> **DM-11. Reparto para la entrega.** *Aceptada por dani el 22/12/2026 en el hilo del proyecto (CHG-013).* Queda poco tiempo y se recorta lo que el enunciado no exige. Donde §0 a §6 digan otra cosa, manda esta tabla; las cifras de tareas, oleadas y ruta crítica de §0 y §5 y los carriles de §6 quedan como registro de la planificación y no se recalculan.
+>
+> | Asunto | Queda así |
+> | --- | --- |
+> | T6-11, importación desde `/admin` | Fuera del MVP. El enunciado admite un script (§4.1), que es T5-03. En pausa, con P1 y P2 hechas en la rama `t6-11-importacion-admin`, sin fusionar |
+> | T6-05, mover tarjetas | Solo el menú «Mover a…», sin arrastre |
+> | T6-07, acciones del detalle | Solo «Reintentar»; el selector de estado del detalle queda fuera |
+> | T6-10, T6-12 y «Reintentar» | Dentro: los pide el enunciado (§4.5 y §4.2) |
+> | T7-01, cierre de la suite | Fuera del MVP. La sustituye una ejecución de CI en verde sobre `main` antes de desplegar |
+> | T7-04 y T7-05 | Un solo cambio (`T7-04`) y una sola ejecución con el modelo real |
+> | T8-06, importación en producción | Por terminal (T5-03), no desde `/admin`. Antes se hace T5-06 |
+> | T5-06, nueva | El script de importación no guarda clasificaciones falsas en una base que no sea local |
+> | T8-01 y T8-05 | Dejan de depender de T7-01 y de T6-11 |
+> | CHG-012 (harness) | Después de la entrega |
+>
+> Con esto, el MVP son 76 de 86 tareas: a las ocho de fuera se suman T6-11 y T7-01, y entra T5-06.
 
 ## 9. Siguientes pasos
 
