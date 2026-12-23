@@ -106,7 +106,7 @@ Todos comparten la contraseña de `DEMO_PASSWORD` (en local, la que pongas en `.
 | --- | --- |
 | Base de datos y Auth | Supabase, plan Free, región `eu-central-1` (Frankfurt) |
 | Funciones de Vercel | Región `fra1` (Frankfurt), fijada en `vercel.json`: la más cercana a Supabase, para no añadir una travesía transatlántica a cada consulta. Hobby admite una sola región y, por defecto, usaría `iad1`. |
-| Modelo | `openai/gpt-5-mini` por Vercel AI Gateway, autenticado por OIDC en Vercel (sin `AI_GATEWAY_API_KEY`) |
+| Modelo | `openai/gpt-5.4-nano` por Vercel AI Gateway, solo por OpenAI directo, autenticado por OIDC en Vercel (sin `AI_GATEWAY_API_KEY`) |
 | Control de gasto | Límite de 5 USD en AI Gateway |
 
 El proyecto Free de Supabase se pausa tras una semana sin actividad. Si la URL no responde, hay que restaurarlo desde el panel de Supabase.
