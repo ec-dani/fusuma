@@ -9,18 +9,18 @@ Resultado de `node scripts/harness/cli.ts verify CHG-016`. El bloque lo escribe 
 <!-- harness:gates:start -->
 | Gate | Comando | Resultado | Duración (s) |
 | --- | --- | --- | --- |
-| typecheck | `npm run typecheck` | ok | 23 |
-| lint | `npm run lint` | ok | 22.2 |
-| format | `npm run format:check` | ok | 8.7 |
-| unit | `npm run test:unit` | ok | 59.4 |
+| typecheck | `npm run typecheck` | ok | 13.4 |
+| lint | `npm run lint` | ok | 25.1 |
+| format | `npm run format:check` | ok | 11.4 |
+| unit | `npm run test:unit` | ok | 91.4 |
 | db | `npm run test:db (sin pruebas relacionadas)` | no aplica | 0 |
-| e2e | `npm run test:e2e` | ok | 30.3 |
-| build | `npm run build` | ok | 16.8 |
-| audit | `npm audit --audit-level=high` | ok | 4.1 |
+| e2e | `npm run test:e2e` | ok | 64.3 |
+| build | `npm run build` | ok | 42.4 |
+| audit | `npm audit --audit-level=high` | ok | 10.2 |
 | harness-tests | `node --test (sin pruebas afectadas)` | no aplica | 0 |
-| harness | `node scripts/harness/cli.ts check --change CHG-016` | ok | 2.6 |
+| harness | `node scripts/harness/cli.ts check --change CHG-016` | ok | 16.8 |
 
-Commit verificado: `8d0979db3dff` · Árbol limpio: sí · Fecha (UTC): 2026-12-23T11:54:17Z
+Commit verificado: `0685c296c045` · Árbol limpio: sí · Fecha (UTC): 2026-12-23T12:22:30Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación
@@ -73,6 +73,7 @@ Pruebas E2E con base de datos (`npm run test:e2e:db`, fuera de `verify`): primer
 - Español y Europe/Madrid: cumple (`formatDateTime` sin cambios; pruebas AT-22).
 - Teclado, etiquetas, foco visible y contraste: cumple. Foco global `:focus-visible` con el acento; «Mover a…» sigue siendo la vía de teclado (AT-21 E2E en verde) y el asa admite `KeyboardSensor`; etiquetas `<label>` conservadas; marcas en texto. Contraste: tokens elegidos para AA (texto principal #111827 sobre #ffffff y #f6f7f9; marcas con texto oscuro sobre fondo suave); sin auditoría axe, que es TP-08 (T7-03, fuera del MVP).
 - axe: no aplica en el MVP (DM-03).
+- P9 (Nomadia Travel): REV-11 no se repite; el nombre más largo lleva `truncate` y la cabecera móvil se pliega (revisión de código, M2). TP-26 comprueba la marca en título, cabecera y login.
 - REV-11 no mide `error.tsx`, que solo aparece ante un fallo del servidor; usa la misma tarjeta que `not-found.tsx`, medida a todos los anchos.
 - Estados de carga, vacío y error: cumple (indicador en Entrar, Crear ticket y Reintentar; vacíos del tablero y de la lista; avisos `Notice`).
 - Sin `dangerouslySetInnerHTML`: cumple (TP-26 lo comprueba en `src/components` y `src/app`).
@@ -92,6 +93,14 @@ Veredicto: aprobado
 - **M1 (menor):** `error.tsx` sin medir en REV-11; la excepción queda en `rev-11.md` y en §3.4 de este fichero.
 - **M2 (menor):** las instrucciones del arrastre dicen «muévela con las flechas» y `KeyboardSensor` mueve 25 px por pulsación. No se cambia aquí: el texto ya remite a «Mover a…» como vía de teclado; un `coordinateGetter` de columna a columna se propone como trabajo nuevo.
 - **M3 (menor):** comentario para la aserción negativa de `admin.spec.ts`. No se hace: el comentario de la línea anterior ya explica por qué la positiva va acotada a la tabla.
+
+**P9 (marca Nomadia Travel, añadida tras abrir el PR #54).** Subagente `code-reviewer` sobre el diff `c335054..0685c29`.
+
+Veredicto: aprobado
+
+- **Bloqueantes e importantes:** ninguno.
+- **M1 (menor):** el comentario de cabecera de `brand.tsx` es más largo; no rompe lint ni formato. No se toca, para no reabrir el código por un comentario.
+- **M2 (menor):** REV-11 se midió con «Fusuma». El nombre nuevo es más largo; el revisor comprobó en el código que no desborda (nombre con `truncate` dentro de `min-w-0`, cabecera `flex-wrap` hasta `md` y subtítulo oculto bajo `sm`). REV-11 no se repite en navegador porque P9 no cambia estructura ni clases salvo ese `truncate`; queda anotado en §3.4.
 
 ## 5. Revisión de seguridad
 

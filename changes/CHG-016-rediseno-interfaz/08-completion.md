@@ -32,6 +32,7 @@ CHG-016 no tiene ficha propia en TASK_BREAKDOWN. La ficha T6-05 (ya hecha) recib
 
 - P8 añadió dos arreglos en `board-view.tsx`, cada uno con su prueba TP-26. El primero, el `aria-label` exacto del `h2` de cada columna, vino de dos fallos de `test:e2e:db`. El segundo, columnas `relative`, vino del desborde móvil de 902 px y 974 px que midió REV-11. Su RED se vio a mano y no está en `06-tdd-log.md`, porque P8 es «TDD: no aplica» (nota del cambio, hallazgo I1 de la revisión).
 - Dos pruebas E2E ajustadas sin relajar: `admin.spec.ts` busca «Confianza 069» dentro de la tabla, porque la lista de administración pinta a la vez la tabla de escritorio y las tarjetas móviles (una de las dos oculta por CSS), y `manual-ticket.spec.ts` pulsa «Nuevo ticket» dentro de `main`, porque la cabecera tiene un enlace con el mismo nombre.
+- P9, añadida tras abrir el PR a petición de Dani: la marca visible pasa de «Fusuma» a «Nomadia Travel» (título de la pestaña, cabecera y login), con TP-26. Identificadores, README y `docs/` siguen diciendo Fusuma. REV-11 no se repitió con el nombre nuevo (ver `07-verification.md` §4).
 - REV-11 no mide `error.tsx`: solo aparece ante un fallo del servidor y comparte la tarjeta de `not-found.tsx`, que sí se midió.
 
 ## 6. Trabajo nuevo propuesto
