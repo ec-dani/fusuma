@@ -6,14 +6,14 @@
 
 | Criterio de la ficha | Dato aportado por Dani | Estado |
 | --- | --- | --- |
-| Región `eu-central-1` (Frankfurt) | «Está en Frankfurt, eu-central-1» (23/12/2026) | Cumplido |
+| Región `eu-central-1` (Frankfurt) | Dani indicó que está en Frankfurt, `eu-central-1` | Cumplido |
 | Postgres 17 | Q9 en producción: Postgres 17.12, igual que local | Cumplido |
 | Fecha de creación (R-01) | Proyecto creado el 21/12/2026 | Cumplido |
-| Registro público desactivado | «Está desactivado»; confirmado con VER-08 (§4) | Cumplido, ver pendiente de VER-08 |
-| Acceso anónimo desactivado | «Desactivado» en los ajustes de inicio de sesión de Auth (23/12/2026) | Cumplido |
-| Política de contraseñas | Longitud mínima 6, sin cambiar la política por defecto; Dani no mencionó requisitos de caracteres (23/12/2026) | Cumplido (decisión: dejar el valor por defecto) |
-| Claves publicable y secreta generadas y probadas | «Las claves están generadas y probadas» | Cumplido |
-| Contraseña de la base en un gestor | «La contraseña está guardada en un gestor» | Cumplido |
+| Registro público desactivado | Dani indicó que está desactivado en Auth; la prueba literal de `signUp` (VER-08, §4) está pendiente | Cumplido según Dani; VER-08 literal pendiente |
+| Acceso anónimo desactivado | Dani lo comprobó en los ajustes de inicio de sesión de Auth y respondió «desactivado» (23/12/2026) | Cumplido |
+| Política de contraseñas | Dani vio una longitud mínima de 6 en el panel; no mencionó requisitos de caracteres y no cambió la política. Dejar el valor por defecto fue la propuesta del coordinador (23/12/2026): decisión pendiente de que Dani la confirme expresamente | Cumplido (decisión: dejar el valor por defecto) |
+| Claves publicable y secreta generadas y probadas | Dani indicó que las claves están generadas y probadas | Cumplido |
+| Contraseña de la base en un gestor | Dani indicó que la contraseña está guardada en un gestor | Cumplido |
 | Esquema `private` no expuesto en la API de datos | Esquemas expuestos: `public` y `graphql_public`; sin `private` (DA-3, 23/12/2026) | Cumplido |
 
 ## 2. T8-02 · Migraciones en producción (VER-04)
@@ -75,9 +75,11 @@ Diferencias conocidas:
 - Privilegios por defecto de `service_role` (Q6, Q10): producción no los tenía; local sí. CHG-015 concede de forma explícita los mínimos y retira `TRUNCATE`; local conserva privilegios por defecto más amplios (DA-2 de CHG-015).
 - `ticket_summary` conserva el bit `TRUNCATE` para `service_role`: es una vista, no se puede vaciar, y no tiene efecto.
 
+Nota sobre Q1, Q2, Q3, Q5, Q7 y Q8: la tabla resume lo que Dani comprobó contra los valores de `tp-04-produccion.md`. Valores observados (de su resumen): Q1 cuatro tablas con RLS activado y la vista `ticket_summary` con `security_invoker`; Q2 cuatro políticas `SELECT` para `authenticated`; Q3 `anon` sin privilegios y `authenticated` solo `SELECT`; Q8 las nueve versiones de `migration list`. Las salidas completas de esas consultas no se conservan en el repositorio y no se reconstruyen. Además, `tp-04-produccion.md` describe la referencia local previa a CHG-015 (nueve migraciones); local tiene ahora diez.
+
 ## 4. VER-08 · Registro público rechazado
 
-Dani confirmó que el registro público está desactivado en Auth. La respuesta literal de `signUp` con la clave publicable rechazada, que Dani probó, no está en este hilo; **pendiente de pegar aquí** (sin la clave, sin el ref y sin el correo de prueba).
+Dani indicó que el registro público está desactivado en Auth. La respuesta literal de `signUp` con la clave publicable rechazada no consta; **pendiente de pegar aquí** (sin la clave, sin el ref y sin el correo de prueba).
 
 ## 5. Pendientes y datos que no se conservan
 
