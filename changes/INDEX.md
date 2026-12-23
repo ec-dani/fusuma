@@ -75,5 +75,5 @@
 | F5. Email import pipeline | 6 | 6 (T5-01, T5-02, T5-03, T5-04, T5-05, T5-06) | 0 |
 | F6. Frontend | 13 | 11 (T6-01, T6-02, T6-03, T6-04, T6-05, T6-06, T6-07, T6-08, T6-09, T6-10, T6-12) | 0 |
 | F7. Integration & quality | 5 | 0 | 0 |
-| F8. Production deployment | 9 | 1 (T8-04) | 1 (T8-01) |
+| F8. Production deployment | 9 | 2 (T8-01, T8-04) | 0 |
 | F9. Opcionales (C) | 3 | 0 | 0 |
