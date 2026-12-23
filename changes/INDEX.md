@@ -8,6 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
+| [CHG-015](CHG-015-permisos-service-role-tablas/state.md) | Permisos mínimos de service_role sobre las tablas | fix | discovery | — | — | `chg-015-permisos-service-role-tablas` |
 
 ## Cambios cerrados
 
