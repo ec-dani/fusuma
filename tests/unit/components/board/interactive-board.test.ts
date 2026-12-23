@@ -34,8 +34,10 @@ describe("InteractiveBoard", () => {
     for (const text of ["Reserva número 1", "Reserva número 2", "Ana Ruiz"]) {
       expect(html).toContain(text);
     }
-    expect(html).toContain("Nuevo (2)");
-    expect(html).toContain("En curso (1)");
+    // El recuento va en una pastilla dentro del título: se comprueba el texto sin etiquetas.
+    const text = html.replace(/<[^>]+>/g, "");
+    expect(text).toContain("Nuevo (2)");
+    expect(text).toContain("En curso (1)");
     // Sin aviso hasta que haya un rechazo.
     expect(html).not.toContain('role="alert"');
   });

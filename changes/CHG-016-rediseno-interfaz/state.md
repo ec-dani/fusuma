@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T10:17:10Z
+updated_at: 2026-12-23T10:22:21Z
 ---
 # Estado del cambio
 
@@ -27,7 +27,7 @@ updated_at: 2026-12-23T10:17:10Z
 | --- | --- | --- | --- |
 | P1 | Tokens de diseño, tipografía de sistema y layout raíz | done | #4 CHECK |
 | P2 | Cabecera, shell y avisos | done | #8 CHECK |
-| P3 | Tablero responsive, tarjeta y menú «Mover a…» en popover | in-progress | — |
+| P3 | Tablero responsive, tarjeta y menú «Mover a…» en popover | green | #10 GREEN |
 | P4 | Arrastrar y soltar con `@dnd-kit/core` | pending | — |
 | P5 | Administración: cabecera, KPI, resumen, filtros y lista en tarjetas | pending | — |
 | P6 | Detalle del ticket, historial, clasificación y acciones | pending | — |
@@ -47,3 +47,4 @@ updated_at: 2026-12-23T10:17:10Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-23T10:14:13Z · P2: el mock de next/navigation de authenticated-shell.test.ts añade usePathname porque la cabecera ahora incluye la navegación con enlace activo; no cambia ninguna aserción. nav-links.test.ts y los ficheros nuevos brand/nav-links entran en P2.
+- 2026-12-23T10:22:18Z · P3: board-view.test e interactive-board.test leen el texto del título sin etiquetas porque el recuento va en una pastilla; los valores esperados («Nuevo (2)») no cambian.
