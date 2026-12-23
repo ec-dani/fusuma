@@ -94,7 +94,7 @@ Cuando una AT tiene varios niveles, cada tarea escribe la parte de su nivel. Ent
 | AT-35 | T2-04, T2-10 |
 | AT-36 | T1-01 (gitignore), T2-14 |
 | AT-37 | T6-06 |
-| AT-38 | T4-10 (script), T4-13 |
+| AT-38 | T4-10 (script), T4-13, CHG-014 (ritmo del CLI) |
 | AT-39 | T4-10 (script), T7-04 |
 | AT-40 | T8-07 |
 | AT-41 | T2-01, T2-02, T2-03, T2-04, T2-07, T2-09 |

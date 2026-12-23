@@ -59,6 +59,10 @@ Pacing en la importación del administrador (/admin) y en «Reintentar»; cambia
 | --- | --- | --- | --- |
 | `docs/AI_SPECIFICATION.md` | — | pendiente | §3, §3.1, «Forma en código» (`only`) y §7 regla 6 (400 de filtro a `refused`) |
 | `docs/TEST_PLAN.md` | — | pendiente | AT-06, AT-09, AT-04 y AT-38 citan CHG-014 |
+| `docs/PRODUCT_SPEC.md` | — | pendiente | D-07: modelo |
+| `docs/ARCHITECTURE.md` | — | pendiente | AD-11: modelo |
+| `docs/FUNCTIONAL_REQUIREMENTS.md` | — | pendiente | RNF-03: modelo |
+| `docs/DEPLOYMENT_PLAN.md` | — | pendiente | `CLASSIFIER_MODEL` |
 
 ## 8. Decisiones abiertas
 
