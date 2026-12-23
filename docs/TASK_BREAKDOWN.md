@@ -1855,6 +1855,8 @@ Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T8-06**
 
 #### T8-08 · README final y entrega
 
+**Estado:** hecha el 23/12/2026 en el cambio T8-08 (`changes/T8-08-readme-final/`).
+
 Fase F8 · Tamaño **S** · Responsable: Agente + revisión de Dani · Depende de: **T8-07**
 
 **Referencias:** PRODUCT_SPEC §10 · ACCEPTANCE_TESTS §10 · analisis/04-decisiones.md · analisis/03-ambiguedades-y-supuestos.md

@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.6, 23/12/2026 (T8-05: AT-40 pide que el informe de la importación real incluya y anote la duración, en lugar de exigir menos de 2 minutos, DA-4 de CHG-013). v1.5, 22/12/2026 (CHG-013: DM-11: AT-01 sin botón, AT-20 con el menú, criterios de salida sin T7-01). v1.4, 19/12/2026 (producción se detecta con `VERCEL_ENV` en AT-43, DP-04; duración en el informe de AT-05, DP-10) |
+| Estado | Borrador v1.7, 23/12/2026 (T8-08: lista de comprobación de §10 marcada con su evidencia). v1.6, 23/12/2026 (T8-05: AT-40 pide que el informe de la importación real incluya y anote la duración, en lugar de exigir menos de 2 minutos, DA-4 de CHG-013). v1.5, 22/12/2026 (CHG-013: DM-11: AT-01 sin botón, AT-20 con el menú, criterios de salida sin T7-01). v1.4, 19/12/2026 (producción se detecta con `VERCEL_ENV` en AT-43, DP-04; duración en el informe de AT-05, DP-10) |
 | Fuentes | [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md); [DATA_MODEL](DATA_MODEL.md); [AI_SPECIFICATION](AI_SPECIFICATION.md); [SECURITY_SPEC](SECURITY_SPEC.md) |
 
 43 pruebas de aceptación cubren los 40 requisitos funcionales obligatorios y recomendados y los no funcionales verificables. 40 son automáticas y se ejecutan en cada push sin llamar al modelo real (AT-11 tiene además una parte EVAL). Las otras 3 (AT-38, AT-39 y AT-40) usan el modelo real o el entorno de producción y se ejecutan antes de entregar.
@@ -128,8 +128,8 @@ RNF-01 y RNF-07 se verifican revisando el repositorio, y RNF-13 revisando los lo
 
 ## 10. Lista de comprobación antes de entregar
 
-- [ ] CI en verde: pruebas U, DB y E2E.
-- [ ] AT-38 y AT-39 ejecutadas con el modelo y el prompt finales; resultado anotado en el README.
-- [ ] Producción desplegada con el seed y el pool importado.
-- [ ] AT-40 en verde sobre la URL pública.
-- [ ] README completo según el §8 del enunciado.
+- [x] CI en verde: pruebas U, DB y E2E. (`quality`, `db`, `e2e`, `bundle` y `harness` en verde sobre el último commit del PR 56, 23/12/2026.)
+- [x] AT-38 y AT-39 ejecutadas con el modelo y el prompt finales; resultado anotado en el README. (32 de 32 y 50 de 50, con `openai/gpt-5.4-nano` y `clasificador-v1`; T4-13 y T7-04.)
+- [x] Producción desplegada con el seed y el pool importado. (`changes/T8-05-registro-produccion/evidencia-produccion.md` §3 y §5.)
+- [x] AT-40 en verde sobre la URL pública. (Ejecutada a mano, sin prueba automática; `evidencia-produccion.md` §6.)
+- [x] README completo según el §8 del enunciado. (T8-08, REV-04.)
