@@ -4,18 +4,18 @@ title: "Validación con el pool (AT-39)"
 type: feature
 level: light
 source: backlog
-phase: specification
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t7-04-validacion-pool-ensayo
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: ae1746ad243ccf881af653679ab4a4e7294630131856ea2b132cfd18cb591945
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-23T08:31:16Z
 created_at: 2026-12-23T08:28:52Z
-updated_at: 2026-12-23T08:28:52Z
+updated_at: 2026-12-23T08:31:16Z
 ---
 # Estado del cambio
 
@@ -25,12 +25,15 @@ updated_at: 2026-12-23T08:28:52Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Comparación del pool con la base local (`compare:pool`) | pending | — |
+| P2 | Ejecución real única y ensayo local | pending | — |
 
 ## Historial
 
 | Fecha (UTC) | De | A | Actor | Nota |
 | --- | --- | --- | --- | --- |
 | 2026-12-23T08:28:52Z | — | specification | Claude | Cambio creado |
+| 2026-12-23T08:31:16Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación ae1746ad) |
 
 ## Bitácora
 
