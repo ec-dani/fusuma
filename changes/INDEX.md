@@ -54,6 +54,7 @@
 | [T6-03](T6-03-ci-e2e-y-bundle/state.md) | Arnés E2E y job de CI | done | https://github.com/ec-dani/fusuma/pull/36 |
 | [T6-04](T6-04-pantallas-lectura/state.md) | Tablero de solo lectura | done | https://github.com/ec-dani/fusuma/pull/41 |
 | [T6-06](T6-06-detalle-ticket-y-correccion-categoria/state.md) | Detalle del ticket | done | https://github.com/ec-dani/fusuma/pull/43 |
+| [T6-12](T6-12-formulario-alta-manual/state.md) | Formulario de alta manual | done | https://github.com/ec-dani/fusuma/pull/44 |
 
 ## Progreso del backlog
 
@@ -64,7 +65,6 @@
 | F3. Ticket domain | 12 | 10 (T3-01, T3-02, T3-03, T3-05, T3-06, T3-07, T3-08, T3-09, T3-10, T3-11) | 0 |
 | F4. AI classification | 13 | 12 (T4-01, T4-02, T4-03, T4-04, T4-05, T4-06, T4-07, T4-08, T4-09, T4-10, T4-11, T4-12) | 0 |
 | F5. Email import pipeline | 6 | 5 (T5-01, T5-02, T5-03, T5-04, T5-05) | 0 |
-| F6. Frontend | 13 | 8 (T6-01, T6-02, T6-03, T6-04, T6-06, T6-08, T6-09, T6-10) | 0 |
-| F7. Integration & quality | 5 | 0 | 0 |
+| F6. Frontend | 13 | 9 (T6-01, T6-02, T6-03, T6-04, T6-06, T6-08, T6-09, T6-10, T6-12) | 0 || F7. Integration & quality | 5 | 0 | 0 |
 | F8. Production deployment | 9 | 0 | 0 |
 | F9. Opcionales (C) | 3 | 0 | 0 |
