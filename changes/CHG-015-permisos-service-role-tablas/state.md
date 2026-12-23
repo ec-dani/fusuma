@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T02:27:20Z
 created_at: 2026-12-23T02:20:37Z
-updated_at: 2026-12-23T02:28:45Z
+updated_at: 2026-12-23T02:37:22Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-23T02:28:45Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Migración de privilegios de service_role y su prueba | pending | — |
+| P1 | Migración de privilegios de service_role y su prueba | done | #4 CHECK |
 | P2 | Regresión de la base de datos | pending | — |
 
 ## Historial
@@ -42,3 +42,5 @@ updated_at: 2026-12-23T02:28:45Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-23T02:32:36Z · Escenario A de la prueba: ticket_events parte sin ningún privilegio (como Q10: lista vacía) y TRUNCATE solo en tickets, profiles y categories; la prosa de 03-spec §3 decía las cuatro tablas, pero la migración no toca ticket_events y Q10 lo muestra vacío. Escenario B: grant all en tickets, profiles y categories; ticket_events conserva su estado local (sin TRUNCATE por T2-04).
