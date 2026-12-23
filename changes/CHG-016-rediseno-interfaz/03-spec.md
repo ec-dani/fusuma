@@ -52,7 +52,7 @@ Pasar la interfaz de HTML semántico casi sin estilo a una herramienta de soport
 ### P4 · Arrastrar y soltar con `@dnd-kit/core`
 
 - **Depende de:** P3
-- **Ficheros:** `src/components/board/board-moves.ts`, `src/components/board/interactive-board.tsx`, `src/components/board/board-view.tsx`, `src/components/board/ticket-card.tsx`, `tests/unit/components/board/board-moves.test.ts`, `tests/unit/components/board/interactive-board.test.ts`
+- **Ficheros:** `src/components/board/board-moves.ts`, `src/components/board/drag-announcements.ts`, `src/components/board/drag-handle.tsx`, `tests/unit/components/board/drag-announcements.test.ts`, `src/components/board/interactive-board.tsx`, `src/components/board/board-view.tsx`, `src/components/board/ticket-card.tsx`, `tests/unit/components/board/board-moves.test.ts`, `tests/unit/components/board/interactive-board.test.ts`
 - **Pruebas:** TP-25
 - **Comando:** `npm run test:unit -- tests/unit/components/board`
 - **TDD:** obligatorio
