@@ -26,12 +26,12 @@ Hoy el README tiene escritas las secciones de arranque, credenciales, modelo, de
 ### P1 · Secciones estables del README
 
 - **Depende de:** —
-- **Ficheros:** `README.md`
+- **Ficheros:** `changes/T8-08-readme-final/borrador-readme.md`
 - **Pruebas:** REV-04
 - **Comando:** `npm run format:check`
 - **TDD:** no aplica: documentación sin código; la comprueba la revisión REV-04, no una prueba automática
 - **DoD:** §2, §3
-- **Hecho cuando:** las secciones de baja confianza, decisiones y supuestos, uso de asistentes de IA, qué se dejó fuera y qué haría con más tiempo están escritas según CA-2, CA-3 y CA-4, y el formato pasa. No se editan los apartados que tocan CHG-014 ni T5-06.
+- **Hecho cuando:** las secciones de baja confianza, decisiones y supuestos, uso de asistentes de IA, qué se dejó fuera y qué haría con más tiempo están escritas según CA-2, CA-3 y CA-4, en `borrador-readme.md` (el harness solo deja escribir `README.md` en completion, MVP_SCOPE §6.5), y el formato pasa; completion las copia al README. No se editan los apartados que tocan CHG-014 ni T5-06.
 
 ### P2 · Datos de entrega
 
