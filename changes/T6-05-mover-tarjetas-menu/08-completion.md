@@ -30,4 +30,4 @@ Ficha de TASK_BREAKDOWN marcada como hecha. `changes/INDEX.md` regenerado. El ar
 
 ## 7. Pull request
 
-Pendiente: título `feat(tablero): mover tarjetas con el menú «Mover a…» [T6-05]`.
+[PR 47](https://github.com/ec-dani/fusuma/pull/47): `feat(tablero): mover tarjetas con el menú «Mover a…» [T6-05]`.
