@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T00:06:21Z
 created_at: 2026-12-22T23:57:53Z
-updated_at: 2026-12-23T00:48:46Z
+updated_at: 2026-12-23T00:50:45Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-23T00:48:46Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Función `isLocalSupabaseUrl` | pending | — |
+| P1 | Función `isLocalSupabaseUrl` | done | #3 CHECK |
 | P2 | El script rechaza `fake` fuera de local | pending | — |
 
 ## Historial
