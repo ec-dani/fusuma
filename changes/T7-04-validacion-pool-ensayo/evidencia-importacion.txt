@@ -9,5 +9,3 @@ Sin guardar: 0
 Sin intentar: 0
 Corte: ninguno
 Duración: 736572 ms
-
-(stderr: 50 líneas classifier.call, todas result ok, attempt 1, errorCode null)
