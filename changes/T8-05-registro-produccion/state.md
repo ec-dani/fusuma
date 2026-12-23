@@ -4,7 +4,7 @@ title: "Despliegue de producción"
 type: docs
 level: light
 source: backlog
-phase: awaiting-approval
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t8-05-registro-produccion
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T13:22:40Z
 created_at: 2026-12-23T13:19:22Z
-updated_at: 2026-12-23T13:22:40Z
+updated_at: 2026-12-23T13:24:11Z
 ---
 # Estado del cambio
 
@@ -35,6 +35,7 @@ updated_at: 2026-12-23T13:22:40Z
 | --- | --- | --- | --- | --- |
 | 2026-12-23T13:19:22Z | — | specification | Claude | Cambio creado |
 | 2026-12-23T13:22:40Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación efd324e8) |
+| 2026-12-23T13:24:11Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 
 ## Bitácora
 
