@@ -23,7 +23,7 @@ Que la clave secreta (`service_role`) tenga en las tablas exactamente los privil
 | CA-2 | Dada la misma base, cuando se aplica la migración, entonces `service_role` no tiene `TRUNCATE` en ninguna de las cuatro tablas. | TP-04 | DB |
 | CA-3 | Dada una base en la que `service_role` tiene los privilegios por defecto de local, cuando se aplica la migración, entonces `anon` y `authenticated` conservan los privilegios que tenían (`authenticated` solo `SELECT`; `anon` ninguno) y `ticket_events` no cambia. | TP-04 | DB |
 | CA-4 | Dada la base local recreada con `supabase db reset` y el seed, cuando se ejecutan las pruebas de base de datos, entonces pasan todas, incluidas AT-35 (la clave secreta no puede modificar ni vaciar el historial) y AT-41 (el seed). | AT-35, AT-41 | DB |
-| CA-5 | Dado el seed ejecutado con la clave secreta sobre una base cuyos privilegios sobre `profiles` y `categories` son los mínimos de CA-1, cuando se ejecuta, entonces termina sin error y deja los perfiles y las categorías. | AT-41 | DB |
+| CA-5 | Dada la misma transacción, tras aplicar la migración, cuando se actúa como `service_role`, entonces un `upsert` de `profiles` y de `categories` y un `select` de `tickets` funcionan (lo que hacen el seed, la importación y el reintento). | TP-04, AT-41 | DB |
 | CA-6 | Dado DATA_MODEL §6, cuando se lee «Privilegios», entonces dice qué privilegios de tabla tiene `service_role` y por qué (lectura de `tickets` en importar y reintentar; `upsert` de `profiles` y `categories` en el seed). | REV | REV |
 
 ## 4. Decisiones de diseño
