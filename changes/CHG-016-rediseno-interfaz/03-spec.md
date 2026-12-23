@@ -32,9 +32,9 @@ Pasar la interfaz de HTML semántico casi sin estilo a una herramienta de soport
 ### P2 · Cabecera, shell y avisos
 
 - **Depende de:** P1
-- **Ficheros:** `src/components/app-header.tsx`, `src/components/authenticated-shell.tsx`, `src/components/notice.tsx`, `tests/unit/components/app-header.test.ts`, `tests/unit/components/authenticated-shell.test.ts`, `tests/unit/components/notice.test.ts`
+- **Ficheros:** `src/components/app-header.tsx`, `src/components/authenticated-shell.tsx`, `src/components/notice.tsx`, `src/components/brand.tsx`, `src/components/nav-links.tsx`, `src/components/nav-links-view.tsx`, `tests/unit/components/nav-links.test.ts`, `tests/unit/components/app-header.test.ts`, `tests/unit/components/authenticated-shell.test.ts`, `tests/unit/components/notice.test.ts`
 - **Pruebas:** TP-26
-- **Comando:** `npm run test:unit -- tests/unit/components/app-header.test.ts tests/unit/components/authenticated-shell.test.ts tests/unit/components/notice.test.ts`
+- **Comando:** `npm run test:unit -- tests/unit/components/app-header.test.ts tests/unit/components/authenticated-shell.test.ts tests/unit/components/notice.test.ts tests/unit/components/nav-links.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
 - **Hecho cuando:** cabecera fija con logotipo SVG en línea, navegación por rol con enlace activo (`aria-current="page"`), iniciales, nombre y rol truncables y «Cerrar sesión»; `<main id="contenido">` con padding responsive; `Notice` con su `role` y prefijo en texto e icono decorativo `aria-hidden`.

@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: chg-016-rediseno-interfaz
 security_review: not-required
-current_task: ""
+current_task: P2
 request_spec_sha256: a1388c57c8cacf78ce15c1e8e09bdcb8b1406ce3b71ac5928c4942fd6e9623e5
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T10:10:46Z
+updated_at: 2026-12-23T10:14:16Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-23T10:10:46Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Tokens de diseño, tipografía de sistema y layout raíz | done | #4 CHECK |
-| P2 | Cabecera, shell y avisos | pending | — |
+| P2 | Cabecera, shell y avisos | green | #6 GREEN |
 | P3 | Tablero responsive, tarjeta y menú «Mover a…» en popover | pending | — |
 | P4 | Arrastrar y soltar con `@dnd-kit/core` | pending | — |
 | P5 | Administración: cabecera, KPI, resumen, filtros y lista en tarjetas | pending | — |
@@ -45,3 +45,5 @@ updated_at: 2026-12-23T10:10:46Z
 ## Bitácora
 
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
+
+- 2026-12-23T10:14:13Z · P2: el mock de next/navigation de authenticated-shell.test.ts añade usePathname porque la cabecera ahora incluye la navegación con enlace activo; no cambia ninguna aserción. nav-links.test.ts y los ficheros nuevos brand/nav-links entran en P2.
