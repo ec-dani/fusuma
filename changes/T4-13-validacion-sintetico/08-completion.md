@@ -31,4 +31,4 @@ Ficha de T4-13 con `**Estado:** hecha` y criterios marcados. Contribuye al hito 
 
 ## 7. Pull request
 
-Pendiente: se abre tras el permiso de Dani para el push.
+https://github.com/ec-dani/fusuma/pull/52 · «docs(clasificador): primera validación con el conjunto sintético [T4-13]».
