@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: t7-04-validacion-pool-ensayo
 security_review: not-required
-current_task: ""
+current_task: P1
 request_spec_sha256: ae1746ad243ccf881af653679ab4a4e7294630131856ea2b132cfd18cb591945
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T08:31:16Z
 created_at: 2026-12-23T08:28:52Z
-updated_at: 2026-12-23T08:35:45Z
+updated_at: 2026-12-23T08:37:34Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-23T08:35:45Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Comparación del pool con la base local (`compare:pool`) | pending | — |
+| P1 | Comparación del pool con la base local (`compare:pool`) | red | #1 RED |
 | P2 | Ejecución real única y ensayo local | pending | — |
 
 ## Historial
