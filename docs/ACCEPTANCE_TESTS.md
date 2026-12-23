@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.5, 22/12/2026 (CHG-013: DM-11: AT-01 sin botón, AT-20 con el menú, criterios de salida sin T7-01). v1.4, 19/12/2026 (producción se detecta con `VERCEL_ENV` en AT-43, DP-04; duración en el informe de AT-05, DP-10) |
+| Estado | Borrador v1.6, 23/12/2026 (T8-05: AT-40 pide que el informe de la importación real incluya y anote la duración, en lugar de exigir menos de 2 minutos, DA-4 de CHG-013). v1.5, 22/12/2026 (CHG-013: DM-11: AT-01 sin botón, AT-20 con el menú, criterios de salida sin T7-01). v1.4, 19/12/2026 (producción se detecta con `VERCEL_ENV` en AT-43, DP-04; duración en el informe de AT-05, DP-10) |
 | Fuentes | [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md); [DATA_MODEL](DATA_MODEL.md); [AI_SPECIFICATION](AI_SPECIFICATION.md); [SECURITY_SPEC](SECURITY_SPEC.md) |
 
 43 pruebas de aceptación cubren los 40 requisitos funcionales obligatorios y recomendados y los no funcionales verificables. 40 son automáticas y se ejecutan en cada push sin llamar al modelo real (AT-11 tiene además una parte EVAL). Las otras 3 (AT-38, AT-39 y AT-40) usan el modelo real o el entorno de producción y se ejecutan antes de entregar.
@@ -97,7 +97,7 @@
 | --- | --- | --- | --- |
 | AT-38 | EVAL | **Cuando** se ejecuta la evaluación con los 32 casos sintéticos, **entonces** el acierto es ≥ 90 % y las 3 inyecciones se clasifican por su contenido. | RF-11, objetivo de precisión |
 | AT-39 | EVAL | **Cuando** se clasifica el pool con el modelo real, **entonces** coincide en ≥ 45 de 50 con `analisis/06-revision-emails.md` y `MAIL-017` sale en `acceso`. | Objetivo de precisión |
-| AT-40 | SMOKE | **Dado** el despliegue en Vercel, **entonces** la URL pública carga; los cinco usuarios inician sesión; hay 50 tickets y ninguno «Sin clasificar»; cada responsable ve solo los suyos; un movimiento persiste tras recargar (y se deshace después); la importación real tardó menos de 2 minutos según su informe; y las cabeceras de seguridad están presentes. | RF-06, RNF-04, RNF-06, RNF-10, RNF-14 |
+| AT-40 | SMOKE | **Dado** el despliegue en Vercel, **entonces** la URL pública carga; los cinco usuarios inician sesión; hay 50 tickets y ninguno «Sin clasificar»; cada responsable ve solo los suyos; un movimiento persiste tras recargar (y se deshace después); el informe de la importación real incluye su duración, que se anota (si pasa de 2 minutos solo por el ritmo del plan gratuito, no bloquea: DA-4 de CHG-013); y las cabeceras de seguridad están presentes. | RF-06, RNF-04, RNF-06, RNF-10, RNF-14 |
 
 ## 9. Matriz de trazabilidad
 
