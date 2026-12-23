@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: chg-014-proveedor-openai-filtro
 security_review: required
-current_task: P2
+current_task: ""
 request_spec_sha256: 5160361cdb9100c43281cc291e5a208dc706234ae1a601159680f427efe0585d
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T01:00:32Z
 created_at: 2026-12-22T23:27:58Z
-updated_at: 2026-12-23T01:27:41Z
+updated_at: 2026-12-23T01:30:37Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-23T01:27:41Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Fijar OpenAI en el Gateway | done | #4 CHECK |
-| P2 | El 400 de filtro de contenido es `refused` | green | #6 GREEN |
+| P2 | El 400 de filtro de contenido es `refused` | done | #8 CHECK |
 | P3 | Ritmo de llamadas del clasificador | pending | — |
 | P4 | Los scripts leen `CLASSIFIER_RATE_PER_MINUTE` | pending | — |
 | P5 | Comprobación con el modelo real (SYN-30 y MAIL-017) | pending | — |
