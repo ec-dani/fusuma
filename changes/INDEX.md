@@ -66,6 +66,7 @@
 | [T8-01](T8-01-supabase-produccion-y-migraciones/state.md) | Supabase de producción y migraciones (T8-01 y T8-02) | done | https://github.com/ec-dani/fusuma/pull/53 |
 | [T8-04](T8-04-region-vercel-produccion/state.md) | Configuración de Vercel para producción | done | — |
 | [T8-05](T8-05-registro-produccion/state.md) | Despliegue de producción | done | https://github.com/ec-dani/fusuma/pull/56 |
+| [T8-08](T8-08-readme-final/state.md) | README final y entrega | done | https://github.com/ec-dani/fusuma/pull/57 |
 
 ## Progreso del backlog
 
@@ -78,5 +79,5 @@
 | F5. Email import pipeline | 6 | 6 (T5-01, T5-02, T5-03, T5-04, T5-05, T5-06) | 0 |
 | F6. Frontend | 13 | 11 (T6-01, T6-02, T6-03, T6-04, T6-05, T6-06, T6-07, T6-08, T6-09, T6-10, T6-12) | 0 |
 | F7. Integration & quality | 5 | 2 (T7-04, T7-05) | 0 |
-| F8. Production deployment | 9 | 7 (T8-01, T8-02, T8-03, T8-04, T8-05, T8-06, T8-07) | 0 |
+| F8. Production deployment | 9 | 8 (T8-01, T8-02, T8-03, T8-04, T8-05, T8-06, T8-07, T8-08) | 0 |
 | F9. Opcionales (C) | 3 | 0 | 0 |
