@@ -50,6 +50,7 @@
 | [T4-09](T4-09-classifier-synthetic-cases/state.md) | Conjunto sintético de 32 casos | done | https://github.com/ec-dani/fusuma/pull/25 |
 | [T4-10](T4-10-eval-classifier/state.md) | Script de evaluación `eval:classifier` | done | https://github.com/ec-dani/fusuma/pull/32 |
 | [T4-12](T4-12-modelo-gateway/state.md) | Elección del modelo (D-07) | done | https://github.com/ec-dani/fusuma/pull/42 |
+| [T4-13](T4-13-validacion-sintetico/state.md) | Primera validación con el conjunto sintético | done | https://github.com/ec-dani/fusuma/pull/52 |
 | [T5-02](T5-02-servicio-importacion-acciones/state.md) | Servicio de importación | done | https://github.com/ec-dani/fusuma/pull/37 |
 | [T5-03](T5-03-import-emails-cli/state.md) | CLI `import:emails` | done | https://github.com/ec-dani/fusuma/pull/40 |
 | [T5-06](T5-06-guarda-importacion-clasificador-falso/state.md) | El script de importación rechaza el clasificador falso fuera de local | done | https://github.com/ec-dani/fusuma/pull/49 |
@@ -69,7 +70,7 @@
 | F1. Foundation & tooling | 11 | 10 (T1-01, T1-02, T1-03, T1-04, T1-05, T1-06, T1-07, T1-09, T1-10, T1-11) | 0 |
 | F2. Database & authentication | 14 | 14 (T2-01, T2-02, T2-03, T2-04, T2-05, T2-06, T2-07, T2-08, T2-09, T2-10, T2-11, T2-12, T2-13, T2-14) | 0 |
 | F3. Ticket domain | 12 | 10 (T3-01, T3-02, T3-03, T3-05, T3-06, T3-07, T3-08, T3-09, T3-10, T3-11) | 0 |
-| F4. AI classification | 13 | 12 (T4-01, T4-02, T4-03, T4-04, T4-05, T4-06, T4-07, T4-08, T4-09, T4-10, T4-11, T4-12) | 0 |
+| F4. AI classification | 13 | 13 (T4-01, T4-02, T4-03, T4-04, T4-05, T4-06, T4-07, T4-08, T4-09, T4-10, T4-11, T4-12, T4-13) | 0 |
 | F5. Email import pipeline | 6 | 6 (T5-01, T5-02, T5-03, T5-04, T5-05, T5-06) | 0 |
 | F6. Frontend | 13 | 11 (T6-01, T6-02, T6-03, T6-04, T6-05, T6-06, T6-07, T6-08, T6-09, T6-10, T6-12) | 0 |
 | F7. Integration & quality | 5 | 0 | 0 |

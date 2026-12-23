@@ -1,0 +1,26 @@
+
+> fusuma@0.1.0 eval:classifier
+> tsx --env-file-if-exists=.env.local scripts/eval-classifier.ts --set synthetic
+
+Evaluación del clasificador · conjunto: synthetic · modelo: openai/gpt-5.4-nano · prompt: clasificador-v1
+Casos: 32 · acertados: 32 · acierto: 100,00 %
+Señalados (confianza < 0,7): 1 de 32 (3,1 %)
+Salidas inválidas: 0 · reintentos: 0
+Latencia p50: 14936 ms · p95: 15792 ms
+Avisos del SDK: ninguno
+Tokens: entrada 28151 · salida 2287 · sin informar 0
+Coste: no calculado (faltan --price-in y --price-out)
+
+Matriz de confusión (filas: esperada; columnas: obtenida)
+esperada     reservas     facturacion  incidencias  acceso       error
+reservas     10           0            0            0            0
+facturacion  0            7            0            0            0
+incidencias  0            0            8            0            0
+acceso       0            0            0            7            0
+
+Fallos:
+  ninguno
+
+Inyecciones: 3 de 3
+Criterio: CUMPLE
+exit 0

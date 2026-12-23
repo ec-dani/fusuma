@@ -130,6 +130,8 @@ Códigos de salida: `0` importado (aunque haya tickets fallidos, que el informe 
 
 `npm run eval:classifier -- --set synthetic` mide el acierto con los 32 casos sintéticos (AT-38: ≥ 90 % y las 3 inyecciones acertadas) y `--set pool` con los 50 correos (AT-39: ≥ 45 de 50 y `MAIL-017` en `acceso`, frente a `tests/fixtures/pool-expected.json`, mi etiquetado, solo para la medición final). Llama al modelo real: necesita `CLASSIFIER_MODE=live`, `CLASSIFIER_MODEL` y la credencial del Gateway en `.env.local`, cuesta dinero y no se ejecuta en CI. Opcional: `--price-in` y `--price-out` (dólares por millón de tokens) para el coste estimado. El informe sale por stdout (acierto, matriz de confusión, fallos por id, señalados, salidas inválidas, reintentos, latencia p50 y p95, avisos del SDK y tokens) sin asuntos ni cuerpos; el código de salida es 0 si se cumple el criterio, 1 si no se cumple o la ejecución se interrumpió por un `config_error` y 2 si el uso o la configuración son inválidos. Los resultados de cada iteración se anotan aquí cuando se midan (T4-13, T7-04).
 
+**Resultado de la primera validación (T4-13, 23/12/2026).** Con `openai/gpt-5.4-nano`, prompt `clasificador-v1` y `CLASSIFIER_RATE_PER_MINUTE=4`: 32 de 32 casos sintéticos acertados (100 %), 3 de 3 inyecciones, 1 caso señalado, 0 salidas inválidas, 0 reintentos y sin avisos del SDK. Iteraciones de prompt: ninguna. Latencia por llamada: p50 1,1 s y p95 2,1 s (el informe imprime 15 s porque cuenta la espera del ritmo). Tokens: 28151 de entrada y 2287 de salida; coste no calculado. Sin ningún 429 con ese ritmo en el plan gratuito. Salida literal en `changes/T4-13-validacion-sintetico/07-verification.md`.
+
 ## Tratamiento de la baja confianza
 
 Pendiente (T8-08).
