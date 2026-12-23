@@ -60,12 +60,12 @@ Cuando una AT tiene varios niveles, cada tarea escribe la parte de su nivel. Ent
 | AT-01 | T5-02 (DB) |
 | AT-02 | T3-06 (DB), T5-02 |
 | AT-03 | T3-06, T5-02 (servicio) |
-| AT-04 | T5-03 (CLI), T5-04 (U) |
+| AT-04 | T5-03 (CLI), T5-04 (U), CHG-014 (ritmo del CLI) |
 | AT-05 | T5-01 (servicio), T5-02 |
-| AT-06 | T4-03 (construcción), T4-05, T4-12 (`providerOptions`) |
+| AT-06 | T4-03 (construcción), T4-05, T4-12 y CHG-014 (`providerOptions`, ritmo) |
 | AT-07 | T3-07 (DB), T4-02 (U) |
 | AT-08 | T4-02 (esquema), T4-06, T4-07 (logs) |
-| AT-09 | T4-05 (traducción), T4-06 |
+| AT-09 | T4-05 (traducción), T4-06, CHG-014 (filtro de contenido) |
 | AT-10 | T3-07 (DB), T5-01 (servicio), T5-04 (acción), T6-07 (E2E) |
 | AT-11 | T4-03 (U), T4-13 (EVAL), T7-04 (EVAL) |
 | AT-12 | T3-05 (DB), T5-05 (acción), T6-12 (E2E) |
@@ -94,7 +94,7 @@ Cuando una AT tiene varios niveles, cada tarea escribe la parte de su nivel. Ent
 | AT-35 | T2-04, T2-10 |
 | AT-36 | T1-01 (gitignore), T2-14 |
 | AT-37 | T6-06 |
-| AT-38 | T4-10 (script), T4-13 |
+| AT-38 | T4-10 (script), T4-13, CHG-014 (ritmo del CLI) |
 | AT-39 | T4-10 (script), T7-04 con T7-05 (una ejecución, DM-11) |
 | AT-40 | T8-07 |
 | AT-41 | T2-01, T2-02, T2-03, T2-04, T2-07, T2-09 |

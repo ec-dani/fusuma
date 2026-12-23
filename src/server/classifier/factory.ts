@@ -3,6 +3,7 @@ import type { Classifier } from "./contract";
 import { createFakeClassifier } from "./fake";
 import { createLiveClassifier, type LiveConfig, type LiveDeps } from "./live";
 import { createAttemptLogger, createWarningLogger, type LogSink } from "./log";
+import { isValidPerMinute, withPacing } from "./pacing";
 import { PROMPT_VERSION } from "./prompt";
 import { withRetries } from "./retry";
 
@@ -14,6 +15,8 @@ export type ClassifierFactoryDeps = {
   random?: () => number;
   now?: () => number;
   sink?: LogSink;
+  /** Ritmo opcional (CHG-014): solo lo pasan los scripts; el modo fake lo ignora. */
+  perMinute?: number;
 };
 
 const realSleep = (ms: number) =>
@@ -27,6 +30,9 @@ export function createClassifier(
   config: ClassifierConfig,
   deps: ClassifierFactoryDeps = {},
 ): Classifier {
+  if (deps.perMinute !== undefined && !isValidPerMinute(deps.perMinute)) {
+    throw new RangeError("perMinute debe ser un entero de 1 a 60.");
+  }
   const sleep = deps.sleep ?? realSleep;
   if (config.mode === "fake") {
     return createFakeClassifier({}, { sleep });
@@ -40,7 +46,11 @@ export function createClassifier(
       onWarnings: createWarningLogger({ modelId: config.model }, deps.sink),
     },
   );
-  return withRetries(live, {
+  const paced =
+    deps.perMinute === undefined
+      ? live
+      : withPacing(live, { perMinute: deps.perMinute, sleep, now });
+  return withRetries(paced, {
     sleep,
     random: deps.random ?? Math.random,
     now,
