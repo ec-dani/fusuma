@@ -15,7 +15,7 @@ Pasar la interfaz de HTML semántico casi sin estilo a una herramienta de soport
 | CA-3 | Dado cualquier componente rediseñado, cuando se renderiza, entonces las marcas «Reasignado», «Sin clasificar» y «Baja confianza» y el estado se leen como texto; se conservan el enlace «Saltar al contenido», los textos de navegación y de prueba («Tablero», «Administración», «Nuevo ticket», «Cerrar sesión», «Volver al tablero», «Volver a la lista», «Correo», «Clasificación», «Historial», «Mover a…»), `role="alert"`/`role="status"` con su prefijo y las tablas con `<caption>` y `scope`. | TP-26 y las pruebas de componentes existentes | U |
 | CA-4 | Dado el código de la interfaz, entonces ningún componente usa `dangerouslySetInnerHTML`, asuntos y cuerpos conservan `whitespace-pre-wrap` y `break-words`, y `layout.tsx` no carga fuentes remotas (el build pasa sin red). | TP-26, TP-15 | U |
 | CA-5 | Dado el seed local, en modo claro y oscuro, cuando se recorren login, tablero, detalle, administración, alta, error y 404 a 360, 390, 768, 1024, 1280 y 1440 px, entonces ninguna pantalla tiene desplazamiento horizontal fuera del carril del tablero móvil y de las tablas, y los controles miden al menos 40 px de alto en móvil. | REV-11 | REV |
-| CA-6 | Dado el cambio terminado, entonces `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run test:unit` y `npm run build` pasan, sin dependencias nuevas ni cambios en `src/server/**`, `src/domain/**` ni `supabase/**`. | VER-01 a VER-07 | REV |
+| CA-6 | Dado el cambio terminado, entonces `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run test:unit` y `npm run build` pasan, sin dependencias nuevas ni cambios en `src/server/**`, `src/domain/**` ni `supabase/**`. | REV-11 | REV |
 
 ## 3. Tareas
 
@@ -91,11 +91,11 @@ Pasar la interfaz de HTML semántico casi sin estilo a una herramienta de soport
 
 ### P8 · Revisión responsive y de contraste
 
-- **Depende de:** P2 a P7
+- **Depende de:** P2, P3, P4, P5, P6, P7
 - **Ficheros:** `changes/CHG-016-rediseno-interfaz/07-verification.md`
 - **Pruebas:** REV-11
 - **Comando:** `npm run build` y medición manual con el seed local
-- **TDD:** no aplica (revisión manual con evidencia en texto)
+- **TDD:** no aplica: revisión manual con evidencia en texto
 - **DoD:** §2
 - **Hecho cuando:** la salida literal de la medición de REV-11 está en `07-verification.md` y cada desbordamiento encontrado se ha corregido con su prueba en la tarea correspondiente.
 
@@ -111,9 +111,9 @@ Pasar la interfaz de HTML semántico casi sin estilo a una herramienta de soport
 
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
-| FUNCTIONAL_REQUIREMENTS | v1.5 | pendiente | RF-18: arrastre como segunda vía junto al menú; cita TP-25 |
-| ARCHITECTURE | v1.6 | pendiente | §2, fila UI: `@dnd-kit/core` desde CHG-016 |
-| TEST_PLAN | v1.12 | pendiente | TP-25 (arrastre), TP-26 (contratos de la interfaz) y REV-11 (revisión responsive) |
+| `docs/FUNCTIONAL_REQUIREMENTS.md` | v1.5 | pendiente | RF-18: arrastre como segunda vía junto al menú; cita TP-25 |
+| `docs/ARCHITECTURE.md` | v1.6 | pendiente | §2, fila UI: `@dnd-kit/core` desde CHG-016 |
+| `docs/TEST_PLAN.md` | v1.12 | pendiente | TP-25 (arrastre), TP-26 (contratos de la interfaz) y REV-11 (revisión responsive) |
 
 ## 6. Decisiones abiertas
 
