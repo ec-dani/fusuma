@@ -202,3 +202,63 @@ describe("eval-classifier: error inesperado", () => {
     );
   });
 });
+
+describe("eval-classifier: ritmo CLASSIFIER_RATE_PER_MINUTE", () => {
+  function capture() {
+    const seen: Array<number | undefined> = [];
+    const out: string[] = [];
+    const err: string[] = [];
+    const deps = {
+      createClassifier: (
+        _config: unknown,
+        options: { perMinute?: number },
+      ): Classifier => {
+        seen.push(options.perMinute);
+        const answer = oracle(loadSyntheticCases());
+        return { classify: async (input) => answer(input.subject) };
+      },
+      stdout: (text: string) => void out.push(text),
+      stderr: (text: string) => void err.push(text),
+    };
+    return { deps, seen, out, err };
+  }
+
+  it("AT-38 con la variable válida pasa perMinute al clasificador", async () => {
+    const run = capture();
+
+    const code = await main(
+      ["--set", "synthetic"],
+      { ...ENV, CLASSIFIER_RATE_PER_MINUTE: "4" },
+      run.deps as never,
+    );
+
+    expect(code).toBe(0);
+    expect(run.seen).toEqual([4]);
+  });
+
+  it("AT-38 sin la variable no hay ritmo", async () => {
+    const run = capture();
+
+    await main(["--set", "synthetic"], ENV, run.deps as never);
+
+    expect(run.seen).toEqual([undefined]);
+  });
+
+  it.each(["0", "61", "4.5", " 4", "04", "", "cuatro"])(
+    "AT-38 el valor %j sale con 2 nombrando solo la variable y sin llamar al clasificador",
+    async (value) => {
+      const run = capture();
+
+      const code = await main(
+        ["--set", "synthetic"],
+        { ...ENV, CLASSIFIER_RATE_PER_MINUTE: value },
+        run.deps as never,
+      );
+
+      expect(code).toBe(2);
+      expect(run.err.join("")).toContain("CLASSIFIER_RATE_PER_MINUTE");
+      expect(run.seen).toEqual([]);
+      expect(run.out.join("")).toBe("");
+    },
+  );
+});

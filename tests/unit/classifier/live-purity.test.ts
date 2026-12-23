@@ -24,14 +24,14 @@ describe("Pureza del intento real (ARCHITECTURE §4)", () => {
     expect(source).not.toMatch(/\bimport\s*\(/);
   });
 
-  it("AT-06 provider-options.ts no importa nada y fija gateway.disallowPromptTraining a true", async () => {
+  it("AT-06 provider-options.ts no importa nada y fija gateway.disallowPromptTraining a true y only a openai", async () => {
     const source = readFileSync(file("provider-options.ts"), "utf8");
 
     expect(importSpecifiers(source)).toEqual([]);
     const options =
       await import("../../../src/server/classifier/provider-options");
     expect(options.PROVIDER_OPTIONS).toEqual({
-      gateway: { disallowPromptTraining: true },
+      gateway: { disallowPromptTraining: true, only: ["openai"] },
     });
   });
 });
