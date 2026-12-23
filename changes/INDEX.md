@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T7-04](T7-04-validacion-pool-ensayo/state.md) | Validación con el pool (AT-39) | feature | awaiting-approval | — | — | `t7-04-validacion-pool-ensayo` |
+| [T7-04](T7-04-validacion-pool-ensayo/state.md) | Validación con el pool (AT-39) | feature | implementation | — | — | `t7-04-validacion-pool-ensayo` |
 
 ## Cambios cerrados
 
