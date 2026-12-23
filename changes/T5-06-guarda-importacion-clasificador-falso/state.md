@@ -4,7 +4,7 @@ title: "El script de importación rechaza el clasificador falso fuera de local"
 type: feature
 level: full
 source: backlog
-phase: completion
+phase: done
 blocked: false
 blocked_reason: ""
 branch: t5-06-guarda-importacion-clasificador-falso
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T00:06:21Z
 created_at: 2026-12-22T23:57:53Z
-updated_at: 2026-12-23T01:54:04Z
+updated_at: 2026-12-23T02:00:50Z
 ---
 # Estado del cambio
 
@@ -40,6 +40,7 @@ updated_at: 2026-12-23T01:54:04Z
 | 2026-12-23T00:48:46Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-23T00:55:13Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-23T01:54:04Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-23T02:00:50Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
