@@ -32,4 +32,4 @@ Fichas de T7-04 y T7-05 con `**Estado:** hecha` y casillas marcadas, salvo la l√
 
 ## 7. Pull request
 
-Pendiente: se abre tras el permiso de Dani para el push.
+https://github.com/ec-dani/fusuma/pull/55
