@@ -8,7 +8,6 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T4-13](T4-13-validacion-sintetico/state.md) | Primera validación con el conjunto sintético | feature | completion | — | — | `t4-13-validacion-sintetico` |
 
 ## Cambios cerrados
 
@@ -50,6 +49,7 @@
 | [T4-09](T4-09-classifier-synthetic-cases/state.md) | Conjunto sintético de 32 casos | done | https://github.com/ec-dani/fusuma/pull/25 |
 | [T4-10](T4-10-eval-classifier/state.md) | Script de evaluación `eval:classifier` | done | https://github.com/ec-dani/fusuma/pull/32 |
 | [T4-12](T4-12-modelo-gateway/state.md) | Elección del modelo (D-07) | done | https://github.com/ec-dani/fusuma/pull/42 |
+| [T4-13](T4-13-validacion-sintetico/state.md) | Primera validación con el conjunto sintético | done | https://github.com/ec-dani/fusuma/pull/52 |
 | [T5-02](T5-02-servicio-importacion-acciones/state.md) | Servicio de importación | done | https://github.com/ec-dani/fusuma/pull/37 |
 | [T5-03](T5-03-import-emails-cli/state.md) | CLI `import:emails` | done | https://github.com/ec-dani/fusuma/pull/40 |
 | [T5-06](T5-06-guarda-importacion-clasificador-falso/state.md) | El script de importación rechaza el clasificador falso fuera de local | done | https://github.com/ec-dani/fusuma/pull/49 |
