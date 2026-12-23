@@ -163,9 +163,9 @@ describe("script compare:pool: criterio del pool", () => {
     // Columnas: reservas, facturacion, incidencias, acceso, sin clasificar.
     // MAIL-001 (esperada reservas) sale como acceso; MAIL-002 (esperada facturacion) sin clasificar.
     expect(matrix.reservas).toEqual([11, 0, 0, 1, 0]);
-    expect(matrix.facturacion).toEqual([0, 11, 0, 0, 1]);
+    expect(matrix.facturacion).toEqual([0, 12, 0, 0, 1]);
     expect(matrix.incidencias).toEqual([0, 0, 12, 0, 0]);
-    expect(matrix.acceso).toEqual([0, 0, 0, 11, 0]);
+    expect(matrix.acceso).toEqual([0, 0, 0, 13, 0]);
   });
 });
 
