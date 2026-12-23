@@ -1704,6 +1704,8 @@ Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende 
 
 #### T8-01 · Proyecto Supabase de producción
 
+**Estado:** hecha el 23/12/2026 (cambio `changes/T8-01-supabase-produccion-y-migraciones/`; hecha a mano por Dani, evidencia en `evidencia-produccion.md`; proyecto creado el 21/12/2026 en `eu-central-1`).
+
 Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T2-06** (DM-11)
 
 **Referencias:** ARCHITECTURE §8 · SECURITY_SPEC §2 · DEPLOYMENT_PLAN §5 · DP-11 · R-01
@@ -1725,6 +1727,8 @@ Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T2-06** (DM-11)
 **Cubre:** RNF-06, SEC-05
 
 #### T8-02 · Migraciones en producción
+
+**Estado:** pendiente de dos confirmaciones de Dani (cambio `changes/T8-01-supabase-produccion-y-migraciones/`). Hecho: las diez migraciones aplicadas en producción (las nueve primeras y `service_role_table_privileges` de CHG-015, el 23/12/2026), `migration list --remote` igual que en local, TP-04 en solo lectura contra producción con sus diferencias resueltas o registradas (`evidencia-produccion.md`). Pendiente: salida literal de `signUp` rechazado (VER-08) y confirmar que nada se creó desde el panel.
 
 Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T8-01**
 
