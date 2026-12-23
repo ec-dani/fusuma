@@ -4,7 +4,7 @@ title: "Validación con el pool (AT-39)"
 type: feature
 level: light
 source: backlog
-phase: completion
+phase: done
 blocked: false
 blocked_reason: ""
 branch: t7-04-validacion-pool-ensayo
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T08:31:16Z
 created_at: 2026-12-23T08:28:52Z
-updated_at: 2026-12-23T13:00:05Z
+updated_at: 2026-12-23T13:01:36Z
 ---
 # Estado del cambio
 
@@ -42,6 +42,7 @@ updated_at: 2026-12-23T13:00:05Z
 | 2026-12-23T12:21:01Z | verification | completion | Claude | Criterios de salida comprobados |
 | 2026-12-23T12:49:52Z | completion | verification | Claude | Integrado main (T8-01): repetir verify sobre el commit final |
 | 2026-12-23T13:00:05Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-23T13:01:36Z | completion | done | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
