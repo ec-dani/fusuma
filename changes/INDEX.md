@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T8-04](T8-04-region-vercel-produccion/state.md) | Configuración de Vercel para producción | chore | verification | — | — | `t8-04-region-vercel-produccion` |
+| [T8-04](T8-04-region-vercel-produccion/state.md) | Configuración de Vercel para producción | chore | completion | — | — | `t8-04-region-vercel-produccion` |
 
 ## Cambios cerrados
 
@@ -65,5 +65,5 @@
 | F5. Email import pipeline | 5 | 5 (T5-01, T5-02, T5-03, T5-04, T5-05) | 0 |
 | F6. Frontend | 13 | 6 (T6-01, T6-02, T6-03, T6-04, T6-09, T6-10) | 0 |
 | F7. Integration & quality | 5 | 0 | 0 |
-| F8. Production deployment | 9 | 0 | 1 (T8-04) |
+| F8. Production deployment | 9 | 1 (T8-04) | 0 |
 | F9. Opcionales (C) | 3 | 0 | 0 |

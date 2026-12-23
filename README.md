@@ -98,7 +98,18 @@ Todos comparten la contraseña de `DEMO_PASSWORD` (en local, la que pongas en `.
 
 **Motivo:** admite salida estructurada, su coste estimado es bajo (unos 0,06 USD por cada 50 correos, a confirmar en la validación) y su encaje con el plan gratuito del Gateway está pendiente de comprobar en T4-13. Los correos llevan datos personales, así que cada llamada envía `providerOptions.gateway.disallowPromptTraining: true`: el Gateway solo enruta a proveedores que no entrenan con los datos, y si ninguno lo cumple responde 400, que el clasificador trata como error de configuración y detiene el lote. Se descartó un modelo gratuito de otro creador porque registra prompts y respuestas para mejorar sus productos.
 
-**Pendiente:** la validación con el modelo real (acierto sobre el conjunto sintético y el pool, comprobación del idioma y del coste real) la hace T4-13 con la clave de Dani, y se anota aquí. El límite de gasto o alerta en el Gateway (VER-03) lo configura Dani.
+**Pendiente:** la validación con el modelo real (acierto sobre el conjunto sintético y el pool, comprobación del idioma y del coste real) la hace T4-13 con la clave de Dani, y se anota aquí. El límite de gasto del Gateway (VER-03) está fijado en 5 USD (véase «Despliegue: regiones y gasto»).
+
+## Despliegue: regiones y gasto
+
+| Pieza | Valor |
+| --- | --- |
+| Base de datos y Auth | Supabase, plan Free, región `eu-central-1` (Frankfurt) |
+| Funciones de Vercel | Región `fra1` (Frankfurt), fijada en `vercel.json`: la más cercana a Supabase, para no añadir una travesía transatlántica a cada consulta. Hobby admite una sola región y, por defecto, usaría `iad1`. |
+| Modelo | `openai/gpt-5-mini` por Vercel AI Gateway, autenticado por OIDC en Vercel (sin `AI_GATEWAY_API_KEY`) |
+| Control de gasto | Límite de 5 USD en AI Gateway |
+
+El proyecto Free de Supabase se pausa tras una semana sin actividad. Si la URL no responde, hay que restaurarlo desde el panel de Supabase.
 
 ## Diseño del prompt y del esquema
 
