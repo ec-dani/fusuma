@@ -10,10 +10,13 @@ const signOut = vi.fn();
 beforeEach(() => {
   vi.resetModules();
   vi.doMock("@/server/actions/auth", () => ({ signOut }));
+  // La navegación marca el enlace activo con la ruta actual (CHG-016).
+  vi.doMock("next/navigation", () => ({ usePathname: () => "/admin" }));
 });
 
 afterEach(() => {
   vi.doUnmock("@/server/actions/auth");
+  vi.doUnmock("next/navigation");
 });
 
 async function header(fullName: string, role: "admin" | "owner") {
@@ -73,7 +76,25 @@ describe("AppHeader", () => {
     expect(buttons).toHaveLength(1);
     expect((buttons[0] as Found).props.type).toBe("submit");
     expect(renderToStaticMarkup(tree)).toMatch(
-      /<button[^>]*type="submit"[^>]*>Cerrar sesión<\/button>/,
+      /<button[^>]*type="submit"[^>]*>[\s\S]*Cerrar sesión[\s\S]*<\/button>/,
     );
+  });
+
+  it("TP-26 la cabecera muestra la marca con logotipo decorativo, las iniciales y la navegación del rol", async () => {
+    const admin = renderToStaticMarkup(await header("Lucía Admin", "admin"));
+    expect(admin).toContain("Fusuma");
+    expect(admin).toContain("Mesa de soporte");
+    expect(admin).toMatch(/<svg[^>]*aria-hidden="true"/);
+    expect(admin).toMatch(/>LA</);
+    expect(admin).toMatch(/<nav[^>]*aria-label="Principal"/);
+    expect(admin).toContain("Administración");
+    expect(admin).toContain("Nuevo ticket");
+    expect(admin).toMatch(/<a[^>]*href="\/admin"[^>]*aria-current="page"/);
+
+    const owner = renderToStaticMarkup(
+      await header("Marc Responsable", "owner"),
+    );
+    expect(owner).toContain("Tablero");
+    expect(owner).not.toContain("Nuevo ticket");
   });
 });

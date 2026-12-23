@@ -24,6 +24,11 @@ describe("Notice", () => {
     expect(render("success", "Guardado")).toContain("Hecho");
   });
 
+  it("TP-26 el aviso lleva un icono decorativo oculto a los lectores de pantalla", () => {
+    for (const kind of ["error", "info", "success"] as const)
+      expect(render(kind, "Texto")).toMatch(/<svg[^>]*aria-hidden="true"/);
+  });
+
   it("TP-11 el aviso muestra su texto escapado, nunca como HTML", () => {
     const html = render("error", "<script>alert(1)</script>");
     expect(html).toContain("&lt;script&gt;");
