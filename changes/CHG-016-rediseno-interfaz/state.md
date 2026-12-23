@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: chg-016-rediseno-interfaz
 security_review: not-required
-current_task: P2
+current_task: P3
 request_spec_sha256: a1388c57c8cacf78ce15c1e8e09bdcb8b1406ce3b71ac5928c4942fd6e9623e5
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T10:14:16Z
+updated_at: 2026-12-23T10:17:10Z
 ---
 # Estado del cambio
 
@@ -26,8 +26,8 @@ updated_at: 2026-12-23T10:14:16Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Tokens de diseño, tipografía de sistema y layout raíz | done | #4 CHECK |
-| P2 | Cabecera, shell y avisos | green | #6 GREEN |
-| P3 | Tablero responsive, tarjeta y menú «Mover a…» en popover | pending | — |
+| P2 | Cabecera, shell y avisos | done | #8 CHECK |
+| P3 | Tablero responsive, tarjeta y menú «Mover a…» en popover | in-progress | — |
 | P4 | Arrastrar y soltar con `@dnd-kit/core` | pending | — |
 | P5 | Administración: cabecera, KPI, resumen, filtros y lista en tarjetas | pending | — |
 | P6 | Detalle del ticket, historial, clasificación y acciones | pending | — |
