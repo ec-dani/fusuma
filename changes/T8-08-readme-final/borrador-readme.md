@@ -119,3 +119,52 @@ Fuentes: `changes/T8-05-registro-produccion/evidencia-produccion.md` (rama `t8-0
 > **Incidente durante el despliegue.** La primera alta manual en producción quedó «Sin clasificar» porque `CLASSIFIER_MODEL` en Production tenía un valor antiguo (`openai/gpt-5-mini`); se corrigió y se redesplegó. El ticket quedó «Sin clasificar» con el botón «Reintentar», como está previsto.
 >
 > **Para un uso real** (SECURITY_SPEC §5), con datos que no son ficticios faltaría: un acuerdo de tratamiento de datos con el proveedor del modelo, decidir la región de procesamiento, una política de retención de los tickets y minimizar más el texto que se envía al modelo.
+
+---
+
+# P3 · Cierre de la entrega
+
+## REV-01 · Revisión del historial de `main` (23/12/2026, sobre `origin/main`)
+
+Resultado de `git log origin/main --first-parent`: 56 commits, todos fusiones squash de un PR con el formato `tipo(ámbito): descripción [id]`.
+
+- **Con id, uno por PR:** 55 de 56. El id del título es el de la tarea o el del cambio (`CHG-xxx`).
+- **Sin id:** `fcdcd08 chore(agents): cambiar modelo del agente a sonnet (#6)`, un ajuste manual de Dani de la configuración de los agentes (20/12/2026); se hizo a mano y sin cambio del harness.
+- **Cambios agrupados**, con las tareas citadas en el cuerpo del PR y detalladas en `changes/`: `T2-01` (con T2-02 y T2-03, PR 11) y `T2-04` (con T2-05 y T2-06, PR 18), que son la excepción de DM-10 que REV-01 admite; **y además** `T3-06` (con T3-08 y T4-11, PR 27), `T6-03` (con T2-14, PR 36) y `T7-04` (con T7-05, PR 55), agrupados con la aprobación de Dani para ahorrar puertas de aprobación, que REV-01 no recoge todavía.
+
+**Conclusión:** REV-01 se cumple con tres desviaciones que hay que decir: el commit #6, y tres cambios agrupados fuera de la excepción literal de DM-10. Propuesta (DA-6 en `08-completion.md`): anotarlo en el README, en una frase de «Decisiones ante ambigüedades» o de «Uso de asistentes de IA», y no reescribir el historial.
+
+Texto propuesto para el README, al final de «Uso de asistentes de IA»:
+
+> **Historial.** `main` tiene un commit por PR, con el id de la tarea o del cambio en el título. Cinco PR agrupan varias tareas, con las tareas citadas en el cuerpo del PR (T2-01, T2-04, T3-06, T6-03 y T7-04), y un commit inicial de configuración no lleva id.
+
+## Lista de ACCEPTANCE_TESTS §10, a marcar en completion
+
+| Casilla | Estado hoy | Evidencia |
+| --- | --- | --- |
+| CI en verde: pruebas U, DB y E2E | Comprobar la CI de `main` el día de cerrar | `gh run list --branch main` |
+| AT-38 y AT-39 con el modelo y el prompt finales; resultado en el README | Cumple | README (T4-13 y T7-04) |
+| Producción desplegada con el seed y el pool importado | Cumple | `evidencia-produccion.md` §3 y §5 |
+| AT-40 en verde sobre la URL pública | Cumple **a mano**, sin prueba automática | `evidencia-produccion.md` §6 |
+| README completo según el §8 del enunciado | Cumple tras copiar este borrador | REV-04 |
+
+## Texto para el correo de entrega (lo copia Dani; este cambio no lo envía)
+
+> **Asunto:** Entrega de la prueba técnica: mesa de soporte con clasificación automática
+>
+> Hola:
+>
+> Adjunto la entrega.
+>
+> - **URL pública:** https://fusuma-rho.vercel.app (50 correos ya importados y clasificados; cinco usuarios demo, credenciales aparte).
+> - **Repositorio:** https://github.com/ec-dani/fusuma. El README explica el arranque local, el modelo elegido, el prompt y el esquema, la baja confianza, las decisiones ante ambigüedades, el uso de asistentes de IA, lo que se dejó fuera y lo que se haría con más tiempo.
+> - **Resultados del clasificador** (`openai/gpt-5.4-nano`): 32 de 32 casos sintéticos y 50 de 50 correos del pool.
+>
+> **Dos cosas que conviene saber:**
+>
+> 1. **Pausa de Supabase.** El proyecto usa el plan gratuito de Supabase, que lo pausa tras 7 días sin actividad. Si la URL no responde, avisadme y lo restauro desde el panel.
+> 2. **Importación lenta en el plan gratuito.** Los 50 correos tardaron 12 min 18 s, no menos de 2 minutos (RNF-10), por el límite de peticiones por minuto del plan gratuito del Gateway.
+>
+> Un saludo.
+
+(Si Dani quiere el correo en otra forma, el texto se ajusta; el README ya recoge los mismos datos.)
