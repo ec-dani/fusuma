@@ -23,7 +23,7 @@ Pasar la interfaz de HTML semántico casi sin estilo a una herramienta de soport
 
 - **Depende de:** —
 - **Ficheros:** `src/app/globals.css`, `src/app/layout.tsx`, `tests/unit/components/ui-contracts.test.ts`
-- **Pruebas:** TP-26
+- **Pruebas:** TP-26, TP-15
 - **Comando:** `npm run test:unit -- tests/unit/components/ui-contracts.test.ts`
 - **TDD:** obligatorio
 - **DoD:** §2, §3.3
