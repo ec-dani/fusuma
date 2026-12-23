@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: chg-016-rediseno-interfaz
 security_review: not-required
-current_task: P6
+current_task: P7
 request_spec_sha256: a1388c57c8cacf78ce15c1e8e09bdcb8b1406ce3b71ac5928c4942fd6e9623e5
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T10:47:03Z
+updated_at: 2026-12-23T10:54:26Z
 ---
 # Estado del cambio
 
@@ -30,8 +30,8 @@ updated_at: 2026-12-23T10:47:03Z
 | P3 | Tablero responsive, tarjeta y menú «Mover a…» en popover | done | #12 CHECK |
 | P4 | Arrastrar y soltar con `@dnd-kit/core` | done | #16 CHECK |
 | P5 | Administración: cabecera, KPI, resumen, filtros y lista en tarjetas | done | #20 CHECK |
-| P6 | Detalle del ticket, historial, clasificación y acciones | in-progress | — |
-| P7 | Login, alta manual, error y 404 | pending | — |
+| P6 | Detalle del ticket, historial, clasificación y acciones | done | #24 CHECK |
+| P7 | Login, alta manual, error y 404 | in-progress | — |
 | P8 | Revisión responsive y de contraste | pending | — |
 
 ## Historial
