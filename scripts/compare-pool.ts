@@ -145,6 +145,7 @@ export async function main(
       failures.push(
         `  ${item.id} esperada ${item.expected} · obtenida ${column}`,
       );
+    // `evaluatePoolCriterion` solo mira `ok` y `category`: el resto es relleno de tipo, no medidas.
     outcomes.push({
       id: item.id,
       expected: item.expected,

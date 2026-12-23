@@ -7,6 +7,20 @@
 Resultado de `node scripts/harness/cli.ts verify T7-04`. El bloque lo escribe el CLI.
 
 <!-- harness:gates:start -->
+| Gate | Comando | Resultado | Duración (s) |
+| --- | --- | --- | --- |
+| typecheck | `npm run typecheck` | ok | 35.2 |
+| lint | `npm run lint` | ok | 52.2 |
+| format | `npm run format:check` | ok | 27.6 |
+| unit | `npm run test:unit` | ok | 116.2 |
+| db | `npm run test:db` | ok | 904.8 |
+| e2e | `npm run test:e2e` | no aplica | 0 |
+| build | `npm run build` | ok | 107.4 |
+| audit | `npm audit --audit-level=high` | ok | 20.6 |
+| harness-tests | `node --test (sin pruebas afectadas)` | no aplica | 0 |
+| harness | `node scripts/harness/cli.ts check --change T7-04` | ok | 7.7 |
+
+Commit verificado: `ae659beb2944` · Árbol limpio: sí · Fecha (UTC): 2026-12-23T10:00:39Z
 <!-- harness:gates:end -->
 
 ## 2. Criterios de aceptación

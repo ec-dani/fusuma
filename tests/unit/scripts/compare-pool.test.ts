@@ -142,18 +142,30 @@ describe("script compare:pool: criterio del pool", () => {
     expect(s.stdout()).toContain("MAIL-001 esperada");
   });
 
-  it("AT-39 la matriz cuenta cada obtenida por su esperada", async () => {
-    const s = setup(rowsWith({ "MAIL-001": wrong("MAIL-001") }));
+  it("AT-39 la matriz coloca cada confusión en su fila esperada y su columna obtenida", async () => {
+    const s = setup(
+      rowsWith({
+        "MAIL-001": wrong("MAIL-001"),
+        "MAIL-002": { model_category_code: null, status: null },
+      }),
+    );
 
     await main([], s.env, s.deps);
 
-    const rows = s.stdout().split("\n");
-    const header = rows.findIndex((line) => line.startsWith("esperada"));
-    const total = rows
-      .slice(header + 1, header + 5)
-      .flatMap((line) => line.trim().split(/\s+/).slice(1).map(Number))
-      .reduce((sum, n) => sum + n, 0);
-    expect(total).toBe(50);
+    const lines = s.stdout().split("\n");
+    const header = lines.findIndex((line) => line.startsWith("esperada"));
+    const matrix = Object.fromEntries(
+      lines.slice(header + 1, header + 5).map((line) => {
+        const [name, ...cells] = line.trim().split(/\s+/);
+        return [name, cells.map(Number)];
+      }),
+    ) as Record<string, number[]>;
+    // Columnas: reservas, facturacion, incidencias, acceso, sin clasificar.
+    // MAIL-001 (esperada reservas) sale como acceso; MAIL-002 (esperada facturacion) sin clasificar.
+    expect(matrix.reservas).toEqual([11, 0, 0, 1, 0]);
+    expect(matrix.facturacion).toEqual([0, 11, 0, 0, 1]);
+    expect(matrix.incidencias).toEqual([0, 0, 12, 0, 0]);
+    expect(matrix.acceso).toEqual([0, 0, 0, 11, 0]);
   });
 });
 

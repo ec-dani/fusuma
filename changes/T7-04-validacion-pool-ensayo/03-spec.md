@@ -47,6 +47,16 @@ La duración no bloquea (DM-11): con ritmo de 4 por minuto la importación tarda
 - **DoD:** §2, §3.3, §3.6
 - **Hecho cuando:** con el candado de la base local tomado, `supabase db reset` y seed (con la migración de CHG-015 en `main`), una única `npm run import:emails` en `live` con salida a fichero, `npm run compare:pool` en 0 y los logs revisados (CA-3 a CA-5); evidencias guardadas literales y sin contenido de correos.
 
+### P3 · Matriz de confusión comprobada celda a celda (hallazgo I1 del revisor)
+
+- **Depende de:** P1
+- **Ficheros:** `tests/unit/scripts/compare-pool.test.ts`, `scripts/compare-pool.ts`
+- **Pruebas:** AT-39
+- **Comando:** `npm run test:unit -- tests/unit/scripts/compare-pool.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.3
+- **Hecho cuando:** la prueba de la matriz comprueba la fila esperada y la columna obtenida de una confusión y de un ticket sin clasificar, y `compare-pool.ts` comenta que `evaluatePoolCriterion` solo usa `ok` y `category`.
+
 ## 4. Fuera de alcance
 
 - Mejorar el prompt o el esquema, o repetir AT-38 o la importación: si el pool no llega al criterio se para y decide Dani (DA-2).

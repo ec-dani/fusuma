@@ -4,7 +4,7 @@ title: "Validación con el pool (AT-39)"
 type: feature
 level: light
 source: backlog
-phase: verification
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: t7-04-validacion-pool-ensayo
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T08:31:16Z
 created_at: 2026-12-23T08:28:52Z
-updated_at: 2026-12-23T10:00:18Z
+updated_at: 2026-12-23T10:24:40Z
 ---
 # Estado del cambio
 
@@ -36,6 +36,7 @@ updated_at: 2026-12-23T10:00:18Z
 | 2026-12-23T08:31:16Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación ae1746ad) |
 | 2026-12-23T08:35:45Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-23T10:00:18Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-23T10:24:40Z | verification | implementation | Claude | Hallazgo I1 del code-reviewer: la matriz de compare:pool solo se probaba por su suma; se comprueba celda a celda |
 
 ## Bitácora
 
