@@ -43,4 +43,4 @@ CHG-016 no tiene ficha propia en TASK_BREAKDOWN. La ficha T6-05 (ya hecha) recib
 
 Título: `feat(interfaz): rediseño de la interfaz y arrastre en el tablero [CHG-016]`
 
-Enlace: pendiente de abrir (con el permiso de Dani).
+Enlace: https://github.com/ec-dani/fusuma/pull/54
