@@ -27,7 +27,7 @@ Dejar en el repositorio el registro de lo que Dani hizo a mano en producción el
 
 - **Depende de:** —
 - **Ficheros:** `changes/T8-05-registro-produccion/evidencia-produccion.md`
-- **Pruebas:** VER-08, TP-03, VER-06, AT-40
+- **Pruebas:** VER-08, TP-03, VER-06, AT-40, VER-01
 - **Comando:** `node scripts/harness/cli.ts check --change T8-05`
 - **TDD:** no aplica: es un registro de evidencia sin código.
 - **DoD:** §2.1
@@ -41,7 +41,7 @@ Dejar en el repositorio el registro de lo que Dani hizo a mano en producción el
 - **Comando:** `node scripts/harness/cli.ts check --change T8-05`
 - **TDD:** no aplica: solo texto de especificación.
 - **DoD:** §2.1
-- **Hecho cuando:** DEPLOYMENT_PLAN §6, AT-40 y los criterios de T7-04 y T8-06 de TASK_BREAKDOWN dicen lo de CA-7 y CA-8, cada documento sube su versión con su línea de cambio, y RNF-10 queda igual.
+- **Hecho cuando:** DEPLOYMENT_PLAN §6, AT-40 y los criterios de T7-04 y T8-06 de TASK_BREAKDOWN dicen lo de CA-7 y CA-8, DEPLOYMENT_PLAN y ACCEPTANCE_TESTS suben su versión con su línea de cambio, y RNF-10 queda igual.
 
 ### P3 · Fichas y registro del proyecto
 
@@ -67,7 +67,8 @@ Dejar en el repositorio el registro de lo que Dani hizo a mano en producción el
 | --- | --- | --- | --- |
 | `docs/DEPLOYMENT_PLAN.md` | v1.4 | v1.5 | §6, fila del pool de 50 correos: la duración se anota y no bloquea por el ritmo del plan gratuito (DA-4 de CHG-013). |
 | `docs/ACCEPTANCE_TESTS.md` | v1.5 | v1.6 | AT-40: el informe de la importación real incluye la duración, que se anota; ya no se exige menos de 2 minutos. |
-| `docs/TASK_BREAKDOWN.md` | v1.8 | v1.9 | Criterios de T7-04 y T8-06 sin «< 120 s» y marca de estado de T1-08, T8-02, T8-03, T8-05, T8-06 y T8-07. |
+
+`docs/TASK_BREAKDOWN.md` también cambia (criterios de T7-04 y T8-06 sin «< 120 s» y marca de estado de las seis fichas), pero es de registro: no sube versión ni entra en el hash.
 
 ## 6. Decisiones abiertas
 
@@ -77,6 +78,6 @@ Dejar en el repositorio el registro de lo que Dani hizo a mano en producción el
 
 > **DA-3.** No existe una prueba automática de AT-40 en `tests/smoke/` (solo `TP-20`) y ninguna tarea la escribe. **Propuesta:** hacer AT-40 a mano con los mismos criterios, registrarlo en texto y dejar la automatización como mejora posterior a la entrega, porque un spec que inicie sesión con cinco usuarios y mueva tarjetas en producción es un cambio de código aparte. Alternativa: cambio ligero en `tests/smoke` antes de la entrega.
 
-> **DA-4.** Producción tiene 52 tickets, no 50: los 50 de correo y los 2 manuales de prueba («prueba» y «No puedo acceder a mi cuenta»), y el segundo lleva dos eventos del movimiento de AT-40. **Propuesta:** dejarlos y anotarlo (AT-40 dice «50 tickets»), porque borrarlos obligaría a tocar eventos inmutables (SEC-04, INV-09). Alternativa: que Dani los quite a mano desde el panel antes de la entrega, sabiendo que habría que tratar sus eventos.
+> **DA-4.** Producción tiene 52 tickets, no 50: los 50 de correo y los 2 manuales de prueba («prueba» y «No puedo acceder a mi cuenta»), y el segundo lleva dos eventos del movimiento de AT-40. **Propuesta:** dejarlos y anotarlo (AT-40 dice «50 tickets»), porque borrarlos obligaría a tocar eventos inmutables (INV-09). Alternativa: que Dani los quite a mano desde el panel antes de la entrega, sabiendo que habría que tratar sus eventos.
 
 > **DA-5.** Los datos de T1-08 (despliegue del esqueleto en verde sin variables y secretas solo en Production) son lo que Dani dijo en el hilo, sin captura ni salida que el agente pueda comprobar. **Propuesta:** marcar T1-08 como hecha registrando que es declarado por Dani. Alternativa: dejar T1-08 sin marcar hasta tener una captura del panel en texto.
