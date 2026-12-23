@@ -8,7 +8,6 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T8-04](T8-04-region-vercel-produccion/state.md) | Configuración de Vercel para producción | chore | completion | — | — | `t8-04-region-vercel-produccion` |
 
 ## Cambios cerrados
 
@@ -53,6 +52,7 @@
 | [T6-01](T6-01-layout-autenticado-y-login/state.md) | Layout autenticado y utilidades de presentación | done | https://github.com/ec-dani/fusuma/pull/39 |
 | [T6-03](T6-03-ci-e2e-y-bundle/state.md) | Arnés E2E y job de CI | done | https://github.com/ec-dani/fusuma/pull/36 |
 | [T6-04](T6-04-pantallas-lectura/state.md) | Tablero de solo lectura | done | https://github.com/ec-dani/fusuma/pull/41 |
+| [T8-04](T8-04-region-vercel-produccion/state.md) | Configuración de Vercel para producción | done | — |
 
 ## Progreso del backlog
 
