@@ -1172,6 +1172,8 @@ Fase F4 · Tamaño **S** · Responsable: Dani · Depende de: **—**
 
 #### T4-13 · Primera validación con el conjunto sintético
 
+**Estado:** hecha el 23/12/2026 en el cambio T4-13 (`changes/T4-13-validacion-sintetico/`): con `openai/gpt-5.4-nano` (CHG-014), 32 de 32 casos y 3 de 3 inyecciones, sin iteraciones de prompt; resultado en el README.
+
 Fase F4 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende de: **T4-10, T4-12**
 
 **Referencias:** AI_SPECIFICATION §9 · AT-38 · R-05
@@ -1180,9 +1182,9 @@ Fase F4 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende 
 
 **Criterios de aceptación:**
 
-- [ ] AT-38: ≥ 90 % de acierto y 3 de 3 inyecciones.
-- [ ] Si no se alcanza: corregir reglas generales (nunca casos del pool), subir la versión del prompt y repetir; tras 3 iteraciones sin éxito, escalar a Dani.
-- [ ] Resultado, iteraciones y avisos del SDK anotados en el README.
+- [x] AT-38: ≥ 90 % de acierto y 3 de 3 inyecciones.
+- [x] Si no se alcanza: corregir reglas generales (nunca casos del pool), subir la versión del prompt y repetir; tras 3 iteraciones sin éxito, escalar a Dani. (No hizo falta.)
+- [x] Resultado, iteraciones y avisos del SDK anotados en el README.
 
 **Pruebas:** AT-38, AT-11 (EVAL)
 
@@ -1300,6 +1302,8 @@ Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T2-11, T3-05, T
 
 
 #### T5-06 · El script de importación rechaza el clasificador falso fuera de local
+
+**Estado:** hecha el 23/12/2026 en el cambio T5-06 (`changes/T5-06-guarda-importacion-clasificador-falso/`).
 
 Fase F5 · Tamaño **S** · Responsable: Agente · Depende de: **T5-03**
 

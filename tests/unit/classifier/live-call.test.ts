@@ -57,7 +57,7 @@ describe("Intento real: la llamada a AI SDK", () => {
     expect(JSON.stringify(call.prompt)).not.toContain("t-7");
   });
 
-  it("AT-06 cada llamada, también la de un reintento, lleva gateway.disallowPromptTraining a true y ningún parámetro de muestreo", async () => {
+  it("AT-06 cada llamada, también la de un reintento, lleva gateway.disallowPromptTraining a true, only a openai y ningún parámetro de muestreo", async () => {
     const model = mockModel();
     const classifier = createLiveClassifier(
       { model, reasoning: "low" },
@@ -70,7 +70,7 @@ describe("Intento real: la llamada a AI SDK", () => {
     expect(model.doGenerateCalls).toHaveLength(2);
     for (const call of model.doGenerateCalls) {
       expect(call.providerOptions).toEqual({
-        gateway: { disallowPromptTraining: true },
+        gateway: { disallowPromptTraining: true, only: ["openai"] },
       });
       expect(call.temperature).toBeUndefined();
       expect(call.topP).toBeUndefined();

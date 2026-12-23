@@ -2,12 +2,15 @@
 // Ejecuta exactamente el mismo servicio que la acción del administrador (`importEmails`, T5-02),
 // pero con su propio cliente de sistema y su propio clasificador. Usa la clave secreta del entorno
 // (AD-05): nunca la imprime, y dice contra qué proyecto escribe. Sin `server-only` ni `next/*`.
-// Códigos de salida: 0 importado, 1 corte por `config_error`, 2 uso, entorno o error del servicio.
+// Códigos de salida: 0 importado, 1 corte por `config_error`, 2 uso, entorno o error del servicio, o
+// clasificador `fake` contra una base que no es local (T5-06: sin forma de saltarlo).
 import { createClient } from "@supabase/supabase-js";
 import { pathToFileURL } from "node:url";
 import type { Classifier } from "../src/server/classifier/contract";
 import { createClassifier } from "../src/server/classifier/factory";
 import type { LogSink } from "../src/server/classifier/log";
+import { parseRatePerMinute } from "../src/server/classifier/pacing";
+import { isLocalSupabaseUrl } from "../src/server/config/local-target";
 import {
   ConfigError,
   type ClassifierConfig,
@@ -31,7 +34,7 @@ type Dependencies = {
   createDb: (target: { url: string; secretKey: string }) => ImportDb;
   createClassifier: (
     config: ClassifierConfig,
-    deps: { sink: LogSink },
+    deps: { sink: LogSink; perMinute?: number },
   ) => Classifier;
   run: (deps: ImportDeps, emails: unknown) => Promise<ImportResult>;
   loadPool: () => unknown;
@@ -94,6 +97,27 @@ export async function main(
     return 2;
   }
 
+  // T5-06 (DM-11): el clasificador falso nunca escribe en una base que no sea local. Sin valores.
+  if (
+    config.classifier.mode === "fake" &&
+    !isLocalSupabaseUrl(config.supabase.url)
+  ) {
+    deps.stderr(
+      "Importación rechazada: el clasificador falso solo se admite con una base local. Revisa CLASSIFIER_MODE y NEXT_PUBLIC_SUPABASE_URL.\n",
+    );
+    return 2;
+  }
+
+  let perMinute: number | undefined;
+  try {
+    perMinute = parseRatePerMinute(env.CLASSIFIER_RATE_PER_MINUTE);
+  } catch {
+    deps.stderr(
+      "Configuración no válida. Revisa: CLASSIFIER_RATE_PER_MINUTE.\n",
+    );
+    return 2;
+  }
+
   // Antes de escribir nada: solo el origen, sin usuario, clave ni ruta de la URL.
   deps.stdout(`Destino: ${new URL(config.supabase.url).origin}\n`);
   try {
@@ -105,6 +129,7 @@ export async function main(
         }),
         classifier: deps.createClassifier(config.classifier, {
           sink: (line) => deps.stderr(`${line}\n`),
+          perMinute,
         }),
         concurrency: config.classifier.concurrency,
       },

@@ -270,6 +270,7 @@ Consecuencias que comprueban las pruebas: un responsable no ve tickets sin clasi
 **Privilegios:**
 
 - Tablas: `SELECT` para `authenticated`; nada para `anon`; `INSERT`, `UPDATE` y `DELETE` revocados de ambos.
+- Clave secreta (`service_role`): una migración le concede de forma explícita lo que usa el servidor, sin depender de los privilegios por defecto de la plataforma: `SELECT` en `tickets` (importar y reintentar leen los tickets pendientes) y `SELECT`, `INSERT` y `UPDATE` en `profiles` y `categories` (el `upsert` del seed). Se le retira `TRUNCATE` en las cuatro tablas. No usa `ticket_events` directamente: las filas las insertan las funciones `SECURITY DEFINER`. Los demás privilegios por defecto de la plataforma que la base local conserva no se prometen.
 - Funciones de usuario: `EXECUTE` solo para `authenticated`.
 - Funciones de sistema: `EXECUTE` solo para `service_role`; revocado de `public`, `anon` y `authenticated`.
 

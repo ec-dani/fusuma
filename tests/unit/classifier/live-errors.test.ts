@@ -24,9 +24,10 @@ function classify(model: Parameters<typeof createLiveClassifier>[0]["model"]) {
 function apiError(
   statusCode: number | undefined,
   responseHeaders?: Record<string, string>,
+  message: string = SECRET,
 ) {
   return new APICallError({
-    message: SECRET,
+    message,
     url: "https://gateway.example/v1",
     requestBodyValues: {},
     statusCode,
@@ -84,6 +85,52 @@ describe("Intento real: errores del SDK y del Gateway", () => {
     ["403", apiError(403), "config_error"],
     ["404", apiError(404), "config_error"],
     ["400", apiError(400), "config_error"],
+    [
+      "400 con el filtro de contenido del proveedor",
+      apiError(400, undefined, `${SECRET} content management policy`),
+      "refused",
+    ],
+    [
+      "400 con el filtro en mayúsculas",
+      apiError(400, undefined, `${SECRET} Content Management Policy`),
+      "refused",
+    ],
+    [
+      "400 con el filtro en el mensaje de la causa",
+      named("GatewayError", {
+        message: "otro texto",
+        cause: apiError(400, undefined, `${SECRET} content management policy`),
+      }),
+      "refused",
+    ],
+    [
+      "400 con el filtro en el mensaje propio y el estado en la causa",
+      Object.assign(new Error(`${SECRET} content management policy`), {
+        name: "GatewayError",
+        cause: apiError(400),
+      }),
+      "refused",
+    ],
+    [
+      "422 con el texto del filtro sigue siendo config_error",
+      apiError(422, undefined, `${SECRET} content management policy`),
+      "config_error",
+    ],
+    [
+      "400 con otro mensaje sigue siendo config_error",
+      apiError(400, undefined, `${SECRET} content_filter`),
+      "config_error",
+    ],
+    [
+      "400 sin mensaje sigue siendo config_error",
+      apiError(400, undefined, ""),
+      "config_error",
+    ],
+    [
+      "400 con mensaje que no es texto sigue siendo config_error",
+      named("GatewayError", { message: 42, statusCode: 400 }),
+      "config_error",
+    ],
     ["402", apiError(402), "config_error"],
     ["422", apiError(422), "config_error"],
     ["424", apiError(424), "config_error"],
