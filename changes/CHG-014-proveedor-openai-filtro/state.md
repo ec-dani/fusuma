@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T01:00:32Z
 created_at: 2026-12-22T23:27:58Z
-updated_at: 2026-12-23T01:15:50Z
+updated_at: 2026-12-23T01:19:31Z
 ---
 # Estado del cambio
 
@@ -25,7 +25,7 @@ updated_at: 2026-12-23T01:15:50Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
-| P1 | Fijar OpenAI en el Gateway | red | #1 RED |
+| P1 | Fijar OpenAI en el Gateway | green | #2 GREEN |
 | P2 | El 400 de filtro de contenido es `refused` | pending | — |
 | P3 | Ritmo de llamadas del clasificador | pending | — |
 | P4 | Los scripts leen `CLASSIFIER_RATE_PER_MINUTE` | pending | — |
