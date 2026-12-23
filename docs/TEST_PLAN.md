@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.11, 22/12/2026 (CHG-010: REV-03 cita también HV-10). v1.10, 22/12/2026 (T6-03: arnés de E2E en §2.1). v1.9, 21/12/2026 (CHG-009: TP-19, la suite entera es de la CI y en local se ejecuta lo afectado). v1.8, 20/12/2026 (T1-05: TP-21 para la validación de la configuración y `.env.example`). v1.7, 20/12/2026 (T1-04: §2.1 convenciones de los runners y de los títulos; TP-20 para la infraestructura de pruebas y REV-08 para la convención documentada). v1.6, 20/12/2026 (CHG-002: REV-07, instrucciones de las sesiones alineadas con DM-08 y ruta única de worktrees). v1.5, 19/12/2026 (CHG-001, alcance del MVP: AT-27 y la parte de confirmar de AT-28 pasan a T3-04 y T6-13, fuera del MVP; la parte de umbral de AT-28 en E2E pasa a T6-09; TP-08 y TP-09 fuera del MVP; T3-12 en TP-10, SEC-06 y SEC-15; excepción de DM-10 en REV-01; REV-05 y REV-06; §6 y §10 del MVP). v1.4, T1-01: VER-09 para la protección de `main` y REV-04 para la plantilla de PR, `docs/` y el README. v1.3, T1-09: TP-19 para la suite del harness y REV-03 para su validación manual. v1.2: §4 cita el índice de SECURITY_SPEC §10, DP-09) |
+| Estado | Borrador v1.12, 22/12/2026 (CHG-013: DM-11: TP-24 y REV-10; AT-01, AT-04 y AT-39 reasignadas; puerta de despliegue sin T7-01). v1.11, 22/12/2026 (CHG-010: REV-03 cita también HV-10). v1.10, 22/12/2026 (T6-03: arnés de E2E en §2.1). v1.9, 21/12/2026 (CHG-009: TP-19, la suite entera es de la CI y en local se ejecuta lo afectado). v1.8, 20/12/2026 (T1-05: TP-21 para la validación de la configuración y `.env.example`). v1.7, 20/12/2026 (T1-04: §2.1 convenciones de los runners y de los títulos; TP-20 para la infraestructura de pruebas y REV-08 para la convención documentada). v1.6, 20/12/2026 (CHG-002: REV-07, instrucciones de las sesiones alineadas con DM-08 y ruta única de worktrees). v1.5, 19/12/2026 (CHG-001, alcance del MVP: AT-27 y la parte de confirmar de AT-28 pasan a T3-04 y T6-13, fuera del MVP; la parte de umbral de AT-28 en E2E pasa a T6-09; TP-08 y TP-09 fuera del MVP; T3-12 en TP-10, SEC-06 y SEC-15; excepción de DM-10 en REV-01; REV-05 y REV-06; §6 y §10 del MVP). v1.4, T1-01: VER-09 para la protección de `main` y REV-04 para la plantilla de PR, `docs/` y el README. v1.3, T1-09: TP-19 para la suite del harness y REV-03 para su validación manual. v1.2: §4 cita el índice de SECURITY_SPEC §10, DP-09) |
 | Fuentes | [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) · [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) §9 |
 | Documentos relacionados | [MVP_SCOPE](MVP_SCOPE.md) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
@@ -57,10 +57,10 @@ Cuando una AT tiene varios niveles, cada tarea escribe la parte de su nivel. Ent
 
 | Prueba | Tareas que la escriben o ejecutan |
 | --- | --- |
-| AT-01 | T5-02 (DB), T6-11 (E2E) |
+| AT-01 | T5-02 (DB) |
 | AT-02 | T3-06 (DB), T5-02 |
 | AT-03 | T3-06, T5-02 (servicio) |
-| AT-04 | T5-03 (CLI), T5-04 (U), T6-11 (E2E) |
+| AT-04 | T5-03 (CLI), T5-04 (U) |
 | AT-05 | T5-01 (servicio), T5-02 |
 | AT-06 | T4-03 (construcción), T4-05, T4-12 (`providerOptions`) |
 | AT-07 | T3-07 (DB), T4-02 (U) |
@@ -95,7 +95,7 @@ Cuando una AT tiene varios niveles, cada tarea escribe la parte de su nivel. Ent
 | AT-36 | T1-01 (gitignore), T2-14 |
 | AT-37 | T6-06 |
 | AT-38 | T4-10 (script), T4-13 |
-| AT-39 | T4-10 (script), T7-04 |
+| AT-39 | T4-10 (script), T7-04 con T7-05 (una ejecución, DM-11) |
 | AT-40 | T8-07 |
 | AT-41 | T2-01, T2-02, T2-03, T2-04, T2-07, T2-09 |
 | AT-42 | T4-11 |
@@ -148,8 +148,10 @@ Cubren lo que las AT no cubren o lo cubren solo de forma indirecta. Los ids `TP`
 | TP-21 | U | La configuración valida todas las variables de ARCHITECTURE §7 según §7.1: obligatorias, forma, rangos y valores por defecto; un solo error nombra todas las variables que fallan y nunca incluye un valor; el esquema no importa `server-only` y el envoltorio sí; `register()` no arranca con configuración inválida y no valida durante el build; `.env.example` tiene todos los nombres de §7 y ningún valor. | ARCHITECTURE §7, §7.1 · SECURITY_SPEC §4 | T1-05 |
 | TP-22 | U | Contrato del clasificador (C-06): la entrada copia solo asunto y cuerpo; los seis códigos de error de AI_SPECIFICATION §7 con su política de reintento, `config_error` como único que detiene el lote y su mensaje breve fijo; la forma de los resultados correcto y de error; el contrato no importa AI SDK, Next ni `server-only`. | AI_SPECIFICATION §1, §7 · RF-07 · RN-09 | T4-01 |
 | TP-23 | U | Clasificador falso (C-07): programable por id de ticket, por asunto, por marcador del asunto y por escenario; con prioridad id de ticket, asunto, marcador, defecto; el defecto es una clasificación válida con confianza 0,95 y categoría determinista; un marcador o una regla inválidos dan `config_error`; cuenta las llamadas y guarda sus argumentos; simula latencia; el contrato no importa AI SDK, Next ni `server-only`. | ACCEPTANCE_TESTS §1 · AD-08 | T4-04 |
+| TP-24 | U | El script de importación termina con código 2, sin leer el pool ni escribir, si `CLASSIFIER_MODE=fake` y la base no es local; con base local o en `live` no cambia. | DM-11 · RF-06 | T5-06 |
 | REV-08 | Revisión | La convención de §2.1 (id al principio del título, extensiones, URL base y cómo ejecutar una sola prueba) está documentada aquí y resumida en el README con los cuatro comandos. | §1 (punto 4) · §2.1 | T1-04 |
 | REV-09 | Revisión | Dani ha revisado las etiquetas de los 32 casos sintéticos de `tests/fixtures/classifier-cases.json` (categoría, banda de confianza y regla de cada caso) y las da por buenas antes de T4-13; la evidencia es su confirmación copiada en `07-verification.md`. | AI_SPECIFICATION §9 · DP-14 · R-06 | T4-09 |
+| REV-10 | Revisión | El reparto de DM-11 está aplicado en MVP_SCOPE, TASK_BREAKDOWN, FUNCTIONAL_REQUIREMENTS, ACCEPTANCE_TESTS, TEST_PLAN, TRACEABILITY_MATRIX, IMPLEMENTATION_PLAN, DEPLOYMENT_PLAN, ARCHITECTURE y PRODUCT_SPEC sin contradicciones entre ellos. | MVP_SCOPE DM-11 | CHG-013 |
 
 ### 3.3 Pruebas propuestas para los opcionales
 
@@ -173,7 +175,7 @@ El índice de controles, con su origen en la especificación y el criterio de cr
 | SEC-04 | Historial de auditoría inmutable | **Crítico** | AT-35 | T2-05, T2-10 |
 | SEC-05 | Registro público desactivado | **Crítico** | AT-34, VER-08 | T2-01, T2-10, T8-01, T8-02 |
 | SEC-06 | Identidad verificada en servidor con `getClaims` y rol leído de `profiles` | **Crítico** | AT-33, TP-01, TP-10, TP-12 | T1-03, T2-11, T2-12, T3-10, T3-11, T3-12, T7-02 |
-| SEC-07 | Operaciones con la clave secreta o el modelo solo después de comprobar que es administrador | **Crítico** | AT-04, TP-10 | T2-11, T5-04, T5-05, T6-11, T7-02 |
+| SEC-07 | Operaciones con la clave secreta o el modelo solo después de comprobar que es administrador | **Crítico** | AT-04, TP-10 | T2-11, T5-04, T5-05, T7-02 |
 | SEC-08 | Secretos fuera del bundle del cliente y del repositorio | **Crítico** | AT-36, TP-15 | T1-01, T1-05, T2-14 |
 | SEC-09 | Secretos solo en el entorno Production; escaneo de secretos y push protection | **Crítico** | VER-01, VER-02 | T1-01, T8-04 |
 | SEC-10 | Defensa frente a inyección de prompt | **Crítico** | AT-06, AT-11, AT-38, AT-39, TP-13 | T4-03, T4-05, T4-09, T4-13, T7-04 |
@@ -209,7 +211,7 @@ SEC-09 es el único control crítico que se comprueba solo de forma manual (VER-
 | Cada push | Typecheck, lint, U, build, audit, AT-36, DB y E2E | Nada; informa |
 | PR hacia `main` | Lo mismo, como checks obligatorios | La fusión |
 | PR que cambia prompt, esquema del LLM, modelo u opciones | AT-38 en local con el modelo real; desde T7-04, también AT-39 | La fusión de ese PR |
-| Fin de F7 (H7) | T7-01 tres veces seguidas y ensayo general T7-05. TP-08, TP-09 y la auditoría T7-02 van después del MVP (DM-03) | El despliegue de producción, T8-05 (DM-04) |
+| Antes de desplegar (H7) | Una ejecución de CI en verde sobre `main` y el ensayo general T7-05. T7-01, TP-08, TP-09 y la auditoría T7-02 van después de la entrega (DM-03, DM-11) | El despliegue de producción, T8-05 |
 | Tras cada despliegue a producción | TP-03 y TP-04 contra producción, VER-01 a VER-06 y VER-08, AT-40 | La entrega |
 | Día de entrega | VER-07 | La entrega |
 
@@ -253,8 +255,8 @@ El método y los criterios están en [AI_SPECIFICATION](AI_SPECIFICATION.md) §9
 
 La aplicación, es decir, el MVP de [MVP_SCOPE](MVP_SCOPE.md), está lista para entregar cuando:
 
-- [ ] Las AT automáticas del MVP, las 40 salvo AT-27 y la parte de confirmar de AT-28, pasan en CI en tres ejecuciones seguidas (T7-01).
-- [ ] TP-01 a TP-18 y TP-20 a TP-23 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-09 hechas.
+- [ ] Las AT automáticas del MVP, las 40 salvo AT-27, la parte de confirmar de AT-28 y las partes E2E de AT-01 y AT-04 (T6-11), pasan en una ejecución de CI en verde sobre `main` (DM-11).
+- [ ] TP-01 a TP-18 y TP-20 a TP-24 en verde, salvo TP-08 y TP-09 (T7-03, fuera del MVP); VER-01 a VER-09 con evidencia; REV-01 a REV-10 hechas.
 - [ ] AT-38 ≥ 90 % con 3 de 3 inyecciones, y AT-39 ≥ 45 de 50 con `MAIL-017` en `acceso`.
 - [ ] AT-40 en verde sobre la URL pública.
 - [ ] Los controles críticos SEC-01 a SEC-11 tienen su prueba en verde o su verificación con evidencia.
