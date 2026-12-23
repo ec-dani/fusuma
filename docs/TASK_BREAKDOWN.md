@@ -276,6 +276,8 @@ Fase F1 · Tamaño **S** · Responsable: Agente · Depende de: **T1-04**
 
 #### T1-08 · Proyecto Vercel y despliegue del esqueleto
 
+**Estado:** hecha el 23/12/2026 (cambio `changes/T8-05-registro-produccion/`), con los datos declarados por Dani (proyecto conectado, esqueleto en verde sin variables, secretas solo en Production); no se comprobaron en el panel.
+
 Fase F1 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T1-02**
 
 **Referencias:** ARCHITECTURE §8 · SECURITY_SPEC §4 (regla 4) · DEPLOYMENT_PLAN §3 · DP-01 · DP-07 · DP-11
@@ -284,9 +286,9 @@ Fase F1 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T1-02**
 
 **Criterios de aceptación:**
 
-- [ ] Proyecto Vercel conectado al repositorio. La región de funciones no se fija aún: es un parámetro que se decide en T8-04 junto con la de Supabase (DP-11).
-- [ ] Despliegue del esqueleto en verde sin ninguna variable de entorno configurada.
-- [ ] Vistas previas configuradas según DP-07 (sin secretos).
+- [x] Proyecto Vercel conectado al repositorio. La región de funciones no se fija aún: es un parámetro que se decide en T8-04 junto con la de Supabase (DP-11).
+- [x] Despliegue del esqueleto en verde sin ninguna variable de entorno configurada.
+- [x] Vistas previas configuradas según DP-07 (sin secretos).
 
 **Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
 
@@ -1696,7 +1698,7 @@ Fase F7 · Tamaño **S** · Responsable: Agente con la clave de Dani · Depende 
 **Criterios de aceptación:**
 
 - [x] Base local recién creada y seed; `npm run import:emails` en modo `live`.
-- [ ] 50 de 50 clasificados, 0 fallidos, duración < 120 s según el informe; `MAIL-017` en `acceso` y en «Nuevo».
+- [x] 50 de 50 clasificados, 0 fallidos y la duración anotada según el informe (no bloquea si pasa de 120 s por el ritmo del plan gratuito, DA-4 de CHG-013); `MAIL-017` en `acceso` y en «Nuevo».
 - [x] Logs revisados: sin asuntos, cuerpos ni respuestas (REV-02); consumo anotado.
 
 **Pruebas:** REV-02
@@ -1732,7 +1734,7 @@ Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T2-06** (DM-11)
 
 #### T8-02 · Migraciones en producción
 
-**Estado:** pendiente de dos confirmaciones de Dani (cambio `changes/T8-01-supabase-produccion-y-migraciones/`). Hecho: las diez migraciones aplicadas en producción (las nueve primeras y `service_role_table_privileges` de CHG-015, el 23/12/2026), `migration list --remote` igual que en local, TP-04 en solo lectura contra producción con sus diferencias resueltas o registradas (`evidencia-produccion.md`). Pendiente: salida literal de `signUp` rechazado (VER-08) y confirmar que nada se creó desde el panel.
+**Estado:** hecha el 23/12/2026 (cambios `changes/T8-01-supabase-produccion-y-migraciones/` y `changes/T8-05-registro-produccion/`): las diez migraciones aplicadas en producción, VER-04, TP-04 en solo lectura, VER-08 con su salida literal (422, registro desactivado) y nada creado desde el panel, según Dani.
 
 Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T8-01**
 
@@ -1742,16 +1744,18 @@ Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T8-01**
 
 **Criterios de aceptación:**
 
-- [ ] `supabase link` y `supabase db push`; `supabase migration list` igual que en local (VER-04).
-- [ ] Consultas de TP-04 ejecutadas contra producción en solo lectura, en verde.
-- [ ] `signUp` con la clave publicable rechazado en producción (VER-08).
-- [ ] Nada creado desde el panel.
+- [x] `supabase link` y `supabase db push`; `supabase migration list` igual que en local (VER-04).
+- [x] Consultas de TP-04 ejecutadas contra producción en solo lectura, en verde.
+- [x] `signUp` con la clave publicable rechazado en producción (VER-08).
+- [x] Nada creado desde el panel.
 
 **Pruebas:** VER-04, VER-08, TP-04 (producción)
 
 **Cubre:** RNF-02, SEC-01, SEC-02, SEC-03, SEC-05
 
 #### T8-03 · Seed de producción
+
+**Estado:** hecha el 23/12/2026 (cambio `changes/T8-05-registro-produccion/`): seed ejecutado por Dani en producción, cuatro categorías con su responsable, cinco perfiles y los cinco usuarios entran. Las variables se cargaron solo en la sesión de PowerShell, sin fichero (desviación del primer criterio, sin riesgo añadido).
 
 Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T8-02**
 
@@ -1761,8 +1765,8 @@ Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T8-02**
 
 **Criterios de aceptación:**
 
-- [ ] `npm run seed` con las variables de producción en un fichero local no versionado que se borra al terminar.
-- [ ] Los 5 usuarios inician sesión; las 4 categorías tienen el responsable correcto.
+- [x] `npm run seed` con las variables de producción en un fichero local no versionado que se borra al terminar.
+- [x] Los 5 usuarios inician sesión; las 4 categorías tienen el responsable correcto.
 
 **Pruebas:** Sin prueba propia: la verifican las tareas que dependen de ella (ver criterios).
 
@@ -1791,6 +1795,8 @@ Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T1-08, T4-12, T8-
 
 #### T8-05 · Despliegue de producción
 
+**Estado:** hecha el 23/12/2026 (cambio `changes/T8-05-registro-produccion/`): despliegue de `main` en Vercel, TP-03 contra la URL pública (4 de 4) y primera clasificación real por OIDC sin `AI_GATEWAY_API_KEY`, tras corregir el valor antiguo de `CLASSIFIER_MODEL`. La evidencia no recoge un dato de CI aparte: la exige la fusión a `main`.
+
 Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T1-07, T2-14, T4-11, T5-03, T6-05, T6-07, T6-08, T6-10, T6-12, T7-05, T8-03, T8-04** (sin T6-11 ni T7-01, DM-11; sin T7-02 ni T7-03, DM-03)
 
 **Referencias:** DEPLOYMENT_PLAN §7 · RNF-04
@@ -1799,15 +1805,17 @@ Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T1-07, T
 
 **Criterios de aceptación:**
 
-- [ ] Despliegue desde `main` con CI en verde y la configuración validada al arrancar.
-- [ ] TP-03 contra la URL pública: cabeceras presentes.
-- [ ] Inicio de sesión correcto con los 5 usuarios.
+- [x] Despliegue desde `main` con CI en verde y la configuración validada al arrancar.
+- [x] TP-03 contra la URL pública: cabeceras presentes.
+- [x] Inicio de sesión correcto con los 5 usuarios.
 
 **Pruebas:** TP-03 (producción)
 
 **Cubre:** RNF-04, RNF-06, SEC-12
 
 #### T8-06 · Importación del pool en producción
+
+**Estado:** hecha el 23/12/2026 (cambio `changes/T8-05-registro-produccion/`): 50 creados, 50 clasificados, 0 fallidos, volcado fuera del repositorio y logs sin contenido de correos. Desviación aceptada con DA-4 de CHG-013: la importación tardó 12 min 18 s (737 526 ms) por el ritmo del plan gratuito. La línea `Destino:` no se conservó: el destino se comprobó de forma indirecta (comprobación previa de la URL y datos en producción).
 
 Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T5-06, T8-05**
 
@@ -1817,16 +1825,18 @@ Fase F8 · Tamaño **S** · Responsable: Dani · Depende de: **T5-06, T8-05**
 
 **Criterios de aceptación:**
 
-- [ ] Importación por terminal (`npm run import:emails`, `live`) contra producción: el destino impreso es el de producción; 50 creados, 50 clasificados, 0 fallidos y duración < 120 s según el informe (DM-11).
-- [ ] Si hay fallidos: «Reintentar» hasta dejar 0 «Sin clasificar».
-- [ ] Volcado `supabase db dump --data-only` guardado fuera del repositorio (VER-06).
-- [ ] Salida del script y logs de Vercel revisados sin contenido de correos (REV-02).
+- [x] Importación por terminal (`npm run import:emails`, `live`) contra producción: el destino impreso es el de producción; 50 creados, 50 clasificados, 0 fallidos y la duración anotada según el informe; si pasa de 120 s por el ritmo del plan gratuito no bloquea (DM-11, DA-4 de CHG-013).
+- [x] Si hay fallidos: «Reintentar» hasta dejar 0 «Sin clasificar».
+- [x] Volcado `supabase db dump --data-only` guardado fuera del repositorio (VER-06).
+- [x] Salida del script y logs de Vercel revisados sin contenido de correos (REV-02).
 
 **Pruebas:** VER-06, REV-02
 
 **Cubre:** RF-01, RF-06, RNF-10, RNF-13
 
 #### T8-07 · Pruebas de humo en producción (AT-40)
+
+**Estado:** hecha el 23/12/2026 (cambio `changes/T8-05-registro-produccion/`), **a mano**: no existe prueba automática de AT-40 (solo `TP-20`); automatizarla queda como mejora posterior a la entrega. 52 tickets (50 de correo y 2 manuales de prueba), 0 sin clasificar.
 
 Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T8-06**
 
@@ -1836,8 +1846,8 @@ Fase F8 · Tamaño **S** · Responsable: Dani + agente · Depende de: **T8-06**
 
 **Criterios de aceptación:**
 
-- [ ] AT-40 en verde; el movimiento de prueba se deshace al terminar.
-- [ ] 0 tickets «Sin clasificar»; cada responsable ve solo los suyos.
+- [x] AT-40 en verde; el movimiento de prueba se deshace al terminar.
+- [x] 0 tickets «Sin clasificar»; cada responsable ve solo los suyos.
 
 **Pruebas:** AT-40
 

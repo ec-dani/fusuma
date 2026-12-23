@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.4, 22/12/2026 (CHG-013: DM-11: el pool se importa por terminal). v1.3, 19/12/2026 (CHG-001, alcance del MVP: los pasos 1 a 4 de §7 empiezan en paralelo al cierre de la suite, DM-04; T7-02 y T7-03 no bloquean el despliegue, DM-03; despliegue de lo posterior al MVP, MR-03). v1.2: DP-13 decidida, sin mecanismo para mantener activo el proyecto, solo nota |
+| Estado | Borrador v1.5, 23/12/2026 (T8-05: la duración de la importación de producción se anota y no bloquea por el ritmo del plan gratuito, DA-4 de CHG-013). v1.4, 22/12/2026 (CHG-013: DM-11: el pool se importa por terminal). v1.3, 19/12/2026 (CHG-001, alcance del MVP: los pasos 1 a 4 de §7 empiezan en paralelo al cierre de la suite, DM-04; T7-02 y T7-03 no bloquean el despliegue, DM-03; despliegue de lo posterior al MVP, MR-03). v1.2: DP-13 decidida, sin mecanismo para mantener activo el proyecto, solo nota |
 | Fuentes | [ARCHITECTURE](ARCHITECTURE.md) §7, §8, §9 · [DATA_MODEL](DATA_MODEL.md) §7, §8 · [SECURITY_SPEC](SECURITY_SPEC.md) §4 · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) AT-40 y §10 · `analisis/05-riesgos.md` (R-01, R-02, R-09) · documentación de Vercel y Supabase citada al final |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [MVP_SCOPE](MVP_SCOPE.md) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) (T1-08, F8) · [TEST_PLAN](TEST_PLAN.md) §3.2 (VER-xx) |
 
@@ -113,7 +113,7 @@ El despliegue de Vercel y `supabase db push` no son atómicos. Para que la versi
 | Dato | Cómo | Cuándo | Verificación |
 | --- | --- | --- | --- |
 | Usuarios demo y categorías | `npm run seed` contra producción (T8-03) | Tras las migraciones | Los 5 usuarios inician sesión; las categorías tienen su responsable |
-| Pool de 50 correos | `npm run import:emails` contra producción (T8-06) | Tras el primer despliegue con configuración | Informe: 50 creados, 50 clasificados, 0 fallidos, duración < 120 s (RNF-10, DP-10) |
+| Pool de 50 correos | `npm run import:emails` contra producción (T8-06) | Tras el primer despliegue con configuración | Informe: 50 creados, 50 clasificados, 0 fallidos y la duración anotada (DP-10). Con `CLASSIFIER_RATE_PER_MINUTE=4`, el ritmo del plan gratuito del Gateway, tarda unos 12,5 minutos: no cumple los 120 s de RNF-10 y no bloquea (DA-4 de CHG-013) |
 | Fallidos, si los hay | «Reintentar» desde el detalle | Inmediatamente | 0 «Sin clasificar» (RF-06) |
 | Copia | `supabase db dump --data-only` | Tras la importación | VER-06 |
 
