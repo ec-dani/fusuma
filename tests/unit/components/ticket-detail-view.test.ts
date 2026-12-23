@@ -18,6 +18,9 @@ beforeEach(() => {
     markTicketSeen: vi.fn(),
     moveTicket: vi.fn(),
   }));
+  vi.doMock("@/server/actions/ingest", () => ({
+    retryClassification: vi.fn(),
+  }));
   vi.doMock("next/navigation", () => ({
     useRouter: () => ({ refresh: vi.fn() }),
   }));
@@ -26,6 +29,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.doUnmock("@/server/actions/correct-category");
   vi.doUnmock("@/server/actions/move-ticket");
+  vi.doUnmock("@/server/actions/ingest");
   vi.doUnmock("next/navigation");
 });
 
