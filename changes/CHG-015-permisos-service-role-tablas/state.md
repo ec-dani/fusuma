@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T02:27:20Z
 created_at: 2026-12-23T02:20:37Z
-updated_at: 2026-12-23T02:37:22Z
+updated_at: 2026-12-23T02:45:15Z
 ---
 # Estado del cambio
 
@@ -26,7 +26,7 @@ updated_at: 2026-12-23T02:37:22Z
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
 | P1 | Migración de privilegios de service_role y su prueba | done | #4 CHECK |
-| P2 | Regresión de la base de datos | pending | — |
+| P2 | Regresión de la base de datos | done | #5 CHECK |
 
 ## Historial
 
@@ -44,3 +44,4 @@ updated_at: 2026-12-23T02:37:22Z
 Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con fecha por entrada (`note`).
 
 - 2026-12-23T02:32:36Z · Escenario A de la prueba: ticket_events parte sin ningún privilegio (como Q10: lista vacía) y TRUNCATE solo en tickets, profiles y categories; la prosa de 03-spec §3 decía las cuatro tablas, pero la migración no toca ticket_events y Q10 lo muestra vacío. Escenario B: grant all en tickets, profiles y categories; ticket_events conserva su estado local (sin TRUNCATE por T2-04).
+- 2026-12-23T02:45:14Z · P2: test:db completo dio 152 verdes y 1 rojo (AT-41 lista de migraciones esperadas sin la nueva); se añade service_role_table_privileges a la lista; fichero fuera del plan, a justificar en 07 §6. seed.test.ts (AT-41) pasa dentro de test:db; npm run seed directo no se puede lanzar aquí porque DEMO_PASSWORD solo vive en .env.local.
