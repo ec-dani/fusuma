@@ -62,7 +62,9 @@ Hoy el README tiene escritas las secciones de arranque, credenciales, modelo, de
 
 ## 5. Documentos de especificación afectados
 
-Ninguno. Marcar las casillas de ACCEPTANCE_TESTS §10 (P3) es registro de estado, no cambia ningún criterio; ver DA-5.
+Ninguno.
+
+Marcar las casillas de ACCEPTANCE_TESTS §10 (P3) es registro de estado, no cambia ningún criterio; ver DA-5.
 
 ## 6. Decisiones abiertas
 
