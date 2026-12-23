@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T01:00:32Z
 created_at: 2026-12-22T23:27:58Z
-updated_at: 2026-12-23T01:40:06Z
+updated_at: 2026-12-23T01:40:58Z
 ---
 # Estado del cambio
 
@@ -28,7 +28,7 @@ updated_at: 2026-12-23T01:40:06Z
 | P1 | Fijar OpenAI en el Gateway | done | #4 CHECK |
 | P2 | El 400 de filtro de contenido es `refused` | done | #8 CHECK |
 | P3 | Ritmo de llamadas del clasificador | done | #12 CHECK |
-| P4 | Los scripts leen `CLASSIFIER_RATE_PER_MINUTE` | red | #13 RED |
+| P4 | Los scripts leen `CLASSIFIER_RATE_PER_MINUTE` | green | #14 GREEN |
 | P5 | Comprobación con el modelo real (SYN-30 y MAIL-017) | pending | — |
 
 ## Historial
@@ -55,3 +55,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-23T00:57:33Z · 23/12/2026: llamadas autorizadas por Dani con openai/gpt-5.4-nano, only openai y disallowPromptTraining: SYN-30 acceso 0,97 y MAIL-017 acceso 0,95, sin error. Con gpt-5-mini el Gateway daba 400 (solo Azure).
 - 2026-12-23T01:07:41Z · 23/12/2026 01:06Z Dani autoriza en el hilo las llamadas que quedan (P5 y la eval con ritmo).
 - 2026-12-23T01:36:44Z · P3: tests/unit/classifier/factory-purity.test.ts cambia solo en la lista de importaciones permitidas de factory.ts (añade ./pacing); lo declara 07-verification §6.
+- 2026-12-23T01:40:58Z · P4: añade parseRatePerMinute a src/server/classifier/pacing.ts (lo comparten los dos scripts; fuera de la lista de Ficheros de P4, mismo alcance).

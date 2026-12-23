@@ -8,6 +8,7 @@ import { pathToFileURL } from "node:url";
 import type { Classifier } from "../src/server/classifier/contract";
 import { createClassifier } from "../src/server/classifier/factory";
 import type { LogSink } from "../src/server/classifier/log";
+import { parseRatePerMinute } from "../src/server/classifier/pacing";
 import {
   ConfigError,
   type ClassifierConfig,
@@ -31,7 +32,7 @@ type Dependencies = {
   createDb: (target: { url: string; secretKey: string }) => ImportDb;
   createClassifier: (
     config: ClassifierConfig,
-    deps: { sink: LogSink },
+    deps: { sink: LogSink; perMinute?: number },
   ) => Classifier;
   run: (deps: ImportDeps, emails: unknown) => Promise<ImportResult>;
   loadPool: () => unknown;
@@ -94,6 +95,16 @@ export async function main(
     return 2;
   }
 
+  let perMinute: number | undefined;
+  try {
+    perMinute = parseRatePerMinute(env.CLASSIFIER_RATE_PER_MINUTE);
+  } catch {
+    deps.stderr(
+      "Configuración no válida. Revisa: CLASSIFIER_RATE_PER_MINUTE.\n",
+    );
+    return 2;
+  }
+
   // Antes de escribir nada: solo el origen, sin usuario, clave ni ruta de la URL.
   deps.stdout(`Destino: ${new URL(config.supabase.url).origin}\n`);
   try {
@@ -105,6 +116,7 @@ export async function main(
         }),
         classifier: deps.createClassifier(config.classifier, {
           sink: (line) => deps.stderr(`${line}\n`),
+          perMinute,
         }),
         concurrency: config.classifier.concurrency,
       },
