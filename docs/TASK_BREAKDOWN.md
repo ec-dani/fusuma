@@ -1405,6 +1405,8 @@ Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-09, T6-01, T
 
 #### T6-05 · Mover tarjetas con el menú «Mover a…» y actualización optimista
 
+**Estado:** hecha el 23/12/2026 en el cambio T6-05 (`changes/T6-05-mover-tarjetas-menu/`), sin arrastre: solo el menú «Mover a…» accesible por teclado (DA-1, recorte de entrega). El arrastre con `@dnd-kit` queda como trabajo nuevo propuesto (T6-05b).
+
 Fase F6 · Tamaño **M** · Responsable: Agente · Depende de: **T3-10, T6-04**
 
 **Referencias:** RF-18 · AD-09 · RNF-09 · RNF-10 · RNF-11
