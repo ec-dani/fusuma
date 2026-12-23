@@ -30,4 +30,4 @@ Ninguna de los criterios. La prueba existente de T5-03 «el destino se imprime a
 
 ## 7. Pull request
 
-<!-- RELLENAR tras abrir el PR. Título propuesto: feat(import): el script rechaza el clasificador falso fuera de local [T5-06] -->
+[PR 49](https://github.com/ec-dani/fusuma/pull/49): `feat(import): el script rechaza el clasificador falso fuera de local [T5-06]`.
