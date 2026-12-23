@@ -10,12 +10,12 @@ Dejar en el repositorio el registro de dos tareas que Dani hizo a mano en produc
 
 | Id | Criterio | Prueba | Nivel |
 | --- | --- | --- | --- |
-| CA-1 | Dado el registro de T8-01, cuando se lee, entonces cada criterio de la ficha tiene su dato aportado por Dani (región `eu-central-1`, Postgres 17, registro y acceso anónimo desactivados, política de contraseñas decidida, claves y contraseña guardadas sin su valor, fecha de creación 21/12/2026), o queda marcado como pendiente. | REV | REV |
+| CA-1 | Dado el registro de T8-01, cuando se lee, entonces cada criterio de la ficha tiene su dato aportado por Dani (región `eu-central-1`, Postgres 17, registro y acceso anónimo desactivados, política de contraseñas decidida, claves y contraseña guardadas sin su valor, fecha de creación 21/12/2026), o queda marcado como pendiente. | VER-08 | REV |
 | CA-2 | Dado el documento de TP-04, cuando se lee, entonces contiene solo consultas `select`, cada una con su resultado esperado, sacadas de las pruebas del repositorio y ejecutadas en local con el mismo resultado. | TP-04 | DB |
 | CA-3 | Dadas las salidas de las consultas de TP-04 ejecutadas por Dani en producción, cuando se comparan con las esperadas, entonces coinciden; si alguna difiere, el cambio se detiene y se anota. | TP-04 (producción) | REV |
 | CA-4 | Dado el registro de T8-02, cuando se lee, entonces contiene el bloque literal de `migration list` de local y de producción con las nueve versiones iguales (VER-04) y la respuesta literal de `signUp` rechazado con la clave publicable (VER-08). | VER-04, VER-08 | REV |
-| CA-5 | Dados los ficheros del cambio, cuando se buscan claves `sb_publishable_`, `sb_secret_`, el ref de la base, correos y la contraseña de la base, entonces no aparece ninguno. | REV | REV |
-| CA-6 | Dado `docs/TASK_BREAKDOWN.md`, cuando CA-1 a CA-4 se cumplen, entonces las fichas de T8-01 y T8-02 llevan `**Estado:** hecha` con la fecha y la carpeta de este cambio, y `changes/INDEX.md` queda regenerado. | REV | REV |
+| CA-5 | Dados los ficheros del cambio, cuando se buscan claves `sb_publishable_`, `sb_secret_`, el ref de la base, correos y la contraseña de la base, entonces no aparece ninguno. | VER-04, VER-08 | REV |
+| CA-6 | Dado `docs/TASK_BREAKDOWN.md`, cuando CA-1 a CA-4 se cumplen, entonces las fichas de T8-01 y T8-02 llevan `**Estado:** hecha` con la fecha y la carpeta de este cambio, y `changes/INDEX.md` queda regenerado. | VER-04 | REV |
 
 ## 3. Tareas
 
@@ -69,3 +69,5 @@ Ninguno.
 > **DA-3.** ¿Cómo comprobar que `private` no está expuesta en la API de datos de producción? **Propuesta:** Dani lo mira en el panel (Data API, esquemas expuestos) y anota la lista; no hay consulta de catálogo equivalente a `supabase/config.toml`.
 
 > **DA-4.** ¿Se ejecuta en producción el bloque de privilegios por defecto de TP-04 que crea objetos de prueba? **Propuesta:** no, porque escribe aunque lo deshaga; se sustituye por las consultas Q4 y Q6, que solo leen.
+
+> **DA-5.** Los criterios de registro no tienen una prueba propia en TEST_PLAN. **Propuesta:** citar el VER-04 o el VER-08 más cercano a cada uno, que es lo que pide la ficha («la verifican las tareas que dependen de ella»), y no añadir ids nuevos en este cambio. Alternativa: añadir un `REV-11` de registro de operaciones manuales en un cambio de documentación posterior.
