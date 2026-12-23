@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T8-01](T8-01-supabase-produccion-y-migraciones/state.md) | Supabase de producción y migraciones (T8-01 y T8-02) | chore | implementation | — | — | `t8-01-supabase-produccion-y-migraciones` |
+| [T8-01](T8-01-supabase-produccion-y-migraciones/state.md) | Supabase de producción y migraciones (T8-01 y T8-02) | chore | verification | — | — | `t8-01-supabase-produccion-y-migraciones` |
 
 ## Cambios cerrados
 
