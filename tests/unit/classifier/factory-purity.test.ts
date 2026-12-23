@@ -19,6 +19,7 @@ describe("Importaciones de la factoría y del punto de entrada", () => {
       "./fake",
       "./live",
       "./log",
+      "./pacing",
       "./prompt",
       "./retry",
     ]);
