@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [T5-06](T5-06-guarda-importacion-clasificador-falso/state.md) | El script de importación rechaza el clasificador falso fuera de local | feature | implementation | — | — | `t5-06-guarda-importacion-clasificador-falso` |
+| [T5-06](T5-06-guarda-importacion-clasificador-falso/state.md) | El script de importación rechaza el clasificador falso fuera de local | feature | verification | — | — | `t5-06-guarda-importacion-clasificador-falso` |
 
 ## Cambios cerrados
 
