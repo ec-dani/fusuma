@@ -64,7 +64,7 @@ Hoy el README tiene escritas las secciones de arranque, credenciales, modelo, de
 
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
-| ACCEPTANCE_TESTS | v1.5 | pendiente | Marcar la lista de §10; sin cambiar ningún criterio |
+| `docs/ACCEPTANCE_TESTS.md` | v1.5 | pendiente | Marcar la lista de §10; sin cambiar ningún criterio |
 
 ## 6. Decisiones abiertas
 
