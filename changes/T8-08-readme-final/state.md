@@ -4,7 +4,7 @@ title: "README final y entrega"
 type: docs
 level: light
 source: backlog
-phase: completion
+phase: verification
 blocked: false
 blocked_reason: ""
 branch: t8-08-readme-final
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T00:55:17Z
 created_at: 2026-12-23T00:51:33Z
-updated_at: 2026-12-23T14:22:05Z
+updated_at: 2026-12-23T14:23:35Z
 ---
 # Estado del cambio
 
@@ -38,6 +38,7 @@ updated_at: 2026-12-23T14:22:05Z
 | 2026-12-23T13:24:54Z | awaiting-approval | implementation | J.Daniel (cli) | Especificación y plan aprobados |
 | 2026-12-23T13:32:56Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-23T14:22:05Z | verification | completion | Claude | Criterios de salida comprobados |
+| 2026-12-23T14:23:35Z | completion | verification | Claude | Vuelta a verificación para reverificar tras integrar main |
 
 ## Bitácora
 
