@@ -26,6 +26,12 @@ const column = (
   tickets,
 });
 
+/** Texto de cada `<h2>` sin etiquetas: el recuento va en una pastilla dentro del título. */
+const headingTexts = (html: string) =>
+  [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) =>
+    (m[1] ?? "").replace(/<[^>]+>/g, ""),
+  );
+
 const board = (columns: BoardColumn[]) =>
   renderToStaticMarkup(createElement(BoardView, { columns }));
 const card = (value: TicketCard) =>
@@ -43,9 +49,7 @@ describe("BoardView", () => {
       column("resolved"),
     ]);
 
-    const headings = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map(
-      (m) => m[1],
-    );
+    const headings = headingTexts(html);
     expect(headings).toEqual([
       "Nuevo (2)",
       "En curso (0)",
@@ -62,9 +66,7 @@ describe("BoardView", () => {
       column("in_progress"),
     ]);
 
-    const headings = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map(
-      (m) => m[1],
-    );
+    const headings = headingTexts(html);
     expect(headings.map((h) => h?.split(" (")[0])).toEqual([
       "Nuevo",
       "En curso",
@@ -134,6 +136,68 @@ describe("BoardView con acciones de tarjeta", () => {
     expect(html).toContain(`Acción ${CARD.id}`);
     expect(html).toMatch(
       /<li>[\s\S]*Reserva duplicada[\s\S]*<button[\s\S]*<\/li>/,
+    );
+  });
+});
+
+describe("BoardView rediseñado", () => {
+  const full = () =>
+    board([
+      column("new", [CARD]),
+      column("in_progress"),
+      column("waiting_customer"),
+      column("resolved"),
+    ]);
+
+  it("TP-26 en móvil las columnas forman un carril con scroll-snap; en tablet dos columnas y en xl cuatro", () => {
+    const html = full();
+    expect(html).toMatch(/class="[^"]*\bsnap-x\b[^"]*\bsnap-mandatory\b/);
+    expect(html).toMatch(
+      /class="[^"]*\bmd:grid-cols-2\b[^"]*\bxl:grid-cols-4\b/,
+    );
+    expect(html).toMatch(/<section[^>]*class="[^"]*\bsnap-start\b/);
+  });
+
+  it("TP-26 un selector de salto rápido en móvil enlaza con cada columna", () => {
+    const html = full();
+    expect(html).toMatch(/<nav[^>]*aria-label="Ir a columna"/);
+    for (const status of ["new", "in_progress", "waiting_customer", "resolved"])
+      expect(html).toContain(`href="#columna-${status}"`);
+    expect(html).toMatch(/<section[^>]*id="columna-new"/);
+  });
+
+  it("TP-26 el recuento de cada columna va en una pastilla con cifras tabulares y un punto de color por estado", () => {
+    const html = full();
+    expect(html).toMatch(/<h2[^>]*>[\s\S]*tabular-nums[\s\S]*1[\s\S]*<\/h2>/);
+    for (const token of [
+      "status-new",
+      "status-in-progress",
+      "status-waiting",
+      "status-resolved",
+    ])
+      expect(html).toContain(`bg-${token}`);
+  });
+
+  it("TP-26 la columna vacía muestra Sin tickets en una caja punteada", () => {
+    expect(full()).toMatch(
+      /class="[^"]*border-dashed[^"]*"[^>]*>[\s\S]*?Sin tickets/,
+    );
+  });
+});
+
+describe("TicketCardView rediseñada", () => {
+  it("TP-26 el asunto se corta a dos líneas sin desbordar y la fecha es un time con cifras tabulares", () => {
+    const html = card(CARD);
+    expect(html).toMatch(/<a[^>]*class="[^"]*line-clamp-2[^"]*break-words/);
+    expect(html).toMatch(
+      /<time[^>]*dateTime="2026-01-15T12:00:00Z"[^>]*class="[^"]*tabular-nums/i,
+    );
+  });
+
+  it("TP-26 Reasignado es una insignia de texto, no solo color", () => {
+    const html = card({ ...CARD, reassignedUnseen: true });
+    expect(html).toMatch(
+      /<mark[^>]*class="[^"]*rounded[^"]*"[^>]*>Reasignado<\/mark>/,
     );
   });
 });
