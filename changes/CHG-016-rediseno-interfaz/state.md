@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T11:45:39Z
+updated_at: 2026-12-23T11:58:36Z
 ---
 # Estado del cambio
 
@@ -54,3 +54,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-23T11:05:47Z · P8: dos selectores E2E (tests/e2e-db) se acotan porque la estructura cambia a propósito: admin.spec mira «Confianza 069» dentro de la tabla (la lista móvil oculta repite los asuntos) y manual-ticket.spec pulsa «Nuevo ticket» dentro de main (la cabecera del administrador también lo enlaza). Sin cambiar aserciones.
 - 2026-12-23T11:18:32Z · P8 en pausa: format:check, lint (3 avisos previos en tests/unit/classifier), typecheck, test:unit (1099/1099) y build en verde a mano. Falta la medición REV-11 y test:e2e:db, que necesitan la base local; el candado .worktrees/.db-lock lo tiene otra sesión (T7-04 verify). Dani pidió aviso antes de verify.
 - 2026-12-23T11:26:24Z · P8: test:e2e:db dio 2 fallos (board AT-22 y move-card AT-20): Chromium nombraba las columnas «Nuevo ( 2 )» por los paréntesis sr-only. Arreglo: aria-label exacto en el h2 de cada columna, con prueba TP-26 en board-view.test.
+- 2026-12-23T11:58:36Z · Revisión I1: los dos arreglos de board-view.tsx hechos en P8 (aria-label exacto del h2, 0edb2cb; columnas relative, 62938e4) se escribieron prueba primero y su RED se vio a mano (npm run test:unit -- board-view.test.ts: «1 failed | 14 passed» y «1 failed | 15 passed» antes de cada arreglo), pero P8 es TDD no aplica y el registro no los recoge. No se reescribe 06-tdd-log.md.
