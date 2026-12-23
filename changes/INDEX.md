@@ -8,7 +8,6 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | [CHG-004](CHG-004-harness-ligero/state.md) | Harness ligero: dos niveles de tarea y una sola aprobación | harness | completion | — | — | `chg-004-harness-ligero` |
 | [CHG-007](CHG-007-consolidacion-harness-ligero/state.md) | Consolidar harness ligero: HR-47 y estado de carriles | docs | completion | — | — | `chg-007-consolidacion-harness-ligero` |
-| [CHG-016](CHG-016-rediseno-interfaz/state.md) | Rediseño de la interfaz y arrastre en el tablero | feature | completion | — | — | `chg-016-rediseno-interfaz` |
 
 ## Cambios cerrados
 
@@ -25,6 +24,7 @@
 | [CHG-013](CHG-013-reparto-recortes-entrega/state.md) | Reparto para la entrega: recortes del MVP y dependencias de T8 | done | https://github.com/ec-dani/fusuma/pull/45 |
 | [CHG-014](CHG-014-proveedor-openai-filtro/state.md) | Fijar OpenAI en el Gateway y tratar el filtro de contenido como refused | done | https://github.com/ec-dani/fusuma/pull/50 |
 | [CHG-015](CHG-015-permisos-service-role-tablas/state.md) | Permisos mínimos de service_role sobre las tablas | done | https://github.com/ec-dani/fusuma/pull/51 |
+| [CHG-016](CHG-016-rediseno-interfaz/state.md) | Rediseño de la interfaz y arrastre en el tablero | done | https://github.com/ec-dani/fusuma/pull/54 |
 | [T1-01](T1-01-repo-safeguards/state.md) | Repositorio, salvaguardas y documentación base | done | #2 |
 | [T1-03](T1-03-lint-arquitectura/state.md) | Lint, formato y reglas de arquitectura | done | https://github.com/ec-dani/fusuma/pull/17 |
 | [T1-04](T1-04-test-infra/state.md) | Infraestructura de pruebas | done | #5 |
