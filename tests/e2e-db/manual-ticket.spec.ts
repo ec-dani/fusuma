@@ -63,7 +63,11 @@ test.describe("AT-12 alta manual", () => {
   }) => {
     const before = Date.now();
     await page.goto("/admin");
-    await page.getByRole("link", { name: "Nuevo ticket" }).click();
+    // La cabecera también enlaza «Nuevo ticket» (CHG-016): se usa el botón de la página.
+    await page
+      .getByRole("main")
+      .getByRole("link", { name: "Nuevo ticket" })
+      .click();
     await page.waitForURL(`**${FORM}`);
     await fill(page, VALID);
     await page.getByRole("button", { name: "Crear ticket" }).click();

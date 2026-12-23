@@ -92,7 +92,7 @@ Pasar la interfaz de HTML semántico casi sin estilo a una herramienta de soport
 ### P8 · Revisión responsive y de contraste
 
 - **Depende de:** P2, P3, P4, P5, P6, P7
-- **Ficheros:** `changes/CHG-016-rediseno-interfaz/07-verification.md`
+- **Ficheros:** `changes/CHG-016-rediseno-interfaz/07-verification.md`, `tests/e2e-db/admin.spec.ts`, `tests/e2e-db/manual-ticket.spec.ts`
 - **Pruebas:** REV-11
 - **Comando:** `npm run build` y medición manual con el seed local
 - **TDD:** no aplica: revisión manual con evidencia en texto

@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T11:03:54Z
+updated_at: 2026-12-23T11:05:47Z
 ---
 # Estado del cambio
 
@@ -50,3 +50,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-23T10:22:18Z · P3: board-view.test e interactive-board.test leen el texto del título sin etiquetas porque el recuento va en una pastilla; los valores esperados («Nuevo (2)») no cambian.
 - 2026-12-23T10:43:53Z · P5: la prueba nueva de SummaryTable decodifica &amp; en el atributo class (error de la propia prueba). La casilla de filtro no lleva estilo has-[:checked] porque la prueba AT-24 exige que no aparezca «checked» sin filtros.
 - 2026-12-23T11:01:00Z · P7: el estilo de campo inválido usa aria-[invalid=true]: porque AT-26 exige que el texto aria-invalid no aparezca sin errores; la prueba TP-26 nueva se ajusta a esa clase.
+- 2026-12-23T11:05:47Z · P8: dos selectores E2E (tests/e2e-db) se acotan porque la estructura cambia a propósito: admin.spec mira «Confianza 069» dentro de la tabla (la lista móvil oculta repite los asuntos) y manual-ticket.spec pulsa «Nuevo ticket» dentro de main (la cabecera del administrador también lo enlaza). Sin cambiar aserciones.
