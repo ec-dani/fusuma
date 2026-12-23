@@ -118,3 +118,22 @@ describe("TicketCardView", () => {
     expect(card(CARD)).not.toContain("Reasignado");
   });
 });
+
+describe("BoardView con acciones de tarjeta", () => {
+  it("AT-19 el HTML del servidor sigue llevando el contenido de las tarjetas y la ranura de acciones va dentro de cada tarjeta", () => {
+    const html = renderToStaticMarkup(
+      createElement(BoardView, {
+        columns: [column("new", [CARD])],
+        renderCardActions: (value: TicketCard) =>
+          createElement("button", { type: "button" }, `Acción ${value.id}`),
+      }),
+    );
+
+    expect(html).toContain("Reserva duplicada");
+    expect(html).toContain("Ana Ruiz");
+    expect(html).toContain(`Acción ${CARD.id}`);
+    expect(html).toMatch(
+      /<li>[\s\S]*Reserva duplicada[\s\S]*<button[\s\S]*<\/li>/,
+    );
+  });
+});

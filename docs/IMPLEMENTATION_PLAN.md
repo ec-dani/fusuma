@@ -2,11 +2,13 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.3, 19/12/2026 (CHG-001, alcance del MVP: fases, oleadas y ruta crítica del MVP, carriles en [MVP_SCOPE](MVP_SCOPE.md), T3-12 y T6-13, DM-04 en §4.2, `package.json` en §6.4 y excepción de DM-10 en DP-08). v1.2: decisiones de planificación cerradas, salvo DP-11; especificaciones actualizadas |
+| Estado | Borrador v1.4, 22/12/2026 (CHG-013: DM-11: H7 y dependencias de T8 sin T7-01). v1.3, 19/12/2026 (CHG-001, alcance del MVP: fases, oleadas y ruta crítica del MVP, carriles en [MVP_SCOPE](MVP_SCOPE.md), T3-12 y T6-13, DM-04 en §4.2, `package.json` en §6.4 y excepción de DM-10 en DP-08). v1.2: decisiones de planificación cerradas, salvo DP-11; especificaciones actualizadas |
 | Fuentes | [PRODUCT_SPEC](PRODUCT_SPEC.md) · [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) · [DOMAIN_MODEL](DOMAIN_MODEL.md) · [ARCHITECTURE](ARCHITECTURE.md) · [DATA_MODEL](DATA_MODEL.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md); `analisis/04-decisiones.md` y `analisis/05-riesgos.md` |
 | Documentos relacionados | [MVP_SCOPE](MVP_SCOPE.md) · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) · [TEST_PLAN](TEST_PLAN.md) · [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · [TRACEABILITY_MATRIX](TRACEABILITY_MATRIX.md) |
 
 La implementación se hace en ocho fases y 82 tareas del núcleo, más tres opcionales, ordenadas para que ningún agente trabaje sobre un contrato que aún puede cambiar. La base de datos y el clasificador avanzan en paralelo desde el principio, porque el clasificador no toca la base de datos. La precisión, que es lo que más pesa en la evaluación, se mide en la fase 4 y no al final. El MVP, lo que se entrega si el tiempo se acaba, son 77 de esas tareas ([MVP_SCOPE](MVP_SCOPE.md)); las oleadas y la ruta crítica de §6 son las del MVP. Este documento no repite las especificaciones: las cita por identificador.
+
+> **DM-11 (CHG-013).** Las oleadas, la ruta crítica y los carriles de este documento son anteriores a DM-11 ([MVP_SCOPE](MVP_SCOPE.md) §8) y no se recalculan. Las dependencias vigentes son las de [TASK_BREAKDOWN](TASK_BREAKDOWN.md) §2.
 
 ## 1. Cómo se usan estos documentos
 
@@ -49,8 +51,8 @@ Tareas que el roadmap no nombraba y que el plan añade: guía para agentes (T1-0
 | F4 AI classification | Contrato, esquema, prompt, clasificador falso y real, reintentos, logs, evaluación y elección del modelo. | T4-01 a T4-13 | T3-01 | **H4**: AT-06, AT-08, AT-09 y AT-43 en verde y AT-38 ≥ 90 % con el modelo elegido. | AI_SPECIFICATION completo |
 | F5 Email import pipeline | Servicio de clasificación, importación idempotente, CLI y acciones de administrador. | T5-01 a T5-05 | T3-06, T3-07 y T4-04, T4-06 | **H5**: AT-01 (DB), AT-02, AT-03, AT-04 (U y CLI) y AT-05 con el clasificador falso. | ARCHITECTURE §5.1, §5.2, §9 · RF-01 a RF-06, RF-37 |
 | F6 Frontend | Layout, login, kanban, detalle, administración, alta manual y arnés E2E. | T6-01 a T6-13 | T2-12, T2-13, T3-09 | **H6**: pantallas de PRODUCT_SPEC §6 (salvo la opcional) con sus AT E2E del MVP en verde; sin «Confirmar» ni «Asignar categoría» (T6-13, fuera del MVP). | PRODUCT_SPEC §6 · RF-16 a RF-25, RF-31 a RF-36 |
-| F7 Integration & quality | Cierre de la suite, auditoría de seguridad, accesibilidad, navegadores, evaluación con el pool y ensayo general. | T7-01 a T7-05 | H6 (T7-04 solo necesita H4; T7-05, T5-03 y T7-04) | **H7**: AT automáticas del MVP estables (T7-01); AT-39 ≥ 45 de 50; ensayo general < 2 min. La auditoría (T7-02) y la accesibilidad con axe (T7-03) quedan fuera del MVP (DM-03). | ACCEPTANCE_TESTS §1 a §9 · SECURITY_SPEC |
-| F8 Production deployment | Supabase y Vercel de producción, migraciones, seed, importación, humo y README. | T8-01 a T8-09 | T8-01 a T8-04: con las dependencias de T7-01 fusionadas, en paralelo a T7-01 (DM-04). T8-05: H7 | **H8**: AT-40 en verde sobre la URL pública y lista de ACCEPTANCE_TESTS §10 completa. | [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · ARCHITECTURE §8 |
+| F7 Integration & quality | Cierre de la suite, auditoría de seguridad, accesibilidad, navegadores, evaluación con el pool y ensayo general. | T7-01 a T7-05 | H6 (T7-04 solo necesita H4; T7-05, T5-03 y T7-04) | **H7**: una ejecución de CI en verde sobre `main` (DM-11, en lugar de T7-01); AT-39 ≥ 45 de 50; ensayo general < 2 min. La auditoría (T7-02) y la accesibilidad con axe (T7-03) quedan fuera del MVP (DM-03). | ACCEPTANCE_TESTS §1 a §9 · SECURITY_SPEC |
+| F8 Production deployment | Supabase y Vercel de producción, migraciones, seed, importación, humo y README. | T8-01 a T8-09 | T8-01 a T8-04: en paralelo al resto de tareas (DM-04, DM-11). T8-05: H7 | **H8**: AT-40 en verde sobre la URL pública y lista de ACCEPTANCE_TESTS §10 completa. | [DEPLOYMENT_PLAN](DEPLOYMENT_PLAN.md) · ARCHITECTURE §8 |
 | F9 Opcionales | RF-41 a RF-43. | T9-01 a T9-03 | Con el MVP en producción (H8), en el orden de MVP_SCOPE §3.1 (DM-01). T9-03, solo antes de T8-06 | Según PRODUCT_SPEC §4.2 | FUNCTIONAL_REQUIREMENTS §7 |
 
 Las tareas fuera del MVP de F3, F6 y F7 (T3-04, T3-12, T6-13, T7-02 y T7-03) no cuentan para el hito de su fase. Se hacen con el MVP en producción, en el orden de MVP_SCOPE §3.1 (DM-01), igual que F9.
@@ -93,7 +95,7 @@ Las flechas son de fase a fase para leerlo de un vistazo; las dependencias reale
 | T6-03 → pantallas de F6 | Toda pantalla entrega su AT en E2E, así que el arnés va antes. Crea las sesiones por API para no depender de la pantalla de login. |
 | T6-06 → T6-07 y T6-08; T6-07 → T6-13; T6-09 → T6-10 y T6-11 | Las tareas posteriores rellenan huecos de componente que dejan las primeras, para no editar el mismo fichero en paralelo. |
 | T4-13 → T7-04 | El pool solo se mide cuando el sintético está en verde (AI_SPECIFICATION §9). |
-| Dependencias de T7-01 → T8-01; T7-01 → T8-05 | Producción se prepara en paralelo al cierre de la suite (T8-01 a T8-04), pero no se despliega hasta que la suite automática del MVP está completa y estable (DM-04). |
+| Tareas de interfaz → T8-05 | Producción se prepara en paralelo (T8-01 a T8-04), pero no se despliega hasta que las tareas de las que depende T8-05 están fusionadas y CI está en verde (DM-04, DM-11). |
 
 ## 5. Contratos y puntos de congelación
 

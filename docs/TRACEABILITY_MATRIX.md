@@ -2,11 +2,13 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.6, 20/12/2026 (T2-01: T2-01 deja de estar entre las tareas sin prueba propia, porque escribe una primera versión de AT-34; 309 casillas tras las consecuencias del cambio en T2-04, T2-05, T2-06, T2-10 y T8-01). v1.5, 20/12/2026 (T1-04: TP-20 y REV-08; T1-04 deja de estar entre las tareas sin prueba propia). v1.4, 19/12/2026 (CHG-001, alcance del MVP: regenerada con TASK_BREAKDOWN v1.5, 85 tareas y 156 dependencias; oleadas y ruta crítica del MVP; nueva §1.8; T3-12 y T6-13 en RF-31, RF-32, SEC-06 y SEC-15). v1.3, T1-01: VER-09 y REV-04 en RNF-07. v1.2, T1-09: TP-19 y REV-03 en RNF-07; T1-09 deja de estar entre las tareas sin prueba propia. v1.1: inconsistencias resueltas). Generada a partir de [TASK_BREAKDOWN](TASK_BREAKDOWN.md); si cambia una tarea, se regenera. |
+| Estado | Borrador v1.7, 22/12/2026 (CHG-013: DM-11: T5-06, TP-24, T6-11 y T7-01 fuera; §1 conserva el recuento anterior). v1.6, 20/12/2026 (T2-01: T2-01 deja de estar entre las tareas sin prueba propia, porque escribe una primera versión de AT-34; 309 casillas tras las consecuencias del cambio en T2-04, T2-05, T2-06, T2-10 y T8-01). v1.5, 20/12/2026 (T1-04: TP-20 y REV-08; T1-04 deja de estar entre las tareas sin prueba propia). v1.4, 19/12/2026 (CHG-001, alcance del MVP: regenerada con TASK_BREAKDOWN v1.5, 85 tareas y 156 dependencias; oleadas y ruta crítica del MVP; nueva §1.8; T3-12 y T6-13 en RF-31, RF-32, SEC-06 y SEC-15). v1.3, T1-01: VER-09 y REV-04 en RNF-07. v1.2, T1-09: TP-19 y REV-03 en RNF-07; T1-09 deja de estar entre las tareas sin prueba propia. v1.1: inconsistencias resueltas). Generada a partir de [TASK_BREAKDOWN](TASK_BREAKDOWN.md); si cambia una tarea, se regenera. |
 | Fuentes | [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) §9 · [SECURITY_SPEC](SECURITY_SPEC.md) §10 · [TEST_PLAN](TEST_PLAN.md) §3, §4 · [TASK_BREAKDOWN](TASK_BREAKDOWN.md) |
 | Documentos relacionados | [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) · [MVP_SCOPE](MVP_SCOPE.md) · [DEFINITION_OF_DONE](DEFINITION_OF_DONE.md) |
 
 El plan pasa las siete comprobaciones pedidas: todos los requisitos tienen tarea y prueba, todas las tareas tienen criterios de aceptación, las 156 dependencias son válidas, no hay ciclos, y los 11 controles de seguridad críticos tienen tarea y prueba. Desde CHG-001 se comprueba también qué cubre el MVP ([MVP_SCOPE](MVP_SCOPE.md)): todo lo obligatorio salvo RF-32 entero y la parte de «Confirmar» de RF-31, que DM-02 deja fuera (§1.8). La sección 1 da el detalle; las secciones 2 a 4 son la matriz.
+
+> **DM-11 (CHG-013, 22/12/2026).** Los recuentos y comprobaciones de §1 son los de las 85 tareas anteriores a este cambio y no se han repetido. Desde DM-11 hay 86 tareas (se añade T5-06, que cubre RF-02 y RF-06 con TP-24) y el MVP son 76: T6-11 y T7-01 salen. RF-35 queda cubierto en servidor (AT-29), sin control en la interfaz. Las dependencias vigentes son las de [TASK_BREAKDOWN](TASK_BREAKDOWN.md) §2.
 
 ## 1. Verificaciones del plan
 
@@ -101,12 +103,12 @@ Cada fila se lee requisito → tareas que lo implementan → pruebas que lo veri
 
 | Requisito | Qué es | Tareas | Pruebas |
 | --- | --- | --- | --- |
-| RF-01 | Pool de 50 correos a tickets vía LLM | T1-10, T3-06, T5-02, T6-11, T8-06 | AT-01, TP-07 |
-| RF-02 | Importación desde admin o script | T5-03, T5-04, T6-11 | AT-04 |
+| RF-01 | Pool de 50 correos a tickets vía LLM | T1-10, T3-06, T5-02, T8-06 | AT-01, TP-07 |
+| RF-02 | Importación desde admin o script | T5-03, T5-04, T5-06 | AT-04, TP-24 |
 | RF-03 | Importación idempotente | T3-06, T5-02 | AT-02, AT-03 |
 | RF-04 | Correo original inmutable | T1-10, T2-04, T2-10, T3-06, T5-02 | AT-01, TP-07 |
 | RF-05 | Origen del ticket | T3-05, T3-06, T5-02, T5-05, T6-12 | AT-01, AT-12 |
-| RF-06 | Pool importado en el entorno entregado | T7-05, T8-06, T8-07 | AT-40 |
+| RF-06 | Pool importado en el entorno entregado | T5-06, T7-05, T8-06, T8-07 | AT-40, TP-24 |
 | RF-07 | LLM con asunto y cuerpo, sin remitente | T4-01, T4-03, T4-05 | AT-06 |
 | RF-08 | Salida estructurada validada | T4-01, T4-02, T4-05, T4-11 | AT-07, AT-08, AT-42 |
 | RF-09 | Clasificación guardada y visible | T3-07, T6-06 | AT-07, AT-22 |
@@ -118,7 +120,7 @@ Cada fila se lee requisito → tareas que lo implementan → pruebas que lo veri
 | RF-15 | Corrección reasigna y conserva propuesta | T3-03 | AT-15 |
 | RF-16 | Tablero solo con sus tickets | T3-09, T6-04 | AT-19 |
 | RF-17 | Cuatro columnas ordenadas | T3-01, T3-09, T6-04 | AT-19, TP-11 |
-| RF-18 | Mover con arrastre o teclado, persistente | T3-02, T3-10, T6-05 | AT-20, AT-21 |
+| RF-18 | Mover con el menú, persistente | T3-02, T3-10, T6-05 | AT-20, AT-21 |
 | RF-19 | Tarjeta y detalle | T6-04, T6-06 | AT-22 |
 | RF-20 | Lista de administración | T3-09, T6-09 | AT-23 |
 | RF-21 | Filtros combinables | T3-09, T6-09 | AT-24 |
@@ -135,9 +137,9 @@ Cada fila se lee requisito → tareas que lo implementan → pruebas que lo veri
 | RF-32 | Asignación manual de sin clasificar | T3-04, T3-12, T6-13 | AT-27 |
 | RF-33 | Corrección conserva estado y se audita | T3-03, T3-11, T6-08 | AT-15, AT-17 |
 | RF-34 | Modal al corregir un Resuelto | T3-03, T3-11, T6-08 | AT-16 |
-| RF-35 | Admin mueve estados | T3-02, T3-10, T6-07 | AT-29 |
+| RF-35 | Admin mueve estados (sin control en la interfaz, DM-11) | T3-02, T3-10 | AT-29 |
 | RF-36 | Marca Reasignado | T3-02, T3-03, T3-10, T6-04, T6-06 | AT-18, TP-16 |
-| RF-37 | Informe de importación | T5-02, T6-11 | AT-02, AT-05 |
+| RF-37 | Informe de importación | T5-02, T5-03 | AT-02, AT-05 |
 | RF-38 | Reintentos automáticos | T4-06, T5-01 | AT-09 |
 | RF-39 | Redirecciones por sesión y rol | T2-12, T2-13, T6-01, T6-02, T6-03 | AT-30, AT-33, TP-17, TP-18 |
 | RF-40 | Historial en el detalle | T3-09, T6-06 | AT-22 |
@@ -176,7 +178,7 @@ La descripción, el origen y la criticidad de cada control están en [SECURITY_S
 | SEC-04 | Crítico | T2-05, T2-10 | AT-35 |
 | SEC-05 | Crítico | T2-01, T2-10, T8-01, T8-02 | AT-34, VER-08 |
 | SEC-06 | Crítico | T1-03, T2-11, T2-12, T3-10, T3-11, T3-12, T7-02 | AT-33, TP-01, TP-10, TP-12 |
-| SEC-07 | Crítico | T2-11, T5-04, T5-05, T6-11, T7-02 | AT-04, TP-10 |
+| SEC-07 | Crítico | T2-11, T5-04, T5-05, T7-02 | AT-04, TP-10 |
 | SEC-08 | Crítico | T1-01, T1-05, T2-14 | AT-36, TP-15 |
 | SEC-09 | Crítico | T1-01, T8-04 | VER-01, VER-02 |
 | SEC-10 | Crítico | T4-03, T4-05, T4-09, T4-13, T7-04 | AT-06, AT-11, AT-38, AT-39, TP-13 |
