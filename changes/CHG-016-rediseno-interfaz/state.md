@@ -9,13 +9,13 @@ blocked: false
 blocked_reason: ""
 branch: chg-016-rediseno-interfaz
 security_review: not-required
-current_task: P8
+current_task: ""
 request_spec_sha256: a1388c57c8cacf78ce15c1e8e09bdcb8b1406ce3b71ac5928c4942fd6e9623e5
 request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T11:26:24Z
+updated_at: 2026-12-23T11:44:41Z
 ---
 # Estado del cambio
 
@@ -32,7 +32,7 @@ updated_at: 2026-12-23T11:26:24Z
 | P5 | Administración: cabecera, KPI, resumen, filtros y lista en tarjetas | done | #20 CHECK |
 | P6 | Detalle del ticket, historial, clasificación y acciones | done | #24 CHECK |
 | P7 | Login, alta manual, error y 404 | done | #28 CHECK |
-| P8 | Revisión responsive y de contraste | in-progress | — |
+| P8 | Revisión responsive y de contraste | done | #29 CHECK |
 
 ## Historial
 
