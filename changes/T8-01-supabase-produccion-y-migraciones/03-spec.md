@@ -70,4 +70,4 @@ Ninguno.
 
 > **DA-4.** ¿Se ejecuta en producción el bloque de privilegios por defecto de TP-04 que crea objetos de prueba? **Propuesta:** no, porque escribe aunque lo deshaga; se sustituye por las consultas Q4 y Q6, que solo leen.
 
-> **DA-5.** Los criterios de registro no tienen una prueba propia en TEST_PLAN. **Propuesta:** citar el VER-04 o el VER-08 más cercano a cada uno, que es lo que pide la ficha («la verifican las tareas que dependen de ella»), y no añadir ids nuevos en este cambio. Alternativa: añadir un `REV-11` de registro de operaciones manuales en un cambio de documentación posterior.
+> **DA-5.** Los criterios de registro no tienen una prueba propia en TEST_PLAN. **Propuesta:** citar el VER-04 o el VER-08 más cercano a cada uno, que es lo que pide la ficha («la verifican las tareas que dependen de ella»), y no añadir ids nuevos en este cambio. Alternativa: añadir un REV nuevo de registro de operaciones manuales en un cambio de documentación posterior.
