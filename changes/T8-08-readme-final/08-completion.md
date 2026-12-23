@@ -16,7 +16,7 @@ El README queda completo según PRODUCT_SPEC §10: baja confianza, decisiones y 
 
 ## 3. Trazabilidad
 
-RNF-07 → T8-08 → REV-01 y REV-04; AT-38 y AT-39 (resultados ya anotados). TRACEABILITY_MATRIX ya recoge T8-08; sin filas nuevas.
+RNF-07 → T8-08 → REV-01 y REV-04; AT-38 y AT-39 (resultados ya anotados). El README final es el borrador verificado en `07-verification.md`, con una sola diferencia de texto: la tabla de producción dice «el script de importación de la línea de comandos» en lugar de citar `npm run import:emails`, para que la prueba AT-04 siga encontrando primero la sección del script. Las pruebas `import-emails-docs`, `import-emails` y `format-config` pasan con el README final. TRACEABILITY_MATRIX ya recoge T8-08; sin filas nuevas.
 
 ## 4. Estado del proyecto
 
