@@ -1,0 +1,7 @@
+# Registro TDD
+
+> Solo lo escribe el CLI (`tdd red|green|refactor`, `task done`). Nadie edita las filas anteriores.
+
+| # | Fecha (UTC) | Tarea | Paso | Comando | Salida | Pruebas | Commit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-23T01:15:50Z | P1 | RED | `npm run test:unit -- tests/unit/classifier/live-purity.test.ts tests/unit/classifier/live-call.test.ts -t "AT-06"` | exit 1 · 2 fallan, 4 pasan (vitest) | Intento real: la llamada a AI SDK AT-06 cada llamada, también la de un reintento, lleva gateway.disallowPromptTraining a true, only a openai y ningún parámetro… | aa2c581+ |
