@@ -14,7 +14,7 @@ Una sola ejecución con el modelo real, con el plan gratuito del Gateway (`opena
 | --- | --- | --- | --- |
 | CA-1 | Dadas las filas de tickets de origen `email` de la base local (`external_id`, `model_category_code`) y la referencia del pool, cuando se ejecuta la comparación, entonces informa de aciertos sobre 50, matriz de confusión con la columna «sin clasificar», fallos por id y `MAIL-017`; y es «CUMPLE» solo con ≥ 45 de 50 y `MAIL-017` en `acceso`. | AT-39 | U |
 | CA-2 | Dado un entorno sin configurar, una URL que no es local o una base con un número de correos distinto de 50, cuando se ejecuta la comparación, entonces sale con 2 sin leer nada, nombrando solo variables, y no imprime asuntos, cuerpos, claves ni la URL con credenciales. | AT-39 | U |
-| CA-3 | Dada una base local recién creada con seed (con la migración de CHG-015 aplicada), cuando se ejecuta `npm run import:emails` en modo `live` una sola vez, entonces el informe da 50 clasificados y 0 fallidos y no hay corte. | T7-05 (ficha) | EVAL |
+| CA-3 | Dada una base local recién creada con seed (con la migración de CHG-015 aplicada), cuando se ejecuta `npm run import:emails` en modo `live` una sola vez, entonces el informe da 50 clasificados y 0 fallidos y no hay corte. | AT-04 (con el modelo real) | EVAL |
 | CA-4 | Dada esa misma importación, cuando se ejecuta `npm run compare:pool`, entonces sale con 0: ≥ 45 de 50 y `MAIL-017` en `acceso` y en «Nuevo». | AT-39 | EVAL |
 | CA-5 | Dada esa ejecución, cuando se revisan sus logs, entonces no contienen asuntos, cuerpos ni respuestas del modelo, y el consumo (tokens, duración) queda anotado. | REV-02 | REV |
 | CA-6 | Dado el resultado, cuando se cierra el cambio, entonces el README anota el resultado y la matriz de confusión, y las fichas de T7-04 y T7-05 quedan como hechas. Si no se llega a 45 o `MAIL-017` no sale en `acceso`, se para y se informa a Dani sin tocar el prompt ni repetir la importación (DA-2). | AT-11 (parte pool) | REV |
@@ -41,7 +41,7 @@ La duración no bloquea (DM-11): con ritmo de 4 por minuto la importación tarda
 
 - **Depende de:** P1
 - **Ficheros:** `changes/T7-04-validacion-pool-ensayo/evidencia-importacion.txt`, `changes/T7-04-validacion-pool-ensayo/evidencia-comparacion.txt`
-- **Pruebas:** AT-39, REV-02
+- **Pruebas:** AT-04, AT-11, AT-39, REV-02
 - **Comando:** `npm run compare:pool`
 - **TDD:** no aplica: validación con el modelo real (EVAL) y revisión de logs (REV); `Comando` solo lee la base local y no llama al modelo, así que `task done` no gasta una segunda pasada.
 - **DoD:** §2, §3.3, §3.6
