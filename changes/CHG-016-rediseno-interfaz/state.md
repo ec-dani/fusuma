@@ -4,7 +4,7 @@ title: "Rediseño de la interfaz y arrastre en el tablero"
 type: feature
 level: light
 source: ad-hoc
-phase: done
+phase: implementation
 blocked: false
 blocked_reason: ""
 branch: chg-016-rediseno-interfaz
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T12:03:15Z
+updated_at: 2026-12-23T12:20:26Z
 ---
 # Estado del cambio
 
@@ -33,6 +33,7 @@ updated_at: 2026-12-23T12:03:15Z
 | P6 | Detalle del ticket, historial, clasificación y acciones | done | #24 CHECK |
 | P7 | Login, alta manual, error y 404 | done | #28 CHECK |
 | P8 | Revisión responsive y de contraste | done | #29 CHECK |
+| P9 | Marca Nomadia Travel | done | #32 CHECK |
 
 ## Historial
 
@@ -44,6 +45,8 @@ updated_at: 2026-12-23T12:03:15Z
 | 2026-12-23T11:45:39Z | implementation | verification | Claude | Criterios de salida comprobados |
 | 2026-12-23T11:58:39Z | verification | completion | Claude | Criterios de salida comprobados |
 | 2026-12-23T12:03:15Z | completion | done | Claude | Criterios de salida comprobados |
+| 2026-12-23T12:18:18Z | done | verification | Claude | Vuelta a verificación desde done para reverificar tras integrar main (PR sin fusionar) |
+| 2026-12-23T12:18:20Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 
 ## Bitácora
 

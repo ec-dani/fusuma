@@ -99,6 +99,16 @@ Pasar la interfaz de HTML semántico casi sin estilo a una herramienta de soport
 - **DoD:** §2
 - **Hecho cuando:** la salida literal de la medición de REV-11 está en `07-verification.md` y cada desbordamiento encontrado se ha corregido con su prueba en la tarea correspondiente.
 
+### P9 · Marca Nomadia Travel
+
+- **Depende de:** P2, P7
+- **Ficheros:** `src/app/layout.tsx`, `src/components/brand.tsx`, `src/app/login/page.tsx`, `tests/unit/components/ui-contracts.test.ts`, `tests/unit/components/app-header.test.ts`, `tests/unit/app/login-page.test.ts`
+- **Pruebas:** TP-26
+- **Comando:** `npm run test:unit -- tests/unit/components/ui-contracts.test.ts tests/unit/components/app-header.test.ts tests/unit/app/login-page.test.ts`
+- **TDD:** obligatorio
+- **DoD:** §2, §3.4
+- **Hecho cuando:** la marca visible de la interfaz (título de la pestaña, cabecera y login) dice «Nomadia Travel» en lugar de «Fusuma», a petición de Dani tras abrir el PR; identificadores, README y `docs/` no cambian.
+
 ## 4. Fuera de alcance
 
 - Cambios en datos, consultas, Server Actions, dominio, base de datos o clasificador (`src/server/**`, `src/domain/**`, `supabase/**`).
