@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T01:00:32Z
 created_at: 2026-12-22T23:27:58Z
-updated_at: 2026-12-23T01:42:24Z
+updated_at: 2026-12-23T01:46:27Z
 ---
 # Estado del cambio
 
@@ -29,7 +29,7 @@ updated_at: 2026-12-23T01:42:24Z
 | P2 | El 400 de filtro de contenido es `refused` | done | #8 CHECK |
 | P3 | Ritmo de llamadas del clasificador | done | #12 CHECK |
 | P4 | Los scripts leen `CLASSIFIER_RATE_PER_MINUTE` | done | #16 CHECK |
-| P5 | Comprobación con el modelo real (SYN-30 y MAIL-017) | pending | — |
+| P5 | Comprobación con el modelo real (SYN-30 y MAIL-017) | done | #17 CHECK |
 
 ## Historial
 
@@ -56,3 +56,4 @@ Decisiones tomadas durante el trabajo, siguiente paso y bloqueos, una línea con
 - 2026-12-23T01:07:41Z · 23/12/2026 01:06Z Dani autoriza en el hilo las llamadas que quedan (P5 y la eval con ritmo).
 - 2026-12-23T01:36:44Z · P3: tests/unit/classifier/factory-purity.test.ts cambia solo en la lista de importaciones permitidas de factory.ts (añade ./pacing); lo declara 07-verification §6.
 - 2026-12-23T01:40:58Z · P4: añade parseRatePerMinute a src/server/classifier/pacing.ts (lo comparten los dos scripts; fuera de la lista de Ficheros de P4, mismo alcance).
+- 2026-12-23T01:46:27Z · P5 23/12/2026 con el código final (PROVIDER_OPTIONS importado) y CLASSIFIER_MODEL=openai/gpt-5.4-nano: SYN-30 esperada acceso obtenida acceso 0,96; MAIL-017 esperada acceso obtenida acceso 0,97 (primera ejecución a mano; task done la repitió).

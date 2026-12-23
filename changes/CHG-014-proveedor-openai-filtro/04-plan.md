@@ -51,9 +51,9 @@ Cuatro comportamientos con TDD y modelo simulado: P1 fija `only` en `PROVIDER_OP
 ### P5 · Comprobación con el modelo real (SYN-30 y MAIL-017)
 
 - **Depende de:** P1, P2
-- **Ficheros:** ninguno (script de un solo uso fuera del repositorio; la salida literal va a `07-verification.md`)
+- **Ficheros:** ninguno (script de un solo uso en la carpeta del cambio (`probe-real.mts`, con rutas relativas); la salida literal va a `07-verification.md`)
 - **Pruebas:** AT-38 (CA-6)
-- **Comando:** `npx tsx --env-file-if-exists=.env.local C:/Users/jorge/AppData/Local/Temp/claude/s/598346284011/scratchpad/probe014.mts`
+- **Comando:** `npx tsx --env-file-if-exists=.env.local changes/CHG-014-proveedor-openai-filtro/probe-real.mts`
 - **TDD:** no aplica: ejecución EVAL contra el modelo real, sin código de producción.
 - **DoD:** §2, §3.3, §3.6
 - **Hecho cuando:** con el visto bueno de Dani, SYN-30 y MAIL-017 salen `acceso`, sin `refused` ni `config_error`. Las dos llamadas ya se hicieron el 23/12/2026 con `CLASSIFIER_MODEL=openai/gpt-5.4-nano` (SYN-30 `acceso` 0,97 y MAIL-017 `acceso` 0,95) y su salida está en la bitácora; P5 las repite una vez con el código final y `.env.local` actualizado a ese modelo, con una nueva autorización de Dani.
