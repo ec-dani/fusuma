@@ -4,18 +4,18 @@ title: "Supabase de producción y migraciones (T8-01 y T8-02)"
 type: chore
 level: light
 source: backlog
-phase: specification
+phase: awaiting-approval
 blocked: false
 blocked_reason: ""
 branch: t8-01-supabase-produccion-y-migraciones
 security_review: not-required
 current_task: ""
-request_spec_sha256: ""
+request_spec_sha256: 16063999b042db4b7da7d6e2600266535b80f724573161e71c5f916c6feb4292
 request_plan_sha256: ""
 request_docs_sha256: ""
-requested_at: ""
+requested_at: 2026-12-23T02:01:06Z
 created_at: 2026-12-23T01:46:17Z
-updated_at: 2026-12-23T01:46:17Z
+updated_at: 2026-12-23T02:01:06Z
 ---
 # Estado del cambio
 
@@ -25,12 +25,16 @@ updated_at: 2026-12-23T01:46:17Z
 
 | Tarea | Título | Estado | Último registro TDD |
 | --- | --- | --- | --- |
+| P1 | Consultas de TP-04 y su referencia local | pending | — |
+| P2 | Evidencia de producción de T8-01 y T8-02 | pending | — |
+| P3 | Fichas y registro del proyecto | pending | — |
 
 ## Historial
 
 | Fecha (UTC) | De | A | Actor | Nota |
 | --- | --- | --- | --- | --- |
 | 2026-12-23T01:46:17Z | — | specification | Claude | Cambio creado |
+| 2026-12-23T02:01:06Z | specification | awaiting-approval | Claude | Solicitud de aprobación (criterios de aceptación 16063999) |
 
 ## Bitácora
 
