@@ -82,6 +82,20 @@ function headerOf(error: ErrorLike, key: string): string | undefined {
   return undefined;
 }
 
+/** Texto que usa el proveedor (Azure) cuando su filtro de contenido rechaza el mensaje. */
+const CONTENT_FILTER_TEXT = "content management policy";
+
+/** El `message` del error o el de su causa nombra el filtro de contenido (solo en memoria). */
+function mentionsContentFilter(error: ErrorLike): boolean {
+  return [error, asErrorLike(error.cause)].some((holder) => {
+    const message = (holder as { message?: unknown }).message;
+    return (
+      typeof message === "string" &&
+      message.toLowerCase().includes(CONTENT_FILTER_TEXT)
+    );
+  });
+}
+
 function parseRetryAfterMs(error: ErrorLike): number | null {
   const millis = headerOf(error, "retry-after-ms");
   const seconds = headerOf(error, "retry-after");
@@ -141,6 +155,9 @@ function translateError(
       NO_USAGE,
       parseRetryAfterMs(like),
     );
+  }
+  if (status === 400 && mentionsContentFilter(like)) {
+    return failure("refused", latencyMs);
   }
   if (status !== undefined && status >= 400 && status < 500 && status !== 409) {
     return failure("config_error", latencyMs);
