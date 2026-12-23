@@ -34,9 +34,49 @@ describe("InteractiveBoard", () => {
     for (const text of ["Reserva número 1", "Reserva número 2", "Ana Ruiz"]) {
       expect(html).toContain(text);
     }
-    expect(html).toContain("Nuevo (2)");
-    expect(html).toContain("En curso (1)");
+    // El recuento va en una pastilla dentro del título: se comprueba el texto sin etiquetas.
+    const text = html.replace(/<[^>]+>/g, "");
+    expect(text).toContain("Nuevo (2)");
+    expect(text).toContain("En curso (1)");
     // Sin aviso hasta que haya un rechazo.
     expect(html).not.toContain('role="alert"');
+  });
+});
+
+describe("InteractiveBoard con arrastre", () => {
+  const html = () =>
+    renderToStaticMarkup(
+      createElement(InteractiveBoard, { columns, move: vi.fn() }),
+    );
+
+  it("TP-25 cada tarjeta con estado tiene un asa de arrastre con nombre accesible y cursor de agarre", () => {
+    const handles = [
+      ...html().matchAll(/<button[^>]*data-drag-handle="[^"]+"[^>]*>/g),
+    ].map((m) => m[0]);
+    expect(handles).toHaveLength(3);
+    for (const handle of handles) {
+      expect(handle).toMatch(/aria-label="Arrastrar «Reserva número \d»"/);
+      expect(handle).toContain("cursor-grab");
+    }
+  });
+
+  it("TP-25 el asa es el único elemento con touch-none, para no bloquear el desplazamiento en móvil", () => {
+    const page = html();
+    const touchNone = [
+      ...page.matchAll(/<[a-z]+[^>]*class="[^"]*\btouch-none\b[^"]*"[^>]*>/g),
+    ].map((m) => m[0]);
+    expect(touchNone).toHaveLength(3);
+    for (const tag of touchNone) expect(tag).toContain("data-drag-handle");
+  });
+
+  it("TP-25 el arrastre conserva el menú Mover a… y las columnas con su id y título", () => {
+    const page = html();
+    expect(page.match(/Mover a…/g)).toHaveLength(3);
+    for (const status of ["new", "in_progress", "waiting_customer", "resolved"])
+      expect(page).toMatch(
+        new RegExp(
+          `<section[^>]*id="columna-${status}"[^>]*aria-labelledby="column-${status}"`,
+        ),
+      );
   });
 });

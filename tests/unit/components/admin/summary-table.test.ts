@@ -93,3 +93,18 @@ describe("SummaryTable", () => {
     expect(rowCells(html, "Sin clasificar")).toEqual(["—", "—", "—", "—", "0"]);
   });
 });
+
+describe("SummaryTable rediseñada", () => {
+  it("TP-26 la tabla va en un contenedor con desplazamiento horizontal, ancho mínimo y responsable fijo a la izquierda", () => {
+    const html = render();
+    expect(html).toMatch(/^<div[^>]*class="[^"]*\boverflow-x-auto\b/);
+    const table = (
+      /<table[^>]*class="([^"]*)"/.exec(html)?.[1] ?? ""
+    ).replaceAll("&amp;", "&");
+    expect(table).toContain("min-w-[600px]");
+    expect(table).toContain("[&_tbody_th]:sticky");
+    expect(table).toContain("[&_tbody_th]:left-0");
+    expect(table).toContain("[&_td]:tabular-nums");
+    expect(table).toContain("[&_td]:text-right");
+  });
+});

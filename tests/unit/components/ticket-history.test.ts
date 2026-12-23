@@ -98,3 +98,17 @@ describe("TicketHistory", () => {
     expect(html).not.toContain("<script");
   });
 });
+
+describe("TicketHistory rediseñado", () => {
+  it("TP-26 el historial es una línea de tiempo con un punto por evento y fechas tabulares", () => {
+    const html = render([
+      event({ id: 1 }),
+      event({ id: 2, type: "status_changed" }),
+    ]);
+    expect(html).toMatch(/<ol[^>]*class="[^"]*\bborder-l-2\b/);
+    expect(
+      html.match(/<span[^>]*aria-hidden="true"[^>]*class="[^"]*rounded-full/g),
+    ).toHaveLength(2);
+    expect(html).toMatch(/<time[^>]*class="[^"]*tabular-nums/);
+  });
+});

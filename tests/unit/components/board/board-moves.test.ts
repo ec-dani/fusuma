@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   applyMove,
+  resolveDrop,
   runMove,
 } from "../../../../src/components/board/board-moves";
 import { GENERIC_ERROR_MESSAGE } from "../../../../src/domain/errors";
@@ -149,5 +150,54 @@ describe("runMove", () => {
     const result = await runMove(move, board(), A.id, "resolved");
 
     expect(result).toEqual({ ok: false, message: GENERIC_ERROR_MESSAGE });
+  });
+});
+
+describe("resolveDrop", () => {
+  const id = A.id;
+
+  it("TP-25 soltar una tarjeta en otra columna pide ese movimiento", () => {
+    expect(
+      resolveDrop({
+        ticketId: id,
+        from: "new",
+        to: "resolved",
+        pending: false,
+      }),
+    ).toEqual({ ticketId: id, status: "resolved" });
+    expect(
+      resolveDrop({
+        ticketId: id,
+        from: "resolved",
+        to: "new",
+        pending: false,
+      }),
+    ).toEqual({ ticketId: id, status: "new" });
+  });
+
+  it("TP-25 soltar en su propia columna, fuera de una columna o en un destino desconocido no mueve nada", () => {
+    expect(
+      resolveDrop({ ticketId: id, from: "new", to: "new", pending: false }),
+    ).toBeNull();
+    expect(
+      resolveDrop({ ticketId: id, from: "new", to: null, pending: false }),
+    ).toBeNull();
+    expect(
+      resolveDrop({
+        ticketId: id,
+        from: "new",
+        to: "archivado",
+        pending: false,
+      }),
+    ).toBeNull();
+  });
+
+  it("TP-25 con un movimiento en curso o una tarjeta sin estado no se mueve nada", () => {
+    expect(
+      resolveDrop({ ticketId: id, from: "new", to: "resolved", pending: true }),
+    ).toBeNull();
+    expect(
+      resolveDrop({ ticketId: id, from: null, to: "resolved", pending: false }),
+    ).toBeNull();
   });
 });

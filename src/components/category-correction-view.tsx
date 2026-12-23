@@ -92,7 +92,9 @@ export function correctionReducer(
 }
 
 const BUTTON =
-  "rounded px-4 py-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:opacity-60";
+  "inline-flex min-h-10 items-center justify-center rounded-md px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60";
+const PRIMARY = `${BUTTON} bg-accent text-on-accent hover:bg-accent-hover`;
+const SECONDARY = `${BUTTON} border border-border-strong bg-surface text-fg hover:bg-surface-muted`;
 
 export function CategoryCorrectionView({
   current,
@@ -122,14 +124,17 @@ export function CategoryCorrectionView({
   return (
     <div className="flex flex-col gap-3">
       <form
-        className="flex flex-wrap items-end gap-3"
+        className="flex flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault();
           onSubmit();
         }}
       >
-        <div className="flex flex-col gap-1">
-          <label htmlFor="correct-category" className="font-medium">
+        <div className="flex flex-col gap-1.5">
+          <label
+            htmlFor="correct-category"
+            className="text-xs font-medium text-fg-muted"
+          >
             Corregir categoría
           </label>
           <select
@@ -141,7 +146,7 @@ export function CategoryCorrectionView({
               );
               if (code) onSelect(code);
             }}
-            className="rounded border border-neutral-500 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+            className="h-10 w-full rounded-md border border-border-strong bg-surface px-3 text-sm text-fg shadow-xs focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
           >
             {CATEGORY_CODES.map((code) => (
               <option key={code} value={code}>
@@ -153,7 +158,7 @@ export function CategoryCorrectionView({
         <button
           type="submit"
           disabled={pending || selected === current}
-          className={`${BUTTON} bg-blue-800 text-white`}
+          className={`${PRIMARY} w-full`}
         >
           Corregir categoría
         </button>
@@ -167,34 +172,41 @@ export function CategoryCorrectionView({
           event.preventDefault();
           onCancel();
         }}
-        className="m-auto max-w-md rounded border border-neutral-500 p-6 backdrop:bg-black/40"
+        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-border bg-surface p-5 text-fg shadow-xl backdrop:bg-black/50 sm:p-6"
       >
-        <h2 id="correct-category-title" className="text-lg font-semibold">
+        <h2
+          id="correct-category-title"
+          className="text-lg font-semibold tracking-tight"
+        >
           Corregir categoría de un ticket Resuelto
         </h2>
         <fieldset className="mt-4 flex flex-col gap-2">
-          <legend className="mb-1 font-medium">
+          <legend className="mb-1 text-sm text-fg-muted">
             ¿Qué hacer con el ticket?
           </legend>
           {RESOLVED_CORRECTION_ACTIONS.map((action) => (
-            <label key={action} className="flex items-center gap-2">
+            <label
+              key={action}
+              className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-border px-3 text-sm font-medium transition-colors hover:bg-surface-muted has-[:checked]:border-accent has-[:checked]:bg-accent-soft"
+            >
               <input
                 type="radio"
                 name="resolvedAction"
                 value={action}
                 checked={resolvedAction === action}
                 onChange={() => onResolvedAction(action)}
+                className="size-4 accent-accent"
               />
               {RESOLVED_CORRECTION_ACTION_LABELS[action]}
             </label>
           ))}
         </fieldset>
-        <div className="mt-6 flex justify-end gap-3">
+        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-3">
           <button
             type="button"
             disabled={pending}
             onClick={onCancel}
-            className={`${BUTTON} border border-neutral-500`}
+            className={SECONDARY}
           >
             Cancelar
           </button>
@@ -202,7 +214,7 @@ export function CategoryCorrectionView({
             type="button"
             disabled={pending}
             onClick={onConfirm}
-            className={`${BUTTON} bg-blue-800 text-white`}
+            className={PRIMARY}
           >
             Confirmar
           </button>

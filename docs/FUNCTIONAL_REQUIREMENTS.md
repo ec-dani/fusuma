@@ -53,7 +53,7 @@ La aplicación tiene 40 requisitos funcionales obligatorios o recomendados, 4 op
 | --- | --- | --- | --- | --- |
 | RF-16 | Cada responsable inicia sesión y ve un tablero únicamente con sus tickets. | M | §4.4 | AT-19 |
 | RF-17 | El tablero tiene cuatro columnas en este orden: Nuevo, En curso, Esperando al cliente y Resuelto. Dentro de cada columna, los tickets se ordenan por fecha de recepción, del más reciente al más antiguo. | M | §4.4 | AT-19 |
-| RF-18 | El responsable mueve un ticket entre columnas con el menú «Mover a…» de la tarjeta, accesible por teclado (sin arrastre, DM-11). El cambio se guarda: al recargar sigue donde lo dejó. Se permiten todas las transiciones, incluida la reapertura de un «Resuelto». | M | §4.4, A-11, A-26 | AT-20, AT-21 |
+| RF-18 | El responsable mueve un ticket entre columnas arrastrando la tarjeta o con el menú «Mover a…» de la tarjeta, accesible por teclado. El menú es la vía de teclado, lector de pantalla y móvil; el arrastre se añade en CHG-016 (DM-11 lo dejó fuera de la entrega). El cambio se guarda: al recargar sigue donde lo dejó. Se permiten todas las transiciones, incluida la reapertura de un «Resuelto». | M | §4.4, A-11, A-26 | AT-20, AT-21, TP-25 |
 | RF-19 | Cada tarjeta muestra asunto, remitente (nombre) y fecha de recepción. Al abrirla se ve el correo completo y el resultado de la clasificación. | M | §4.4 | AT-22 |
 
 ## 5. Vista de administración

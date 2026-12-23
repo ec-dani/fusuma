@@ -105,3 +105,20 @@ describe("FilterForm", () => {
     expect(html).toMatch(/<a[^>]*href="\/admin"[^>]*>Limpiar<\/a>/);
   });
 });
+
+describe("FilterForm rediseñado", () => {
+  it("TP-26 los filtros forman una rejilla responsive con selectores de 40 px y casillas cómodas", () => {
+    const html = render();
+    expect(html).toMatch(
+      /<form[^>]*class="[^"]*\bgrid-cols-1\b[^"]*\bsm:grid-cols-2\b[^"]*\blg:grid-cols-6\b/,
+    );
+    for (const tag of html.match(/<select[^>]*>/g) ?? [])
+      expect(tag).toContain("h-10");
+    expect(html.match(/<select/g)).toHaveLength(3);
+    expect(
+      html.match(
+        /<label[^>]*class="[^"]*\bmin-h-10\b[^"]*"[^>]*for="filter-(unclassified|low-confidence)"/g,
+      ),
+    ).toHaveLength(2);
+  });
+});

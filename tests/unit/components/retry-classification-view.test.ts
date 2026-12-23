@@ -120,3 +120,12 @@ describe("runRetry", () => {
     expect(JSON.stringify(outcome)).not.toContain(ID);
   });
 });
+
+describe("RetryClassificationView rediseñada", () => {
+  it("TP-26 mientras reintenta muestra un indicador giratorio decorativo, y no antes", () => {
+    expect(view({ pending: true })).toMatch(
+      /<svg[^>]*aria-hidden="true"[^>]*class="[^"]*animate-spin/,
+    );
+    expect(view({})).not.toContain("animate-spin");
+  });
+});

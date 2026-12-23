@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { boardTotal } from "@/components/board/board-view";
 import { InteractiveBoard } from "@/components/board/interactive-board";
 import { moveTicket } from "@/server/actions/move-ticket";
 import { getCurrentUser } from "@/server/supabase/current-user";
@@ -14,9 +15,18 @@ export default async function BoardPage() {
     getBoard,
     redirect,
   });
+  const total = boardTotal(columns);
   return (
-    <div>
-      <h1 className="text-2xl font-semibold">Tablero</h1>
+    <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-4">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight text-fg">
+          Tablero
+        </h1>
+        <p className="mt-1 text-sm text-fg-muted">
+          <span className="tabular-nums">{total}</span>{" "}
+          {total === 1 ? "ticket asignado" : "tickets asignados"}
+        </p>
+      </div>
       <InteractiveBoard columns={columns} move={moveTicket} />
     </div>
   );

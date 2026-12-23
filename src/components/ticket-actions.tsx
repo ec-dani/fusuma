@@ -5,7 +5,24 @@ import type { UserRole } from "@/domain/enums";
 import type { TicketDetail } from "@/server/tickets/read/types";
 
 import { CategoryCorrection } from "./category-correction";
+import { canRetry } from "./retry-classification-view";
 import { StatusActions } from "./ticket-status-actions";
+
+function canCorrectCategory(ticket: TicketDetail, role: UserRole): boolean {
+  return (
+    role === "admin" &&
+    ticket.classificationStatus === "classified" &&
+    ticket.categoryCode !== null
+  );
+}
+
+/** Si la zona de acciones pinta algo para este rol y ticket (CHG-016: su tarjeta se omite si no). */
+export function hasTicketActions(
+  ticket: TicketDetail,
+  role: UserRole,
+): boolean {
+  return canRetry(ticket, role) || canCorrectCategory(ticket, role);
+}
 
 export function TicketActions({
   ticket,
@@ -14,10 +31,7 @@ export function TicketActions({
   ticket: TicketDetail;
   role: UserRole;
 }) {
-  const canCorrect =
-    role === "admin" &&
-    ticket.classificationStatus === "classified" &&
-    ticket.categoryCode !== null;
+  const canCorrect = canCorrectCategory(ticket, role);
 
   return (
     <>

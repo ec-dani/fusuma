@@ -1,24 +1,134 @@
 @import "tailwindcss";
 
+/*
+ * Tokens de diseño (CHG-016). Cada color se define una vez como variable y Tailwind lo expone
+ * como utilidad (`bg-surface`, `text-fg-muted`, `border-border`…). El modo oscuro solo cambia
+ * los valores, así que ningún componente necesita clases `dark:`. Contraste AA (RNF-11).
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  color-scheme: light;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --app: #f6f7f9;
+  --surface: #ffffff;
+  --surface-muted: #f9fafb;
+  --border: #e2e5ea;
+  --border-strong: #cbd2dc;
+
+  --fg: #111827;
+  --fg-muted: #4b5563;
+  --fg-subtle: #6b7280;
+
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  --accent-fg: #1e40af;
+  --on-accent: #ffffff;
+
+  --status-new: #4f46e5;
+  --status-new-soft: #eef2ff;
+  --status-in-progress: #d97706;
+  --status-in-progress-soft: #fffbeb;
+  --status-waiting: #7c3aed;
+  --status-waiting-soft: #f5f3ff;
+  --status-resolved: #059669;
+  --status-resolved-soft: #ecfdf5;
+
+  --warning: #92400e;
+  --warning-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --success: #047857;
+  --success-soft: #ecfdf5;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+
+    --app: #0b0f17;
+    --surface: #131a26;
+    --surface-muted: #182131;
+    --border: #263042;
+    --border-strong: #364257;
+
+    --fg: #e5e7eb;
+    --fg-muted: #b4bcc8;
+    --fg-subtle: #9aa3b2;
+
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-soft: #172554;
+    --accent-fg: #bfdbfe;
+    --on-accent: #ffffff;
+
+    --status-new: #818cf8;
+    --status-new-soft: #1e1b4b;
+    --status-in-progress: #fbbf24;
+    --status-in-progress-soft: #2b1d07;
+    --status-waiting: #a78bfa;
+    --status-waiting-soft: #2e1065;
+    --status-resolved: #34d399;
+    --status-resolved-soft: #052e22;
+
+    --warning: #fcd34d;
+    --warning-soft: #3a2a06;
+    --danger: #fca5a5;
+    --danger-soft: #3b1212;
+    --success: #6ee7b7;
+    --success-soft: #052e22;
   }
 }
 
+@theme inline {
+  --color-app: var(--app);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-on-accent: var(--on-accent);
+  --color-status-new: var(--status-new);
+  --color-status-new-soft: var(--status-new-soft);
+  --color-status-in-progress: var(--status-in-progress);
+  --color-status-in-progress-soft: var(--status-in-progress-soft);
+  --color-status-waiting: var(--status-waiting);
+  --color-status-waiting-soft: var(--status-waiting-soft);
+  --color-status-resolved: var(--status-resolved);
+  --color-status-resolved-soft: var(--status-resolved-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--app);
+  color: var(--fg);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans",
+    sans-serif;
+}
+
+/* Foco nítido en todo elemento interactivo (RNF-11). */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

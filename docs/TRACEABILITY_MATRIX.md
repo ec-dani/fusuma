@@ -8,6 +8,8 @@
 
 El plan pasa las siete comprobaciones pedidas: todos los requisitos tienen tarea y prueba, todas las tareas tienen criterios de aceptación, las 156 dependencias son válidas, no hay ciclos, y los 11 controles de seguridad críticos tienen tarea y prueba. Desde CHG-001 se comprueba también qué cubre el MVP ([MVP_SCOPE](MVP_SCOPE.md)): todo lo obligatorio salvo RF-32 entero y la parte de «Confirmar» de RF-31, que DM-02 deja fuera (§1.8). La sección 1 da el detalle; las secciones 2 a 4 son la matriz.
 
+> **CHG-016 (23/12/2026, versión pendiente).** El rediseño de la interfaz añade TP-25 (arrastre en el tablero), TP-26 (contratos de la interfaz) y REV-11 (revisión responsive) a RF-18, RNF-10, RNF-11 y RNF-12. CHG-016 no tiene ficha propia en TASK_BREAKDOWN: hace el arrastre que la ficha T6-05 dejó como trabajo nuevo (T6-05b).
+
 > **DM-11 (CHG-013, 22/12/2026).** Los recuentos y comprobaciones de §1 son los de las 85 tareas anteriores a este cambio y no se han repetido. Desde DM-11 hay 86 tareas (se añade T5-06, que cubre RF-02 y RF-06 con TP-24) y el MVP son 76: T6-11 y T7-01 salen. RF-35 queda cubierto en servidor (AT-29), sin control en la interfaz. Las dependencias vigentes son las de [TASK_BREAKDOWN](TASK_BREAKDOWN.md) §2.
 
 ## 1. Verificaciones del plan
@@ -120,7 +122,7 @@ Cada fila se lee requisito → tareas que lo implementan → pruebas que lo veri
 | RF-15 | Corrección reasigna y conserva propuesta | T3-03 | AT-15 |
 | RF-16 | Tablero solo con sus tickets | T3-09, T6-04 | AT-19 |
 | RF-17 | Cuatro columnas ordenadas | T3-01, T3-09, T6-04 | AT-19, TP-11 |
-| RF-18 | Mover con el menú, persistente | T3-02, T3-10, T6-05 | AT-20, AT-21 |
+| RF-18 | Mover con el menú, persistente | T3-02, T3-10, T6-05, CHG-016 | AT-20, AT-21, TP-25 |
 | RF-19 | Tarjeta y detalle | T6-04, T6-06 | AT-22 |
 | RF-20 | Lista de administración | T3-09, T6-09 | AT-23 |
 | RF-21 | Filtros combinables | T3-09, T6-09 | AT-24 |
@@ -160,9 +162,9 @@ Cada fila se lee requisito → tareas que lo implementan → pruebas que lo veri
 | RNF-07 | Commits legibles | T1-01, T1-09, T8-08 | REV-01, TP-19, REV-03, VER-09, REV-04 |
 | RNF-08 | Autorización en BD | T2-06, T2-10 | AT-31, AT-32 |
 | RNF-09 | Kanban persistente | T6-05 | AT-20 |
-| RNF-10 | Rendimiento | T5-01, T5-02, T6-05, T7-05, T8-06, T8-07 | AT-05, AT-20, AT-40, TP-06 |
-| RNF-11 | Accesibilidad básica | T6-05, T7-03 | AT-21, TP-08 |
-| RNF-12 | Español y Europe/Madrid | T1-02, T3-01, T6-01, T6-06 | AT-22, TP-11 |
+| RNF-10 | Rendimiento | T5-01, T5-02, T6-05, T7-05, T8-06, T8-07, CHG-016 | AT-05, AT-20, AT-40, TP-06, TP-25 |
+| RNF-11 | Accesibilidad básica | T6-05, T7-03, CHG-016 | AT-21, TP-08, TP-25, TP-26, REV-11 |
+| RNF-12 | Español y Europe/Madrid | T1-02, T3-01, T6-01, T6-06, CHG-016 | AT-22, TP-11, TP-26 |
 | RNF-13 | Logs sin contenido | T4-07, T7-05, T8-06 | TP-05, REV-02 |
 | RNF-14 | Navegadores de escritorio | T7-03, T8-07 | AT-40, TP-09 |
 

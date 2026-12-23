@@ -14,7 +14,10 @@ beforeEach(() => {
   vi.resetModules();
   vi.clearAllMocks();
   vi.doMock("server-only", () => ({}));
-  vi.doMock("next/navigation", () => ({ redirect }));
+  vi.doMock("next/navigation", () => ({
+    redirect,
+    usePathname: () => "/admin",
+  }));
   vi.doMock("@/server/supabase/current-user", () => ({ getCurrentUser }));
   vi.doMock("@/server/actions/auth", () => ({ signOut }));
 });

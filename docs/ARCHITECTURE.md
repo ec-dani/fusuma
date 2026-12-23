@@ -61,7 +61,7 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 | LLM | Vercel AI SDK (`ai`) con Vercel AI Gateway como proveedor; modelo por configuración (D-07) | 7.x |
 | Validación | Zod | 4.x |
 | Base de datos y Auth | `@supabase/supabase-js` y `@supabase/ssr`; Supabase CLI para migraciones y entorno local | 2.x, 0.12.x y 3.x |
-| UI | Tailwind CSS y componentes propios; sin biblioteca de arrastrar y soltar (DM-11) | — |
+| UI | Tailwind CSS y componentes propios; arrastrar y soltar con `@dnd-kit/core`, ya instalado, desde CHG-016 (DM-11 lo dejó fuera de la entrega) | 4.x y 6.x |
 | Pruebas | Vitest (unitarias y de base de datos) y Playwright (extremo a extremo) | 5.x y 1.x |
 
 ## 3. Decisiones de arquitectura

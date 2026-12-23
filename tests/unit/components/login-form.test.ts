@@ -89,3 +89,25 @@ describe("LoginFormView", () => {
     );
   });
 });
+
+describe("LoginFormView rediseñado", () => {
+  it("TP-26 los campos tienen altura táctil y Entrar ocupa todo el ancho", async () => {
+    const html = await render();
+    for (const id of ["email", "password"])
+      expect(html).toMatch(
+        new RegExp(`<input[^>]*id="${id}"[^>]*class="[^"]*\\bh-11\\b`),
+      );
+    expect(html).toMatch(
+      /<button[^>]*type="submit"[^>]*class="[^"]*\bw-full\b/,
+    );
+  });
+
+  it("TP-26 con el envío en curso el botón muestra un indicador decorativo y Entrando…", async () => {
+    const html = await render({ pending: true });
+    expect(html).toMatch(
+      /<svg[^>]*aria-hidden="true"[^>]*class="[^"]*animate-spin/,
+    );
+    expect(html).toContain("Entrando…");
+    expect(await render()).not.toContain("animate-spin");
+  });
+});

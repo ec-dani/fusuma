@@ -104,3 +104,53 @@ describe("TicketTable", () => {
     expect(html).not.toContain("<tbody>");
   });
 });
+
+describe("TicketTable rediseñada", () => {
+  it("TP-26 en escritorio se ve la tabla y en móvil una lista de tarjetas con los mismos datos", () => {
+    const low = { ...CLASSIFIED, lowConfidence: true };
+    const html = render([low, UNCLASSIFIED]);
+    expect(html).toMatch(
+      /<div[^>]*class="[^"]*\bhidden\b[^"]*\bmd:block\b[^"]*"[^>]*><table/,
+    );
+
+    const list =
+      /<ul[^>]*class="[^"]*\bmd:hidden\b[^"]*"[^>]*>([\s\S]*?)<\/ul>/.exec(
+        html,
+      )?.[1] ?? "";
+    const cards = list.match(/<li[\s\S]*?<\/li>/g) ?? [];
+    expect(cards).toHaveLength(2);
+    const [first, second] = cards as [string, string];
+    expect(first).toContain(`href="/tickets/${CLASSIFIED.id}"`);
+    expect(first).toContain("Reserva &lt;b&gt;duplicada&lt;/b&gt;");
+    for (const text of [
+      "Baja confianza",
+      "Ana Ruiz",
+      "15/01/2026 13:00",
+      "Reservas y modificaciones",
+      "En curso",
+      "Lucía Ferrer",
+    ])
+      expect(first).toContain(text);
+    expect(second).toContain("Sin clasificar");
+    expect(second).not.toContain("Baja confianza");
+  });
+
+  it("TP-26 las marcas son insignias de texto y el asunto no desborda", () => {
+    const html = render([{ ...CLASSIFIED, lowConfidence: true }, UNCLASSIFIED]);
+    expect(html).toMatch(
+      /<mark[^>]*class="[^"]*bg-warning-soft[^"]*"[^>]*>Baja confianza<\/mark>/,
+    );
+    expect(html).toMatch(
+      /<mark[^>]*class="[^"]*rounded[^"]*"[^>]*>Sin clasificar<\/mark>/,
+    );
+    expect(html).toMatch(
+      /<a[^>]*href="\/tickets\/[^"]+"[^>]*class="[^"]*break-words/,
+    );
+  });
+
+  it("TP-26 la lista vacía ofrece un enlace para limpiar los filtros", () => {
+    expect(render([])).toMatch(
+      /<a[^>]*href="\/admin"[^>]*>Limpiar filtros<\/a>/,
+    );
+  });
+});

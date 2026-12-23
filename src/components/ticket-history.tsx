@@ -53,20 +53,35 @@ export function describeEvent(event: TicketEventView): string[] {
   ].filter((line): line is string => line !== null);
 }
 
+/** Línea de tiempo vertical (CHG-016): un punto por evento sobre la línea izquierda. */
 export function TicketHistory({ events }: { events: TicketEventView[] }) {
   return (
-    <ol className="flex flex-col gap-3" aria-label="Historial del ticket">
+    <ol
+      className="ml-1.5 flex flex-col gap-5 border-l-2 border-border"
+      aria-label="Historial del ticket"
+    >
       {events.map((event) => (
-        <li key={event.id} className="rounded border border-neutral-300 p-3">
-          <p className="flex flex-wrap gap-x-3 text-sm">
-            <strong>{TICKET_EVENT_TYPE_LABELS[event.type]}</strong>
-            <span>{event.actor?.name ?? "Sistema"}</span>
-            <time dateTime={event.createdAt} className="text-neutral-700">
+        <li key={event.id} className="relative pl-5">
+          <span
+            aria-hidden="true"
+            className="absolute -left-[7px] top-1.5 size-3 rounded-full border-2 border-surface bg-accent"
+          />
+          <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm">
+            <strong className="font-semibold text-fg">
+              {TICKET_EVENT_TYPE_LABELS[event.type]}
+            </strong>
+            <span className="text-fg-muted">
+              {event.actor?.name ?? "Sistema"}
+            </span>
+            <time
+              dateTime={event.createdAt}
+              className="text-xs tabular-nums text-fg-subtle"
+            >
               {formatDateTime(event.createdAt)}
             </time>
           </p>
           {describeEvent(event).map((line) => (
-            <p key={line} className="text-sm">
+            <p key={line} className="mt-1 break-words text-sm text-fg-muted">
               {line}
             </p>
           ))}

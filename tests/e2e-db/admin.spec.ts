@@ -133,7 +133,9 @@ test.describe("AT-24, AT-25 y AT-28 filtros, resumen y umbral", () => {
     await expect(listRows(page).first()).toContainText("Sin clasificar");
 
     await page.goto("/admin?lowConfidence=on");
-    await expect(page.getByText("Confianza 069")).toBeVisible();
+    // La lista móvil (oculta en escritorio) repite los asuntos: se mira la tabla (CHG-016).
+    const table = page.getByRole("table", { name: "Lista de tickets" });
+    await expect(table.getByText("Confianza 069")).toBeVisible();
     await expect(page.getByText("Confianza 070")).toHaveCount(0);
 
     await page.goto("/admin?unclassified=on&status=new");

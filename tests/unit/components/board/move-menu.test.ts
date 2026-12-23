@@ -74,3 +74,27 @@ describe("MoveMenuView", () => {
     }
   });
 });
+
+describe("MoveMenuView rediseñado", () => {
+  it("TP-26 el menú abierto flota sobre la columna sin empujar las tarjetas", () => {
+    const html = render("new");
+    expect(html).toMatch(/^<div[^>]*class="[^"]*\brelative\b/);
+    expect(html).toMatch(
+      /<ul[^>]*id="menu-1"[^>]*class="[^"]*\babsolute\b[^"]*\bright-0\b[^"]*\bz-20\b/,
+    );
+  });
+
+  it("TP-26 cada opción lleva el indicador de color de su estado destino", () => {
+    const html = render("new");
+    for (const [status, token] of [
+      ["in_progress", "status-in-progress"],
+      ["waiting_customer", "status-waiting"],
+      ["resolved", "status-resolved"],
+    ] as const)
+      expect(html).toMatch(
+        new RegExp(
+          `data-status="${status}"[^>]*class="[^"]*before:bg-${token}`,
+        ),
+      );
+  });
+});
