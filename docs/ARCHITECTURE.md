@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.5, 20/12/2026 (T1-05: contrato C-03 en §7.1, rangos y reglas de validación; `src/server/config/` e `instrumentation.ts` en §4). v1.4, 20/12/2026 (T1-04: `tests/smoke/` y configuración de Vitest y Playwright en §4). v1.3, 19/12/2026 (producción se detecta con `VERCEL_ENV`, DP-04; el proxy no redirige por rol, DP-05) |
+| Estado | Borrador v1.6, 22/12/2026 (CHG-013: DM-11: sin @dnd-kit; guarda del script de importación). v1.5, 20/12/2026 (T1-05: contrato C-03 en §7.1, rangos y reglas de validación; `src/server/config/` e `instrumentation.ts` en §4). v1.4, 20/12/2026 (T1-04: `tests/smoke/` y configuración de Vitest y Playwright en §4). v1.3, 19/12/2026 (producción se detecta con `VERCEL_ENV`, DP-04; el proxy no redirige por rol, DP-05) |
 | Fuentes | Enunciado §5; [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md); [DOMAIN_MODEL](DOMAIN_MODEL.md); documentación oficial citada al final |
 | Documentos relacionados | [DATA_MODEL](DATA_MODEL.md) · [AI_SPECIFICATION](AI_SPECIFICATION.md) · [SECURITY_SPEC](SECURITY_SPEC.md) |
 
@@ -61,7 +61,7 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 | LLM | Vercel AI SDK (`ai`) con Vercel AI Gateway como proveedor; modelo por configuración (D-07) | 7.x |
 | Validación | Zod | 4.x |
 | Base de datos y Auth | `@supabase/supabase-js` y `@supabase/ssr`; Supabase CLI para migraciones y entorno local | 2.x, 0.12.x y 3.x |
-| UI | Tailwind CSS y componentes propios; `@dnd-kit` para arrastrar y soltar | 6.x para `@dnd-kit/core` |
+| UI | Tailwind CSS y componentes propios; sin biblioteca de arrastrar y soltar (DM-11) | — |
 | Pruebas | Vitest (unitarias y de base de datos) y Playwright (extremo a extremo) | 5.x y 1.x |
 
 ## 3. Decisiones de arquitectura
@@ -99,7 +99,7 @@ Versiones mayores vigentes a 19/12/2026 según el registro de npm. Se fijan vers
 │   │   ├── classifier/             Prompt, esquema, llamada al modelo, reintentos
 │   │   ├── config/                 Esquema de configuración (C-03) y envoltorio server-only
 │   │   └── supabase/               Cliente de usuario y cliente de sistema
-│   └── components/                 Cabecera, aviso y formulario de login; kanban (`board/`), tablas, filtros y resumen (`admin/`), modal
+│   └── components/                 Cabecera, aviso y formulario de login; detalle del ticket, historial y corrección de categoría con su modal; kanban (`board/`), tablas, filtros y resumen (`admin/`), modal
 ├── supabase/
 │   ├── migrations/                 Esquema, funciones y políticas
 │   └── config.toml                 Entorno local
@@ -163,7 +163,7 @@ sequenceDiagram
 
 **Resultado de las acciones de ingesta.** `importEmails` y `retryClassification` (`src/server/actions/ingest.ts`) devuelven `{ ok: true, report }` o `{ ok: false, error, message }`. `error` es un código de C-04 (`forbidden`, `invalid_input`, `ticket_not_found`, `ticket_already_classified`) o `internal_error`, un código interno que cubre los errores de la base y las excepciones; `message` es el texto de `domainErrorMessage` o el genérico (`GENERIC_ERROR_MESSAGE`), nunca el detalle del error. La guarda `requireAdmin` va antes de crear el cliente de sistema y el clasificador.
 
-El script `npm run import:emails` ejecuta exactamente el mismo servicio. Los tickets que hayan quedado pendientes por un corte anterior se clasifican en la siguiente importación; los fallidos se recuperan con «Reintentar» (RF-25).
+El script `npm run import:emails` ejecuta exactamente el mismo servicio. Los tickets que hayan quedado pendientes por un corte anterior se clasifican en la siguiente importación; los fallidos se recuperan con «Reintentar» (RF-25). El script no admite `CLASSIFIER_MODE=fake` si la base no es local (T5-06, DM-11).
 
 ### 5.2 Clasificación de un ticket
 
@@ -182,7 +182,7 @@ sequenceDiagram
     participant SA as Server Action
     participant DB as Postgres
 
-    R->>UI: Arrastra la tarjeta a En curso
+    R->>UI: Elige «Mover a… En curso»
     UI->>UI: Cambio optimista
     UI->>SA: moveTicket({ ticketId, status: in_progress })
     SA->>DB: move_ticket(id, in_progress) [cliente de usuario]
@@ -293,7 +293,7 @@ Puesta en producción:
 2. Aplicar las migraciones con `supabase db push`.
 3. Ejecutar `npm run seed` contra producción para crear los cinco usuarios y las categorías.
 4. Configurar en Vercel las variables de la sección 7 (las secretas solo en el entorno de servidor) y desplegar desde GitHub.
-5. Importar el pool desde `/admin` o con `npm run import:emails`.
+5. Importar el pool con `npm run import:emails` contra producción en `live` (DM-11; la guarda contra `fake` es T5-06).
 6. Comprobar que no queda ningún ticket sin clasificar y ejecutar las pruebas de humo de AT-40.
 
 **CI (recomendado):** GitHub Actions con comprobación de tipos, lint, pruebas unitarias y pruebas de base de datos en cada push. Las pruebas que llaman al modelo real no se ejecutan en CI.

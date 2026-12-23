@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Estado | Borrador v1.4, 19/12/2026 (producción se detecta con `VERCEL_ENV` en AT-43, DP-04; duración en el informe de AT-05, DP-10) |
+| Estado | Borrador v1.5, 22/12/2026 (CHG-013: DM-11: AT-01 sin botón, AT-20 con el menú, criterios de salida sin T7-01). v1.4, 19/12/2026 (producción se detecta con `VERCEL_ENV` en AT-43, DP-04; duración en el informe de AT-05, DP-10) |
 | Fuentes | [FUNCTIONAL_REQUIREMENTS](FUNCTIONAL_REQUIREMENTS.md); [DATA_MODEL](DATA_MODEL.md); [AI_SPECIFICATION](AI_SPECIFICATION.md); [SECURITY_SPEC](SECURITY_SPEC.md) |
 
 43 pruebas de aceptación cubren los 40 requisitos funcionales obligatorios y recomendados y los no funcionales verificables. 40 son automáticas y se ejecutan en cada push sin llamar al modelo real (AT-11 tiene además una parte EVAL). Las otras 3 (AT-38, AT-39 y AT-40) usan el modelo real o el entorno de producción y se ejecutan antes de entregar.
@@ -25,7 +25,7 @@
 
 | ID | Nivel | Escenario | Requisitos |
 | --- | --- | --- | --- |
-| AT-01 | DB, E2E | **Dado** una base recién creada con el seed y el clasificador falso, **cuando** el administrador pulsa «Importar correos», **entonces** hay 50 tickets con origen `email` e ids `MAIL-001` a `MAIL-050`; nombre, email, asunto, cuerpo y fecha coinciden campo a campo con `emails.json`; todos están clasificados, asignados al responsable de su categoría y en «Nuevo»; y cada uno tiene un evento `created` y otro `classified`. | RF-01, RF-04, RF-05, RF-14 |
+| AT-01 | DB, E2E | **Dado** una base recién creada con el seed y el clasificador falso, **cuando** el administrador importa los correos (`npm run import:emails`, DM-11), **entonces** hay 50 tickets con origen `email` e ids `MAIL-001` a `MAIL-050`; nombre, email, asunto, cuerpo y fecha coinciden campo a campo con `emails.json`; todos están clasificados, asignados al responsable de su categoría y en «Nuevo»; y cada uno tiene un evento `created` y otro `classified`. | RF-01, RF-04, RF-05, RF-14 |
 | AT-02 | DB | **Dado** el pool ya importado, **cuando** se importa otra vez, **entonces** siguen existiendo 50 tickets, el informe dice 0 creados y 50 omitidos, no hay eventos nuevos y ningún `classified_at` cambia. | RF-03, RF-37 |
 | AT-03 | DB | **Dado** una base vacía, **cuando** se lanzan dos importaciones del mismo lote a la vez, **entonces** hay exactamente 50 tickets y 50 eventos `created`. | RF-03 |
 | AT-04 | U, E2E | **Dado** un responsable con sesión, **cuando** invoca las acciones de importar, dar de alta o reintentar, **entonces** recibe «no autorizado» y el clasificador no recibe ninguna llamada. Además, `npm run import:emails` sobre una base vacía deja el mismo resultado que la acción del administrador. | RF-02 |
@@ -61,7 +61,7 @@
 | ID | Nivel | Escenario | Requisitos |
 | --- | --- | --- | --- |
 | AT-19 | E2E | **Dado** Lucía con sesión, **entonces** ve cuatro columnas en el orden Nuevo, En curso, Esperando al cliente y Resuelto, solo con tickets asignados a ella, ordenados por fecha de recepción descendente, y ningún ticket sin clasificar. | RF-16, RF-17 |
-| AT-20 | DB, E2E | **Cuando** Lucía arrastra un ticket de «Nuevo» a «En curso» y recarga, **entonces** sigue en «En curso» y hay un evento `status_changed` con su usuario como actor. **Cuando** el servidor rechaza un movimiento (simulado), **entonces** la tarjeta vuelve a su columna y aparece un aviso. | RF-18, RF-29, RNF-09, RNF-10 |
+| AT-20 | DB, E2E | **Cuando** Lucía mueve un ticket de «Nuevo» a «En curso» con «Mover a…» y recarga, **entonces** sigue en «En curso» y hay un evento `status_changed` con su usuario como actor. **Cuando** el servidor rechaza un movimiento (simulado), **entonces** la tarjeta vuelve a su columna y aparece un aviso. | RF-18, RF-29, RNF-09, RNF-10 |
 | AT-21 | E2E | **Cuando** Lucía mueve un ticket solo con teclado, mediante el menú de la tarjeta, **entonces** el cambio se guarda igual y el foco es visible en todo momento. | RF-18, RNF-11 |
 | AT-22 | E2E | **Entonces** la tarjeta muestra asunto, nombre del remitente y fecha en hora de Madrid. El detalle muestra nombre y email del remitente, asunto, cuerpo con sus saltos de línea, fecha, categoría vigente, categoría del modelo si es distinta, confianza, motivo e historial en orden cronológico. | RF-09, RF-19, RF-40, RNF-12 |
 
