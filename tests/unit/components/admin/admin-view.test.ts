@@ -50,3 +50,59 @@ describe("AdminView · enlace Nuevo ticket", () => {
     );
   });
 });
+
+describe("AdminView rediseñada", () => {
+  const withSummary = (unclassified: number) =>
+    renderToStaticMarkup(
+      createElement(AdminView, {
+        data: {
+          ...DATA,
+          summary: {
+            rows: [],
+            unclassified,
+            totalsByStatus: {
+              new: 2,
+              in_progress: 4,
+              waiting_customer: 0,
+              resolved: 1,
+            },
+            total: 7 + unclassified,
+          },
+        },
+      }),
+    );
+
+  /** Pares término → valor de la lista de KPI. */
+  const kpis = (html: string) =>
+    Object.fromEntries(
+      [
+        ...html.matchAll(/<dt[^>]*>([^<]*)<\/dt>\s*<dd[^>]*>([^<]*)<\/dd>/g),
+      ].map((m) => [m[1], m[2]]),
+    );
+
+  it("TP-26 Nuevo ticket es el botón principal de la cabecera de la página", () => {
+    expect(render()).toMatch(
+      /<a[^>]*href="\/admin\/tickets\/new"[^>]*class="[^"]*\bbg-accent\b[^"]*"[^>]*>Nuevo ticket<\/a>/,
+    );
+  });
+
+  it("TP-26 las tarjetas KPI muestran el total clasificado, cada estado y Sin clasificar", () => {
+    expect(kpis(withSummary(3))).toEqual({
+      "Total clasificados": "7",
+      Nuevo: "2",
+      "En curso": "4",
+      "Esperando al cliente": "0",
+      Resuelto: "1",
+      "Sin clasificar": "3",
+    });
+  });
+
+  it("TP-26 Sin clasificar se destaca solo si hay alguno", () => {
+    const kpi = (html: string) =>
+      /<div[^>]*class="([^"]*)"[^>]*><dt[^>]*>Sin clasificar<\/dt>/.exec(
+        html,
+      )?.[1] ?? "";
+    expect(kpi(withSummary(3))).toContain("bg-warning-soft");
+    expect(kpi(withSummary(0))).not.toContain("bg-warning-soft");
+  });
+});
