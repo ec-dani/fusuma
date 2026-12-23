@@ -44,10 +44,9 @@ La acción de administrador `importEmails` y la guarda de SEC-18 por `VERCEL_ENV
 
 ## 7. Documentos de especificación afectados
 
-Ninguno. CHG-013 ya dejó la frase en ARCHITECTURE §5.1 y TP-24 en TEST_PLAN; el cambio actualiza el README, que no es un documento de `docs/`.
+Ninguno.
 
-| Documento | Versión anterior | Versión nueva | Cambio |
-| --- | --- | --- | --- |
+CHG-013 ya dejó la frase en ARCHITECTURE §5.1 y TP-24 en TEST_PLAN; el cambio actualiza el README, que no es un documento de `docs/`.
 
 ## 8. Decisiones abiertas
 
