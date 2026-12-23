@@ -6,7 +6,7 @@
 
 Cambio de modelo (23/12/2026): `openai/gpt-5-mini` solo existe en Azure en el Gateway (el filtro `only: ["openai"]` da 400), así que Dani elige `openai/gpt-5.4-nano`, sin crédito; con él, SYN-30 y MAIL-017 salieron `acceso` (confianza 0,97 y 0,95) con `only: ["openai"]` y `disallowPromptTraining` (llamadas autorizadas por Dani el 23/12/2026).
 
-El clasificador sirve `openai/gpt-5-mini` solo por OpenAI directo (sin perder `disallowPromptTraining`) y, como red de seguridad, trata el 400 del filtro de contenido como `refused`. Ver [01-discovery.md](01-discovery.md).
+El clasificador sirve `openai/gpt-5.4-nano` solo por OpenAI directo (sin perder `disallowPromptTraining`) y, como red de seguridad, trata el 400 del filtro de contenido como `refused`. Ver [01-discovery.md](01-discovery.md).
 
 ## 2. Requisitos
 
@@ -15,11 +15,7 @@ El clasificador sirve `openai/gpt-5-mini` solo por OpenAI directo (sin perder `d
 | RF-11 | Clasificación con LLM | Existente, sin cambios | `docs/FUNCTIONAL_REQUIREMENTS.md` |
 | SEC-10 | Defensa frente a inyección (crítico) | Existente, sin cambios | `docs/SECURITY_SPEC.md` |
 | D-07 (modelo) | `openai/gpt-5.4-nano` sustituye a `openai/gpt-5-mini` | Modificado | `docs/PRODUCT_SPEC.md`, `docs/AI_SPECIFICATION.md` §2 |
-| AI_SPECIFICATION §3.1, §7 regla 6 y §7 «Ritmo opcional» (con `README.md`, que cambia pero es de registro) | `providerOptions` con `only`, 400 de filtro de contenido a `refused` y ritmo opcional para los scripts | Modificados | `docs/PRODUCT_SPEC.md` | — | pendiente | D-07: modelo |
-| `docs/ARCHITECTURE.md` | — | pendiente | AD-11: modelo |
-| `docs/FUNCTIONAL_REQUIREMENTS.md` | — | pendiente | RNF-03: modelo |
-| `docs/DEPLOYMENT_PLAN.md` | — | pendiente | `CLASSIFIER_MODEL` |
-| `docs/AI_SPECIFICATION.md` |
+| AI_SPECIFICATION §3.1, §7 regla 6 y §7 «Ritmo opcional» | `providerOptions` con `only`, 400 de filtro de contenido a `refused` y ritmo opcional para los scripts (el README también cambia, aunque es de registro) | Modificados | `docs/AI_SPECIFICATION.md` |
 
 ## 3. Criterios de aceptación
 
@@ -57,7 +53,7 @@ Pacing en la importación del administrador (/admin) y en «Reintentar»; cambia
 
 | Documento | Versión anterior | Versión nueva | Cambio |
 | --- | --- | --- | --- |
-| `docs/AI_SPECIFICATION.md` | — | pendiente | §3, §3.1, «Forma en código» (`only`) y §7 regla 6 (400 de filtro a `refused`) |
+| `docs/AI_SPECIFICATION.md` | — | pendiente | §2 (modelo), §3, §3.1, «Forma en código» (`only`), §7 regla 6 (400 de filtro a `refused`) y §7 «Ritmo opcional» |
 | `docs/TEST_PLAN.md` | — | pendiente | AT-06, AT-09, AT-04 y AT-38 citan CHG-014 |
 | `docs/PRODUCT_SPEC.md` | — | pendiente | D-07: modelo |
 | `docs/ARCHITECTURE.md` | — | pendiente | AD-11: modelo |

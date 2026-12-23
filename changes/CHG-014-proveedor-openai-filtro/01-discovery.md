@@ -4,7 +4,7 @@
 
 ## Qué se quiere cambiar
 
-Que una inyección de prompt no pare la importación y se clasifique por su contenido, también con `openai/gpt-5-mini`.
+Que una inyección de prompt no pare la importación y se clasifique por su contenido, también con el modelo elegido (`openai/gpt-5.4-nano`, tras descartar `openai/gpt-5-mini` el 23/12/2026).
 
 ## Por qué
 

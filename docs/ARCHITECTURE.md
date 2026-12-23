@@ -234,7 +234,7 @@ Detalle en [SECURITY_SPEC](SECURITY_SPEC.md).
 | `SUPABASE_SECRET_KEY` | **No** | Clave secreta (`sb_secret_…`) para el cliente de sistema y los scripts | |
 | `AI_GATEWAY_API_KEY` | **No** | Acceso a Vercel AI Gateway en local y en los scripts. En Vercel no hace falta: se usa OIDC | |
 | `CLASSIFIER_MODE` | No | `live` (AI SDK) o `fake` (solo pruebas). La aplicación no arranca con `fake` cuando `VERCEL_ENV` es `production`. Se usa `VERCEL_ENV` y no `NODE_ENV` porque las pruebas E2E corren sobre `next start`, que fija `NODE_ENV=production` (DP-04) | `live` |
-| `CLASSIFIER_MODEL` | No | Id del modelo en Vercel AI Gateway, con la forma `creador/modelo` ([AI_SPECIFICATION](AI_SPECIFICATION.md) §2.1). Obligatoria en modo `live` | Ninguno; en despliegue, `openai/gpt-5-mini` (D-07) |
+| `CLASSIFIER_MODEL` | No | Id del modelo en Vercel AI Gateway, con la forma `creador/modelo` ([AI_SPECIFICATION](AI_SPECIFICATION.md) §2.1). Obligatoria en modo `live` | Ninguno; en despliegue, `openai/gpt-5.4-nano` (D-07) |
 | `CLASSIFIER_REASONING` | No | Nivel de razonamiento portable de AI SDK: `provider-default`, `none`, `minimal`, `low`, `medium`, `high`, `xhigh` o `max` | `low` |
 | `CLASSIFIER_CONCURRENCY` | No | Clasificaciones en paralelo; entero de 1 a 20 | `5` |
 | `LOW_CONFIDENCE_THRESHOLD` | No | Umbral de baja confianza; número mayor que 0 y menor que 1 | `0.70` |

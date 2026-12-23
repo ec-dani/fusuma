@@ -6,7 +6,7 @@
 | Fuentes | Enunciado §2, §4.2; [DOMAIN_MODEL](DOMAIN_MODEL.md) §2; `analisis/06-revision-emails.md`; documentación citada al final |
 | Documentos relacionados | [ARCHITECTURE](ARCHITECTURE.md) · [SECURITY_SPEC](SECURITY_SPEC.md) · [ACCEPTANCE_TESTS](ACCEPTANCE_TESTS.md) |
 
-Una llamada por ticket a través de Vercel AI SDK, con salida estructurada `{ motivo, categoría, confianza }` validada con Zod. **El modelo es `openai/gpt-5-mini`** (D-07, sección 2), servido por Vercel AI Gateway y configurado con `CLASSIFIER_MODEL`. El correo entra delimitado y declarado como dato; las reglas de desempate salen de las definiciones del enunciado; los errores se reintentan hasta tres veces y, si persisten, el ticket queda «Sin clasificar».
+Una llamada por ticket a través de Vercel AI SDK, con salida estructurada `{ motivo, categoría, confianza }` validada con Zod. **El modelo es `openai/gpt-5.4-nano`** (D-07, sección 2), servido por Vercel AI Gateway y configurado con `CLASSIFIER_MODEL`. El correo entra delimitado y declarado como dato; las reglas de desempate salen de las definiciones del enunciado; los errores se reintentan hasta tres veces y, si persisten, el ticket queda «Sin clasificar».
 
 ## 1. Contrato
 
