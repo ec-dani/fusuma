@@ -4,7 +4,7 @@ title: "Rediseño de la interfaz y arrastre en el tablero"
 type: feature
 level: light
 source: ad-hoc
-phase: verification
+phase: completion
 blocked: false
 blocked_reason: ""
 branch: chg-016-rediseno-interfaz
@@ -15,7 +15,7 @@ request_plan_sha256: ""
 request_docs_sha256: ""
 requested_at: 2026-12-23T09:52:29Z
 created_at: 2026-12-23T09:50:19Z
-updated_at: 2026-12-23T12:20:48Z
+updated_at: 2026-12-23T12:29:38Z
 ---
 # Estado del cambio
 
@@ -48,6 +48,7 @@ updated_at: 2026-12-23T12:20:48Z
 | 2026-12-23T12:18:18Z | done | verification | Claude | Vuelta a verificación desde done para reverificar tras integrar main (PR sin fusionar) |
 | 2026-12-23T12:18:20Z | verification | implementation | Claude | Vuelta a implementación tras la verificación |
 | 2026-12-23T12:20:48Z | implementation | verification | Claude | Criterios de salida comprobados |
+| 2026-12-23T12:29:38Z | verification | completion | Claude | Criterios de salida comprobados |
 
 ## Bitácora
 
