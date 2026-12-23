@@ -18,8 +18,8 @@ export default async function LoginPage() {
         <div className="mb-6 flex flex-col items-center gap-3 text-center">
           <BrandMark className="size-10" />
           <p className="text-sm font-medium text-fg-muted">
-            <span className="font-semibold text-fg">Fusuma</span> · Mesa de
-            soporte
+            <span className="font-semibold text-fg">Nomadia Travel</span> · Mesa
+            de soporte
           </p>
           <h1 className="text-2xl font-semibold tracking-tight text-fg">
             Iniciar sesión

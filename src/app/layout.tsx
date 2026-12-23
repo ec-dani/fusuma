@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Fusuma · Mesa de soporte",
+  title: "Nomadia Travel · Mesa de soporte",
   description: "Mesa de soporte con clasificación automática de tickets.",
 };
 

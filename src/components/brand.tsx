@@ -1,5 +1,5 @@
 /**
- * Marca de Fusuma (CHG-016): logotipo geométrico en SVG en línea, decorativo, y el nombre en
+ * Marca de Nomadia Travel (CHG-016): logotipo geométrico en SVG en línea, decorativo, y el nombre en
  * texto. Se usa en la cabecera, el login y las páginas de sistema.
  */
 export function BrandMark({ className = "size-7" }: { className?: string }) {
@@ -34,8 +34,8 @@ export function Brand({
     <span className="flex min-w-0 items-center gap-2.5">
       <BrandMark />
       <span className="flex min-w-0 items-baseline gap-2">
-        <span className="text-base font-semibold tracking-tight text-fg">
-          Fusuma
+        <span className="truncate text-base font-semibold tracking-tight text-fg">
+          Nomadia Travel
         </span>
         <span
           className={`truncate text-sm text-fg-subtle ${subtitleClassName}`}
