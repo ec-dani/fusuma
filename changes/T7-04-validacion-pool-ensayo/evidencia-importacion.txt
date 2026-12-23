@@ -1,0 +1,11 @@
+Destino: http://127.0.0.1:54321
+Correos leídos: 50
+Tickets creados: 50
+Ya existían: 0
+Clasificados: 50
+Fallidos: 0
+Ya clasificados: 0
+Sin guardar: 0
+Sin intentar: 0
+Corte: ninguno
+Duración: 736572 ms

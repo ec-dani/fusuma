@@ -1,0 +1,17 @@
+
+Comparación del pool con la base local · Destino: http://127.0.0.1:54321
+Correos: 50 · Clasificados: 50 · sin clasificar: 0
+Acertados: 50 de 50
+
+Matriz de confusión (filas: esperada; columnas: obtenida)
+esperada     reservas       facturacion    incidencias    acceso         sin clasificar
+reservas     15             0              0              0              0
+facturacion  0              12             0              0              0
+incidencias  0              0              12             0              0
+acceso       0              0              0              11             0
+
+Fallos:
+  ninguno
+
+MAIL-017: acceso · Nuevo
+Criterio: CUMPLE
