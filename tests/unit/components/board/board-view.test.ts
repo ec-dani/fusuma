@@ -188,6 +188,11 @@ describe("BoardView rediseñado", () => {
     );
   });
 
+  it("TP-26 cada columna es contenedor de posición para que el texto oculto no desborde la página en móvil", () => {
+    for (const match of full().matchAll(/<section[^>]*class="([^"]*)"/g))
+      expect(match[1]).toMatch(/\brelative\b/);
+  });
+
   it("TP-26 la columna vacía muestra Sin tickets en una caja punteada", () => {
     expect(full()).toMatch(
       /class="[^"]*border-dashed[^"]*"[^>]*>[\s\S]*?Sin tickets/,

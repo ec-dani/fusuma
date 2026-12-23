@@ -50,7 +50,7 @@ export function boardTotal(columns: readonly BoardColumn[]): number {
 }
 
 const COLUMN_CLASS =
-  "flex w-[85vw] max-w-sm shrink-0 snap-start flex-col rounded-xl border border-border bg-surface-muted/70 p-3 transition-colors md:w-auto md:max-w-none md:min-h-[24rem] xl:min-h-[60vh]";
+  "relative flex w-[85vw] max-w-sm shrink-0 snap-start flex-col rounded-xl border border-border bg-surface-muted/70 p-3 transition-colors md:w-auto md:max-w-none md:min-h-[24rem] xl:min-h-[60vh]";
 
 export function BoardView({
   columns,
